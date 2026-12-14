@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: |cff33ccff[Required]|r Timewalking |cffff0000DO NOT DISABLE|r
+## Notes: Server Timewalking selector for mod-timewalking.
+## Author: Dinkledork
+## Version: 1.0.0
+## SavedVariables: TimewalkingDB
+## OptionalDeps: Titan
+
+TimewalkingArt.lua
+Timewalking.lua

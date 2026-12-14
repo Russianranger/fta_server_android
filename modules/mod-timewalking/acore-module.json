@@ -1,0 +1,7 @@
+{
+  "name": "mod-timewalking",
+  "version": "1.0.0",
+  "description": "Daily upward-scaling Timewalking dungeons/raids for AzerothCore 3.3.5 with DB-driven map pools, addon start flow, bracket rewards, and NPCBot-safe exclusions.",
+  "author": "William + GPT-5.5 Pro",
+  "license": "GPL-2.0-or-later"
+}

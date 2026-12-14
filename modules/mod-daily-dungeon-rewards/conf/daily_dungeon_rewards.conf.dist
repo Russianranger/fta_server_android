@@ -1,0 +1,360 @@
+[worldserver]
+
+#
+#    DailyDungeonRewards.Enable
+#        Description: Enables achievement-tiered Random Dungeon Finder rewards.
+#
+#                     Original reward quests are not edited. At startup, this
+#                     module clones the configured reward quests for tiers that
+#                     define custom rewards. When a player finishes a random
+#                     dungeon, the server selects the highest-priority tier whose
+#                     achievement requirements are met, rewards that cloned quest,
+#                     marks the original LFG quest as completed for daily/first
+#                     run tracking, and sends the LFG reward packet from the same
+#                     reward quest.
+#
+#                     Tier 0 is the original/fallback tier. Leave it as
+#                     InheritOriginal = 1 to keep the stock quest rewards.
+#
+#                     Config reload does not apply changes to avoid stale
+#                     in-memory quest/LFG reward caches. Restart worldserver
+#                     after changing enabled rules.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+
+DailyDungeonRewards.Enable = 0
+
+#
+#    DailyDungeonRewards.AllowCustomQuestIds
+#        Description: Allows configuring quest IDs outside the built-in random
+#                     dungeon reward quest list below.
+#
+#        Default:     0 - Only the built-in random dungeon reward quest IDs
+#                     1 - Allow any quest_template ID
+
+DailyDungeonRewards.AllowCustomQuestIds = 0
+
+#
+#    DailyDungeonRewards.CloneQuestBaseId
+#    DailyDungeonRewards.CloneQuestStride
+#        Description: Controls deterministic clone quest IDs.
+#
+#                     cloneId = CloneQuestBaseId + originalQuestId * CloneQuestStride + tierIndex
+#
+#                     Example with defaults:
+#                       quest 24788, tier 1 -> 33788001
+#                       quest 24788, tier 2 -> 33788002
+#
+#        Default:     CloneQuestBaseId = 90000
+#                     CloneQuestStride = 1000
+
+DailyDungeonRewards.CloneQuestBaseId = 90000
+DailyDungeonRewards.CloneQuestStride = 1000
+
+
+#
+#    Global reward tiers
+#        Description: Tiers are evaluated by Priority, highest first.
+#
+#                     RequiredAchievements is a comma/semicolon-separated list
+#                     of achievement IDs. Empty means everyone qualifies.
+#
+#                     MatchMode:
+#                       all - player must have every RequiredAchievements id
+#                       any - player must have at least one RequiredAchievements id
+#
+#                     Tier 0 - Original fallback
+#                     Tier 1 - Karazhan completion
+#                     Tier 2 - Zul'Aman completion
+#                     Tier 3 - Naxxramas completion
+#                     Tier 4 - Ulduar completion
+#
+#                     Important:
+#                       These tiers are global achievement checks.
+#                       The actual rewards are still controlled per quest.
+#
+#                       24788 - WotLK Daily Heroic Random 1st
+#                         Uses Naxxramas / Ulduar reward placeholders only.
+#
+#                       24922 - Burning Crusade Random Heroic 1st
+#                         Uses Karazhan / Zul'Aman rewards only.
+#
+
+DailyDungeonRewards.Tier.0.Name = "Original"
+DailyDungeonRewards.Tier.0.Priority = 0
+DailyDungeonRewards.Tier.0.RequiredAchievements = ""
+DailyDungeonRewards.Tier.0.MatchMode = "all"
+
+# Karazhan completion.
+# 690 = Karazhan
+DailyDungeonRewards.Tier.1.Name = "Karazhan"
+DailyDungeonRewards.Tier.1.Priority = 10
+DailyDungeonRewards.Tier.1.RequiredAchievements = "690"
+DailyDungeonRewards.Tier.1.MatchMode = "all"
+
+# Zul'Aman completion.
+# 691 = Zul'Aman
+DailyDungeonRewards.Tier.2.Name = "ZulAman"
+DailyDungeonRewards.Tier.2.Priority = 20
+DailyDungeonRewards.Tier.2.RequiredAchievements = "691"
+DailyDungeonRewards.Tier.2.MatchMode = "all"
+
+# Naxxramas completion.
+# 576 = The Fall of Naxxramas 10-player
+# 577 = The Fall of Naxxramas 25-player
+DailyDungeonRewards.Tier.3.Name = "Naxxramas"
+DailyDungeonRewards.Tier.3.Priority = 30
+DailyDungeonRewards.Tier.3.RequiredAchievements = "576,577"
+DailyDungeonRewards.Tier.3.MatchMode = "any"
+
+# Ulduar completion.
+# 2894 = The Secrets of Ulduar 10-player
+# 2895 = The Secrets of Ulduar 25-player
+DailyDungeonRewards.Tier.4.Name = "Ulduar"
+DailyDungeonRewards.Tier.4.Priority = 40
+DailyDungeonRewards.Tier.4.RequiredAchievements = "2894,2895"
+DailyDungeonRewards.Tier.4.MatchMode = "any"
+
+#
+#    Per-quest reward keys
+#        Description: Enable an individual quest and set tier reward rules.
+#
+#                     Tier.0.InheritOriginal = 1 keeps the original quest reward
+#                     exactly as it exists in quest_template.
+#
+#                     RewardItems replaces RewardItem1-4 / RewardAmount1-4 when
+#                     the key exists. Use itemId:count entries separated by commas
+#                     or semicolons. An empty value, "none", or "clear" clears all
+#                     direct reward item slots for that tier clone.
+#
+#                     ChoiceItems replaces RewardChoiceItemID1-6 /
+#                     RewardChoiceItemQuantity1-6 when the key exists. LFG reward
+#                     packets only display direct RewardItems, but the player will
+#                     still receive choice rewards through the normal quest reward
+#                     path.
+#
+#                     Scalar keys are optional. A scalar is only overwritten if its
+#                     key exists:
+#                       Money           -> RewardMoney, in copper
+#                       MoneyDifficulty -> RewardMoneyDifficulty
+#                       XPDifficulty    -> RewardXPDifficulty
+#                       Honor           -> RewardHonor
+#                       KillHonor       -> RewardKillHonor
+#                       DisplaySpell    -> RewardDisplaySpell
+#                       Spell           -> RewardSpell
+#                       Talents         -> RewardTalents
+#                       ArenaPoints     -> RewardArenaPoints
+#
+#        Example:
+#                     DailyDungeonRewards.Enable = 1
+#
+#                     # WotLK daily heroic first-run:
+#                     DailyDungeonRewards.Quest.24788.Enable = 1
+#                     DailyDungeonRewards.Quest.24788.Tier.0.InheritOriginal = 1
+#                     DailyDungeonRewards.Quest.24788.Tier.3.RewardItems = "NAXX_ITEM_ID:COUNT,643641:COUNT"
+#                     DailyDungeonRewards.Quest.24788.Tier.4.RewardItems = "ULDUAR_ITEM_ID:COUNT,643641:COUNT"
+#
+#                     # Burning Crusade heroic first-run:
+#                     DailyDungeonRewards.Quest.24922.Enable = 1
+#                     DailyDungeonRewards.Quest.24922.Tier.0.InheritOriginal = 1
+#                     DailyDungeonRewards.Quest.24922.Tier.1.RewardItems = "29434:2,643641:1"
+#                     DailyDungeonRewards.Quest.24922.Tier.2.RewardItems = "29434:3,643641:2"
+#
+#        Legacy:      Quest.<id>.RewardItems and other top-level quest reward
+#                     keys are still accepted as Tier 0 overrides.
+#
+#        Notes:       Counts must fit quest_template's unsigned smallint count
+#                     columns. Extra items above the slot count are ignored.
+
+#
+# Random Dungeon Finder reward quest IDs
+#
+
+#
+# 24788 - WotLK Daily Heroic Random (1st)
+DailyDungeonRewards.Quest.24788.Enable = 1
+
+# Fallback/original WotLK heroic first-run reward.
+DailyDungeonRewards.Quest.24788.Tier.0.InheritOriginal = 1
+
+# Naxxramas completed:
+# Replace with your desired WotLK daily heroic first-run Naxx reward.
+# Example format:
+# DailyDungeonRewards.Quest.24788.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# Ulduar completed:
+# Replace with your desired WotLK daily heroic first-run Ulduar reward.
+# Example format:
+# DailyDungeonRewards.Quest.24788.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+
+# 24789 - WotLK Daily Heroic Random (Nth)
+DailyDungeonRewards.Quest.24789.Enable = 0
+DailyDungeonRewards.Quest.24789.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24789.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24789.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24790 - WotLK Daily Normal Random (1st)
+DailyDungeonRewards.Quest.24790.Enable = 0
+DailyDungeonRewards.Quest.24790.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24790.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24790.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24791 - WotLK Daily Normal Random (Nth)
+DailyDungeonRewards.Quest.24791.Enable = 0
+DailyDungeonRewards.Quest.24791.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24791.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24791.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24881 - Classic Random 5-15 (1st)
+DailyDungeonRewards.Quest.24881.Enable = 0
+DailyDungeonRewards.Quest.24881.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24881.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24881.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24881.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24881.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24882 - Classic Random 15-25 (1st)
+DailyDungeonRewards.Quest.24882.Enable = 0
+DailyDungeonRewards.Quest.24882.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24882.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24882.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24882.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24882.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24883 - Classic Random 24-34 (1st)
+DailyDungeonRewards.Quest.24883.Enable = 0
+DailyDungeonRewards.Quest.24883.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24883.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24883.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24883.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24883.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24884 - Classic Random 35-45 (1st)
+DailyDungeonRewards.Quest.24884.Enable = 0
+DailyDungeonRewards.Quest.24884.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24884.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24884.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24884.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24884.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24885 - Classic Random 46-55 (1st)
+DailyDungeonRewards.Quest.24885.Enable = 0
+DailyDungeonRewards.Quest.24885.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24885.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24885.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24885.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24885.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24886 - Classic Random 56-60 (1st)
+DailyDungeonRewards.Quest.24886.Enable = 0
+DailyDungeonRewards.Quest.24886.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24886.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24886.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24886.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24886.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24887 - Classic Random 60-64 (1st)
+DailyDungeonRewards.Quest.24887.Enable = 0
+DailyDungeonRewards.Quest.24887.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24887.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24887.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24887.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24887.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24888 - Classic Random 65-70 (1st)
+DailyDungeonRewards.Quest.24888.Enable = 0
+DailyDungeonRewards.Quest.24888.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24888.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24888.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24888.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24888.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24889 - Classic Random 5-15 (Nth)
+DailyDungeonRewards.Quest.24889.Enable = 0
+DailyDungeonRewards.Quest.24889.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24889.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24889.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24889.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24889.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24890 - Classic Random 15-25 (Nth)
+DailyDungeonRewards.Quest.24890.Enable = 0
+DailyDungeonRewards.Quest.24890.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24890.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24890.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24890.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24890.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24891 - Classic Random 24-34 (Nth)
+DailyDungeonRewards.Quest.24891.Enable = 0
+DailyDungeonRewards.Quest.24891.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24891.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24891.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24891.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24891.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24892 - Classic Random 35-45 (Nth)
+DailyDungeonRewards.Quest.24892.Enable = 0
+DailyDungeonRewards.Quest.24892.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24892.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24892.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24892.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24892.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24893 - Classic Random 46-55 (Nth)
+DailyDungeonRewards.Quest.24893.Enable = 0
+DailyDungeonRewards.Quest.24893.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24893.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24893.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24893.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24893.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24894 - Classic Random 56-60 (Nth)
+DailyDungeonRewards.Quest.24894.Enable = 0
+DailyDungeonRewards.Quest.24894.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24894.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24894.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24894.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24894.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24895 - Classic Random 60-64 (Nth)
+DailyDungeonRewards.Quest.24895.Enable = 0
+DailyDungeonRewards.Quest.24895.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24895.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24895.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24895.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24895.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24896 - Classic Random 65-70 (Nth)
+DailyDungeonRewards.Quest.24896.Enable = 0
+DailyDungeonRewards.Quest.24896.Tier.0.InheritOriginal = 1
+# DailyDungeonRewards.Quest.24896.Tier.1.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24896.Tier.2.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24896.Tier.3.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+# DailyDungeonRewards.Quest.24896.Tier.4.RewardItems = "ITEM_ID:COUNT,643641:COUNT"
+
+# 24922 - Burning Crusade Random Heroic (1st)
+DailyDungeonRewards.Quest.24922.Enable = 1
+
+# Fallback/original TBC heroic first-run reward.
+DailyDungeonRewards.Quest.24922.Tier.0.InheritOriginal = 1
+
+# Karazhan completed:
+# 2 Badge of Justice + 1 Lucky Coin
+DailyDungeonRewards.Quest.24922.Tier.1.RewardItems = "29434:2,643641:1"
+
+# Zul'Aman completed:
+# 3 Badge of Justice + 2 Lucky Coin
+DailyDungeonRewards.Quest.24922.Tier.2.RewardItems = "29434:2,643641:2"
+
+# 24923 - Burning Crusade Random Heroic (Nth)
+DailyDungeonRewards.Quest.24923.Enable = 0
+DailyDungeonRewards.Quest.24923.Tier.0.InheritOriginal = 1
+DailyDungeonRewards.Quest.24923.Tier.1.RewardItems = "29434:1"
+DailyDungeonRewards.Quest.24923.Tier.2.RewardItems = "29434:1"
+
+# Current source options absent from the saved runtime config.
+DailyDungeonRewards.Quest.24788.Tier.1.RewardItems = "29434:2,643641:1"
+DailyDungeonRewards.Quest.24788.Tier.2.RewardItems = "29434:3,643641:2"

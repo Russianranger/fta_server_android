@@ -1,0 +1,57 @@
+###################################################################################################
+# mod-pocket-pals
+#
+# Server-authoritative Game Boy-style companion battles for the PBAT1 client addon.
+###################################################################################################
+
+[worldserver]
+
+# Master switch. HELLO still reports that the module is disabled; profile and battle requests remain unavailable.
+PocketPals.Enable = 1
+
+# Allow nearby selected-player challenges.
+PocketPals.PvP.Enable = 1
+
+# New characters receive this many Capture Seals when their profile is created.
+PocketPals.StartingCaptureSeals = 5
+
+# Companion level cap. PocketPals is deliberately hard-capped at 80; lower
+# values remain available for temporary realm tuning.
+PocketPals.MaxLevel = 80
+
+# Maximum MP starts at BaseMana and grows by ManaPerLevel for each level after 1.
+# Current MP persists per Pal between battles and is restored by mana items or innkeepers.
+PocketPals.BaseMana = 40
+PocketPals.ManaPerLevel = 4
+
+# When no equipped move can be afforded, a pal can use Flail instead.
+# Flail costs no MP, hits the opponent, and damages its user by this percentage of max HP.
+PocketPals.FlailPower = 16
+PocketPals.FlailRecoilPercent = 9
+
+# Minimum time between wild searches, in milliseconds (1000-60000).
+PocketPals.WildCooldownMs = 5000
+
+# Challenge-offer lifetime, in seconds (10-120).
+PocketPals.InviteTimeoutSeconds = 30
+
+# Server-authoritative turn deadline for Wild, Trainer, and PvP battles, in seconds (10-120).
+# An expired player action uses the first affordable damaging move, then the
+# first affordable status move, or Flail when no equipped move is affordable.
+PocketPals.TurnTimeoutSeconds = 15
+
+# Cumulative missed PvP turns before that player forfeits (1-10).
+PocketPals.MaxMissedPvPTurns = 3
+
+# Maximum distance for creating or accepting a challenge, in yards (5-100).
+PocketPals.ChallengeDistance = 30.0
+
+# Capture chance = base + missing-health share + 5 for a major status (+10 for
+# Sleep or Freeze) - level penalty.
+# Final chance is clamped to 5-90 percent.
+PocketPals.CaptureBaseChance = 20
+PocketPals.CaptureMissingHealthBonus = 65
+PocketPals.CaptureLevelPenalty = 5
+
+# Additional server logging for future diagnostics. Does not expose player payloads.
+PocketPals.Debug = 0

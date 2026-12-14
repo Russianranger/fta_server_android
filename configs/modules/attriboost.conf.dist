@@ -1,0 +1,64 @@
+#
+# Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
+#
+
+[worldserver]
+
+########################################
+# Attriboost Configuration
+########################################
+#
+#    Attriboost.Enable
+#        Description: Enable/Disable the librarian/bonus attributes.
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+
+Attriboost.Enable = 1
+
+#
+#    Attriboost.ResetCost
+#        Description: The cost of resetting attributes in copper.
+#        Default:     2500000 (250 gold)
+#
+
+Attriboost.ResetCost = 2500000
+
+#
+#    Attriboost.DisablePvP
+#        Description: Enable/Disable the attributes in PvP combat.
+#                     0 - Disabled
+#        Default:     1 - Enabled
+#
+
+Attriboost.DisablePvP = 1
+
+#
+#    Attriboost.Max.*
+#        Description: The max value each attribute can be allocated.
+#        Default:     100
+#
+
+Attriboost.Max.Stamina.1_60 = 25
+Attriboost.Max.Stamina.61_70 = 50
+Attriboost.Max.Stamina.71_80 = 200
+
+Attriboost.Max.Strength.1_60 = 25
+Attriboost.Max.Strength.61_70 = 50
+Attriboost.Max.Strength.71_80 = 200
+
+Attriboost.Max.Agility.1_60 = 25
+Attriboost.Max.Agility.61_70 = 50
+Attriboost.Max.Agility.71_80 = 200
+
+Attriboost.Max.Intellect.1_60 = 25
+Attriboost.Max.Intellect.61_70 = 50
+Attriboost.Max.Intellect.71_80 = 200
+
+Attriboost.Max.Spirit.1_60 = 25
+Attriboost.Max.Spirit.61_70 = 50
+Attriboost.Max.Spirit.71_80 = 200
+
+Attriboost.Max.SpellPower.1_60 = 50
+Attriboost.Max.SpellPower.61_70 = 150
+Attriboost.Max.SpellPower.71_80 = 300

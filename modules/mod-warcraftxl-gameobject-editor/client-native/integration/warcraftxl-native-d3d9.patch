@@ -1,0 +1,3628 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 58683e2ce02f54996cb4cfa100c46f51bc0b542a..a39082f84b059886de8a7a0442509d180a9e2542 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -15,6 +15,11 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+ # DLL needs no x64 toolchain and pays no build/deploy cost. build.ps1 -Host flips it on in an x64 configure.
+ option(WXL_BUILD_HOST "Build WarcraftXLHost.exe (64-bit asset host)" OFF)
+ 
++# Production compatibility profile for the currently deployed native-D3D9 proxy. This deliberately
++# excludes the current D3D9On12 proxy and its D3D12-only runtime modules, and links WarcraftXL.dll
++# against a narrow import library generated from the live proxy ABI.
++option(WXL_NATIVE_D3D9_PROFILE "Build WarcraftXL.dll for the deployed native-D3D9 proxy" ON)
++
+ # wxl-modern-assets per-format toggles: exclude an entire format pipeline (source down-convert, both its
+ # DLL and host halves) at configure time, without touching source. common/ and textures/dds stay in
+ # unconditionally (shared infrastructure, not format-specific). ADT gets WXL_MODERN_ADT here once it
+@@ -57,6 +62,9 @@ if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+     # The DLL excludes the patcher/host/gpu trees; the host (64-bit) takes its own slice in the EQUAL 8 block.
+     file(GLOB_RECURSE WXL_CORE_SRC CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+     list(FILTER WXL_CORE_SRC EXCLUDE REGEX "/src/(patcher|host|gpu)/")
++    if(WXL_NATIVE_D3D9_PROFILE)
++        list(FILTER WXL_CORE_SRC EXCLUDE REGEX "/src/runtime/(PhasingHooks\\.cpp|storage/)")
++    endif()
+ 
+     # =========================================================================
+     # Target 1: WarcraftXL.dll  (32-bit, injected) = SDK + runtime scripts
+@@ -69,12 +77,24 @@ if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+     if(WXL_MODERN_ASSETS_EXCLUDE_REGEX)
+         list(FILTER WXL_RUNTIME_SCRIPT EXCLUDE REGEX "${WXL_MODERN_ASSETS_EXCLUDE_REGEX}")
+     endif()
++    if(WXL_NATIVE_D3D9_PROFILE)
++        # mini-noggit owns a separate editor/input model. The production GameObject editor uses
++        # ImGuizmo directly and must not compile that module. Keep only migrated grass motion from
++        # render-modern; the remaining module is D3D12/On12-specific.
++        list(FILTER WXL_RUNTIME_SCRIPT EXCLUDE REGEX "/scripts/(wxl-mini-noggit|wxl-render-modern)/")
++        list(APPEND WXL_RUNTIME_SCRIPT
++            "${CMAKE_CURRENT_SOURCE_DIR}/scripts/wxl-render-modern/src/grass/GrassMotion.cpp")
++    endif()
+ 
+     # Vendored ImGui (core + dx9/win32 backends). Compiled in but DORMANT until a script wires it up.
+     file(GLOB WXL_IMGUI CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/deps/imgui/*.cpp")
+ 
+-    # FlatBuffers runtime (flexbuffers string utils) for the host IPC client (runtime/storage).
+-    set(WXL_FLATBUFFERS "${CMAKE_CURRENT_SOURCE_DIR}/deps/flatbuffers/src/util.cpp")
++    # FlatBuffers is only needed by runtime/storage, which the native-D3D9 production profile omits.
++    if(WXL_NATIVE_D3D9_PROFILE)
++        set(WXL_FLATBUFFERS "")
++    else()
++        set(WXL_FLATBUFFERS "${CMAKE_CURRENT_SOURCE_DIR}/deps/flatbuffers/src/util.cpp")
++    endif()
+ 
+     add_library(WarcraftXL SHARED ${WXL_CORE_SRC} ${WXL_RUNTIME_SCRIPT} ${WXL_IMGUI} ${WXL_FLATBUFFERS})
+     set_target_properties(WarcraftXL PROPERTIES OUTPUT_NAME "WarcraftXL" PREFIX "")
+@@ -83,14 +103,36 @@ if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+         "${CMAKE_CURRENT_SOURCE_DIR}/deps/minhook/include"
+         "${CMAKE_CURRENT_SOURCE_DIR}/deps/imgui"
+         "${CMAKE_CURRENT_SOURCE_DIR}/deps/flatbuffers/include")
++    if(WXL_NATIVE_D3D9_PROFILE)
++        target_include_directories(WarcraftXL PRIVATE
++            "${CMAKE_CURRENT_SOURCE_DIR}/scripts/wxl-render-modern/src")
++    endif()
+ 
+     add_subdirectory(deps/minhook)
+-    target_link_libraries(WarcraftXL PRIVATE minhook d3d9 d3dcompiler shell32 delayimp)
+-    # D3D12 and the shader compiler are feature-path dependencies (post-fx, grass capture, liquid
+-    # shaders), not boot dependencies. Delay-loading keeps the DLL loadable on machines without them;
+-    # every call site resolves or guards availability before touching those paths.
+-    target_link_options(WarcraftXL PRIVATE "/DELAYLOAD:d3d12.dll" "/DELAYLOAD:d3dcompiler_47.dll")
+-    target_compile_definitions(WarcraftXL PRIVATE ${WXL_DEFS})
++    target_link_libraries(WarcraftXL PRIVATE minhook d3d9 d3dcompiler dxguid shell32 delayimp)
++    if(WXL_NATIVE_D3D9_PROFILE)
++        set(WXL_LIVE_D3D9_IMPORT_DIR "${CMAKE_CURRENT_BINARY_DIR}/live-d3d9-import")
++        set(WXL_LIVE_D3D9_IMPORT_LIB "${WXL_LIVE_D3D9_IMPORT_DIR}/WarcraftXLLiveD3D9.lib")
++        set(WXL_LIVE_D3D9_IMPORT_DEF "${CMAKE_CURRENT_SOURCE_DIR}/src/gpu/LiveD3D9Imports.def")
++        add_custom_command(
++            OUTPUT "${WXL_LIVE_D3D9_IMPORT_LIB}"
++            COMMAND ${CMAKE_COMMAND} -E make_directory "${WXL_LIVE_D3D9_IMPORT_DIR}"
++            COMMAND "${CMAKE_AR}" /nologo /machine:x86
++                    "/def:${WXL_LIVE_D3D9_IMPORT_DEF}"
++                    "/out:${WXL_LIVE_D3D9_IMPORT_LIB}"
++            DEPENDS "${WXL_LIVE_D3D9_IMPORT_DEF}"
++            COMMENT "Generate x86 import library for the deployed native d3d9.dll ABI"
++            VERBATIM)
++        add_custom_target(wxl-live-d3d9-import DEPENDS "${WXL_LIVE_D3D9_IMPORT_LIB}")
++        add_dependencies(WarcraftXL wxl-live-d3d9-import)
++        target_link_libraries(WarcraftXL PRIVATE "${WXL_LIVE_D3D9_IMPORT_LIB}")
++        target_link_options(WarcraftXL PRIVATE "/DELAYLOAD:d3dcompiler_47.dll")
++        target_compile_definitions(WarcraftXL PRIVATE ${WXL_DEFS} WXL_NATIVE_D3D9_PROFILE=1)
++    else()
++        # D3D12 and the shader compiler are feature-path dependencies, not boot dependencies.
++        target_link_options(WarcraftXL PRIVATE "/DELAYLOAD:d3d12.dll" "/DELAYLOAD:d3dcompiler_47.dll")
++        target_compile_definitions(WarcraftXL PRIVATE ${WXL_DEFS})
++    endif()
+ 
+     source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${WXL_CORE_SRC} ${WXL_RUNTIME_SCRIPT})
+ 
+@@ -105,6 +147,9 @@ if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+     # (add a vendored library, extra include dirs, link libraries). The file runs with the target defined
+     # and ${CMAKE_CURRENT_LIST_DIR} pointing at the module folder. Optional; most modules need none.
+     file(GLOB WXL_MODULE_CMAKES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/scripts/*/module.cmake")
++    if(WXL_NATIVE_D3D9_PROFILE)
++        list(FILTER WXL_MODULE_CMAKES EXCLUDE REGEX "/scripts/wxl-render-modern/module\\.cmake$")
++    endif()
+     foreach(_wxl_module ${WXL_MODULE_CMAKES})
+         include("${_wxl_module}")
+     endforeach()
+@@ -125,29 +170,25 @@ if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+     target_include_directories(wxl-patcher PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+     target_compile_definitions(wxl-patcher PRIVATE ${WXL_DEFS})
+ 
+-    # =========================================================================
+-    # Target 3: d3d9.dll  = the D3D9On12 proxy
+-    # =========================================================================
+-    file(GLOB WXL_GPU_SRC CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/gpu/*.cpp")
+-
+-    add_library(d3d9 SHARED ${WXL_GPU_SRC} ${WXL_COMMON_SRC})
+-    set_target_properties(d3d9 PROPERTIES OUTPUT_NAME "d3d9" PREFIX "")
+-    target_include_directories(d3d9 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+-    target_link_libraries(d3d9 PRIVATE d3d12 dxgi dcomp d3dcompiler delayimp)
+-    # The proxy must load on every machine Wow.exe runs on -- it shadows a static import of the exe, so
+-    # a hard dependency of the proxy is a hard dependency of the game (loader failure 0xc0000142 on
+-    # machines without D3D12). All On12/D3D12 machinery is delay-loaded; EnsureDevice() checks that
+-    # d3d12.dll is actually present before the first delay-loaded call, else the proxy runs as a pure
+-    # native pass-through.
+-    target_link_options(d3d9 PRIVATE "/DEF:${CMAKE_CURRENT_SOURCE_DIR}/src/gpu/Proxy.def"
+-        "/DELAYLOAD:d3d12.dll" "/DELAYLOAD:dxgi.dll" "/DELAYLOAD:dcomp.dll" "/DELAYLOAD:d3dcompiler_47.dll")
+-    target_compile_definitions(d3d9 PRIVATE ${WXL_DEFS})
+-
+-    # Deploy: copy the freshly linked proxy into the client folder after every build.
+-    if(CLIENT_PATH)
+-        add_custom_command(TARGET d3d9 POST_BUILD
+-            COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:d3d9>" "${CLIENT_PATH}/d3d9.dll"
+-            COMMENT "Deploy d3d9.dll -> ${CLIENT_PATH}")
++    if(NOT WXL_NATIVE_D3D9_PROFILE)
++        # =========================================================================
++        # Target 3: d3d9.dll  = the D3D9On12 proxy
++        # =========================================================================
++        file(GLOB WXL_GPU_SRC CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/gpu/*.cpp")
++
++        add_library(d3d9 SHARED ${WXL_GPU_SRC} ${WXL_COMMON_SRC})
++        set_target_properties(d3d9 PROPERTIES OUTPUT_NAME "d3d9" PREFIX "")
++        target_include_directories(d3d9 PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
++        target_link_libraries(d3d9 PRIVATE d3d12 dxgi dcomp d3dcompiler delayimp)
++        target_link_options(d3d9 PRIVATE "/DEF:${CMAKE_CURRENT_SOURCE_DIR}/src/gpu/Proxy.def"
++            "/DELAYLOAD:d3d12.dll" "/DELAYLOAD:dxgi.dll" "/DELAYLOAD:dcomp.dll" "/DELAYLOAD:d3dcompiler_47.dll")
++        target_compile_definitions(d3d9 PRIVATE ${WXL_DEFS})
++
++        if(CLIENT_PATH)
++            add_custom_command(TARGET d3d9 POST_BUILD
++                COMMAND ${CMAKE_COMMAND} -E copy_if_different "$<TARGET_FILE:d3d9>" "${CLIENT_PATH}/d3d9.dll"
++                COMMENT "Deploy d3d9.dll -> ${CLIENT_PATH}")
++        endif()
+     endif()
+ endif()
+ 
+diff --git a/scripts/wxl-control-panel/src/ControlBridge.cpp b/scripts/wxl-control-panel/src/ControlBridge.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5c24bfea154dae8898db744a46a4c48be7d10ac
+--- /dev/null
++++ b/scripts/wxl-control-panel/src/ControlBridge.cpp
+@@ -0,0 +1,111 @@
++// Current-core port of the recovered WarcraftXL control-panel Lua bridge.
++// Uses runtime/LuaBindings instead of patching the build-12340 FrameScript loader directly.
++
++#include "core/Logger.hpp"
++#include "gpu/Control.hpp"
++#include "gpu/ControlImports.hpp"
++#include "runtime/LuaBindings.hpp"
++
++#include <cstdint>
++
++namespace wxl::scripts::control_panel
++{
++    namespace
++    {
++        namespace ctl = wxl::gpu::control;
++        namespace lua = wxl::runtime::lua;
++
++        bool ControlAbiAvailable()
++        {
++            ctl::Settings snapshot{};
++            return WxlGetControlSettings(&snapshot, sizeof(snapshot)) != 0 &&
++                   snapshot.abiSize == sizeof(snapshot) && snapshot.apiVersion == ctl::kApiVersion;
++        }
++
++        int __cdecl LuaIsAvailable(void* state)
++        {
++            lua::PushBoolean(state, ControlAbiAvailable() ? 1 : 0);
++            return 1;
++        }
++
++        int __cdecl LuaGetVersion(void* state)
++        {
++            lua::PushNumber(state, ControlAbiAvailable() ? static_cast<double>(ctl::kApiVersion) : 0.0);
++            return 1;
++        }
++
++        int __cdecl LuaGetOption(void* state)
++        {
++            if (!lua::IsString(state, 1))
++            {
++                lua::PushNil(state);
++                return 1;
++            }
++
++            uint32_t length = 0;
++            const char* key = lua::ToString(state, 1, &length);
++            double value = 0.0;
++            if (!key || !length || !WxlGetControlOption(key, &value))
++            {
++                lua::PushNil(state);
++                return 1;
++            }
++
++            lua::PushNumber(state, value);
++            return 1;
++        }
++
++        int __cdecl LuaSetOption(void* state)
++        {
++            if (!lua::IsString(state, 1) || !lua::IsNumber(state, 2))
++            {
++                lua::PushBoolean(state, 0);
++                lua::PushNil(state);
++                return 2;
++            }
++
++            uint32_t length = 0;
++            const char* key = lua::ToString(state, 1, &length);
++            const double requested = lua::ToNumber(state, 2);
++            double normalized = 0.0;
++            const bool set = key && length && WxlSetControlOption(key, requested) &&
++                             WxlGetControlOption(key, &normalized);
++            lua::PushBoolean(state, set ? 1 : 0);
++            if (set)
++                lua::PushNumber(state, normalized);
++            else
++                lua::PushNil(state);
++            return 2;
++        }
++
++        int __cdecl LuaSaveOptions(void* state)
++        {
++            lua::PushBoolean(state, WxlSaveControlSettings() != 0 ? 1 : 0);
++            return 1;
++        }
++
++        int __cdecl LuaResetOptions(void* state)
++        {
++            lua::PushBoolean(state, WxlResetControlSettings() != 0 ? 1 : 0);
++            return 1;
++        }
++
++        struct Registration
++        {
++            Registration()
++            {
++                const bool registered =
++                    lua::RegisterFunction("WarcraftXL_IsAvailable", &LuaIsAvailable) &&
++                    lua::RegisterFunction("WarcraftXL_GetVersion", &LuaGetVersion) &&
++                    lua::RegisterFunction("WarcraftXL_GetOption", &LuaGetOption) &&
++                    lua::RegisterFunction("WarcraftXL_SetOption", &LuaSetOption) &&
++                    lua::RegisterFunction("WarcraftXL_SaveOptions", &LuaSaveOptions) &&
++                    lua::RegisterFunction("WarcraftXL_ResetOptions", &LuaResetOptions);
++
++                WLOG_INFO("control-panel: WarcraftXL Lua API registered (v%u, lua=%s)",
++                          ctl::kApiVersion, registered ? "ready" : "failed");
++            }
++        } g_registration;
++    }
++}
++
+diff --git a/scripts/wxl-gameobject-editor/README.md b/scripts/wxl-gameobject-editor/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..e4c1897876e8a517bcca5e9b6431344e73f26017
+--- /dev/null
++++ b/scripts/wxl-gameobject-editor/README.md
+@@ -0,0 +1,65 @@
++# wxl-gameobject-editor
++
++Native WarcraftXL mouse handles for moving and rotating a server-authorized existing GameObject.
++The module renders an ImGuizmo transform control at the transform supplied by the addon, consumes
++clicks on that control through WarcraftXL's existing `OnInput` hook, and exposes coalesced drag
++updates back to Lua. It does not pick client doodads, edit map placements, persist data, or scale.
++
++The server remains authoritative. The addon must call `WarcraftXL_GOEditorSync` only after the
++server has authorized the GM and returned a selected spawn identity plus an unpredictable selection
++nonce. Loading this DLL does not grant permission to edit anything.
++
++## Lua API
++
++All angles are degrees. `selectionId` and `nonce` must be non-empty strings; keeping them as strings
++avoids losing 64-bit identity data through Lua's numeric representation.
++
++```lua
++local version = WarcraftXL_GOEditorVersion()
++
++local ok = WarcraftXL_GOEditorSync(
++    selectionId, nonce,
++    x, y, z,
++    yaw, pitch, roll
++)
++
++WarcraftXL_GOEditorSetTool("translate") -- or "rotate"
++WarcraftXL_GOEditorSetSpace("world")     -- or "local"
++
++local phase, seq, x, y, z, yaw, pitch, roll, selectionId, nonce =
++    WarcraftXL_GOEditorPoll()
++
++WarcraftXL_GOEditorClear()
++```
++
++`phase` is `begin`, `update`, or `end`. Polling is deliberately coalesced: if several render frames
++occur between addon polls, only the newest transform is returned. The mouse-up result is always
++published as `end` and remains pending until polled or the selection is explicitly cleared/replaced.
++`seq` is monotonically increasing for the lifetime of the DLL and lets the addon reject stale data.
++
++An authoritative `Sync` received while the handle is being dragged is queued so a server echo cannot
++snap the matrix out from under the mouse. It is applied after the final `end` state has been captured.
++`Clear` is immediate and terminates input capture.
++
++## Runtime integration
++
++The module subscribes to the core's `OnInput`, `OnEndScene`, `OnDeviceLost`, `OnDeviceReset`, and
++`OnWorldLeave` events. It does not subclass the game window itself. Mouse messages are fed to the
++ImGui Win32 backend; clicks on or during a handle drag are swallowed, while `WM_MOUSEMOVE` continues
++to the game so WoW owns the one visible native cursor. Its handlers use event priority 200, after the
++native renderer (0) and unit outline (100), so the gizmo is the final overlay and input consumer.
++
++Capture/focus loss queues explicit ImGui mouse-button releases, preventing a missed mouse-up from
++leaving a handle stuck. The renderer also tracks the exact `IDirect3DDevice9*`; a full device
++replacement shuts down and rebinds only the DX9 backend while preserving the Win32/context state.
++
++`wxl-mini-noggit` must be excluded from the production DLL. Both modules own an ImGui/ImGuizmo editor
++overlay and mini-noggit's client-doodad editor is unrelated to the server GameObject workflow.
++
++## Build
++
++The root build discovers `scripts/*/src/*.cpp` automatically. Configure the restored WarcraftXL tree
++for Win32 with `WXL_NATIVE_D3D9_PROFILE=ON` and build only the `WarcraftXL` target; no
++module-specific CMake hook is required. The production profile excludes mini-noggit, the D3D12
++render-modern path, storage, phasing hooks, and the incompatible proxy target, while retaining the
++standalone grass-motion source.
+diff --git a/scripts/wxl-gameobject-editor/src/GameObjectEditor.cpp b/scripts/wxl-gameobject-editor/src/GameObjectEditor.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..42b12eaf8dcb839f8330bfdc9d45d51fa9438987
+--- /dev/null
++++ b/scripts/wxl-gameobject-editor/src/GameObjectEditor.cpp
+@@ -0,0 +1,640 @@
++// wxl-gameobject-editor: server-authorized mouse transform gizmo for existing GameObjects.
++// Copyright (C) 2026 WarcraftXL
++//
++// This program is free software: you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation, either version 3 of the License, or
++// (at your option) any later version.
++
++#include "GameObjectEditor.hpp"
++
++#include "core/Logger.hpp"
++#include "game/camera/Camera.hpp"
++#include "runtime/LuaBindings.hpp"
++
++#include <windows.h>
++#include <d3d9.h>
++
++#include "imgui.h"
++#include "imgui_impl_dx9.h"
++#include "imgui_impl_win32.h"
++#include "ImGuizmo.h"
++
++#include <algorithm>
++#include <cmath>
++#include <cstring>
++#include <iterator>
++#include <limits>
++
++extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
++
++namespace wxl::scripts::gameobjecteditor
++{
++    namespace ev = wxl::events;
++    namespace lua = wxl::runtime::lua;
++
++    namespace
++    {
++        constexpr const char* kVersion = "1.0.0";
++        constexpr uint32_t kMaxTokenLength = 128;
++
++        GameObjectEditor* g_editor = nullptr;
++
++        BOOL CALLBACK PickWindow(HWND window, LPARAM output)
++        {
++            DWORD processId = 0;
++            GetWindowThreadProcessId(window, &processId);
++            if (processId == GetCurrentProcessId() && GetWindow(window, GW_OWNER) == nullptr &&
++                IsWindowVisible(window))
++            {
++                *reinterpret_cast<HWND*>(output) = window;
++                return FALSE;
++            }
++            return TRUE;
++        }
++
++        HWND FindGameWindow()
++        {
++            HWND window = nullptr;
++            EnumWindows(&PickWindow, reinterpret_cast<LPARAM>(&window));
++            if (!window)
++                window = FindWindowA("GxWindowClass", nullptr);
++            return window;
++        }
++
++        bool IsFinite(float value)
++        {
++            return std::isfinite(value) != 0;
++        }
++
++        float NormalizeDegrees(float value)
++        {
++            if (!IsFinite(value))
++                return 0.0f;
++            value = std::remainder(value, 360.0f);
++            return value == -0.0f ? 0.0f : value;
++        }
++
++        bool ReadString(void* state, int index, std::string& output)
++        {
++            if (!lua::IsString(state, index))
++                return false;
++
++            uint32_t length = 0;
++            const char* value = lua::ToString(state, index, &length);
++            if (!value || length == 0 || length > kMaxTokenLength ||
++                std::memchr(value, '\0', length) != nullptr)
++                return false;
++
++            output.assign(value, length);
++            return true;
++        }
++
++        bool ReadNumber(void* state, int index, float& output)
++        {
++            if (!lua::IsNumber(state, index))
++                return false;
++            const double value = lua::ToNumber(state, index);
++            if (!std::isfinite(value) || value < -static_cast<double>((std::numeric_limits<float>::max)()) ||
++                value > static_cast<double>((std::numeric_limits<float>::max)()))
++                return false;
++            output = static_cast<float>(value);
++            return true;
++        }
++
++        bool IsMouseButtonMessage(uint32_t message)
++        {
++            switch (message)
++            {
++                case WM_LBUTTONDOWN:
++                case WM_LBUTTONUP:
++                case WM_LBUTTONDBLCLK:
++                case WM_RBUTTONDOWN:
++                case WM_RBUTTONUP:
++                case WM_RBUTTONDBLCLK:
++                case WM_MBUTTONDOWN:
++                case WM_MBUTTONUP:
++                case WM_MBUTTONDBLCLK:
++                case WM_XBUTTONDOWN:
++                case WM_XBUTTONUP:
++                case WM_XBUTTONDBLCLK:
++                    return true;
++                default:
++                    return false;
++            }
++        }
++
++        int __cdecl LuaVersionCallback(void* state)
++        {
++            lua::PushString(state, kVersion);
++            return 1;
++        }
++
++        int __cdecl LuaSyncCallback(void* state)
++        {
++            return g_editor ? g_editor->LuaSync(state) : 0;
++        }
++
++        int __cdecl LuaClearCallback(void* state)
++        {
++            return g_editor ? g_editor->LuaClear(state) : 0;
++        }
++
++        int __cdecl LuaSetToolCallback(void* state)
++        {
++            return g_editor ? g_editor->LuaSetTool(state) : 0;
++        }
++
++        int __cdecl LuaSetSpaceCallback(void* state)
++        {
++            return g_editor ? g_editor->LuaSetSpace(state) : 0;
++        }
++
++        int __cdecl LuaPollCallback(void* state)
++        {
++            return g_editor ? g_editor->LuaPoll(state) : 0;
++        }
++
++        class ScopedImGuiContext
++        {
++        public:
++            explicit ScopedImGuiContext(ImGuiContext* context)
++                : previous_(ImGui::GetCurrentContext())
++            {
++                ImGui::SetCurrentContext(context);
++            }
++
++            ~ScopedImGuiContext()
++            {
++                ImGui::SetCurrentContext(previous_);
++            }
++
++        private:
++            ImGuiContext* previous_ = nullptr;
++        };
++    }
++
++    GameObjectEditor::GameObjectEditor()
++    {
++        g_editor = this;
++
++        constexpr int kGizmoPriority = 200;
++        on<&GameObjectEditor::OnInput>(ev::Event::OnInput, kGizmoPriority);
++        on<&GameObjectEditor::OnEndScene>(ev::Event::OnEndScene, kGizmoPriority);
++        on<&GameObjectEditor::OnDeviceLost>(ev::Event::OnDeviceLost, kGizmoPriority);
++        on<&GameObjectEditor::OnDeviceReset>(ev::Event::OnDeviceReset, kGizmoPriority);
++        on<&GameObjectEditor::OnWorldLeave>(ev::Event::OnWorldLeave, kGizmoPriority);
++
++        const bool registered =
++            lua::RegisterFunction("WarcraftXL_GOEditorVersion", &LuaVersionCallback) &&
++            lua::RegisterFunction("WarcraftXL_GOEditorSync", &LuaSyncCallback) &&
++            lua::RegisterFunction("WarcraftXL_GOEditorClear", &LuaClearCallback) &&
++            lua::RegisterFunction("WarcraftXL_GOEditorSetTool", &LuaSetToolCallback) &&
++            lua::RegisterFunction("WarcraftXL_GOEditorSetSpace", &LuaSetSpaceCallback) &&
++            lua::RegisterFunction("WarcraftXL_GOEditorPoll", &LuaPollCallback);
++
++        WLOG_INFO("gameobject-editor: registered native mouse gizmo v%s (lua=%s, translate+rotate, no scale)",
++                  kVersion, registered ? "ready" : "failed");
++    }
++
++    void GameObjectEditor::EnsureInit(void* device)
++    {
++        if (initialized_ && backendDevice_ == device)
++            return;
++
++        // A full D3D9 device replacement is distinct from Reset on the same interface pointer.
++        // Keep the Win32 backend/context, but release the old DX9 backend reference and bind the new
++        // device before issuing another frame.
++        if (context_ && window_)
++        {
++            const void* oldDevice = backendDevice_;
++            ScopedImGuiContext context(context_);
++            if (backendDevice_)
++                ImGui_ImplDX9_Shutdown();
++            backendDevice_ = nullptr;
++            initialized_ = false;
++
++            if (device && ImGui_ImplDX9_Init(reinterpret_cast<IDirect3DDevice9*>(device)))
++            {
++                backendDevice_ = device;
++                initialized_ = true;
++                warnedInit_ = false;
++                WLOG_INFO("gameobject-editor: DX9 backend rebound (old=%p new=%p)", oldDevice, device);
++            }
++            else if (!warnedInit_)
++            {
++                warnedInit_ = true;
++                WLOG_WARN("gameobject-editor: DX9 backend rebind deferred (old=%p new=%p)",
++                          oldDevice, device);
++            }
++            return;
++        }
++
++        if (!window_)
++            window_ = FindGameWindow();
++        if (!window_ || !device)
++        {
++            if (!warnedInit_)
++            {
++                warnedInit_ = true;
++                WLOG_WARN("gameobject-editor: renderer init deferred (hwnd=%p device=%p)", window_, device);
++            }
++            return;
++        }
++
++        ImGuiContext* previous = ImGui::GetCurrentContext();
++        context_ = ImGui::CreateContext();
++        ImGui::SetCurrentContext(context_);
++
++        ImGuiIO& io = ImGui::GetIO();
++        io.IniFilename = nullptr;
++        io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
++        ImGui::StyleColorsDark();
++
++        const bool win32Ready = ImGui_ImplWin32_Init(reinterpret_cast<HWND>(window_));
++        const bool dx9Ready = win32Ready &&
++            ImGui_ImplDX9_Init(reinterpret_cast<IDirect3DDevice9*>(device));
++        if (!dx9Ready)
++        {
++            if (win32Ready)
++                ImGui_ImplWin32_Shutdown();
++            ImGui::DestroyContext(context_);
++            context_ = nullptr;
++            ImGui::SetCurrentContext(previous);
++            WLOG_ERROR("gameobject-editor: ImGui backend initialization failed");
++            return;
++        }
++
++        ImGuizmo::SetImGuiContext(context_);
++        backendDevice_ = device;
++        initialized_ = true;
++        warnedInit_ = false;
++        ImGui::SetCurrentContext(previous);
++        WLOG_INFO("gameobject-editor: mouse gizmo renderer ready (hwnd=%p)", window_);
++    }
++
++    void GameObjectEditor::OnInput(const ev::InputArgs& args)
++    {
++        if (!initialized_ || !context_ || !window_)
++            return;
++
++        ScopedImGuiContext context(context_);
++        ImGui_ImplWin32_WndProcHandler(reinterpret_cast<HWND>(window_), args.message,
++                                       static_cast<WPARAM>(args.wparam), static_cast<LPARAM>(args.lparam));
++
++        if (!selected_)
++            return;
++
++        // A mouse move is deliberately never consumed. WoW remains responsible for its native cursor,
++        // while ImGui still received the message above and can drag the 3D handle.
++        if (args.message == WM_MOUSEMOVE)
++            return;
++
++        const bool captureActive = clickCaptured_ || dragging_ || gizmoUsing_;
++        if (args.message == WM_LBUTTONDOWN && gizmoHovered_)
++        {
++            clickCaptured_ = true;
++            mouseUpPending_ = false;
++            if (args.handled)
++                *args.handled = true;
++            return;
++        }
++
++        if (args.message == WM_LBUTTONUP && captureActive)
++        {
++            clickCaptured_ = false;
++            mouseUpPending_ = true;
++            if (args.handled)
++                *args.handled = true;
++            return;
++        }
++
++        if ((captureActive || gizmoHovered_) && IsMouseButtonMessage(args.message) && args.handled)
++            *args.handled = true;
++
++        if (args.message == WM_CANCELMODE || args.message == WM_CAPTURECHANGED || args.message == WM_KILLFOCUS)
++        {
++            // The Win32 backend queues input events for the next ImGui frame. Queue matching releases
++            // now as well as clearing the local capture flags, otherwise a lost mouse-up can leave the
++            // gizmo's button held indefinitely.
++            ReleaseMouseButtons();
++            clickCaptured_ = false;
++            mouseUpPending_ = true;
++        }
++    }
++
++    void GameObjectEditor::OnEndScene(const ev::EndSceneArgs& args)
++    {
++        EnsureInit(args.device);
++        if (!initialized_ || !context_)
++            return;
++
++        ScopedImGuiContext context(context_);
++        ImGui::GetIO().MouseDrawCursor = false;
++        ImGui_ImplDX9_NewFrame();
++        ImGui_ImplWin32_NewFrame();
++        ImGui::NewFrame();
++        ImGuizmo::BeginFrame();
++
++        DrawGizmo();
++
++        ImGui::Render();
++        ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
++    }
++
++    void GameObjectEditor::OnDeviceLost(const ev::DeviceResetArgs& args)
++    {
++        if (!initialized_ || !context_ || backendDevice_ != args.device)
++            return;
++        ScopedImGuiContext context(context_);
++        ImGui_ImplDX9_InvalidateDeviceObjects();
++    }
++
++    void GameObjectEditor::OnDeviceReset(const ev::DeviceResetArgs& args)
++    {
++        if (backendDevice_ != args.device)
++        {
++            EnsureInit(args.device);
++            return;
++        }
++        if (!initialized_ || !context_)
++            return;
++        ScopedImGuiContext context(context_);
++        ImGui_ImplDX9_CreateDeviceObjects();
++    }
++
++    void GameObjectEditor::OnWorldLeave(const ev::WorldLeaveArgs&)
++    {
++        ClearSelection();
++    }
++
++    void GameObjectEditor::DrawGizmo()
++    {
++        gizmoHovered_ = false;
++        gizmoUsing_ = false;
++        if (!selected_)
++            return;
++
++        const ImGuiIO& io = ImGui::GetIO();
++        if (io.DisplaySize.x <= 0.0f || io.DisplaySize.y <= 0.0f)
++            return;
++
++        const float* view = wxl::game::camera::View();
++        const float* projection = wxl::game::camera::Projection();
++        if (!view || !projection)
++            return;
++
++        ImGuizmo::SetOrthographic(false);
++        ImGuizmo::SetDrawlist(ImGui::GetBackgroundDrawList());
++        ImGuizmo::SetRect(0.0f, 0.0f, io.DisplaySize.x, io.DisplaySize.y);
++        ImGuizmo::SetID(0x57474F45); // "WGOE"
++
++        const ImGuizmo::OPERATION operation = tool_ == Tool::Translate
++            ? ImGuizmo::TRANSLATE
++            : ImGuizmo::ROTATE;
++        const ImGuizmo::MODE mode = space_ == Space::World ? ImGuizmo::WORLD : ImGuizmo::LOCAL;
++        const bool modified = ImGuizmo::Manipulate(view, projection, operation, mode, matrix_);
++
++        gizmoHovered_ = ImGuizmo::IsOver();
++        gizmoUsing_ = ImGuizmo::IsUsing();
++
++        if (gizmoUsing_)
++        {
++            if (modified)
++                ReadManipulatedMatrix();
++
++            if (!dragging_)
++            {
++                dragging_ = true;
++                Publish("begin");
++            }
++            else if (modified)
++            {
++                Publish("update");
++            }
++            return;
++        }
++
++        if (dragging_)
++        {
++            // ImGuizmo observes the button-up in this frame. Capture the final matrix before applying
++            // any server echo that Sync queued while the drag was in progress.
++            ReadManipulatedMatrix();
++            Publish("end");
++            dragging_ = false;
++            clickCaptured_ = false;
++            mouseUpPending_ = false;
++            ApplyDeferredSync();
++        }
++        else if (mouseUpPending_)
++        {
++            // A down/up entirely between rendered frames did not manipulate anything.
++            clickCaptured_ = false;
++            mouseUpPending_ = false;
++            ApplyDeferredSync();
++        }
++    }
++
++    void GameObjectEditor::RebuildMatrix()
++    {
++        const float translation[3] = {
++            selection_.transform.x,
++            selection_.transform.y,
++            selection_.transform.z,
++        };
++        // ImGuizmo's native Euler component order is X/Y/Z: roll, pitch, yaw.
++        const float rotation[3] = {
++            selection_.transform.roll,
++            selection_.transform.pitch,
++            selection_.transform.yaw,
++        };
++        const float scale[3] = { 1.0f, 1.0f, 1.0f };
++        ImGuizmo::RecomposeMatrixFromComponents(translation, rotation, scale, matrix_);
++    }
++
++    void GameObjectEditor::ReadManipulatedMatrix()
++    {
++        float translation[3] = {};
++        float rotation[3] = {};
++        float scale[3] = {};
++        ImGuizmo::DecomposeMatrixToComponents(matrix_, translation, rotation, scale);
++
++        if (IsFinite(translation[0]) && IsFinite(translation[1]) && IsFinite(translation[2]))
++        {
++            selection_.transform.x = translation[0];
++            selection_.transform.y = translation[1];
++            selection_.transform.z = translation[2];
++        }
++
++        if (tool_ == Tool::Rotate && IsFinite(rotation[0]) && IsFinite(rotation[1]) && IsFinite(rotation[2]))
++        {
++            selection_.transform.roll = NormalizeDegrees(rotation[0]);
++            selection_.transform.pitch = NormalizeDegrees(rotation[1]);
++            selection_.transform.yaw = NormalizeDegrees(rotation[2]);
++        }
++
++        // Recompose with a unit scale. Scaling is intentionally not part of this editor contract.
++        RebuildMatrix();
++    }
++
++    void GameObjectEditor::ApplySelection(const Selection& selection, bool preservePending)
++    {
++        const bool identityChanged = !selected_ || selection_.identity != selection.identity ||
++            selection_.nonce != selection.nonce;
++        if (identityChanged && !preservePending)
++            pending_.valid = false;
++
++        selection_ = selection;
++        selection_.transform.yaw = NormalizeDegrees(selection_.transform.yaw);
++        selection_.transform.pitch = NormalizeDegrees(selection_.transform.pitch);
++        selection_.transform.roll = NormalizeDegrees(selection_.transform.roll);
++        selected_ = true;
++        RebuildMatrix();
++    }
++
++    void GameObjectEditor::ApplyDeferredSync()
++    {
++        if (!deferredSync_)
++            return;
++        Selection selection = std::move(*deferredSync_);
++        deferredSync_.reset();
++        ApplySelection(selection, true);
++    }
++
++    void GameObjectEditor::ResetCapture()
++    {
++        gizmoHovered_ = false;
++        gizmoUsing_ = false;
++        clickCaptured_ = false;
++        dragging_ = false;
++        mouseUpPending_ = false;
++
++        ReleaseMouseButtons();
++    }
++
++    void GameObjectEditor::ReleaseMouseButtons()
++    {
++        if (!context_)
++            return;
++
++        ScopedImGuiContext context(context_);
++        ImGuiIO& io = ImGui::GetIO();
++        for (int button = 0; button < IM_ARRAYSIZE(io.MouseDown); ++button)
++        {
++            io.AddMouseButtonEvent(button, false);
++            io.MouseDown[button] = false;
++        }
++    }
++
++    void GameObjectEditor::ClearSelection()
++    {
++        ResetCapture();
++        selected_ = false;
++        selection_ = {};
++        deferredSync_.reset();
++        pending_ = {};
++        std::fill(std::begin(matrix_), std::end(matrix_), 0.0f);
++    }
++
++    void GameObjectEditor::Publish(const char* phase)
++    {
++        if (!selected_ || !phase)
++            return;
++
++        ++nextSequence_;
++        if (nextSequence_ == 0)
++            ++nextSequence_;
++
++        pending_.valid = true;
++        pending_.phase = phase;
++        pending_.sequence = nextSequence_;
++        pending_.selection = selection_;
++    }
++
++    int GameObjectEditor::LuaSync(void* state)
++    {
++        Selection sync;
++        const bool valid = state && lua::GetTop(state) >= 8 &&
++            ReadString(state, 1, sync.identity) && ReadString(state, 2, sync.nonce) &&
++            ReadNumber(state, 3, sync.transform.x) && ReadNumber(state, 4, sync.transform.y) &&
++            ReadNumber(state, 5, sync.transform.z) && ReadNumber(state, 6, sync.transform.yaw) &&
++            ReadNumber(state, 7, sync.transform.pitch) && ReadNumber(state, 8, sync.transform.roll);
++
++        if (valid)
++        {
++            if (dragging_ || clickCaptured_ || gizmoUsing_)
++                deferredSync_ = std::move(sync);
++            else
++                ApplySelection(sync, false);
++        }
++
++        lua::PushBoolean(state, valid ? 1 : 0);
++        return 1;
++    }
++
++    int GameObjectEditor::LuaClear(void* state)
++    {
++        ClearSelection();
++        lua::PushBoolean(state, 1);
++        return 1;
++    }
++
++    int GameObjectEditor::LuaSetTool(void* state)
++    {
++        std::string value;
++        bool valid = ReadString(state, 1, value);
++        if (valid)
++        {
++            if (_stricmp(value.c_str(), "translate") == 0 || _stricmp(value.c_str(), "move") == 0 ||
++                _stricmp(value.c_str(), "position") == 0)
++                tool_ = Tool::Translate;
++            else if (_stricmp(value.c_str(), "rotate") == 0 || _stricmp(value.c_str(), "rotation") == 0 ||
++                     _stricmp(value.c_str(), "orientation") == 0)
++                tool_ = Tool::Rotate;
++            else
++                valid = false;
++        }
++        lua::PushBoolean(state, valid ? 1 : 0);
++        return 1;
++    }
++
++    int GameObjectEditor::LuaSetSpace(void* state)
++    {
++        std::string value;
++        bool valid = ReadString(state, 1, value);
++        if (valid)
++        {
++            if (_stricmp(value.c_str(), "world") == 0)
++                space_ = Space::World;
++            else if (_stricmp(value.c_str(), "local") == 0)
++                space_ = Space::Local;
++            else
++                valid = false;
++        }
++        lua::PushBoolean(state, valid ? 1 : 0);
++        return 1;
++    }
++
++    int GameObjectEditor::LuaPoll(void* state)
++    {
++        if (!state || !pending_.valid)
++            return 0;
++
++        PendingPoll poll = std::move(pending_);
++        pending_ = {};
++
++        lua::PushString(state, poll.phase.c_str());
++        lua::PushNumber(state, static_cast<double>(poll.sequence));
++        lua::PushNumber(state, poll.selection.transform.x);
++        lua::PushNumber(state, poll.selection.transform.y);
++        lua::PushNumber(state, poll.selection.transform.z);
++        lua::PushNumber(state, poll.selection.transform.yaw);
++        lua::PushNumber(state, poll.selection.transform.pitch);
++        lua::PushNumber(state, poll.selection.transform.roll);
++        lua::PushString(state, poll.selection.identity.c_str());
++        lua::PushString(state, poll.selection.nonce.c_str());
++        return 10;
++    }
++
++    GameObjectEditor g_gameObjectEditor;
++}
+diff --git a/scripts/wxl-gameobject-editor/src/GameObjectEditor.hpp b/scripts/wxl-gameobject-editor/src/GameObjectEditor.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..d8377777cc11d45c260648e9c6a8007ef078b944
+--- /dev/null
++++ b/scripts/wxl-gameobject-editor/src/GameObjectEditor.hpp
+@@ -0,0 +1,111 @@
++// wxl-gameobject-editor: server-authorized mouse transform gizmo for existing GameObjects.
++// Copyright (C) 2026 WarcraftXL
++//
++// This program is free software: you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation, either version 3 of the License, or
++// (at your option) any later version.
++
++#pragma once
++
++#include "events/Event.hpp"
++#include "events/EventScript.hpp"
++
++#include <cstdint>
++#include <optional>
++#include <string>
++
++struct ImGuiContext;
++
++namespace wxl::scripts::gameobjecteditor
++{
++    struct Transform
++    {
++        float x = 0.0f;
++        float y = 0.0f;
++        float z = 0.0f;
++        float yaw = 0.0f;
++        float pitch = 0.0f;
++        float roll = 0.0f;
++    };
++
++    struct Selection
++    {
++        std::string identity;
++        std::string nonce;
++        Transform transform;
++    };
++
++    class GameObjectEditor final : public wxl::events::EventScript
++    {
++    public:
++        GameObjectEditor();
++
++        void OnInput(const wxl::events::InputArgs& args);
++        void OnEndScene(const wxl::events::EndSceneArgs& args);
++        void OnDeviceLost(const wxl::events::DeviceResetArgs& args);
++        void OnDeviceReset(const wxl::events::DeviceResetArgs& args);
++        void OnWorldLeave(const wxl::events::WorldLeaveArgs& args);
++
++        int LuaSync(void* state);
++        int LuaClear(void* state);
++        int LuaSetTool(void* state);
++        int LuaSetSpace(void* state);
++        int LuaPoll(void* state);
++
++    private:
++        enum class Tool : uint8_t
++        {
++            Translate,
++            Rotate,
++        };
++
++        enum class Space : uint8_t
++        {
++            World,
++            Local,
++        };
++
++        struct PendingPoll
++        {
++            bool valid = false;
++            std::string phase;
++            uint32_t sequence = 0;
++            Selection selection;
++        };
++
++        void EnsureInit(void* device);
++        void DrawGizmo();
++        void ApplySelection(const Selection& selection, bool preservePending);
++        void ApplyDeferredSync();
++        void ClearSelection();
++        void ResetCapture();
++        void ReleaseMouseButtons();
++        void Publish(const char* phase);
++        void RebuildMatrix();
++        void ReadManipulatedMatrix();
++
++        bool initialized_ = false;
++        bool warnedInit_ = false;
++        void* window_ = nullptr;
++        ImGuiContext* context_ = nullptr;
++        void* backendDevice_ = nullptr;
++
++        bool selected_ = false;
++        Selection selection_;
++        std::optional<Selection> deferredSync_;
++        PendingPoll pending_;
++        uint32_t nextSequence_ = 0;
++
++        Tool tool_ = Tool::Translate;
++        Space space_ = Space::World;
++        float matrix_[16] = {};
++
++        // These values bridge ImGuizmo's frame result to the core-owned OnInput hook.
++        bool gizmoHovered_ = false;
++        bool gizmoUsing_ = false;
++        bool clickCaptured_ = false;
++        bool dragging_ = false;
++        bool mouseUpPending_ = false;
++    };
++}
+diff --git a/scripts/wxl-native-render/src/NativeRender.cpp b/scripts/wxl-native-render/src/NativeRender.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..cb0a1cdeee1f023687a224d9c3777d0dba4ae9bc
+--- /dev/null
++++ b/scripts/wxl-native-render/src/NativeRender.cpp
+@@ -0,0 +1,182 @@
++// wxl-native-render: native-D3D9 FXAA and lightweight SSAO profiles.
++// This intentionally avoids the D3D9On12/D3D12 presentation path.
++
++#include "events/EventScript.hpp"
++#include "game/gx/Gx.hpp"
++#include "gpu/ControlImports.hpp"
++#include "runtime/RenderHooks.hpp"
++
++#include <d3d9.h>
++
++namespace wxl::scripts::native_render
++{
++    namespace ev = wxl::events;
++    namespace gx = wxl::game::gx;
++
++    constexpr uint32_t kFmtA8R8G8B8 = 21;
++
++    // A compact PS2 FXAA variant. It is intentionally the medium preset: no expensive quality search.
++    const char* kFxaaHlsl =
++        "sampler2D scene : register(s0);\n"
++        "float4 px : register(c0);\n"
++        "float4 main(float2 uv : TEXCOORD0) : COLOR0 {\n"
++        "  float3 m=tex2D(scene,uv).rgb;\n"
++        "  float3 nw=tex2D(scene,uv+float2(-px.x,-px.y)).rgb, ne=tex2D(scene,uv+float2(px.x,-px.y)).rgb;\n"
++        "  float3 sw=tex2D(scene,uv+float2(-px.x,px.y)).rgb, se=tex2D(scene,uv+float2(px.x,px.y)).rgb;\n"
++        "  float lm=dot(m,float3(.299,.587,.114)), lnw=dot(nw,float3(.299,.587,.114)), lne=dot(ne,float3(.299,.587,.114));\n"
++        "  float lsw=dot(sw,float3(.299,.587,.114)), lse=dot(se,float3(.299,.587,.114));\n"
++        "  float lmin=min(lm,min(min(lnw,lne),min(lsw,lse))), lmax=max(lm,max(max(lnw,lne),max(lsw,lse)));\n"
++        "  float2 dir=float2(-((lnw+lne)-(lsw+lse)),((lnw+lsw)-(lne+lse)));\n"
++        "  float reduce=max((lnw+lne+lsw+lse)*.03125,.0078125);\n"
++        "  dir=clamp(dir/(min(abs(dir.x),abs(dir.y))+reduce),-4,4)*px.xy;\n"
++        "  float3 a=.5*(tex2D(scene,uv+dir*(1.0/3.0-.5)).rgb+tex2D(scene,uv+dir*(2.0/3.0-.5)).rgb);\n"
++        "  float3 b=.5*a+.25*(tex2D(scene,uv+dir*-.5).rgb+tex2D(scene,uv+dir*.5).rgb);\n"
++        "  float lb=dot(b,float3(.299,.587,.114)); return float4((lb<lmin||lb>lmax)?a:b,1);\n"
++        "}\n";
++
++    // Low/medium share this shader; c0.xy is texel size, c0.z radius in pixels, c0.w strength.
++    // The medium profile supplies all eight samples, low uses the cardinal samples only.
++    const char* kSsaoLowHlsl =
++        "sampler2D scene : register(s0); sampler2D depthTex : register(s1); float4 p : register(c0);\n"
++        "float D(float2 uv){ return tex2D(depthTex,uv).r; }\n"
++        "float4 main(float2 uv:TEXCOORD0):COLOR0 { float z=D(uv); float2 o=p.xy*p.z;\n"
++        " float occ=saturate((z-D(uv+float2(o.x,0)))*180)+saturate((z-D(uv+float2(-o.x,0)))*180)+saturate((z-D(uv+float2(0,o.y)))*180)+saturate((z-D(uv+float2(0,-o.y)))*180);\n"
++        " float ao=1-saturate(occ*.25*p.w); return float4(tex2D(scene,uv).rgb*ao,1); }\n";
++    const char* kSsaoMediumHlsl =
++        "sampler2D scene : register(s0); sampler2D depthTex : register(s1); float4 p : register(c0);\n"
++        "float D(float2 uv){ return tex2D(depthTex,uv).r; }\n"
++        "float4 main(float2 uv:TEXCOORD0):COLOR0 { float z=D(uv); float2 o=p.xy*p.z;\n"
++        " float occ=saturate((z-D(uv+float2(o.x,0)))*180)+saturate((z-D(uv+float2(-o.x,0)))*180)+saturate((z-D(uv+float2(0,o.y)))*180)+saturate((z-D(uv+float2(0,-o.y)))*180);\n"
++        " occ+=saturate((z-D(uv+float2(o.x,o.y)))*180)+saturate((z-D(uv+float2(-o.x,o.y)))*180)+saturate((z-D(uv+float2(o.x,-o.y)))*180)+saturate((z-D(uv+float2(-o.x,-o.y)))*180);\n"
++        " float ao=1-saturate(occ*.125*p.w); return float4(tex2D(scene,uv).rgb*ao,1); }\n";
++
++    class NativeRender final : public ev::EventScript
++    {
++    public:
++        NativeRender()
++        {
++            // Keep the expensive world/depth boundary hook out of the default and FXAA-only profiles.
++            on<&NativeRender::OnWorldRenderEnd>(ev::Event::OnWorldRenderEnd, 0,
++                                                &NativeRender::WorldBoundaryEnabled);
++            on<&NativeRender::OnEndScene>(ev::Event::OnEndScene);
++            on<&NativeRender::OnDeviceLost>(ev::Event::OnDeviceLost);
++            on<&NativeRender::OnDeviceReset>(ev::Event::OnDeviceReset);
++        }
++
++        ~NativeRender() { ReleaseStateBlock(); }
++
++    private:
++        gx::RenderTarget scene_{};
++        void* fxaa_ = nullptr;
++        void* ssaoLow_ = nullptr;
++        void* ssaoMedium_ = nullptr;
++        IDirect3DStateBlock9* stateBlock_ = nullptr;
++        IDirect3DDevice9* stateDevice_ = nullptr;
++
++        static bool WorldBoundaryEnabled() { return WxlGetNativeRenderMode() >= 2; }
++        int Mode() const { return WxlGetNativeRenderMode(); }
++        bool NeedsSsao() const { return Mode() >= 2; }
++
++        void ReleaseStateBlock()
++        {
++            if (stateBlock_) stateBlock_->Release();
++            stateBlock_ = nullptr;
++            stateDevice_ = nullptr;
++        }
++
++        bool CaptureState(gx::Device9 dev)
++        {
++            auto* d = static_cast<IDirect3DDevice9*>(dev.raw());
++            if (!d) return false;
++            if (stateDevice_ != d) ReleaseStateBlock();
++            if (!stateBlock_)
++            {
++                if (FAILED(d->CreateStateBlock(D3DSBT_ALL, &stateBlock_)) || !stateBlock_)
++                    return false;
++                stateDevice_ = d;
++            }
++            return SUCCEEDED(stateBlock_->Capture());
++        }
++
++        void OnDeviceLost(const ev::DeviceResetArgs& a)
++        {
++            if (!a.device || stateDevice_ == a.device) ReleaseStateBlock();
++        }
++
++        void OnDeviceReset(const ev::DeviceResetArgs& a)
++        {
++            // Recreate lazily after Reset; this also covers unusual callers that emitted no lost event.
++            if (!a.device || stateDevice_ == a.device) ReleaseStateBlock();
++        }
++
++        bool Ensure(gx::Device9 dev)
++        {
++            if (!scene_.surface && !gx::EnsureBackbufferTarget(dev, scene_, kFmtA8R8G8B8)) return false;
++            if (!fxaa_) fxaa_ = gx::CompilePixelShader(dev, kFxaaHlsl, "ps_2_0");
++            if (NeedsSsao() && !ssaoLow_) ssaoLow_ = gx::CompilePixelShader(dev, kSsaoLowHlsl, "ps_2_0");
++            if (NeedsSsao() && !ssaoMedium_) ssaoMedium_ = gx::CompilePixelShader(dev, kSsaoMediumHlsl, "ps_2_0");
++            return scene_.surface && fxaa_ && (!NeedsSsao() || (ssaoLow_ && ssaoMedium_));
++        }
++
++        bool CopyBackbuffer(gx::Device9 dev)
++        {
++            auto* d = static_cast<IDirect3DDevice9*>(dev.raw());
++            IDirect3DSurface9* bb = nullptr;
++            if (!d || FAILED(d->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &bb)) || !bb) return false;
++            const HRESULT hr = d->StretchRect(bb, nullptr, static_cast<IDirect3DSurface9*>(scene_.surface), nullptr, D3DTEXF_NONE);
++            bb->Release();
++            return SUCCEEDED(hr);
++        }
++
++        void Draw(gx::Device9 dev, void* shader, void* depth, float radius, float strength)
++        {
++            // Capture/Apply is still required for isolation, but the state-block object itself is reused.
++            // Creating and releasing a D3DSBT_ALL object for both SSAO and FXAA every frame caused avoidable
++            // driver allocation churn at high resolutions.
++            if (!CaptureState(dev)) return;
++            dev.SetRenderState(gx::rs::kZEnable, 0);
++            dev.SetRenderState(gx::rs::kZWrite, 0);
++            dev.SetRenderState(gx::rs::kAlphaBlend, 0);
++            dev.SetVertexShader(nullptr);
++            dev.SetTexture(0, scene_.texture);
++            dev.SetTexture(1, depth);
++            dev.SetPixelShader(shader);
++            const float c0[4] = { 1.0f / scene_.width, 1.0f / scene_.height, radius, strength };
++            dev.SetPixelShaderConstantF(0, c0, 1);
++            gx::DrawFullscreenQuad(dev);
++            stateBlock_->Apply();
++        }
++
++        void OnWorldRenderEnd(const ev::WorldRenderEndArgs& a)
++        {
++            wxl::runtime::render::SetReadableDepthNeeded(NeedsSsao());
++            if (!NeedsSsao() || !a.depthSource) return;
++            gx::Device9 dev(a.device);
++            if (!dev || !Ensure(dev) || !CopyBackbuffer(dev)) return;
++
++            IDirect3DTexture9* depthTexture = nullptr;
++            auto* depthSurface = static_cast<IDirect3DSurface9*>(a.depthSource);
++            if (FAILED(depthSurface->GetContainer(IID_IDirect3DTexture9, reinterpret_cast<void**>(&depthTexture))) || !depthTexture)
++                return;
++            const bool medium = Mode() == 3;
++            Draw(dev, medium ? ssaoMedium_ : ssaoLow_, depthTexture, medium ? 2.0f : 1.25f, medium ? .72f : .48f);
++            depthTexture->Release();
++        }
++
++        void OnEndScene(const ev::EndSceneArgs& a)
++        {
++            if (Mode() == 0)
++            {
++                // A captured D3DSBT_ALL block owns references to the prior frame's bound resources.
++                // Release it when post-processing is disabled so the default profile pins nothing.
++                ReleaseStateBlock();
++                return;
++            }
++            gx::Device9 dev(a.device);
++            if (!dev || !Ensure(dev) || !CopyBackbuffer(dev)) return;
++            Draw(dev, fxaa_, nullptr, 0.0f, 0.0f);
++        }
++    };
++
++    NativeRender g_nativeRender;
++}
+diff --git a/src/core/Main.cpp b/src/core/Main.cpp
+index d4e37cf181e50a4e280fff723b78dd832ab71a7a..6ef84ddb2bf7028848a760202b282cc2b0ac6fd6 100644
+--- a/src/core/Main.cpp
++++ b/src/core/Main.cpp
+@@ -24,9 +24,11 @@
+ #include "runtime/ModuleInstall.hpp"
+ #include "runtime/InputHooks.hpp"
+ #include "runtime/LuaBindings.hpp"
++#ifndef WXL_NATIVE_D3D9_PROFILE
+ #include "runtime/PhasingHooks.hpp"
+-#include "runtime/RenderHooks.hpp"
+ #include "runtime/storage/StorageHook.hpp"
++#endif
++#include "runtime/RenderHooks.hpp"
+ 
+ /** 
+  * @brief IAT anchor; the patcher imports this symbol so the loader maps the DLL.
+@@ -45,7 +47,9 @@ namespace
+     {
+         // Time-sensitive hooks must be live before the client builds its message-handler tables.
+         wxl::runtime::modules::RunEarly();
++#ifndef WXL_NATIVE_D3D9_PROFILE
+         wxl::runtime::storage::Install();
++#endif
+ 
+         // Wait for the graphics device (and the window) before installing detours that publish the
+         // events the runtime scripts subscribed to at load time. The detours are enabled in one batch
+@@ -57,7 +61,9 @@ namespace
+         wxl::runtime::modules::RunAll(); // module-registered installers (wxl-modern-adt, ...)
+         wxl::runtime::game::Install();   // game events: OnModelLoad, ...
+         wxl::runtime::input::Install();  // window events: OnInput
++#ifndef WXL_NATIVE_D3D9_PROFILE
+         wxl::runtime::phasing::Install(); // terrain-phase per-tile loader redirect
++#endif
+         wxl::runtime::lua::InstallHooks();
+         wxl::core::hook::EnableAll();
+         wxl::runtime::lua::Activate();
+@@ -86,16 +92,20 @@ BOOL WINAPI DllMain(HINSTANCE module, DWORD reason, LPVOID)
+ 
+         wxl::core::hook::Init();
+         wxl::game::RegisterAllBindings();
++#ifndef WXL_NATIVE_D3D9_PROFILE
+         wxl::runtime::game::ReserveM2Memory();
++#endif
+ 
+-        // Arm the archive-mount guard now, on the loader thread, before the client builds its archive
+-        // set: the deferred main thread below is raced past by the client's startup, so a guard armed
+-        // there would miss the mount. Drops the host-owned loose directories so the client stays lean.
++#ifndef WXL_NATIVE_D3D9_PROFILE
++        // Arm the archive-mount guard now, on the loader thread, before the client builds its archive set.
+         wxl::runtime::storage::InstallArchiveGuard();
++#endif
+ 
++#ifndef WXL_NATIVE_D3D9_PROFILE
+         // Same timing requirement: the client creates its disk-queue worker thread during this same
+         // early boot window, before the deferred main thread below gets scheduled.
+         wxl::runtime::game::InstallEarly();
++#endif
+ 
+         // Module boot installers: memory patches that must land before the client's own startup
+         // code runs (boot-sized allocations), e.g. the wxl-modern-blp mip-scratch widening.
+diff --git a/src/events/Event.cpp b/src/events/Event.cpp
+index bb64bf59e75977d78c10e6bc0b76cc302a23a792..4d62df982ec832a01070150804bd36f5ed61b040 100644
+--- a/src/events/Event.cpp
++++ b/src/events/Event.cpp
+@@ -16,12 +16,19 @@
+ 
+ #include "events/Event.hpp"
+ 
++#include <algorithm>
+ #include <vector>
+ 
+ namespace
+ {
+-    /// One subscriber: a handler function pointer and its opaque user pointer.
+-    struct Sub { wxl::events::Handler fn; void* user; };
++    /// One subscriber: handler, opaque user pointer, ordering priority, and optional enable gate.
++    struct Sub
++    {
++        wxl::events::Handler fn;
++        void* user;
++        int priority;
++        wxl::events::Predicate enabled;
++    };
+ 
+     /**
+      * @brief Returns the subscriber vector for an event, built on first use.
+@@ -43,9 +50,14 @@ namespace wxl::events
+      * @param handler  function pointer invoked on Emit.
+      * @param user     opaque pointer passed back to the handler.
+      */
+-    void Subscribe(Event e, Handler handler, void* user)
++    void Subscribe(Event e, Handler handler, void* user, int priority, Predicate enabled)
+     {
+-        if (e < Event::Count) Bucket(e).push_back({ handler, user });
++        if (e >= Event::Count || !handler) return;
++        auto& bucket = Bucket(e);
++        bucket.push_back({ handler, user, priority, enabled });
++        std::stable_sort(bucket.begin(), bucket.end(), [](const Sub& left, const Sub& right) {
++            return left.priority < right.priority;
++        });
+     }
+ 
+     /**
+@@ -56,7 +68,9 @@ namespace wxl::events
+     void Emit(Event e, const void* args)
+     {
+         if (e >= Event::Count) return;
+-        for (const Sub& s : Bucket(e)) s.fn(s.user, args);
++        for (const Sub& s : Bucket(e))
++            if (!s.enabled || s.enabled())
++                s.fn(s.user, args);
+     }
+ 
+     /**
+@@ -66,6 +80,10 @@ namespace wxl::events
+      */
+     bool Any(Event e)
+     {
+-        return e < Event::Count && !Bucket(e).empty();
++        if (e >= Event::Count) return false;
++        for (const Sub& s : Bucket(e))
++            if (!s.enabled || s.enabled())
++                return true;
++        return false;
+     }
+ }
+diff --git a/src/events/Event.hpp b/src/events/Event.hpp
+index e5e489bb2fce1f1186d79daf04628814e6b350de..ab11a09dc9591f3c76bab09eeaeb422cb63a6b66 100644
+--- a/src/events/Event.hpp
++++ b/src/events/Event.hpp
+@@ -215,14 +215,18 @@ namespace wxl::events
+     struct HostLaunchArgs    { const char* exePath; bool* cancel; };
+ 
+     using Handler = void (*)(void* user, const void* args);
++    using Predicate = bool (*)();
+ 
+     /**
+      * @brief Subscribes a handler to an event, called cold at startup.
+      * @param e        event to subscribe to.
+      * @param handler  function pointer invoked on Emit.
+-     * @param user     opaque pointer passed back to the handler.
++     * @param user      opaque pointer passed back to the handler.
++     * @param priority  lower values run first; equal priorities preserve registration order.
++     * @param enabled   optional predicate checked by Any and Emit.
+      */
+-    void Subscribe(Event e, Handler handler, void* user);
++    void Subscribe(Event e, Handler handler, void* user, int priority = 0,
++                   Predicate enabled = nullptr);
+ 
+     /**
+      * @brief Publishes an event to its subscribers in subscription order, called by the core's detours.
+diff --git a/src/events/EventScript.hpp b/src/events/EventScript.hpp
+index ac870b32c15dfdca0cdbda42b3d98857aef00795..bdc999dfa64917f3d6d742fa5fd24b5119449444 100644
+--- a/src/events/EventScript.hpp
++++ b/src/events/EventScript.hpp
+@@ -40,10 +40,12 @@ namespace wxl::events
+ 
+         /**
+          * @brief Binds a member function to an event; the class and args type are deduced from Method.
+-         * @param e  event to bind the member function to.
++         * @param e         event to bind the member function to.
++         * @param priority  lower values run first; equal priorities preserve registration order.
++         * @param enabled   optional install/runtime enable predicate.
+          */
+         template <auto Method>
+-        void on(Event e)
++        void on(Event e, int priority = 0, Predicate enabled = nullptr)
+         {
+             using Traits = decltype(detail::MemArgOf(Method));
+             using Self   = typename Traits::Class;
+@@ -51,7 +53,7 @@ namespace wxl::events
+             Subscribe(e, [](void* user, const void* args) {
+                 Self* self = static_cast<Self*>(static_cast<EventScript*>(user));
+                 (self->*Method)(*static_cast<const Arg*>(args));
+-            }, this);
++            }, this, priority, enabled);
+         }
+     };
+ }
+diff --git a/src/game/m2/M2.hpp b/src/game/m2/M2.hpp
+index 9414c34fe9dcbf7572574412ee26fa90bd9c2c9c..e6eddc26a9ee916289e0666d26b75396f429ce5b 100644
+--- a/src/game/m2/M2.hpp
++++ b/src/game/m2/M2.hpp
+@@ -16,6 +16,7 @@
+ 
+ #pragma once
+ 
++#include <cmath>
+ #include <cstddef>
+ #include <cstdint>
+ 
+@@ -34,6 +35,23 @@ namespace wxl::game::m2
+ {
+     namespace off = wxl::offsets::game::m2;
+ 
++    /**
++     * Reads the rendered Z orientation from the M2 instance world transform.
++     * Row 0 is transformed local +X, the model's forward direction.
++     */
++    inline bool VisualFacing(void* instance, float& outFacing)
++    {
++        if (!instance) return false;
++        const float* matrix = static_cast<off::M2Instance*>(instance)->worldMatrix;
++        const float forwardX = matrix[0];
++        const float forwardY = matrix[1];
++        const float lengthSquared = forwardX * forwardX + forwardY * forwardY;
++        if (!std::isfinite(lengthSquared) || lengthSquared < 1.0e-8f) return false;
++
++        outFacing = std::atan2(forwardY, forwardX);
++        return std::isfinite(outFacing);
++    }
++
+     /**
+      * @brief Resolves a texture handle to the internal texture object a sampler bind expects.
+      * @param handle  the texture handle to resolve.
+diff --git a/src/game/unit/Unit.hpp b/src/game/unit/Unit.hpp
+index 29cc64ccb1067658a728c0624ea4a1137765a4f8..f2574ae03b407cde5ae668ca7b2571fa676aaa81 100644
+--- a/src/game/unit/Unit.hpp
++++ b/src/game/unit/Unit.hpp
+@@ -52,4 +52,12 @@ namespace wxl::game::unit
+      */
+     inline int Reaction(void* self, void* other)
+     { return Native<off::ReactionFn>(off::kUnitReaction)(self, nullptr, other); }
++
++    /** Returns CreatureEliteType (0 normal through 4 rare); 3 is a world boss. */
++    inline int CreatureRank(void* unit)
++    { return unit ? Native<off::CreatureRankFn>(off::kCreatureRank)(unit, nullptr) : 0; }
++
++    /** Returns CreatureType; 2 is Dragonkin. */
++    inline int CreatureType(void* unit)
++    { return unit ? Native<off::CreatureTypeFn>(off::kCreatureType)(unit, nullptr) : 0; }
+ }
+diff --git a/src/game/world/World.hpp b/src/game/world/World.hpp
+index 174cdfe7dae8eefebc861d8d275f55426020b27f..d9ddff8bc7ef24ea3704ece0a7915cd8406fb546 100644
+--- a/src/game/world/World.hpp
++++ b/src/game/world/World.hpp
+@@ -69,6 +69,10 @@ namespace wxl::game::world
+         out[0] = p[0]; out[1] = p[1]; out[2] = p[2];
+     }
+ 
++    /** Reads the unit's live visual facing angle, including stationary rotations. */
++    inline float UnitFacing(void* unit)
++    { return unit ? Native<off::FacingFn>(off::kUnitFacing)(unit) : 0.0f; }
++
+     constexpr unsigned kTypeMaskUnit   = off::kTypeMaskUnit;
+     constexpr unsigned kTypeMaskPlayer = off::kTypeMaskPlayer;
+ }
+diff --git a/src/gpu/Control.hpp b/src/gpu/Control.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..ae31cc679d91fac18622d31938e4c98142f3598f
+--- /dev/null
++++ b/src/gpu/Control.hpp
+@@ -0,0 +1,114 @@
++// WarcraftXL live-control ABI shared by WarcraftXL.dll and the native d3d9 proxy.
++// Copyright (C) 2026 WarcraftXL
++//
++// This program is free software: you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation, either version 3 of the License, or
++// (at your option) any later version.
++
++#pragma once
++
++#include <cstdint>
++#include <type_traits>
++
++namespace wxl::gpu::control
++{
++    inline constexpr uint32_t kApiVersion = 2;
++
++    enum RenderProfile : int32_t
++    {
++        RenderDefault    = 0,
++        RenderFxaa       = 1,
++        RenderSsaoLow    = 2,
++        RenderSsaoMedium = 3,
++    };
++
++    enum FacingMode : int32_t
++    {
++        FacingOff     = 0,
++        FacingGround  = 1,
++        FacingOverlay = 2,
++    };
++
++    enum ChevronShape : int32_t
++    {
++        ShapeClassic   = 0,
++        ShapeWide      = 1,
++        ShapeSharp     = 2,
++        ShapeArrowhead = 3,
++        ShapeCount     = 4,
++    };
++
++    /**
++     * @brief Fixed-layout snapshot copied across the WarcraftXL.dll <-> d3d9.dll boundary.
++     *
++     * Numeric values are validated and clamped by the proxy. The renderer copies one snapshot at
++     * EndScene and uses it for the following frame, so a Lua slider cannot split one frame between
++     * two marker configurations.
++     */
++    struct Settings
++    {
++        uint32_t abiSize = sizeof(Settings);
++        uint32_t apiVersion = kApiVersion;
++
++        int32_t activeRenderProfile = RenderDefault; // launch-selected; read-only while running
++        int32_t savedRenderProfile = RenderDefault;  // applies on the next launch
++        int32_t outlineEnabled = 1;
++        int32_t facingMode = FacingGround;
++        int32_t showTarget = 1;
++        int32_t showMouseover = 1;
++
++        int32_t normalEnabled = 1;
++        int32_t normalShape = ShapeClassic;
++        int32_t normalCount = 1;
++        float normalTipDistance = 3.00f;
++        float normalSpacing = 0.50f;
++        float normalScale = 1.00f;
++        float normalWidth = 1.00f;
++        float normalLength = 1.00f;
++        float normalOpacity = 0.56f;
++        float normalMaxModelFactor = 1.50f;
++        float normalDistanceModelWeight = 0.50f;
++        float normalSizeModelWeight = 0.75f;
++
++        int32_t bossEnabled = 1;
++        int32_t bossShape = ShapeClassic;
++        int32_t bossCount = 2;
++        float bossTipDistance = 8.50f;
++        float bossSpacing = 1.20f;
++        float bossScale = 2.40f;
++        float bossWidth = 1.00f;
++        float bossLength = 1.00f;
++        float bossOpacity = 0.56f;
++        float bossMaxModelFactor = 1.70f;
++        float bossDistanceModelWeight = 0.70f;
++        float bossSizeModelWeight = 0.75f;
++
++        int32_t tailEnabled = 0;
++        float tailDistanceMultiplier = 1.50f;
++        float tailScaleMultiplier = 1.20f;
++        float tailWidth = 1.00f;
++        float tailLength = 1.00f;
++        float tailOpacity = 0.50f;
++
++        // Appended in API v2 so the complete v1 field prefix remains stable across coordinated upgrades.
++        // Elite, rare-elite, and rare creatures intentionally share this one presentation category.
++        int32_t eliteEnabled = 1;
++        int32_t eliteShape = ShapeClassic;
++        int32_t eliteCount = 1;
++        float eliteTipDistance = 4.50f;
++        float eliteSpacing = 0.75f;
++        float eliteScale = 1.35f;
++        float eliteWidth = 1.10f;
++        float eliteLength = 1.00f;
++        float eliteOpacity = 0.56f;
++        float eliteMaxModelFactor = 1.60f;
++        float eliteDistanceModelWeight = 0.60f;
++        float eliteSizeModelWeight = 0.75f;
++    };
++
++    static_assert(sizeof(Settings) == 200, "WarcraftXL control ABI size changed");
++    static_assert(std::is_standard_layout<Settings>::value, "WarcraftXL control ABI must remain standard-layout");
++}
++
++
+diff --git a/src/gpu/ControlImports.hpp b/src/gpu/ControlImports.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..fe964a9f8e3b8d439bba6707f9568e46789665ad
+--- /dev/null
++++ b/src/gpu/ControlImports.hpp
+@@ -0,0 +1,17 @@
++#pragma once
++
++#include "gpu/Control.hpp"
++
++// Narrow import surface implemented by the deployed native-D3D9 proxy. Keeping these declarations
++// separate from current core's D3D9On12 Proxy.hpp prevents accidental WxlD3D12* dependencies.
++extern "C"
++{
++    __declspec(dllimport) float WxlGetSsaaFactor();
++    __declspec(dllimport) int WxlGetNativeRenderMode();
++    __declspec(dllimport) int WxlGetControlSettings(wxl::gpu::control::Settings* out, uint32_t outSize);
++    __declspec(dllimport) int WxlGetControlOption(const char* key, double* outValue);
++    __declspec(dllimport) int WxlSetControlOption(const char* key, double value);
++    __declspec(dllimport) int WxlSaveControlSettings();
++    __declspec(dllimport) int WxlResetControlSettings();
++}
++
+diff --git a/src/gpu/LiveD3D9Imports.def b/src/gpu/LiveD3D9Imports.def
+new file mode 100644
+index 0000000000000000000000000000000000000000..d9646d0efd22ce56d1ac7c8a185d93b6613c0f5f
+--- /dev/null
++++ b/src/gpu/LiveD3D9Imports.def
+@@ -0,0 +1,9 @@
++LIBRARY d3d9
++EXPORTS
++    WxlSetControlOption
++    WxlGetControlOption
++    WxlGetControlSettings
++    WxlSaveControlSettings
++    WxlGetSsaaFactor
++    WxlGetNativeRenderMode
++    WxlResetControlSettings
+diff --git a/src/offsets/game/M2.hpp b/src/offsets/game/M2.hpp
+index 9b06924168c137a9aa8621786fbdd79759de92a4..d5951313fe1704dd9cb8980361ebdb74e29bb011 100644
+--- a/src/offsets/game/M2.hpp
++++ b/src/offsets/game/M2.hpp
+@@ -174,6 +174,8 @@ namespace wxl::offsets::game::m2
+     constexpr size_t kOffInstParent         = 0x48;  // -> parent M2 instance (null for root)
+     constexpr size_t kOffInstBonePalette    = 0x98;  // -> bone matrices, row-major 4x4
+     constexpr size_t kBonePaletteStride     = 0x40;  // one bone matrix
++    // Live CM2Model world transform; the M2 renderer consumes it while D3DTS_WORLD remains identity.
++    constexpr size_t kOffInstWorldMatrix    = 0xB4;  // float[16], row-major D3D row-vector
+     // Array of render-object pointers (4 bytes each), indexed by M2SkinProfile batch index.
+     // Read by sub_828A00 to call sub_97f570 which controls per-batch draw visibility.
+     constexpr size_t kOffInstRenderObjArray = 0x2BC; // -> void*[] (one pointer per skin batch)
+@@ -287,11 +289,14 @@ namespace wxl::offsets::game::m2
+         void*    parent;           // kOffInstParent -> native parent M2 instance
+         uint8_t  _pad4c[kOffInstBonePalette - (kOffInstParent + sizeof(void*))];
+         void*    bonePalettePtr;   // kOffInstBonePalette -> heap bone-matrix buffer (row-major 4x4, kBonePaletteStride each)
++        uint8_t  _pad9c[kOffInstWorldMatrix - (kOffInstBonePalette + sizeof(void*))];
++        float    worldMatrix[16];  // kOffInstWorldMatrix (live rendered position/orientation/scale)
+     };
+     static_assert(offsetof(M2Instance, initFlags)     == kOffInstInitFlags,   "M2Instance.initFlags");
+     static_assert(offsetof(M2Instance, model)         == kOffInstModel,       "M2Instance.model");
+     static_assert(offsetof(M2Instance, parent)        == kOffInstParent,      "M2Instance.parent");
+     static_assert(offsetof(M2Instance, bonePalettePtr)== kOffInstBonePalette, "M2Instance.bonePalettePtr");
++    static_assert(offsetof(M2Instance, worldMatrix)   == kOffInstWorldMatrix, "M2Instance.worldMatrix");
+ 
+     /** @brief Runtime model: flags, path stem, the parsed .m2 buffer, its size, and the live skin profile. */
+     struct M2Model
+diff --git a/src/offsets/game/Unit.hpp b/src/offsets/game/Unit.hpp
+index dd94c1cd0f3c08fc1c5d526bd139c5a0c8a7d4bf..717f40f1a8f0acdae378e66ce329ef26a2aad4e1 100644
+--- a/src/offsets/game/Unit.hpp
++++ b/src/offsets/game/Unit.hpp
+@@ -33,6 +33,12 @@ namespace wxl::offsets::game::unit
+     constexpr uintptr_t kActivePlayerGuid = 0x004D3790;
+     // Reaction of self toward other (this-in-ECX): 0..1 hostile, 2..3 neutral, 4+ friendly.
+     constexpr uintptr_t kUnitReaction = 0x007251C0;
++    // CGUnit_C::GetCreatureRank(this): 0 normal, 1 elite, 2 rare elite, 3 world boss, 4 rare.
++    constexpr uintptr_t kCreatureRank = 0x00718A00;
++    // CGUnit_C::GetCreatureType(this): CreatureType (2 = Dragonkin).
++    constexpr uintptr_t kCreatureType = 0x0071F300;
++    // CGUnit_C::GetFacing(this): live visual orientation, including stationary turns.
++    constexpr uintptr_t kUnitFacing = 0x006E6F60;
+ 
+     // --- object lifecycle (server-driven) ---
+     // Object update-block handler: parses a server update message, creating new objects in the object
+@@ -66,6 +72,9 @@ namespace wxl::offsets::game::unit
+                                                const char* tag, int flag);
+     using ActivePlayerGuidFn = unsigned long long(__cdecl*)();
+     using ReactionFn         = int(__fastcall*)(void* self, void* edx, void* other);
++    using CreatureRankFn     = int(__fastcall*)(void* self, void* edx);
++    using CreatureTypeFn     = int(__fastcall*)(void* self, void* edx);
++    using FacingFn           = float(__thiscall*)(void* self);
+ 
+     // --- typed views over the objects above ---
+     // The constants are the curated landmarks; these structs give named, typed access to the same fields,
+diff --git a/src/runtime/GameHooks.cpp b/src/runtime/GameHooks.cpp
+index 91228b0251ed0de271badaf47df6340e1d880d8e..26f36e341b64e7e5fb9aaadcc70d0538a15e2002 100644
+--- a/src/runtime/GameHooks.cpp
++++ b/src/runtime/GameHooks.cpp
+@@ -1506,6 +1506,24 @@ namespace wxl::runtime::game
+      */
+     void Install()
+     {
++#ifdef WXL_NATIVE_D3D9_PROFILE
++        // The native-D3D9 production set subscribes only to world lifecycle game events. Keep the
++        // CWorldEnter bridge (it emits leave/enter and refreshes LuaBindings), but do not install the
++        // modern-asset M2 allocators, async I/O, terrain/WMO, object, sound, or equipment hooks.
++        if (ev::Any(ev::Event::OnWorldEnter) || ev::Any(ev::Event::OnWorldLeave))
++        {
++            wxl::core::hook::Install("CWorldEnter", wld::kEnter,
++                                     reinterpret_cast<void*>(&hkWorldEnter),
++                                     reinterpret_cast<void**>(&g_origWorldEnter));
++            WLOG_INFO("game: subscriber hooks installed (CWorldEnter)");
++        }
++        else
++        {
++            WLOG_INFO("game: no subscribed game events; hooks skipped");
++        }
++        return;
++#endif
++
+         wxl::core::hook::Install("M2BufferAlloc", m2::kBufferAlloc,
+                                  reinterpret_cast<void*>(&hkM2BufferAlloc),
+                                  reinterpret_cast<void**>(&g_origM2BufferAlloc));
+diff --git a/src/runtime/InputHooks.cpp b/src/runtime/InputHooks.cpp
+index 47e89f6969dd2165c97d62e90017a642a1aca5ee..4b42ce319262adc352e902f7f839f17fd62f5e3d 100644
+--- a/src/runtime/InputHooks.cpp
++++ b/src/runtime/InputHooks.cpp
+@@ -102,6 +102,11 @@ namespace wxl::runtime::input
+     void Install()
+     {
+         if (g_origWndProc) return; // already installed
++        if (!ev::Any(ev::Event::OnInput) && !ev::Any(ev::Event::OnWorldClick))
++        {
++            WLOG_INFO("input: no subscribed input events; window hook skipped");
++            return;
++        }
+         g_hwnd = FindGameWindow();
+         if (!g_hwnd) { WLOG_WARN("input: game window not found, OnInput inactive"); return; }
+ 
+diff --git a/src/runtime/RenderHooks.cpp b/src/runtime/RenderHooks.cpp
+index 601be04d69cdb05524fe8a55c6d8cc4ac29a32af..664ef37fd54f6b7813ea35cf37a236523a4c939f 100644
+--- a/src/runtime/RenderHooks.cpp
++++ b/src/runtime/RenderHooks.cpp
+@@ -21,7 +21,11 @@
+ #include "core/Logger.hpp"
+ #include "events/Event.hpp"
+ #include "game/gx/Gx.hpp"
++#ifdef WXL_NATIVE_D3D9_PROFILE
++#include "gpu/ControlImports.hpp"
++#else
+ #include "gpu/Proxy.hpp"
++#endif
+ #include "offsets/engine/Gx.hpp"
+ #include "offsets/game/M2.hpp"
+ #include "structure/m2/M2Format.hpp"
+@@ -955,14 +959,33 @@ namespace wxl::runtime::render
+         void* dev = gx::RawDevice();
+         if (!dev) { WLOG_WARN("render: device not up, hooks skipped"); return; }
+ 
++        const bool needM2Batch = ev::Any(ev::Event::OnM2BatchDraw);
++        const bool needWorldBoundary = ev::Any(ev::Event::OnWorldRenderEnd) ||
++                                       WxlGetSsaaFactor() > 1.01f;
++        const bool needRibbon = ev::Any(ev::Event::OnRibbonDraw);
++        const bool needLiquid = ev::Any(ev::Event::OnLiquidRender);
++        const bool needDeviceEvents =
++            needM2Batch ||
++            ev::Any(ev::Event::OnEndScene) ||
++            ev::Any(ev::Event::OnFrame) ||
++            ev::Any(ev::Event::OnDeviceLost) ||
++            ev::Any(ev::Event::OnDeviceReset) ||
++            needWorldBoundary;
++        if (!needDeviceEvents && !needRibbon && !needLiquid)
++        {
++            WLOG_INFO("render: no subscribed render events; hooks skipped");
++            return;
++        }
++
+         // Vtable hooks (DIP, EndScene, Present, SetRenderTarget, SetDepthStencil); re-applied on a device
+         // recreate from the surviving world-render function-entry hook (see EnsureDeviceHooks / hkWorldFinalize).
+-        EnsureDeviceHooks(static_cast<IDirect3DDevice9*>(dev));
++        if (needDeviceEvents)
++            EnsureDeviceHooks(static_cast<IDirect3DDevice9*>(dev));
+ 
+         // Engine render-target bind + projection upload, a static vtable shared across device recreates,
+         // swapped once. The projection slot is observer-only: it snapshots the glue scene's projection for a
+         // depth-using effect (the glue camera is not in the world camera globals).
+-        if (!g_origGxSetRT)
++        if (needWorldBoundary && !g_origGxSetRT)
+         {
+             void** gxVtbl = reinterpret_cast<void**>(off::kGxDeviceVTable);
+             SwapVtbl(gxVtbl, off::kGxSetRenderTargetSlot, reinterpret_cast<void*>(&hkGxSetRT),         reinterpret_cast<void**>(&g_origGxSetRT));
+@@ -970,26 +993,35 @@ namespace wxl::runtime::render
+         }
+ 
+         // Function-entry detours; enabled by the batch EnableAll() the caller runs after all installers.
+-        wxl::core::hook::Install("M2DrawBatch", off::kDrawTriangleBatch,
+-                                 reinterpret_cast<void*>(&hkDrawBatch),
+-                                 reinterpret_cast<void**>(&g_origDrawBatch));
+-        wxl::core::hook::Install("WorldRenderFinalize", off::kWorldRenderFinalize,
+-                                 reinterpret_cast<void*>(&hkWorldFinalize),
+-                                 reinterpret_cast<void**>(&g_origWorldFinalize));
++        if (needM2Batch)
++            wxl::core::hook::Install("M2DrawBatch", off::kDrawTriangleBatch,
++                                     reinterpret_cast<void*>(&hkDrawBatch),
++                                     reinterpret_cast<void**>(&g_origDrawBatch));
++        // This stable engine hook also reattaches the subscribed vtable hooks after a full device
++        // replacement. It is therefore needed for any device event, not only OnWorldRenderEnd.
++        if (needDeviceEvents)
++            wxl::core::hook::Install("WorldRenderFinalize", off::kWorldRenderFinalize,
++                                     reinterpret_cast<void*>(&hkWorldFinalize),
++                                     reinterpret_cast<void**>(&g_origWorldFinalize));
+         // Glue 3D-scene boundary (login / character-select model preview): the glue-side analogue of the world
+         // finalize hook. Fires OnWorldRenderEnd after the glue model renders, so the post-process AA reaches the
+         // glue screens without hooking the hot per-primitive CGxDevice::Draw path.
+-        wxl::core::hook::Install("GlueModelRender", off::kSimpleModelFFXRender,
+-                                 reinterpret_cast<void*>(&hkGlueModelRender),
+-                                 reinterpret_cast<void**>(&g_origGlueModelRender));
+-        wxl::core::hook::Install("M2RibbonDraw", m2off::kRibbonDraw,
+-                                 reinterpret_cast<void*>(&hkRibbonDraw),
+-                                 reinterpret_cast<void**>(&g_origRibbonDraw));
+-        wxl::core::hook::Install("LiquidRenderPass", off::kLiquidRenderPass,
+-                                 reinterpret_cast<void*>(&hkLiquidRender),
+-                                 reinterpret_cast<void**>(&g_origLiquidRender));
+-
+-        WLOG_INFO("render: hooks installed (DIP, EndScene, Present, DrawBatch, WorldFinalize, GlueModelRender, RibbonDraw, LiquidRenderPass)");
++        if (needWorldBoundary)
++            wxl::core::hook::Install("GlueModelRender", off::kSimpleModelFFXRender,
++                                     reinterpret_cast<void*>(&hkGlueModelRender),
++                                     reinterpret_cast<void**>(&g_origGlueModelRender));
++        if (needRibbon)
++            wxl::core::hook::Install("M2RibbonDraw", m2off::kRibbonDraw,
++                                     reinterpret_cast<void*>(&hkRibbonDraw),
++                                     reinterpret_cast<void**>(&g_origRibbonDraw));
++        if (needLiquid)
++            wxl::core::hook::Install("LiquidRenderPass", off::kLiquidRenderPass,
++                                     reinterpret_cast<void*>(&hkLiquidRender),
++                                     reinterpret_cast<void**>(&g_origLiquidRender));
++
++        WLOG_INFO("render: subscriber hooks installed (device=%d m2=%d world=%d ribbon=%d liquid=%d)",
++                  needDeviceEvents ? 1 : 0, needM2Batch ? 1 : 0,
++                  needWorldBoundary ? 1 : 0, needRibbon ? 1 : 0, needLiquid ? 1 : 0);
+     }
+ 
+     void SetReadableDepthNeeded(bool needed)
+diff --git a/scripts/wxl-render-modern/src/grass/GrassMotion.cpp b/scripts/wxl-render-modern/src/grass/GrassMotion.cpp
+new file mode 100644
+index 0000000..9550970
+--- /dev/null
++++ b/scripts/wxl-render-modern/src/grass/GrassMotion.cpp
+@@ -0,0 +1,494 @@
++// wxl-render-modern grass: directional wind sway + blades parting around the player.
++// Copyright (C) 2026 WarcraftXL
++//
++// This program is free software: you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation, either version 3 of the License, or
++// (at your option) any later version.
++//
++// This program is distributed in the hope that it will be useful,
++// but WITHOUT ANY WARRANTY; without even the implied warranty of
++// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++// GNU General Public License for more details.
++//
++// You should have received a copy of the GNU General Public License
++// along with this program. If not, see <https://www.gnu.org/licenses/>.
++
++#include "grass/GrassSettings.hpp"
++
++#include "core/Hook.hpp"
++#include "core/Logger.hpp"
++#include "events/EventScript.hpp"
++#include "game/camera/Camera.hpp"
++#include "game/gx/Gx.hpp"
++#include "game/world/World.hpp"
++#include "offsets/game/GroundEffect.hpp"
++
++#include <windows.h>
++#include <d3d9.h>
++#include <d3dcompiler.h>
++
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <string>
++
++// windows.h aliases GetObject to GetObjectA, which collides with the world binding.
++#undef GetObject
++
++// Animates the engine's ground-effect (grass) vertices on the GPU, from the engine's own seams.
++//
++// The engine uploads the grass vertex constants c0..c22 from a static block once per visible
++// chunk (kChunkConstantUpload); registers c14..c20 are unused by the live shader permutations.
++// A detour on that upload writes the motion constants into the free block region once per frame
++// (the engine then ships them with its own upload) and flags that the next draw is a grass draw,
++// which lets the capture identify the engine grass vertex shader deterministically: the shader
++// bound at that draw IS the grass shader. A replacement is assembled once from its disassembly
++// with a motion block injected, and every later bind of the engine shader is substituted.
++//
++// Two motions are composed in the world XY plane, both anchored at the blade base by a height
++// cone: a directional two-wave wind field (settings row ActiveWind) and a repulsion that parts
++// blades around the player (settings row ActivePhysics).
++namespace wxl::scripts::render_modern::grass
++{
++    namespace ev    = wxl::events;
++    namespace cam   = wxl::game::camera;
++    namespace world = wxl::game::world;
++    namespace gxoff = wxl::game::gx::off;
++    namespace geoff = wxl::offsets::game::groundeffect;
++
++    // D3DAssemble / D3DDisassemble are exported by d3dcompiler_47.dll; D3DAssemble has no SDK
++    // header declaration, so both are loaded by name.
++    typedef HRESULT (WINAPI* PFN_D3DAssemble)(LPCVOID, SIZE_T, LPCSTR, const D3D_SHADER_MACRO*,
++        ID3DInclude*, UINT, ID3DBlob**, ID3DBlob**);
++    typedef HRESULT (WINAPI* PFN_D3DDisassemble)(LPCVOID, SIZE_T, UINT, LPCSTR, ID3DBlob**);
++
++    namespace
++    {
++        // Active settings rows (see GrassSettings.hpp for the future custom-DBC plan).
++        WindSettings    g_wind    = { true, 45.0f, 6.0f, 0.12f, 18.0f, 0.05f, 6.5f, 35.0f, 0.35f, 0.6f, 0.015f, 0.3f };
++        PhysicsSettings g_physics = { true, 2.0f, 0.5f, 0.0f, 0.5f, 0.3f };
++
++        bool GrassMotionEnabled()
++        {
++            static int enabled = []() -> int {
++                const char* env = std::getenv("WXL_GRASS_MOTION");
++                if (env && (*env == '0' || *env == 'n' || *env == 'N')) return 0;
++#pragma warning(suppress: 4996)
++                FILE* flag = std::fopen("WarcraftXL_grass_motion.disable", "rb");
++                if (!flag) return 1;
++                std::fclose(flag);
++                return 0;
++            }();
++            return enabled != 0;
++        }
++
++        IDirect3DVertexShader9* g_engineVS = nullptr; // the engine grass shader, once identified
++        IDirect3DVertexShader9* g_ourVS    = nullptr; // the assembled replacement
++        IDirect3DVertexShader9* g_failedVS = nullptr; // capture attempt failed; do not retry it
++        bool g_bindPending = false;                   // a grass chunk upload ran; next draw is grass
++        bool g_frameDirty  = true;                    // write the block constants once per frame
++        bool g_playerValid = false;                   // player position read this frame
++
++        using SetVertexShaderFn = long(__stdcall*)(void*, void*);
++        using DIPFn             = long(__stdcall*)(void*, int, int, unsigned, unsigned, unsigned, unsigned);
++        SetVertexShaderFn g_origSetVS = nullptr;
++        DIPFn             g_origDIP   = nullptr;
++        geoff::ChunkConstantUploadFn g_origChunkUpload = nullptr;
++
++        constexpr float kEps    = 1.0e-3f; // guards 1/dist at the repulsion centre
++        constexpr float kJitter = 1.7f;    // per-blade phase spread, radians
++        constexpr float kTwoPi  = 6.2831853f;
++
++        // Injected after the world position lands in view-space r0, before the projection. The
++        // grass modelview 3x3 (c0/c1/c2) is the pure view rotation R (batches are unrotated), so
++        // worldPos = R^T * r0 + cameraWorld. The world-plane offset is the sum of the player
++        // repulsion and two travelling sine waves (primary + cross swell), rotated back into view
++        // space. Both motions anchor the blade base:
++        //  - repulsion weight = a height cone above the player's ground Z (repulsion only acts
++        //    inside the radius, where that ground reference is valid);
++        //  - wind weight = 1 - uv.y (the blade texture v runs 1 at the base to 0 at the tip), so
++        //    it is exact per blade on any terrain, times an optional view-distance fade and a
++        //    per-blade amplitude variance.
++        // The grass shader uses r0/r1 only, so r2..r5 are free scratch. c13.y = 1.0 comes from
++        // the engine shader's own def and survives in the copy the replacement is built from.
++        // Constants live in the engine-free registers c14..c21:
++        // c14 = cam.xyz, phase2 ; c15 = 1/coneHeight, 1/R, minHeight, eps ; c16 = player.xyz, lean ;
++        // c17 = edge-center, center, R, phase1 ; c18 = A1.xy, k1.xy ; c19 = A2.xy, k2.xy ;
++        // c20 = hashX, hashY, jitter, distanceFade ; c21 = ampVarBase, ampVarSpan, -anchor, 1/(1-anchor).
++        const char* kMotionInject =
++            "    dp3 r2.x, c0, r0\n"            // worldPos.x = R^T row0 . viewPos
++            "    dp3 r2.y, c1, r0\n"            // worldPos.y
++            "    add r2.xy, r2, c14\n"          // + cam.xy -> worldPos.xy
++            "    mov r4.xy, r2\n"               // save worldPos.xy for the wind phases
++            "    dp3 r3.z, c2, r0\n"            // worldPos.z = R^T row2 . viewPos
++            "    add r3.z, r3.z, c14.z\n"       // + cam.z -> worldPos.z
++            "    add r3.z, r3.z, -c16.z\n"      // height above the player's ground
++            "    add r3.z, r3.z, -c15.z\n"      // - minHeight
++            "    mul_sat r4.z, r3.z, c15.x\n"   // repulsion cone weight
++            "    add r2.xy, r2, -c16\n"         // d = worldPos.xy - player.xy
++            "    mul r2.z, r2.x, r2.x\n"
++            "    mad r2.z, r2.y, r2.y, r2.z\n"  // dist^2
++            "    add r2.z, r2.z, c15.w\n"       // + eps
++            "    rsq r2.w, r2.z\n"              // invDist
++            "    mul r3.x, r2.z, r2.w\n"        // dist
++            "    mul_sat r3.y, r3.x, c15.y\n"   // t = saturate(dist/R)
++            "    mad r3.y, c17.x, r3.y, c17.y\n"// strength = center + (edge-center)*t
++            "    slt r3.z, r3.x, c17.z\n"       // inside = dist < R
++            "    mul r3.y, r3.y, r3.z\n"        // strength *= inside
++            "    mul r3.y, r3.y, r4.z\n"        // * cone weight
++            "    mul r3.y, r3.y, r2.w\n"        // * invDist (d * this = unit dir * magnitude)
++            "    mul r2.xy, r2, r3.y\n"         // repulsion offset (world)
++            "    add r5.z, c13.y, -v3.y\n"      // wind weight = 1 - uv.y (0 at the blade base)
++            "    add r5.z, r5.z, c21.z\n"       // - anchor: the base band never moves
++            "    mul_sat r5.z, r5.z, c21.w\n"   // renormalize over the moving span, clamped
++            "    mul r5.z, r5.z, r5.z\n"        // squared: bending profile, stiff base to loose tip
++            "    mov r5.w, c13.y\n"             // 1 (an instruction reads at most one c# register)
++            "    mad r5.w, r0.z, c20.w, r5.w\n" // 1 + viewZ * distanceFade
++            "    rcp r5.w, r5.w\n"
++            "    mul r5.z, r5.z, r5.w\n"        // wind weight *= view-distance fade
++            "    mul r3.x, r4.x, c20.x\n"       // per-blade hash from worldPos
++            "    mad r3.x, r4.y, c20.y, r3.x\n"
++            "    frc r3.x, r3.x\n"              // rand in [0,1)
++            "    mad r2.z, r3.x, c21.y, c21.x\n"// amplitude scale = base + span*rand
++            "    mul r5.z, r5.z, r2.z\n"        // wind weight *= amplitude variance
++            "    mul r3.x, r3.x, c20.z\n"       // jitter angle
++            "    mul r3.y, r4.x, c18.z\n"
++            "    mad r3.y, r4.y, c18.w, r3.y\n" // worldPos . k1
++            "    add r3.y, r3.y, r3.x\n"        // + jitter
++            "    add r3.y, r3.y, c17.w\n"       // + phase1 -> angle1
++            "    mul r3.z, r4.x, c19.z\n"
++            "    mad r3.z, r4.y, c19.w, r3.z\n" // worldPos . k2
++            "    add r3.z, r3.z, r3.x\n"        // + jitter
++            "    add r3.z, r3.z, c14.w\n"       // + phase2 -> angle2
++            "    sincos r4.xy, r3.y\n"          // r4.y = sin(angle1) (worldPos.xy consumed)
++            "    add r4.w, r4.y, c16.w\n"       // + lean (constant downwind bias)
++            "    sincos r5.xy, r3.z\n"          // r5.y = sin(angle2); r5.zw untouched
++            "    mul r3.zw, c18.xxxy, r4.wwww\n"     // A1 * (sin1 + lean)
++            "    mad r3.zw, c19.xxxy, r5.yyyy, r3\n" // + A2 * sin2
++            "    mul r3.zw, r3, r5.zzzz\n"           // * wind weight
++            "    add r2.xy, r2, r3.zwzw\n"      // total world offset = repulsion + wind
++            "    mul r3.xyz, c0, r2.x\n"        // rotate back into view: R * offset
++            "    mad r3.xyz, c1, r2.y, r3.xyz\n"
++            "    add r0.xyz, r0, r3\n";         // viewPos += view-space offset
++
++        HMODULE Compiler()
++        {
++            HMODULE d = GetModuleHandleA("d3dcompiler_47.dll");
++            return d ? d : LoadLibraryA("d3dcompiler_47.dll");
++        }
++
++        /**
++         * @brief Disassembles a vertex shader to text.
++         * @param vs  the shader to disassemble.
++         * @return the disassembly blob (caller releases), or null on failure.
++         */
++        ID3DBlob* Disassemble(IDirect3DVertexShader9* vs)
++        {
++            auto disasm = reinterpret_cast<PFN_D3DDisassemble>(GetProcAddress(Compiler(), "D3DDisassemble"));
++            if (!disasm) return nullptr;
++
++            UINT size = 0;
++            vs->GetFunction(nullptr, &size);
++            if (!size) return nullptr;
++            void* code = malloc(size);
++            if (!code) return nullptr;
++            vs->GetFunction(code, &size);
++
++            ID3DBlob* text = nullptr;
++            HRESULT hr = disasm(code, size, 0, nullptr, &text);
++            free(code);
++            return SUCCEEDED(hr) ? text : nullptr;
++        }
++
++        /**
++         * @brief Assembles the replacement: the engine grass disassembly plus the motion block.
++         * @param device    the live device to create the shader on.
++         * @param engineVS  the engine grass shader identified at draw time.
++         * @return true when the replacement is ready.
++         */
++        bool BuildReplacement(IDirect3DDevice9* device, IDirect3DVertexShader9* engineVS)
++        {
++            ID3DBlob* text = Disassemble(engineVS);
++            if (!text) return false;
++
++            std::string src(static_cast<const char*>(text->GetBufferPointer()));
++            text->Release();
++
++            size_t at = src.find("add r0, r0, c3");
++            if (at == std::string::npos) { WLOG_WARN("grass: injection anchor missing"); return false; }
++            at = src.find('\n', at);
++            if (at == std::string::npos) return false;
++            src.insert(at + 1, kMotionInject);
++
++            auto assemble = reinterpret_cast<PFN_D3DAssemble>(GetProcAddress(Compiler(), "D3DAssemble"));
++            if (!assemble) { WLOG_WARN("grass: D3DAssemble unavailable"); return false; }
++
++            ID3DBlob* code = nullptr;
++            ID3DBlob* error = nullptr;
++            HRESULT hr = assemble(src.c_str(), src.size(), "grassMotion", nullptr, nullptr, 0, &code, &error);
++            if (FAILED(hr) || !code)
++            {
++                WLOG_WARN("grass: assemble failed: %s",
++                    error ? static_cast<const char*>(error->GetBufferPointer()) : "?");
++                if (error) error->Release();
++                return false;
++            }
++            if (error) error->Release();
++
++            IDirect3DVertexShader9* built = nullptr;
++            hr = device->CreateVertexShader(static_cast<const DWORD*>(code->GetBufferPointer()), &built);
++            code->Release();
++            if (FAILED(hr) || !built) { WLOG_WARN("grass: CreateVertexShader failed"); return false; }
++
++            if (g_ourVS) g_ourVS->Release();
++            g_ourVS = built;
++            g_engineVS = engineVS;
++            WLOG_INFO("grass: motion shader ready (engine=%p ours=%p)", engineVS, g_ourVS);
++            return true;
++        }
++
++        /**
++         * @brief Reads the player world position.
++         * @param out  receives x, y, z.
++         * @return true when a player object is resident.
++         */
++        bool ReadPlayer(float out[3])
++        {
++            unsigned long long guid = world::ActivePlayerGuid();
++            if (!guid) return false;
++            void* unit = world::ResolveObject(guid, world::kTypeMaskPlayer);
++            if (!unit) return false;
++            world::UnitPosition(unit, out);
++            return true;
++        }
++
++        /**
++         * @brief Writes the motion constants into the engine's constant block (c14..c20 region).
++         *
++         * The engine memsets the block once per grass pass and uploads it per chunk, so one write
++         * per frame (at the first chunk upload, after the memset) reaches every grass draw with
++         * no extra device calls.
++         */
++        void WriteFrameConstants()
++        {
++            float camPos[3];
++            cam::Position(camPos);
++
++            float player[3];
++            g_playerValid = ReadPlayer(player);
++            if (!g_playerValid) return;
++
++            const WindSettings&    w = g_wind;
++            const PhysicsSettings& p = g_physics;
++
++            // Wave vectors and per-frame phases; the waves travel along their heading at w.speed.
++            // The clock wraps at 1000s to keep the phase precise.
++            const float t   = (GetTickCount() % 1000000u) * 0.001f;
++            const float a1  = w.directionDeg * (kTwoPi / 360.0f);
++            const float a2  = (w.directionDeg + w.crossAngleDeg) * (kTwoPi / 360.0f);
++            const float k1  = kTwoPi / (w.wavelength      > 0.1f ? w.wavelength      : 0.1f);
++            const float k2  = kTwoPi / (w.crossWavelength > 0.1f ? w.crossWavelength : 0.1f);
++            const float d1[2] = { cosf(a1), sinf(a1) };
++            const float d2[2] = { cosf(a2), sinf(a2) };
++            const float amp1  = w.enabled ? w.amplitude      : 0.0f;
++            const float amp2  = w.enabled ? w.crossAmplitude : 0.0f;
++            const float lean  = w.enabled ? w.lean           : 0.0f;
++            // The cross swell travels at a different speed so the interference pattern evolves.
++            const float phase1 = -fmodf(k1 * w.speed * t, kTwoPi);
++            const float phase2 = -fmodf(k2 * w.speed * 1.37f * t, kTwoPi);
++
++            const float center = p.enabled ? p.forceCenter : 0.0f;
++            const float edge   = p.enabled ? p.forceEdge   : 0.0f;
++            const float coneH  = p.coneHeight > 0.01f ? p.coneHeight : 0.01f;
++            const float radius = p.radius     > 0.01f ? p.radius     : 0.01f;
++
++            // Per-blade amplitude spread: variance v maps a [0,1) hash to [1 - v/2, 1 + v/2].
++            float var = w.variance;
++            if (var < 0.0f) var = 0.0f;
++            if (var > 1.0f) var = 1.0f;
++
++            // Base anchor: the [0, anchor] band of the blade texture stays still; the weight is
++            // renormalized over the remaining span.
++            float anchor = w.anchor;
++            if (anchor < 0.0f) anchor = 0.0f;
++            if (anchor > 0.9f) anchor = 0.9f;
++
++            const float c[8][4] = {
++                { camPos[0], camPos[1], camPos[2], phase2 },                    // c14
++                { 1.0f / coneH, 1.0f / radius, p.minHeight, kEps },             // c15
++                { player[0], player[1], player[2], lean },                      // c16
++                { edge - center, center, radius, phase1 },                      // c17
++                { d1[0] * amp1, d1[1] * amp1, d1[0] * k1, d1[1] * k1 },         // c18
++                { d2[0] * amp2, d2[1] * amp2, d2[0] * k2, d2[1] * k2 },         // c19
++                { 0.737f, 1.311f, kJitter, w.distanceFade > 0.0f ? w.distanceFade : 0.0f }, // c20
++                { 1.0f - var * 0.5f, var, -anchor, 1.0f / (1.0f - anchor) },    // c21
++            };
++            float* block = reinterpret_cast<float*>(geoff::kVsConstantBlock) + geoff::kVsFirstFreeReg * 4;
++            memcpy(block, c, sizeof(c));
++        }
++
++        /**
++         * @brief Detours the per-chunk grass constant upload: refreshes the motion constants once
++         *        per frame before the engine ships the block, and flags the next draw as grass.
++         * @param mtx    the chunk translation matrix.
++         * @param group  the shader permutation group.
++         */
++        void __cdecl hkChunkUpload(const float* mtx, int group)
++        {
++            if (g_frameDirty)
++            {
++                g_frameDirty = false;
++                WriteFrameConstants();
++            }
++            g_bindPending = true;
++            g_origChunkUpload(mtx, group);
++        }
++
++        /**
++         * @brief Detours SetVertexShader: substitutes the identified grass shader at bind time.
++         * @param dev     the live device.
++         * @param shader  the shader being bound.
++         * @return the SetVertexShader result.
++         */
++        long __stdcall hkSetVertexShader(void* dev, void* shader)
++        {
++            if (shader && shader == g_engineVS && g_ourVS &&
++                g_playerValid && (g_wind.enabled || g_physics.enabled))
++                return g_origSetVS(dev, g_ourVS);
++            return g_origSetVS(dev, shader);
++        }
++
++        // Grass blade vertex size; gates the capture to grass geometry (a chunk group can upload
++        // constants without drawing any blade, letting an unrelated draw arrive first).
++        constexpr UINT kGrassVertexStride = 36;
++
++        /**
++         * @brief Detours DrawIndexedPrimitive: on the grass-stride draw following a grass chunk
++         *        upload, the bound vertex shader IS the grass shader; captures it when it is not
++         *        ours yet.
++         * @param dev  the live device; remaining parameters are the native draw arguments.
++         * @return the DrawIndexedPrimitive result.
++         */
++        long __stdcall hkDIP(void* dev, int pt, int bv, unsigned mi, unsigned nv, unsigned si, unsigned pc)
++        {
++            if (g_bindPending)
++            {
++                IDirect3DDevice9* device = static_cast<IDirect3DDevice9*>(dev);
++                IDirect3DVertexBuffer9* vb = nullptr;
++                UINT vbOffset = 0, stride = 0;
++                if (SUCCEEDED(device->GetStreamSource(0, &vb, &vbOffset, &stride)))
++                {
++                    if (vb) vb->Release();
++                    if (stride == kGrassVertexStride)
++                    {
++                        g_bindPending = false;
++                        IDirect3DVertexShader9* vs = nullptr;
++                        if (SUCCEEDED(device->GetVertexShader(&vs)) && vs)
++                        {
++                            // A new engine shader here means first capture or a shadow-variant switch.
++                            if (vs != g_ourVS && vs != g_engineVS && vs != g_failedVS)
++                                g_failedVS = BuildReplacement(device, vs) ? nullptr : vs;
++                            vs->Release();
++                        }
++                    }
++                }
++            }
++            return g_origDIP(dev, pt, bv, mi, nv, si, pc);
++        }
++
++        /**
++         * @brief Swaps one device vtable slot to a detour, keeping the previous entry as the chain.
++         * @param vtbl  the device vtable.
++         * @param idx   the slot index.
++         * @param hook  the detour to install.
++         * @param orig  receives the previous entry.
++         * @return true when the slot now points at the detour.
++         */
++        bool SwapSlot(void** vtbl, unsigned idx, void* hook, void** orig)
++        {
++            if (vtbl[idx] == hook) return true;
++            DWORD prot = 0;
++            if (!VirtualProtect(&vtbl[idx], sizeof(void*), PAGE_EXECUTE_READWRITE, &prot)) return false;
++            *orig = vtbl[idx];
++            vtbl[idx] = hook;
++            VirtualProtect(&vtbl[idx], sizeof(void*), prot, &prot);
++            return true;
++        }
++
++        /**
++         * @brief Installs the engine detour and the device vtable detours (idempotent).
++         * @param dev  the live device.
++         */
++        void EnsureHooks(void* dev)
++        {
++            if (!GrassMotionEnabled()) return;
++
++            if (!g_origChunkUpload)
++            {
++                if (wxl::core::hook::Install("GrassChunkUpload", geoff::kChunkConstantUpload,
++                                             reinterpret_cast<void*>(&hkChunkUpload),
++                                             reinterpret_cast<void**>(&g_origChunkUpload)))
++                    wxl::core::hook::EnableAll();
++            }
++
++            if (!dev) return;
++            void** vtbl = *reinterpret_cast<void***>(dev);
++            if (vtbl[gxoff::vt::kSetVertexShader] == reinterpret_cast<void*>(&hkSetVertexShader)) return;
++
++            bool ok = SwapSlot(vtbl, gxoff::vt::kSetVertexShader,
++                               reinterpret_cast<void*>(&hkSetVertexShader),
++                               reinterpret_cast<void**>(&g_origSetVS));
++            ok &= SwapSlot(vtbl, gxoff::vt::kDrawIndexedPrimitive,
++                           reinterpret_cast<void*>(&hkDIP),
++                           reinterpret_cast<void**>(&g_origDIP));
++            if (ok) WLOG_INFO("grass: device hooks installed");
++        }
++
++        /** @brief Drops the capture so the next grass draws re-identify the engine shader. */
++        void ResetCapture()
++        {
++            if (g_ourVS) { g_ourVS->Release(); g_ourVS = nullptr; }
++            g_engineVS = nullptr;
++            g_failedVS = nullptr;
++            g_bindPending = false;
++            g_playerValid = false;
++        }
++    }
++
++    const WindSettings&    ActiveWind()    { return g_wind; }
++    const PhysicsSettings& ActivePhysics() { return g_physics; }
++
++    /** @brief Keeps the hooks installed and re-arms the per-frame constant refresh. */
++    class GrassMotion : public ev::EventScript
++    {
++    public:
++        GrassMotion()
++        {
++            on<&GrassMotion::OnEndScene>(ev::Event::OnEndScene);
++            on<&GrassMotion::OnDeviceReset>(ev::Event::OnDeviceReset);
++            WLOG_INFO("wxl-render-modern: grass motion %s", GrassMotionEnabled() ? "loaded" : "disabled");
++        }
++
++    private:
++        /**
++         * @brief Installs the hooks once the device exists and re-arms the constant refresh.
++         * @param a  end-scene args carrying the live device.
++         */
++        void OnEndScene(const ev::EndSceneArgs& a)
++        {
++            EnsureHooks(a.device);
++            g_frameDirty = true;
++        }
++
++        /** @brief Drops the captured shaders after a device reset; they are re-identified live. */
++        void OnDeviceReset(const ev::DeviceResetArgs&)
++        {
++            ResetCapture();
++        }
++    };
++
++    // File-scope instance self-registers its handlers at DLL load via the EventScript ctor.
++    GrassMotion g_grassMotion;
++}
+diff --git a/scripts/wxl-render-modern/src/grass/GrassSettings.hpp b/scripts/wxl-render-modern/src/grass/GrassSettings.hpp
+new file mode 100644
+index 0000000..342fbdd
+--- /dev/null
++++ b/scripts/wxl-render-modern/src/grass/GrassSettings.hpp
+@@ -0,0 +1,58 @@
++// wxl-render-modern grass: wind and unit-physics settings rows.
++// Copyright (C) 2026 WarcraftXL
++//
++// This program is free software: you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation, either version 3 of the License, or
++// (at your option) any later version.
++//
++// This program is distributed in the hope that it will be useful,
++// but WITHOUT ANY WARRANTY; without even the implied warranty of
++// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++// GNU General Public License for more details.
++//
++// You should have received a copy of the GNU General Public License
++// along with this program. If not, see <https://www.gnu.org/licenses/>.
++
++#pragma once
++
++// Grass motion settings. Each struct is one settings row; the active rows are compile-time
++// defaults for now and will later be served per zone from two custom DBCs (one for wind,
++// one for physics). Consumers read the active rows once per frame, so a future data-driven
++// swap needs no code change on the consumer side.
++namespace wxl::scripts::render_modern::grass
++{
++    /** @brief Wind row: a directional two-wave sway field over the grass. */
++    struct WindSettings
++    {
++        bool  enabled;         // master switch for the sway
++        float directionDeg;    // wind heading in the world XY plane, degrees
++        float speed;           // wave travel speed, yards per second
++        float amplitude;       // primary wave sway at the blade tip, yards
++        float wavelength;      // primary wave length, yards
++        float crossAmplitude;  // secondary cross-swell sway, yards
++        float crossWavelength; // secondary wave length, yards
++        float crossAngleDeg;   // secondary wave heading offset from the primary, degrees
++        float lean;            // constant downwind lean, fraction of the primary amplitude
++        float variance;        // per-blade amplitude spread, 0 (uniform) .. 1 (0.5x to 1.5x)
++        float distanceFade;    // per-yard view-distance sway attenuation, 0 disables
++        float anchor;          // fraction of the blade (from the base) that never moves, 0 .. 0.9
++    };
++
++    /** @brief Physics row: blades part around a moving unit. */
++    struct PhysicsSettings
++    {
++        bool  enabled;     // master switch for the parting
++        float radius;      // influence radius around the unit, yards
++        float forceCenter; // lean strength at the unit
++        float forceEdge;   // lean strength at the radius edge
++        float coneHeight;  // height above ground where the lean weight reaches 1, yards
++        float minHeight;   // blades shorter than this stay still, yards
++    };
++
++    /** @brief Returns the wind row currently applied. */
++    const WindSettings& ActiveWind();
++
++    /** @brief Returns the physics row currently applied. */
++    const PhysicsSettings& ActivePhysics();
++}
+diff --git a/scripts/wxl-unit-outline/src/Hlsl.hpp b/scripts/wxl-unit-outline/src/Hlsl.hpp
+new file mode 100644
+index 0000000..d59b91b
+--- /dev/null
++++ b/scripts/wxl-unit-outline/src/Hlsl.hpp
+@@ -0,0 +1,75 @@
++// wxl-unit-outline: a reaction-colored silhouette outline on the mouseover and target units.
++// A render script: it owns its shaders and logic and draws through the core gx facade; it never
++// touches an offset or installs a hook. It subscribes to render events and self-registers at load.
++// Copyright (C) 2026 WarcraftXL
++//
++// This program is free software: you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation, either version 3 of the License, or
++// (at your option) any later version.
++//
++// This program is distributed in the hope that it will be useful,
++// but WITHOUT ANY WARRANTY; without even the implied warranty of
++// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++// GNU General Public License for more details.
++//
++// You should have received a copy of the GNU General Public License
++// along with this program. If not, see <https://www.gnu.org/licenses/>.
++
++namespace
++{
++    // Writes opaque model batches into the mask. Do not sample texture alpha here: many diffuse
++    // alpha channels carry material/detail data and would turn the silhouette into internal noise.
++    const char* kColorHLSL =
++        "float4 c0 : register(c0);\n"
++        "float4 main(float2 uv : TEXCOORD0) : COLOR0 {\n"
++        "  return c0;\n"
++        "}\n";
++
++    // Writes alpha-tested batches into the mask, following real cutouts (wings, hair cards, etc.).
++    const char* kCutoutColorHLSL =
++        "sampler2D s0 : register(s0);\n"
++        "float4 c0 : register(c0);\n"
++        "float4 main(float2 uv : TEXCOORD0) : COLOR0 {\n"
++        "  clip(tex2D(s0, uv).a - 0.5);\n"
++        "  return c0;\n"
++        "}\n";
++
++    // 8-tap edge detect on the mask: a thin anti-aliased line outside the silhouette.
++    const char* kEdgeHLSL =
++        "sampler2D m : register(s0);\n"
++        "float4 px : register(c0);\n"
++        "float4 main(float2 uv : TEXCOORD0) : COLOR0 {\n"
++        "  float2 o = px.xy * px.z;\n"
++        "  float4 a = tex2D(m,uv+float2(o.x,0)) + tex2D(m,uv+float2(-o.x,0))\n"
++        "           + tex2D(m,uv+float2(0,o.y)) + tex2D(m,uv+float2(0,-o.y))\n"
++        "           + tex2D(m,uv+float2(o.x,o.y)) + tex2D(m,uv+float2(-o.x,-o.y))\n"
++        "           + tex2D(m,uv+float2(o.x,-o.y)) + tex2D(m,uv+float2(-o.x,o.y));\n"
++        "  float inside = tex2D(m, uv).a;\n"
++        "  float outline = saturate(a.a * 0.125 * 1.6) * (1.0 - inside);\n"
++        "  clip(outline - 0.02);\n"
++        "  float3 col = a.a > 0.001 ? a.rgb / a.a : float3(1,1,1);\n"
++        "  return float4(col, saturate(outline * 1.4));\n"
++        "}\n";
++
++    // Alpha/luminance decal: c0 supplies the reaction tint while the generated texture carries the polished
++    // rim/body/ridge artwork. Transparent texels are clipped so only the V writes blended color.
++    const char* kChevronHLSL =
++        "sampler2D decal : register(s0);\n"
++        "float4 c0 : register(c0);\n"
++        "float4 main(float2 uv : TEXCOORD0) : COLOR0 {\n"
++        "  float4 t = tex2D(decal, uv);\n"
++        "  clip(t.a - 0.01);\n"
++        "  float shade = lerp(0.16, 1.18, t.r);\n"
++        "  float ridge = saturate((t.r - 0.88) * 8.0);\n"
++        "  float3 col = lerp(c0.rgb * shade, float3(1,1,1), ridge * 0.32);\n"
++        "  return float4(saturate(col), c0.a * t.a);\n"
++        "}\n";
++
++    // The exact solid-color shader used by the prior always-visible three-layer overlay.
++    const char* kOverlayChevronHLSL =
++        "float4 c0 : register(c0);\n"
++        "float4 main() : COLOR0 { return c0; }\n";
++}
++
++
+diff --git a/scripts/wxl-unit-outline/src/Outline.cpp b/scripts/wxl-unit-outline/src/Outline.cpp
+new file mode 100644
+index 0000000..2811725
+--- /dev/null
++++ b/scripts/wxl-unit-outline/src/Outline.cpp
+@@ -0,0 +1,966 @@
++// wxl-unit-outline: reaction-colored silhouette outline on the mouseover and target units.
++// Copyright (C) 2026 WarcraftXL
++//
++// This program is free software: you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation, either version 3 of the License, or
++// (at your option) any later version.
++//
++// This program is distributed in the hope that it will be useful,
++// but WITHOUT ANY WARRANTY; without even the implied warranty of
++// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++// GNU General Public License for more details.
++//
++// You should have received a copy of the GNU General Public License
++// along with this program. If not, see <https://www.gnu.org/licenses/>.
++
++#include "Outline.hpp"
++#include "Hlsl.hpp"
++
++#include "game/unit/Unit.hpp"
++#include "game/world/World.hpp"
++#include "game/camera/Camera.hpp"
++#include "game/m2/M2.hpp"
++#include "gpu/ControlImports.hpp"
++
++#include <d3d9.h>
++#include <algorithm>
++#include <cmath>
++#include <cstring>
++
++#ifdef GetObject
++#undef GetObject
++#endif
++
++namespace wxl::scripts::outline
++{
++    namespace gx    = wxl::game::gx;
++    namespace ev    = wxl::events;
++    namespace cam   = wxl::game::camera;
++    namespace m2    = wxl::game::m2;
++    namespace world = wxl::game::world;
++    namespace unit  = wxl::game::unit;
++    constexpr uint32_t kFmtA8R8G8B8 = 21;
++
++    class ScopedDeviceState final
++    {
++    public:
++        explicit ScopedDeviceState(void* cachedState)
++        {
++            state_ = static_cast<IDirect3DStateBlock9*>(cachedState);
++            captured_ = state_ && SUCCEEDED(state_->Capture());
++        }
++
++        ~ScopedDeviceState() { Restore(); }
++
++        explicit operator bool() const { return captured_; }
++
++        void Restore()
++        {
++            if (!captured_) return;
++            state_->Apply();
++            captured_ = false;
++        }
++
++    private:
++        IDirect3DStateBlock9* state_ = nullptr;
++        bool captured_ = false;
++    };
++
++    Outline::Outline()
++    {
++        // Post-processing runs at the default priority. Composite the outline afterward so FXAA does not
++        // blur or destabilize the silhouette edge.
++        on<&Outline::OnEndScene>(ev::Event::OnEndScene, 100);
++        on<&Outline::OnM2Batch>(ev::Event::OnM2BatchDraw);
++        on<&Outline::OnDeviceLost>(ev::Event::OnDeviceLost);
++        on<&Outline::OnDeviceReset>(ev::Event::OnDeviceReset);
++        RefreshSettings();
++    }
++
++    Outline::~Outline()
++    {
++        ReleaseStateBlock();
++        ReleaseChevronTextures();
++    }
++
++    void Outline::ReleaseStateBlock()
++    {
++        if (stateBlock_)
++            static_cast<IDirect3DStateBlock9*>(stateBlock_)->Release();
++        stateBlock_ = nullptr;
++        stateDevice_ = nullptr;
++    }
++
++    void Outline::ReleaseChevronTextures()
++    {
++        for (void*& texture : chevronTextures_)
++        {
++            if (texture)
++                static_cast<IDirect3DTexture9*>(texture)->Release();
++            texture = nullptr;
++        }
++        chevronDevice_ = nullptr;
++    }
++
++    void Outline::RefreshSettings()
++    {
++        gpu::control::Settings next{};
++        if (WxlGetControlSettings(&next, sizeof(next)) &&
++            next.abiSize == sizeof(next) && next.apiVersion == gpu::control::kApiVersion)
++            settings_ = next;
++    }
++
++    bool Outline::EnsureStateBlock(gx::Device9 dev)
++    {
++        auto* d = static_cast<IDirect3DDevice9*>(dev.raw());
++        if (!d) return false;
++        if (stateDevice_ != d)
++            ReleaseStateBlock();
++        if (!stateBlock_)
++        {
++            IDirect3DStateBlock9* block = nullptr;
++            if (FAILED(d->CreateStateBlock(D3DSBT_ALL, &block)) || !block)
++                return false;
++            stateBlock_ = block;
++            stateDevice_ = d;
++        }
++        return true;
++    }
++
++    void Outline::OnDeviceLost(const ev::DeviceResetArgs& a)
++    {
++        if (!a.device || stateDevice_ == a.device)
++            ReleaseStateBlock();
++        if (!a.device || chevronDevice_ == a.device)
++            ReleaseChevronTextures();
++        maskCleared_ = false;
++        stateCapturedThisFrame_ = false;
++    }
++
++    void Outline::OnDeviceReset(const ev::DeviceResetArgs& a)
++    {
++        // Reset normally follows OnDeviceLost, but release defensively in case a caller emits only the
++        // successful-reset event. Recreate lazily once the next render call has a fully usable device.
++        if (!a.device || stateDevice_ == a.device)
++            ReleaseStateBlock();
++        if (!a.device || chevronDevice_ == a.device)
++            ReleaseChevronTextures();
++        maskCleared_ = false;
++        stateCapturedThisFrame_ = false;
++    }
++
++    void Outline::ColorForReaction(int reaction, float* c)
++    {
++        if (reaction < 2)      { c[0] = 1.0f; c[1] = 0.0f; c[2] = 0.0f; } // hostile
++        else if (reaction < 4) { c[0] = 1.0f; c[1] = 1.0f; c[2] = 0.0f; } // neutral
++        else                   { c[0] = 0.0f; c[1] = 1.0f; c[2] = 0.0f; } // friendly
++        c[3] = 1.0f;
++    }
++
++    bool Outline::EnsureOutlineResources(gx::Device9 dev)
++    {
++        if (!settings_.outlineEnabled) return false;
++        if (!colorPS_)  colorPS_ = gx::CompilePixelShader(dev, kColorHLSL, "ps_2_0");
++        if (!cutoutPS_) cutoutPS_ = gx::CompilePixelShader(dev, kCutoutColorHLSL, "ps_2_0");
++        if (!edgePS_)   edgePS_ = gx::CompilePixelShader(dev, kEdgeHLSL, "ps_2_0");
++        if (!mask_.surface) gx::EnsureBackbufferTarget(dev, mask_, kFmtA8R8G8B8);
++        return colorPS_ && cutoutPS_ && edgePS_ && mask_.surface;
++    }
++
++    bool Outline::EnsureMarkerResources(gx::Device9 dev)
++    {
++        if (settings_.facingMode == gpu::control::FacingGround)
++        {
++            if (!chevronPS_) chevronPS_ = gx::CompilePixelShader(dev, kChevronHLSL, "ps_2_0");
++            return chevronPS_ != nullptr;
++        }
++        if (settings_.facingMode == gpu::control::FacingOverlay)
++        {
++            if (!overlayChevronPS_)
++                overlayChevronPS_ = gx::CompilePixelShader(dev, kOverlayChevronHLSL, "ps_2_0");
++            return overlayChevronPS_ != nullptr;
++        }
++        return false;
++    }
++
++    int Outline::FindTarget(void* model) const
++    {
++        for (int hop = 0; model && hop < 8; ++hop, model = unit::ModelParent(model))
++            for (int i = 0; i < count_; ++i)
++                if (targets_[i].model == model) return i;
++        return -1;
++    }
++
++    bool Outline::ValidateTarget(int targetIndex) const
++    {
++        if (targetIndex < 0 || targetIndex >= count_) return false;
++
++        const Target& target = targets_[targetIndex];
++        if (!target.guid || !target.unit || !target.model) return false;
++
++        // The target list survives from one EndScene to the next. A despawn, display swap or world teardown
++        // can invalidate both cached pointers during that interval, so resolve the GUID again before any draw
++        // path dereferences them. A recreated object/model is picked up by the next RebuildTargets instead of
++        // being mixed into the prior frame's snapshot.
++        void* const liveUnit = world::ResolveObject(
++            target.guid, target.isPlayer ? world::kTypeMaskPlayer : world::kTypeMaskUnit);
++        return liveUnit == target.unit && liveUnit && unit::Model(liveUnit) == target.model;
++    }
++
++    void Outline::AddTarget(unsigned long long guid, void* player, bool drawOutline, bool drawMarker,
++                            const float* colorOverride)
++    {
++        if (!guid || (!drawOutline && !drawMarker)) return;
++        const bool isPlayer = (guid >> 32) == 0;
++
++        void* obj = world::ResolveObject(guid, isPlayer ? world::kTypeMaskPlayer : world::kTypeMaskUnit);
++        if (!obj) return;
++
++        void* model = unit::Model(obj);
++        if (!model) return;
++
++        for (int i = 0; i < count_; ++i)
++            if (targets_[i].model == model)
++            {
++                // Target and mouseover can be the same GUID but request different features.
++                targets_[i].drawOutline = targets_[i].drawOutline || drawOutline;
++                targets_[i].drawMarker = targets_[i].drawMarker || drawMarker;
++                return;
++            }
++        if (count_ >= kMaxTargets) return;
++
++        const int reaction = player ? unit::Reaction(obj, player) : 5;
++        targets_[count_].guid     = guid;
++        targets_[count_].model    = model;
++        targets_[count_].unit     = obj;
++        targets_[count_].isPlayer = isPlayer;
++        targets_[count_].drawOutline = drawOutline;
++        targets_[count_].drawMarker = drawMarker;
++        targets_[count_].markerDrawn = false;
++        if (colorOverride)
++            std::memcpy(targets_[count_].color, colorOverride, sizeof(targets_[count_].color));
++        else
++            ColorForReaction(reaction, targets_[count_].color);
++        ++count_;
++    }
++
++    void Outline::RebuildTargets()
++    {
++        void* player = world::ResolveObject(world::ActivePlayerGuid(), world::kTypeMaskPlayer);
++        count_ = 0;
++        const bool drawOutline = settings_.outlineEnabled != 0;
++        const bool markersActive = settings_.facingMode != gpu::control::FacingOff;
++
++        // Unit outlines continue to follow target and mouseover independently of the facing-marker
++        // visibility switches. The shared list is only a two-entry storage optimization now.
++        AddTarget(world::MouseoverGuid(), player, drawOutline,
++                  markersActive && settings_.showMouseover != 0);
++        AddTarget(world::TargetGuid(), player, drawOutline,
++                  markersActive && settings_.showTarget != 0);
++    }
++
++    bool Outline::IsOpaqueBatch(gx::Device9 dev) const
++    {
++        if (!dev) return false;
++
++        // Attached particles, glows and billboard effects render alpha-blended quads through the same
++        // model context. Letting them into the mask makes the edge pass outline their broad cards instead
++        // of the unit mesh.
++        return dev.GetRenderState(gx::rs::kAlphaBlend) == 0;
++    }
++
++    // Draw the model again into the mask render target, using one reusable state block rather than
++    // allocating and destroying a D3DSBT_ALL object for every material batch.
++    void Outline::StampSilhouette(gx::Device9 dev, const ev::M2BatchDrawArgs& a, int idx)
++    {
++        if (!EnsureStateBlock(dev)) return;
++        ScopedDeviceState state(stateBlock_);
++        if (!state) return;
++        stateCapturedThisFrame_ = true;
++        void* oldRT = nullptr; dev.GetRenderTarget(0, &oldRT);
++        void* oldDS = nullptr; dev.GetDepthStencil(&oldDS);
++        D3DVIEWPORT9 oldVP{}; dev.GetViewport(&oldVP);
++        const unsigned alphaRef = dev.GetRenderState(D3DRS_ALPHAREF);
++        const bool alphaCutout = dev.GetRenderState(D3DRS_ALPHATESTENABLE) != 0 && alphaRef >= 8;
++
++        if (FAILED(dev.SetRenderTarget(0, mask_.surface)))
++        {
++            state.Restore();
++            gx::Release(oldRT);
++            gx::Release(oldDS);
++            return;
++        }
++        long depthResult = 0;
++        if (targets_[idx].isPlayer)
++        {
++            // Players: depth-test against the scene so walls occlude the outline.
++            depthResult = dev.SetDepthStencil(oldDS);
++            dev.SetRenderState(gx::rs::kZEnable, 1);
++            dev.SetRenderState(gx::rs::kZWrite, 0);
++            dev.SetRenderState(gx::rs::kZFunc, gx::cmp::kLessEqual);
++        }
++        else
++        {
++            // NPCs: see-through (no depth).
++            depthResult = dev.SetDepthStencil(nullptr);
++            dev.SetRenderState(gx::rs::kZEnable, 0);
++        }
++        if (FAILED(depthResult))
++        {
++            dev.SetRenderTarget(0, oldRT);
++            state.Restore();
++            gx::Release(oldRT);
++            gx::Release(oldDS);
++            return;
++        }
++        if (!maskCleared_)
++        {
++            if (FAILED(dev.Clear(0, nullptr, gx::clear::kTarget,
++                                 0x00000000, 1.0f, 0)))
++            {
++                dev.SetRenderTarget(0, oldRT);
++                dev.SetDepthStencil(oldDS);
++                dev.SetViewport(&oldVP);
++                state.Restore();
++                gx::Release(oldRT);
++                gx::Release(oldDS);
++                return;
++            }
++            maskCleared_ = true;
++        }
++        dev.SetRenderState(gx::rs::kAlphaBlend, 0);
++        dev.SetPixelShader(alphaCutout ? cutoutPS_ : colorPS_);
++        dev.SetPixelShaderConstantF(0, targets_[idx].color, 1);
++        dev.DrawIndexedPrimitive(a.primType, a.baseVertex, a.minIndex, a.numVerts, a.startIndex, a.primCount);
++
++        dev.SetRenderTarget(0, oldRT);
++        dev.SetDepthStencil(oldDS);
++        dev.SetViewport(&oldVP);
++        state.Restore();
++        gx::Release(oldRT);
++        gx::Release(oldDS);
++    }
++
++    void Outline::EdgePass(gx::Device9 dev)
++    {
++        if (!EnsureStateBlock(dev)) return;
++        ScopedDeviceState state(stateBlock_);
++        if (!state) return;
++        stateCapturedThisFrame_ = true;
++
++        dev.SetRenderState(gx::rs::kZEnable, 0);
++        dev.SetRenderState(gx::rs::kCullMode, gx::cull::kNone);
++        dev.SetRenderState(gx::rs::kAlphaBlend, 1);
++        dev.SetRenderState(gx::rs::kSrcBlend, gx::blend::kSrcAlpha);
++        dev.SetRenderState(gx::rs::kDestBlend, gx::blend::kInvSrcAlpha);
++        dev.SetVertexShader(nullptr);
++        dev.SetTexture(0, mask_.texture);
++        dev.SetPixelShader(edgePS_);
++
++        const float c0[4] = { 1.0f / mask_.width, 1.0f / mask_.height, thickness_, 0.0f };
++        dev.SetPixelShaderConstantF(0, c0, 1);
++        gx::DrawFullscreenQuad(dev);
++
++        dev.SetPixelShader(nullptr);
++        dev.SetTexture(0, nullptr);
++        state.Restore();
++    }
++
++    namespace
++    {
++        struct ChevronVertex { float x, y, z, u, v; };
++        struct OverlayChevronVertex { float x, y, z; D3DCOLOR color; };
++        struct MarkerStyle
++        {
++            float tipDistance;
++            float spacing;
++            float scale;
++            float width;
++            float length;
++            float opacity;
++            int shape;
++            int count;
++            bool boss;
++            bool enabled;
++        };
++
++        struct ShapeProfile
++        {
++            float widthFactor;
++            float lengthFactor;
++            float notchRatio;
++            float outerTipY, outerBaseX, outerBaseY, outerNotchY;
++            float bodyTipY, bodyBaseX, bodyBaseY, bodyNotchY;
++            float ridgeTipY, ridgeBaseX, ridgeBaseY, ridgeNotchY;
++            bool arrowhead;
++        };
++
++        constexpr int kFacingMarkerGround  = 1;
++        constexpr int kFacingMarkerOverlay = 2;
++
++        const ShapeProfile& ProfileForShape(int shape)
++        {
++            static constexpr ShapeProfile profiles[gpu::control::ShapeCount] = {
++                // Current polished V, preserved exactly as the default.
++                { 1.00f, 1.00f, 0.615f, .96f,.03f,.04f,.43f, .91f,.11f,.10f,.45f, .82f,.24f,.17f,.45f, false },
++                // Shorter, substantially wider arms for frontal-cone readability.
++                { 1.25f, 0.82f, 0.520f, .96f,.01f,.08f,.36f, .91f,.07f,.14f,.39f, .82f,.18f,.21f,.41f, false },
++                // Long, narrow V with a deeper notch.
++                { 0.82f, 1.20f, 0.720f, .98f,.14f,.02f,.54f, .93f,.21f,.08f,.55f, .84f,.31f,.15f,.54f, false },
++                // Filled triangular arrowhead.
++                { 1.05f, 0.95f, 0.000f, .96f,.02f,.06f,.00f, .91f,.10f,.13f,.00f, .82f,.24f,.22f,.00f, true  },
++            };
++            return profiles[std::clamp(shape, 0, int(gpu::control::ShapeCount) - 1)];
++        }
++
++        // Horizontal authored footprint multiplied by the live instance transform's XY scale. The old
++        // bounds-only calculation missed server/display scaling, which is why very large bosses could still
++        // receive a nearly ordinary marker. The user-configured cap keeps extreme displays bounded.
++        float ModelFootprintFactor(void* model, float maxFactor)
++        {
++            constexpr float kReferenceRadius = 1.00f;
++            if (!model) return 1.0f;
++
++            const auto* instance = static_cast<wxl::offsets::game::m2::M2Instance*>(model);
++            void* rawModel = instance->model;
++            if (!rawModel) return 1.0f;
++
++            const auto* header = m2::Header(rawModel);
++            if (!header || m2::FileSize(rawModel) < sizeof(*header) ||
++                header->magic != wxl::structure::m2::kMagicMD20)
++                return 1.0f;
++
++            const float extentX = std::max(std::fabs(header->boundingBox[0]), std::fabs(header->boundingBox[3]));
++            const float extentY = std::max(std::fabs(header->boundingBox[1]), std::fabs(header->boundingBox[4]));
++            float radius = std::sqrt(extentX * extentX + extentY * extentY);
++            const float* matrix = instance->worldMatrix;
++            const float basisX = std::sqrt(matrix[0] * matrix[0] + matrix[1] * matrix[1] + matrix[2] * matrix[2]);
++            const float basisY = std::sqrt(matrix[4] * matrix[4] + matrix[5] * matrix[5] + matrix[6] * matrix[6]);
++            const float instanceScale = (basisX + basisY) * 0.5f;
++            if (std::isfinite(instanceScale) && instanceScale > 0.01f)
++                radius *= instanceScale;
++            if (!std::isfinite(radius)) return 1.0f;
++
++            return std::min(maxFactor, std::max(1.0f, radius / kReferenceRadius));
++        }
++
++        MarkerStyle MarkerStyleForUnit(void* unit, void* model, const gpu::control::Settings& settings)
++        {
++            constexpr int kCreatureRankElite = 1;
++            constexpr int kCreatureRankRareElite = 2;
++            constexpr int kCreatureRankWorldBoss = 3;
++            constexpr int kCreatureRankRare = 4;
++            const int rank = unit::CreatureRank(unit);
++            const bool boss = rank == kCreatureRankWorldBoss;
++            const bool elite = rank == kCreatureRankElite || rank == kCreatureRankRareElite ||
++                               rank == kCreatureRankRare;
++            const float maxFactor = boss ? settings.bossMaxModelFactor :
++                                    elite ? settings.eliteMaxModelFactor : settings.normalMaxModelFactor;
++            const float distanceWeight = boss ? settings.bossDistanceModelWeight :
++                                         elite ? settings.eliteDistanceModelWeight : settings.normalDistanceModelWeight;
++            const float sizeWeight = boss ? settings.bossSizeModelWeight :
++                                     elite ? settings.eliteSizeModelWeight : settings.normalSizeModelWeight;
++            const float footprint = ModelFootprintFactor(model, maxFactor);
++            const float sizeScale = 1.0f + (footprint - 1.0f) * sizeWeight;
++            const float distanceScale = 1.0f + (footprint - 1.0f) * distanceWeight;
++
++            if (boss)
++                return { settings.bossTipDistance * distanceScale, settings.bossSpacing,
++                         settings.bossScale * sizeScale, settings.bossWidth, settings.bossLength,
++                         settings.bossOpacity, settings.bossShape, settings.bossCount, true,
++                         settings.bossEnabled != 0 };
++            if (elite)
++                return { settings.eliteTipDistance * distanceScale, settings.eliteSpacing,
++                         settings.eliteScale * sizeScale, settings.eliteWidth, settings.eliteLength,
++                         settings.eliteOpacity, settings.eliteShape, settings.eliteCount, false,
++                         settings.eliteEnabled != 0 };
++            return { settings.normalTipDistance * distanceScale, settings.normalSpacing,
++                     settings.normalScale * sizeScale, settings.normalWidth, settings.normalLength,
++                     settings.normalOpacity, settings.normalShape, settings.normalCount, false,
++                     settings.normalEnabled != 0 };
++        }
++    }
++
++    bool Outline::EnsureChevronTexture(gx::Device9 dev, int shape)
++    {
++        auto* d = static_cast<IDirect3DDevice9*>(dev.raw());
++        if (!d) return false;
++
++        shape = std::clamp(shape, 0, int(gpu::control::ShapeCount) - 1);
++        if (chevronDevice_ != d)
++        {
++            ReleaseChevronTextures();
++            chevronDevice_ = d;
++        }
++        if (chevronTextures_[shape]) return true;
++        const ShapeProfile& shapeProfile = ProfileForShape(shape);
++
++        constexpr unsigned kWidth = 128;
++        constexpr unsigned kHeight = 64;
++        constexpr unsigned kSamples = 4;
++
++        IDirect3DTexture9* texture = nullptr;
++        if (FAILED(d->CreateTexture(kWidth, kHeight, 1, 0, D3DFMT_A8R8G8B8,
++                                    D3DPOOL_MANAGED, &texture, nullptr)) || !texture)
++            return false;
++
++        D3DLOCKED_RECT locked{};
++        if (FAILED(texture->LockRect(0, &locked, nullptr, 0)))
++        {
++            texture->Release();
++            return false;
++        }
++
++        struct Point { float x, y; };
++        const auto edge = [](Point p, Point a, Point b)
++        {
++            return (p.x - b.x) * (a.y - b.y) - (a.x - b.x) * (p.y - b.y);
++        };
++        const auto insideTriangle = [&edge](Point p, Point a, Point b, Point c)
++        {
++            const bool n0 = edge(p, a, b) < 0.0f;
++            const bool n1 = edge(p, b, c) < 0.0f;
++            const bool n2 = edge(p, c, a) < 0.0f;
++            return n0 == n1 && n1 == n2;
++        };
++        const auto insideV = [&insideTriangle](Point p, float tipY, float baseX, float baseY, float notchY)
++        {
++            const Point tip{ 0.50f, tipY };
++            const Point left{ baseX, baseY };
++            const Point notch{ 0.50f, notchY };
++            const Point right{ 1.0f - baseX, baseY };
++            return insideTriangle(p, tip, left, notch) || insideTriangle(p, tip, notch, right);
++        };
++        const auto insideShape = [&insideTriangle, &insideV, &shapeProfile]
++            (Point p, float tipY, float baseX, float baseY, float notchY)
++        {
++            if (!shapeProfile.arrowhead)
++                return insideV(p, tipY, baseX, baseY, notchY);
++            return insideTriangle(p, Point{ 0.50f, tipY }, Point{ baseX, baseY },
++                                  Point{ 1.0f - baseX, baseY });
++        };
++
++        for (unsigned y = 0; y < kHeight; ++y)
++        {
++            auto* row = reinterpret_cast<D3DCOLOR*>(static_cast<unsigned char*>(locked.pBits) + y * locked.Pitch);
++            for (unsigned x = 0; x < kWidth; ++x)
++            {
++                float covered = 0.0f;
++                float luminance = 0.0f;
++
++                for (unsigned sy = 0; sy < kSamples; ++sy)
++                {
++                    for (unsigned sx = 0; sx < kSamples; ++sx)
++                    {
++                        const Point p{
++                            (float(x) + (float(sx) + 0.5f) / float(kSamples)) / float(kWidth),
++                            (float(y) + (float(sy) + 0.5f) / float(kSamples)) / float(kHeight)
++                        };
++
++                        if (!insideShape(p, shapeProfile.outerTipY, shapeProfile.outerBaseX,
++                                         shapeProfile.outerBaseY, shapeProfile.outerNotchY))
++                            continue;
++
++                        float shade = 0.08f; // dark outer rim
++                        if (insideShape(p, shapeProfile.bodyTipY, shapeProfile.bodyBaseX,
++                                        shapeProfile.bodyBaseY, shapeProfile.bodyNotchY))
++                            shade = 0.74f; // reaction-colored body
++                        if (insideShape(p, shapeProfile.ridgeTipY, shapeProfile.ridgeBaseX,
++                                        shapeProfile.ridgeBaseY, shapeProfile.ridgeNotchY))
++                            shade = 1.00f; // pale inset ridge
++
++                        covered += 1.0f;
++                        luminance += shade;
++                    }
++                }
++
++                if (covered == 0.0f)
++                {
++                    row[x] = 0;
++                    continue;
++                }
++
++                const float coverage = covered / float(kSamples * kSamples);
++                const unsigned alpha = unsigned(std::lround(coverage * 255.0f));
++                const unsigned value = unsigned(std::lround((luminance / covered) * 255.0f));
++                row[x] = D3DCOLOR_ARGB(alpha, value, value, value);
++            }
++        }
++
++        texture->UnlockRect(0);
++        chevronTextures_[shape] = texture;
++        return true;
++    }
++
++    // Draw the polished texture as a ground decal during the target's native M2 world pass. The scene depth
++    // buffer already contains terrain, walls and part of the unit, so those surfaces can occlude the cue.
++    bool Outline::DrawFacingChevron(gx::Device9 dev, int targetIndex)
++    {
++        auto* d = static_cast<IDirect3DDevice9*>(dev.raw());
++        if (!d || settings_.facingMode != kFacingMarkerGround || !chevronPS_ ||
++            targetIndex < 0 || targetIndex >= count_)
++            return false;
++
++        const Target& target = targets_[targetIndex];
++        if (target.isPlayer || !target.drawMarker || !target.unit || !target.model)
++            return false;
++
++        const MarkerStyle marker = MarkerStyleForUnit(target.unit, target.model, settings_);
++        const bool drawTail = settings_.tailEnabled && unit::CreatureType(target.unit) == 2;
++        if ((!marker.enabled && !drawTail) || !EnsureChevronTexture(dev, marker.shape))
++            return false;
++        const ShapeProfile& shape = ProfileForShape(marker.shape);
++
++        IDirect3DSurface9* depth = nullptr;
++        if (FAILED(d->GetDepthStencilSurface(&depth)) || !depth)
++            return false;
++        depth->Release();
++
++        const float* view = cam::View();
++        const float* proj = cam::Projection();
++        if (!view || !proj) return false;
++
++        if (!EnsureStateBlock(dev)) return false;
++        ScopedDeviceState state(stateBlock_);
++        if (!state) return false;
++        stateCapturedThisFrame_ = true;
++        d->SetRenderState(D3DRS_ZENABLE, D3DZB_TRUE);
++        d->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
++        d->SetRenderState(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
++        d->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
++        d->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
++        d->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
++        d->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
++        d->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
++        d->SetRenderState(D3DRS_LIGHTING, FALSE);
++        d->SetRenderState(D3DRS_FOGENABLE, FALSE);
++
++        const float depthBias = -0.00010f;
++        DWORD depthBiasBits = 0;
++        std::memcpy(&depthBiasBits, &depthBias, sizeof(depthBiasBits));
++        d->SetRenderState(D3DRS_DEPTHBIAS, depthBiasBits);
++        d->SetRenderState(D3DRS_SLOPESCALEDEPTHBIAS, 0);
++
++        d->SetVertexShader(nullptr);
++        d->SetPixelShader(static_cast<IDirect3DPixelShader9*>(chevronPS_));
++        d->SetTexture(0, static_cast<IDirect3DTexture9*>(chevronTextures_[marker.shape]));
++        d->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
++        d->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
++        d->SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
++        d->SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
++        d->SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
++
++        const D3DMATRIX world = { 1, 0, 0, 0,
++                                   0, 1, 0, 0,
++                                   0, 0, 1, 0,
++                                   0, 0, 0, 1 };
++        D3DMATRIX viewMatrix{}, projectionMatrix{};
++        std::memcpy(&viewMatrix, view, sizeof(viewMatrix));
++        std::memcpy(&projectionMatrix, proj, sizeof(projectionMatrix));
++        d->SetTransform(D3DTS_WORLD, &world);
++        d->SetTransform(D3DTS_VIEW, &viewMatrix);
++        d->SetTransform(D3DTS_PROJECTION, &projectionMatrix);
++        d->SetFVF(D3DFVF_XYZ | D3DFVF_TEX1);
++
++        float pos[3];
++        world::UnitPosition(target.unit, pos);
++        float facing = world::UnitFacing(target.unit);
++        m2::VisualFacing(target.model, facing);
++        const float forward[2] = { std::cos(facing), std::sin(facing) };
++        bool drew = false;
++
++        const auto drawChevron = [&](float direction, float tipDistance, float markerScale,
++                                     float width, float length, const float color[4])
++        {
++            const float lineForward[2] = { forward[0] * direction, forward[1] * direction };
++            const float right[2] = { -lineForward[1], lineForward[0] };
++            const float baseDepth = 0.52f * markerScale * length * shape.lengthFactor;
++            const float baseDistance = tipDistance - baseDepth;
++            const float halfWidth = 0.70f * markerScale * width * shape.widthFactor;
++            const float z = pos[2] + 0.055f;
++
++            const auto point = [&](float along, float across, float u, float v)
++            {
++                return ChevronVertex{
++                    pos[0] + lineForward[0] * along + right[0] * across,
++                    pos[1] + lineForward[1] * along + right[1] * across,
++                    z, u, v
++                };
++            };
++
++            const ChevronVertex vertices[4] = {
++                point(baseDistance,  halfWidth, 0.0f, 0.0f),
++                point(tipDistance,   halfWidth, 0.0f, 1.0f),
++                point(baseDistance, -halfWidth, 1.0f, 0.0f),
++                point(tipDistance,  -halfWidth, 1.0f, 1.0f),
++            };
++
++            d->SetPixelShaderConstantF(0, color, 1);
++            if (SUCCEEDED(d->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, vertices, sizeof(ChevronVertex))))
++                drew = true;
++        };
++
++        if (marker.enabled)
++        {
++            for (int index = marker.count - 1; index >= 1; --index)
++            {
++                const float accentScale = marker.scale * (marker.boss ? 0.55f : 0.72f);
++                const float accentTip = std::max(0.15f, marker.tipDistance - marker.spacing * index);
++                const float accent[4] = {
++                    marker.boss ? 1.0f : target.color[0] + (1.0f - target.color[0]) * 0.25f,
++                    marker.boss ? 0.58f : target.color[1] + (1.0f - target.color[1]) * 0.25f,
++                    marker.boss ? 0.08f : target.color[2] + (1.0f - target.color[2]) * 0.25f,
++                    marker.boss ? std::min(1.0f, marker.opacity + 0.03f) : marker.opacity * 0.85f
++                };
++                drawChevron(1.0f, accentTip, accentScale, marker.width, marker.length, accent);
++            }
++        }
++        if (drawTail)
++        {
++            const float tailWarning[4] = { 1.0f, 0.12f, 0.02f, settings_.tailOpacity };
++            drawChevron(-1.0f, marker.tipDistance * settings_.tailDistanceMultiplier,
++                        marker.scale * settings_.tailScaleMultiplier,
++                        marker.width * settings_.tailWidth, marker.length * settings_.tailLength,
++                        tailWarning);
++        }
++        if (marker.enabled)
++        {
++            const float reactionColor[4] = { target.color[0], target.color[1], target.color[2], marker.opacity };
++            drawChevron(1.0f, marker.tipDistance, marker.scale, marker.width, marker.length, reactionColor);
++        }
++
++        return drew;
++    }
++
++    // Exact polished implementation used immediately before the ground-decal experiment. It deliberately
++    // disables scene depth so the cue remains visible through the selected unit and other geometry.
++    void Outline::DrawFacingChevronsOverlay(gx::Device9 dev)
++    {
++        auto* d = static_cast<IDirect3DDevice9*>(dev.raw());
++        if (!d || settings_.facingMode != kFacingMarkerOverlay || !overlayChevronPS_) return;
++
++        bool hasEligibleTarget = false;
++        for (int i = 0; i < count_; ++i)
++            if (!targets_[i].isPlayer && targets_[i].drawMarker && targets_[i].unit)
++            {
++                hasEligibleTarget = true;
++                break;
++            }
++        if (!hasEligibleTarget) return;
++
++        const float* view = cam::View();
++        const float* proj = cam::Projection();
++        if (!view || !proj) return;
++
++        if (!EnsureStateBlock(dev)) return;
++        ScopedDeviceState state(stateBlock_);
++        if (!state) return;
++        stateCapturedThisFrame_ = true;
++        d->SetRenderState(D3DRS_ZENABLE, FALSE);
++        d->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
++        d->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
++        d->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
++        d->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
++        d->SetVertexShader(nullptr);
++        d->SetPixelShader(static_cast<IDirect3DPixelShader9*>(overlayChevronPS_));
++        d->SetTexture(0, nullptr);
++        // The client normally leaves stage 0 in textured-modulate mode. With no texture bound that turns
++        // colored vertices black, so explicitly select the chevron's diffuse vertex color.
++        d->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
++        d->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
++        d->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
++        d->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
++        const D3DMATRIX worldMatrix = { 1, 0, 0, 0,
++                                        0, 1, 0, 0,
++                                        0, 0, 1, 0,
++                                        0, 0, 0, 1 };
++        D3DMATRIX viewMatrix{}, projectionMatrix{};
++        std::memcpy(&viewMatrix, view, sizeof(viewMatrix));
++        std::memcpy(&projectionMatrix, proj, sizeof(projectionMatrix));
++        d->SetTransform(D3DTS_WORLD, &worldMatrix);
++        d->SetTransform(D3DTS_VIEW, &viewMatrix);
++        d->SetTransform(D3DTS_PROJECTION, &projectionMatrix);
++        d->SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE);
++
++        for (int i = 0; i < count_; ++i)
++        {
++            const Target& target = targets_[i];
++            if (target.isPlayer || !target.drawMarker || !ValidateTarget(i)) continue;
++
++            float pos[3];
++            world::UnitPosition(target.unit, pos);
++            float facing = world::UnitFacing(target.unit);
++            m2::VisualFacing(target.model, facing);
++            const float forward[2] = { std::cos(facing), std::sin(facing) };
++            const MarkerStyle marker = MarkerStyleForUnit(target.unit, target.model, settings_);
++            const bool drawTail = settings_.tailEnabled && unit::CreatureType(target.unit) == 2;
++            if (!marker.enabled && !drawTail) continue;
++            const ShapeProfile& shape = ProfileForShape(marker.shape);
++
++            const auto drawChevron = [&](float direction, float tipDistance, float markerScale,
++                                         float width, float length, const float color[4])
++            {
++                const float lineForward[2] = { forward[0] * direction, forward[1] * direction };
++                const float right[2] = { -lineForward[1], lineForward[0] };
++
++                const auto drawLayer = [&](float layerTipDistance, float baseDepth, float notchDepth,
++                                           float halfWidth, float zOffset, const float layerColor[4])
++                {
++                    const float shapeLength = length * shape.lengthFactor;
++                    const float baseDistance = layerTipDistance - baseDepth * markerScale * shapeLength;
++                    const float notchDistance = layerTipDistance - notchDepth * markerScale * shapeLength *
++                                                (shape.notchRatio / 0.615f);
++                    const float layerWidth = halfWidth * markerScale * width * shape.widthFactor;
++                    const float tip[3] = {
++                        pos[0] + lineForward[0] * layerTipDistance,
++                        pos[1] + lineForward[1] * layerTipDistance,
++                        pos[2] + zOffset
++                    };
++                    const float left[3] = {
++                        pos[0] + lineForward[0] * baseDistance + right[0] * layerWidth,
++                        pos[1] + lineForward[1] * baseDistance + right[1] * layerWidth,
++                        pos[2] + zOffset
++                    };
++                    const float notch[3] = {
++                        pos[0] + lineForward[0] * notchDistance,
++                        pos[1] + lineForward[1] * notchDistance,
++                        pos[2] + zOffset
++                    };
++                    const float rightPt[3] = {
++                        pos[0] + lineForward[0] * baseDistance - right[0] * layerWidth,
++                        pos[1] + lineForward[1] * baseDistance - right[1] * layerWidth,
++                        pos[2] + zOffset
++                    };
++
++                    d->SetPixelShaderConstantF(0, layerColor, 1);
++                    const D3DCOLOR packed = D3DCOLOR_COLORVALUE(
++                        layerColor[0], layerColor[1], layerColor[2], layerColor[3]);
++                    if (shape.arrowhead)
++                    {
++                        const OverlayChevronVertex vertices[3] = {
++                            { tip[0], tip[1], tip[2], packed }, { left[0], left[1], left[2], packed },
++                            { rightPt[0], rightPt[1], rightPt[2], packed },
++                        };
++                        d->DrawPrimitiveUP(D3DPT_TRIANGLELIST, 1, vertices, sizeof(OverlayChevronVertex));
++                    }
++                    else
++                    {
++                        const OverlayChevronVertex vertices[6] = {
++                            { tip[0], tip[1], tip[2], packed }, { left[0], left[1], left[2], packed },
++                            { notch[0], notch[1], notch[2], packed }, { tip[0], tip[1], tip[2], packed },
++                            { notch[0], notch[1], notch[2], packed }, { rightPt[0], rightPt[1], rightPt[2], packed },
++                        };
++                        d->DrawPrimitiveUP(D3DPT_TRIANGLELIST, 2, vertices, sizeof(OverlayChevronVertex));
++                    }
++                };
++
++                const float rimColor[4] = {
++                    0.025f + color[0] * 0.10f,
++                    0.025f + color[1] * 0.10f,
++                    0.025f + color[2] * 0.10f,
++                    std::min(0.72f, color[3] + 0.16f)
++                };
++                const float ridgeColor[4] = {
++                    color[0] + (1.0f - color[0]) * 0.58f,
++                    color[1] + (1.0f - color[1]) * 0.58f,
++                    color[2] + (1.0f - color[2]) * 0.58f,
++                    color[3] * 0.38f
++                };
++
++                drawLayer(tipDistance,                         0.52f, 0.32f, 0.70f, 0.038f, rimColor);
++                drawLayer(tipDistance - 0.025f * markerScale,  0.46f, 0.29f, 0.61f, 0.041f, color);
++                drawLayer(tipDistance - 0.075f * markerScale,  0.28f, 0.17f, 0.38f, 0.044f, ridgeColor);
++            };
++
++            if (marker.enabled)
++            {
++                for (int index = marker.count - 1; index >= 1; --index)
++                {
++                    const float accentScale = marker.scale * (marker.boss ? 0.55f : 0.72f);
++                    const float accentTip = std::max(0.15f, marker.tipDistance - marker.spacing * index);
++                    const float accent[4] = {
++                        marker.boss ? 1.0f : target.color[0] + (1.0f - target.color[0]) * 0.25f,
++                        marker.boss ? 0.58f : target.color[1] + (1.0f - target.color[1]) * 0.25f,
++                        marker.boss ? 0.08f : target.color[2] + (1.0f - target.color[2]) * 0.25f,
++                        marker.boss ? std::min(1.0f, marker.opacity + 0.03f) : marker.opacity * 0.85f
++                    };
++                    drawChevron(1.0f, accentTip, accentScale, marker.width, marker.length, accent);
++                }
++            }
++            if (drawTail)
++            {
++                const float tailWarning[4] = { 1.0f, 0.12f, 0.02f, settings_.tailOpacity };
++                drawChevron(-1.0f, marker.tipDistance * settings_.tailDistanceMultiplier,
++                            marker.scale * settings_.tailScaleMultiplier,
++                            marker.width * settings_.tailWidth, marker.length * settings_.tailLength,
++                            tailWarning);
++            }
++            if (marker.enabled)
++            {
++                const float reactionColor[4] = { target.color[0], target.color[1], target.color[2], marker.opacity };
++                drawChevron(1.0f, marker.tipDistance, marker.scale, marker.width, marker.length, reactionColor);
++            }
++        }
++    }
++
++    void Outline::OnM2Batch(const ev::M2BatchDrawArgs& a)
++    {
++        if (count_ == 0) return;
++        const int idx = FindTarget(a.model);
++        if (idx < 0 || !ValidateTarget(idx)) return;
++
++        gx::Device9 dev(a.device);
++        if (!IsOpaqueBatch(dev)) return;
++
++        if (targets_[idx].drawOutline && settings_.outlineEnabled && EnsureOutlineResources(dev))
++            StampSilhouette(dev, a, idx);
++
++        // Draw once, immediately after the target's first opaque native batch. At this point the world
++        // depth buffer is still bound and already contains terrain, walls and part of the target itself.
++        if (targets_[idx].drawMarker && settings_.facingMode == kFacingMarkerGround &&
++            !targets_[idx].markerDrawn && EnsureMarkerResources(dev) && DrawFacingChevron(dev, idx))
++            targets_[idx].markerDrawn = true;
++    }
++
++    void Outline::OnEndScene(const ev::EndSceneArgs& a)
++    {
++        gx::Device9 dev(a.device);
++        if (!dev) return;
++
++        // On the first/idle frame no M2 pass consumed the old snapshot, so pick up the configured values
++        // before allocating resources. Active frames refresh below after their ground/outline work.
++        if (count_ == 0)
++            RefreshSettings();
++
++        // Composite only the outline mask from the completed frame. Marker shader readiness cannot
++        // suppress this pass, and outline allocation failures cannot suppress facing markers below.
++        if (settings_.outlineEnabled && maskCleared_ && EnsureOutlineResources(dev))
++            EdgePass(dev);
++
++        // The silhouette mask belongs to the completed frame, but overlay geometry dereferences live world
++        // objects. Refresh both settings and GUID-resolved targets after compositing the old mask, then render
++        // the overlay from pointers acquired at this EndScene boundary rather than prior-frame raw pointers.
++        RefreshSettings();
++        RebuildTargets();
++
++        // Prepare each feature independently for the new snapshot. Ground markers draw later from the
++        // M2 event; overlay markers draw now at EndScene.
++        if (settings_.outlineEnabled)
++            EnsureOutlineResources(dev);
++        if (settings_.facingMode == kFacingMarkerGround)
++            EnsureMarkerResources(dev);
++        else if (settings_.facingMode == kFacingMarkerOverlay && EnsureMarkerResources(dev))
++            DrawFacingChevronsOverlay(dev);
++        maskCleared_ = false;
++
++        // D3DSBT_ALL retains COM references to the captured streams/textures. Keep the reusable block
++        // while outlining is active, but do not let an idle outline pin the last world's resources.
++        if (count_ == 0 || !stateCapturedThisFrame_)
++            ReleaseStateBlock();
++        stateCapturedThisFrame_ = false;
++    }
++
++    // Self-registration: the file-scope instance binds its handlers at DLL load via the EventScript ctor.
++    Outline g_outline;
++}
+diff --git a/scripts/wxl-unit-outline/src/Outline.hpp b/scripts/wxl-unit-outline/src/Outline.hpp
+new file mode 100644
+index 0000000..6854eff
+--- /dev/null
++++ b/scripts/wxl-unit-outline/src/Outline.hpp
+@@ -0,0 +1,100 @@
++// wxl-unit-outline: reaction-colored silhouette outline on the mouseover and target units.
++// Copyright (C) 2026 WarcraftXL
++//
++// This program is free software: you can redistribute it and/or modify
++// it under the terms of the GNU General Public License as published by
++// the Free Software Foundation, either version 3 of the License, or
++// (at your option) any later version.
++//
++// This program is distributed in the hope that it will be useful,
++// but WITHOUT ANY WARRANTY; without even the implied warranty of
++// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
++// GNU General Public License for more details.
++//
++// You should have received a copy of the GNU General Public License
++// along with this program. If not, see <https://www.gnu.org/licenses/>.
++
++#pragma once
++
++#include "events/Event.hpp"
++#include "events/EventScript.hpp"
++#include "game/gx/Gx.hpp"
++#include "gpu/Control.hpp"
++
++// Reference render script. It owns its shaders, its target list and its render targets, and draws
++// purely through the core gx facade and the unit/world bindings. It never touches an offset or installs
++// a hook: it binds two member functions to render events and the core does the rest.
++//
++// Pipeline (one-frame): EndScene of frame N rebuilds the target list for frame N+1; during frame N+1 the
++// per-batch event stamps each target's silhouette into a mask; EndScene of N+1 edge-detects the mask
++// into the frame, then rebuilds again.
++namespace wxl::scripts::outline
++{
++    class Outline final : public events::EventScript
++    {
++    public:
++        Outline(); // binds the event handlers
++        ~Outline();
++
++    private:
++        // --- event handlers ---
++        void OnEndScene(const events::EndSceneArgs& a);
++        void OnM2Batch(const events::M2BatchDrawArgs& a);
++        void OnDeviceLost(const events::DeviceResetArgs& a);
++        void OnDeviceReset(const events::DeviceResetArgs& a);
++
++        // --- steps ---
++        bool EnsureOutlineResources(game::gx::Device9 dev); // outline-only shaders and mask RT
++        bool EnsureMarkerResources(game::gx::Device9 dev);  // facing-only shader for the active mode
++        bool EnsureStateBlock(game::gx::Device9 dev); // reusable D3D state capture for every outline draw
++        void ReleaseStateBlock();
++        bool EnsureChevronTexture(game::gx::Device9 dev, int shape); // build one shape texture lazily
++        void ReleaseChevronTextures();
++        void RefreshSettings();
++        void RebuildTargets();                        // mouseover/target -> colored entries
++        void StampSilhouette(game::gx::Device9 dev, const events::M2BatchDrawArgs& a, int idx);
++        void EdgePass(game::gx::Device9 dev);         // composite the mask into the frame
++        bool DrawFacingChevron(game::gx::Device9 dev, int targetIndex); // depth-tested ground decal
++        void DrawFacingChevronsOverlay(game::gx::Device9 dev);         // exact prior overlay path
++
++        // --- helpers ---
++        bool IsOpaqueBatch(game::gx::Device9 dev) const;
++        int  FindTarget(void* model) const;           // model or any parent in the list
++        bool ValidateTarget(int targetIndex) const;   // re-resolve GUID before dereferencing cached pointers
++        void AddTarget(unsigned long long guid, void* player, bool drawOutline, bool drawMarker,
++                       const float* colorOverride = nullptr);
++        static void ColorForReaction(int reaction, float* outRgba);
++
++        static constexpr int kMaxTargets = 2;
++        struct Target
++        {
++            unsigned long long guid;
++            void* model;
++            void* unit;
++            float color[4];
++            bool isPlayer;
++            bool drawOutline;
++            bool drawMarker;
++            bool markerDrawn;
++        };
++
++        Target                     targets_[kMaxTargets]{};
++        int                        count_       = 0;
++        game::gx::RenderTarget     mask_{};
++        void*                      colorPS_     = nullptr; // fills opaque batches into the silhouette mask
++        void*                      cutoutPS_    = nullptr; // fills alpha-tested batches into the silhouette mask
++        void*                      edgePS_      = nullptr; // edge-detects the mask into a line
++        void*                      chevronPS_   = nullptr; // tints the textured facing decal
++        void*                      overlayChevronPS_ = nullptr; // solid-color shader used by the prior overlay
++        void*                      chevronTextures_[gpu::control::ShapeCount]{}; // managed textures by shape
++        void*                      chevronDevice_ = nullptr;
++        void*                      stateBlock_ = nullptr; // one reusable D3DSBT_ALL block for the live device
++        void*                      stateDevice_ = nullptr;
++        gpu::control::Settings     settings_{}; // immutable snapshot for one complete rendered frame
++        bool                       maskCleared_ = false;
++        bool                       stateCapturedThisFrame_ = false;
++        float                      thickness_   = 1.5f;
++    };
++}
++
++

@@ -1,0 +1,194 @@
+###################################################################################################
+# mod-npcbot-banter
+#
+# DB-driven banter for NPCBots, fake-player creatures, mercenaries, or custom companions.
+# Speakers are selected from nearby creature entries configured in the world DB.
+# NOTE: THIS IS A WORK IN PROGRESS!!! THERE IS ONLY ONE BOT, DAWN, CAPABLE OF BANTER CURRENTLY.
+# That said, you can always add more bots.
+###################################################################################################
+
+# Enable the module.
+# Default: 1
+NpcBotBanter.Enable = 0
+
+# Extra startup/reload logging.
+# Default: 0
+NpcBotBanter.Debug = 0
+
+# How often the world script checks periodic events such as idle, low health, death/resurrection,
+# combat transitions, and area changes. Lower values are more responsive but do more work.
+# Default: 5000
+NpcBotBanter.WorldTickMs = 5000
+
+# Fallback range used if an event row has speaker_range <= 0.
+# Default: 35.0
+NpcBotBanter.DefaultSpeakerRange = 45.0
+
+# Require selected speakers to be friendly to the player.
+# Default: 1
+NpcBotBanter.RequireFriendlySpeakers = 1
+
+# Require selected speakers to be alive.
+# Default: 1
+NpcBotBanter.RequireAliveSpeakers = 1
+
+###################################################################################################
+# NpcBotBanter chat rendering
+#
+# BotSay mode uses colored system messages to mimic chat channels.
+# It does not use fake player packets or clickable fake player links.
+#
+# Recommended:
+#   0 = BotSay colored system text
+#   2 = Native NPC Say/Yell/Whisper fallback/debug
+###################################################################################################
+NpcBotBanter.ChatPacketMode = 2
+
+###################################################################################################
+# NpcBotBanter native NPC chat fallback
+#
+# ChatPacketMode = 2 uses real Creature::Say/Yell/Whisper instead of BotSay system text.
+# This option keeps the message body colorized with |cff...|r while still using monster chat.
+#
+# Note: the chat window should render these colors. Some clients/addons may show raw |cff tags
+# in overhead speech bubbles; if that happens, set this to 0 or use ChatPacketMode = 0.
+###################################################################################################
+NpcBotBanter.NativeChat.ColorText = 1
+
+# Range used when output_type=0/player-like SAY.
+# Default: 35.0
+NpcBotBanter.SayPacketRange = 45.0
+
+# Range used when output_type=1/player-like YELL and output_type=7/WORLD faux lines.
+# Default: 300.0
+NpcBotBanter.YellPacketRange = 300.0
+
+# If a party/raid line fires but the player is alone or the player is not in a raid,
+# send the line to the triggering player instead of dropping it silently.
+# Default: 1
+NpcBotBanter.SendPartyChatToTriggerPlayer = 1
+
+# How often idle banter is attempted per player while out of combat.
+# This is only the periodic check; DB event chance and cooldowns still apply.
+# Default: 180
+NpcBotBanter.IdleEventIntervalSeconds = 180
+
+# Health percentage at or below which LOW_HEALTH banter may trigger while in combat.
+# Default: 30
+NpcBotBanter.LowHealthPct = 30
+
+# Per-player low-health trigger cooldown.
+# Default: 45
+NpcBotBanter.LowHealthCooldownSeconds = 45
+
+# Cooldown for enter/leave combat transition checks.
+# Default: 60
+NpcBotBanter.CombatStateCooldownSeconds = 60
+
+# Reload DB banter config automatically every N seconds. 0 disables automatic reload.
+# Useful while writing banter lines in Keira/SQL without restarting worldserver.
+# Default: 0
+NpcBotBanter.ReloadIntervalSeconds = 0
+
+###################################################################################################
+# Response Engine
+#
+# This listens to real player chat and chooses a canned bot response from DB intent buckets.
+# It is not an LLM. It is a deterministic phrase/word-cluster matcher with cooldowns, chance,
+# priorities, weighted responses, and a short human-ish response delay.
+###################################################################################################
+
+# Enable phrase/cluster response handling.
+# Default: 1
+NpcBotBanter.Responses.Enable = 1
+
+# Ignore messages shorter/longer than these lengths.
+# Defaults: 2 / 240
+NpcBotBanter.Responses.MinMessageLength = 2
+NpcBotBanter.Responses.MaxMessageLength = 240
+
+# Global cooldown between any bot response to any player chat.
+# Default: 1500
+NpcBotBanter.Responses.GlobalCooldownMs = 1500
+
+# Per-player cooldown between responses to the same player.
+# Default: 4500
+NpcBotBanter.Responses.PerPlayerCooldownMs = 4500
+
+# Random response delay range. Set both to 0 for instant bot responses.
+# Defaults: 800 / 3500
+NpcBotBanter.Responses.MinDelayMs = 800
+NpcBotBanter.Responses.MaxDelayMs = 3500
+
+# Maximum queued delayed responses waiting to be sent.
+# Default: 200
+NpcBotBanter.Responses.MaxQueued = 200
+
+# Ignore chat that looks like a command: .command, /command, !command, #command.
+# Default: 1
+NpcBotBanter.Responses.IgnoreCommands = 1
+
+# Ignore GM chat as a trigger.
+# Default: 0
+NpcBotBanter.Responses.IgnoreGMChat = 0
+
+# Which incoming player chat channels may trigger responses.
+# Defaults: all enabled
+NpcBotBanter.Responses.RespondToSay = 1
+NpcBotBanter.Responses.RespondToYell = 1
+NpcBotBanter.Responses.RespondToWhisper = 1
+NpcBotBanter.Responses.RespondToParty = 1
+NpcBotBanter.Responses.RespondToRaid = 1
+NpcBotBanter.Responses.RespondToGuild = 1
+NpcBotBanter.Responses.RespondToChannel = 1
+
+###################################################################################################
+# NpcBotBanter formatted fake-chat rendering
+#
+# ActiveChat-style output uses pre-formatted system/server text with a colored |Hplayer:name|h[name]|h link.
+# If your client or chat addon strips fake player links, set this to 0 for plain class-colored [Name].
+###################################################################################################
+NpcBotBanter.FormattedChat.UsePlayerLinks = 0
+
+###################################################################################################
+# NpcBotBanter proximity dialogue
+#
+# DB-driven Murky-style proximity triggers. A configured speaker can react when near a configured
+# creature or gameobject, with LOS, map/zone/area, cooldown, and once-per-target controls.
+###################################################################################################
+NpcBotBanter.Proximity.Enable = 1
+NpcBotBanter.Proximity.GlobalCooldownMs = 8000
+NpcBotBanter.Proximity.MaxLinesPerTick = 1
+NpcBotBanter.Proximity.PlayersPerTick = 8
+
+
+
+NpcBotBanter.Emotes.Enable = 1
+NpcBotBanter.Emotes.GlobalCooldownMs = 1000
+NpcBotBanter.Emotes.MirrorAnyTargeted = 1
+NpcBotBanter.Emotes.FallbackTriggerRange = 45.0
+
+
+# Sequence overlap protection
+#
+# Prevents Dawn or other configured speakers from stacking timed sequences on top of
+# themselves. Defaults are intentionally conservative for long stories.
+
+NpcBotBanter.Sequences.Enable = 1
+
+# Small global throttle between sequence starts. This is not the main overlap guard.
+NpcBotBanter.Sequences.GlobalCooldownMs = 1000
+
+# Prevent this player from starting another sequence while one is still playing for them.
+NpcBotBanter.Sequences.BlockNewWhilePlayerActive = 1
+
+# Prevent the same speaker creature from starting another sequence while already speaking.
+NpcBotBanter.Sequences.BlockNewWhileSpeakerActive = 1
+
+# Suppress normal one-shot banter, proximity banter, chat responses, and emote replies
+# for the player while a timed sequence is active. This keeps story beats clean.
+NpcBotBanter.Sequences.SuppressOneShotWhilePlayerActive = 1
+
+# Extra pad after the final sequence step before the speaker/player becomes available again.
+# Clamped in code to 60000 max.
+NpcBotBanter.Sequences.ActiveGraceMs = 1500

@@ -1,0 +1,115 @@
+#
+# Copyright (C) 2016+ AzerothCore <www.azerothcore.org>
+# Released under the GNU AGPL v3 license:
+# https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
+#
+
+[worldserver]
+
+################################################################################
+# mod-craftspeed
+################################################################################
+#
+# Crafting settings use a cast-time multiplier. Gathering settings use a speed
+# divisor. Both feature groups are hot-reloadable with `.reload config`.
+#
+
+################################################################################
+# Crafting and enchanting cast times
+################################################################################
+#
+#    CraftingCastTime.Enable
+#        Description: Enables cast-time changes for crafting and enchanting
+#                     spells that consume reagent slot 1.
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+
+CraftingCastTime.Enable = 1
+
+#
+#    CraftingCastTime.Multiplier
+#        Description: Multiplies the original crafting cast time.
+#                     Applies to trade-skill, item-creation, and permanent or
+#                     temporary item-enchant effects.
+#        Examples:    1.0  - No change
+#                     0.5  - Half the normal cast time (2x faster)
+#                     0.25 - 25% of normal cast time (4x faster)
+#        Validation:  Non-finite and values <= 0 use 0.01.
+#        Default:     0.25
+#
+
+# Live Dinklepack value: 0.1 (10x faster).
+CraftingCastTime.Multiplier = 0.1
+
+################################################################################
+# Mining, herbalism, and skinning cast times
+################################################################################
+#
+# Based on mod-dynamic-gathering-speed by silviu20092, imported from commit
+# db2f734ea3569318d8b9f9ef64a0af68809b8f21:
+# https://github.com/silviu20092/mod-dynamic-gathering-speed
+#
+# Gathering rates divide the original cast time. This is intentionally the
+# inverse of CraftingCastTime.Multiplier:
+#
+#    2.0 - Twice as fast
+#    1.0 - No change
+#    0.5 - Half speed (twice the normal cast time aka slower)
+#    0.0 - Instant gathering
+#
+# Rates must be finite and >= 0. Invalid rates use 1.0. The settings affect the
+# six profession ranks for mining, herbalism, and skinning. They do not affect
+# fishing, loot, skill-gain rates, or cooldowns.
+#
+#    DynamicGatheringSpeed.Enable
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+
+DynamicGatheringSpeed.Enable = 1
+
+#
+#    DynamicGatheringSpeed.DebugLog
+#        Description: Logs original and adjusted gathering cast times.
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+
+DynamicGatheringSpeed.DebugLog = 0
+
+#
+# Mining rates
+# Default: 1.0 for every rank
+#
+
+DynamicGatheringSpeed.Mining.Apprentice.Rate = 1
+DynamicGatheringSpeed.Mining.Journeyman.Rate = 1
+DynamicGatheringSpeed.Mining.Expert.Rate = 1
+DynamicGatheringSpeed.Mining.Artisan.Rate = 1
+DynamicGatheringSpeed.Mining.Master.Rate = 1
+DynamicGatheringSpeed.Mining.GrandMaster.Rate = 1
+
+#
+# Herbalism rates
+# Default: 1.0 for every rank
+#
+
+DynamicGatheringSpeed.Herbalism.Apprentice.Rate = 1
+DynamicGatheringSpeed.Herbalism.Journeyman.Rate = 1
+DynamicGatheringSpeed.Herbalism.Expert.Rate = 1
+DynamicGatheringSpeed.Herbalism.Artisan.Rate = 1
+DynamicGatheringSpeed.Herbalism.Master.Rate = 1
+DynamicGatheringSpeed.Herbalism.GrandMaster.Rate = 1
+
+#
+# Skinning rates
+# Default: 1.0 for every rank
+#
+
+DynamicGatheringSpeed.Skinning.Apprentice.Rate = 1
+DynamicGatheringSpeed.Skinning.Journeyman.Rate = 1
+DynamicGatheringSpeed.Skinning.Expert.Rate = 1
+DynamicGatheringSpeed.Skinning.Artisan.Rate = 1
+DynamicGatheringSpeed.Skinning.Master.Rate = 1
+DynamicGatheringSpeed.Skinning.GrandMaster.Rate = 1

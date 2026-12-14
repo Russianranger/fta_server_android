@@ -1,0 +1,57 @@
+###################################################################################################
+# mod-aura-timers
+#
+# Sends configurable aura timer definitions to the companion AuraTimers client addon. The addon
+# tracks matching timed auras on the player and renders a movable on-screen timer bar.
+#
+# To add a timer:
+#   1. Increase AuraTimers.TimerCount.
+#   2. Add a new AuraTimers.Timer.N block.
+#   3. Reload worldserver config or restart.
+#
+# Label placeholders:
+#   {time}   - formatted remaining time, for example 4:59
+#   [timer]  - same as {time}, supported for readability
+#
+# SpellIds and MapIds are comma-separated. Leave MapIds empty for any map.
+###################################################################################################
+
+[worldserver]
+
+AuraTimers.Enable = 0
+AuraTimers.Debug = 0
+AuraTimers.Prefix = "ATMR1"
+AuraTimers.SendOnLogin = 1
+AuraTimers.SendOnMapChanged = 1
+AuraTimers.MaxMessagesPerPlayerPerMinute = 30
+
+# Numbered timer definitions below. Disabled or empty SpellIds entries are ignored.
+AuraTimers.TimerCount = 2
+
+###################################################################################################
+# Stratholme UD - Baron Ultimatum
+###################################################################################################
+
+AuraTimers.Timer.1.Enable = 1
+AuraTimers.Timer.1.SpellIds = "27861"
+AuraTimers.Timer.1.MapIds = "329"
+AuraTimers.Timer.1.Label = "Time until sacrifice: {time}"
+AuraTimers.Timer.1.Color = "0.85,0.12,0.12"
+AuraTimers.Timer.1.ShowIcon = 1
+AuraTimers.Timer.1.Priority = 100
+AuraTimers.Timer.1.MinDurationSeconds = 1
+AuraTimers.Timer.1.MaxDurationSeconds = 0
+
+###################################################################################################
+# Shattered Halls - Kargath's Executioner stages
+###################################################################################################
+
+AuraTimers.Timer.2.Enable = 1
+AuraTimers.Timer.2.SpellIds = "39288,39289,39290"
+AuraTimers.Timer.2.MapIds = "540"
+AuraTimers.Timer.2.Label = "Time until execution: {time}"
+AuraTimers.Timer.2.Color = "0.95,0.55,0.10"
+AuraTimers.Timer.2.ShowIcon = 1
+AuraTimers.Timer.2.Priority = 90
+AuraTimers.Timer.2.MinDurationSeconds = 1
+AuraTimers.Timer.2.MaxDurationSeconds = 0

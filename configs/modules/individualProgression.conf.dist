@@ -1,0 +1,617 @@
+#
+# Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
+#
+
+[worldserver]
+
+########################################
+# Individual Progression Configuration
+########################################
+
+# IndividualProgression.Enable
+#
+#        Description: Enable Individual Progression Module
+#                     Please note that like all AzerothCore modules, database changes cannot be undone through config settings.
+#                     This means that world changes like restoring Vanilla quests and NPC stats will remain in place even if disabled.
+#                     Disabling the module will disable functionality like access restrictions, level caps, damage adjustments, etc.
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.Enable = 1
+
+# IndividualProgression.EnforceGroupRules
+#
+#        Description: Only allow players to group with others in the same progression phase
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.EnforceGroupRules = 0
+
+# IndividualProgression.VanillaPowerAdjustment
+#
+#        Description: Adjustment to player's attack power before completing Vanilla content and opening the Dark Portal
+#                     This is meant to provide a more accurate Vanilla feeling in Vanilla content
+#                     Applied linearly per level between levels 11 and 60
+#
+#        Default:     1 - No Adjustment
+#        Suggested:   between 0.5 and 0.6 (50-60% of regular damage)
+#
+IndividualProgression.VanillaPowerAdjustment = 1
+
+# IndividualProgression.VanillaHealingAdjustment
+#
+#        Description: Adjustment to player's healing power before completing Vanilla content and opening the Dark Portal
+#                     This is meant to provide a more accurate Vanilla feeling in Vanilla content
+#                     Applied linearly per level between levels 11 and 60
+#
+#        Default:     1 - No Adjustment
+#        Suggested:   0.5 (50% of regular healing)
+#
+IndividualProgression.VanillaHealingAdjustment = 1
+
+# IndividualProgression.TBCPowerAdjustment
+#
+#        Description: Adjustment to player's attack power after opening the Dark Portal but before completing TBC content
+#                     This is meant to provide a more accurate TBC feeling in TBC content
+#                     Unlike Vanilla adjustment, a flat value is always used
+#
+#        Default:     1 - No Adjustment
+#        Suggested:   between 0.5 and 0.6 (50-60% of regular damage)
+#
+IndividualProgression.TBCPowerAdjustment = 1
+
+# IndividualProgression.TBCHealingAdjustment
+#
+#        Description: Adjustment to player's healing power after opening the Dark Portal but before completing TBC content
+#                     This is meant to provide a more accurate TBC feeling in TBC content
+#                     Unlike Vanilla adjustment, a flat value is always used
+#
+#        Default:     1 - No Adjustment
+#        Suggested:   between 0.5 and 0.6 (50-60% of regular healing)
+#
+IndividualProgression.TBCHealingAdjustment = 1
+
+
+# IndividualProgression.RequiredZulAmanProgression
+#
+#        Description: The progression stage at which Zul'Aman will be available
+#
+#        Default:     12 - Zul'Aman opens after Black Temple (Default, Blizzlike)
+#        Suggested:   9  - Zul'Aman opens after Karazhan / Prince Malchezaar.
+#                     0-18 - Set a different required progression stage for Zul'Aman
+#
+IndividualProgression.RequiredZulAmanProgression = 9
+
+# IndividualProgression.BotOnlyAdjustments
+#
+#        Description: In dungeons and raids, the Vanilla and TBC adjustments affect RNDbots only.
+#                     This can make dungeons and raids harder without affecting real players.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.BotOnlyAdjustments = 0
+
+# IndividualProgression.QuestXPFix
+#
+#        Description: Quest XP for Vanilla and TBC quests was boosted as a catchup mechanism in patches 2.3.0 and 3.0.2
+#                     Enable this option to reduce quest XP for affected quest to be closer to original values
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.QuestXPFix = 1
+
+# IndividualProgression.RequireNaxxStrathEntrance
+#
+#        Description: If enabled, this will require players to first enter Naxx 40 through the original beta entrance in the back of Stratholme,
+#                     before being able to use the teleportation crystal in EPL. This is consistent behavior with other Vanilla raids (MC, BWL).
+#                     If disabled, players can enter Naxx 40 through the crystal as soon as they are attuned and they have reached the correct
+#                     progression level - no Stratholme run will be required.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.RequireNaxxStrathEntrance = 0
+
+# IndividualProgression.MoltenCore.ManualRuneHandling
+#
+#        Description: Defines whether Molten Core runes are handled manually (dousing through Aqual Quintessence) 
+#                     or automatic when bosses are defeated (WotLK default)
+#
+#        Default:     1 - Enabled (requires dousing)
+#                     0 - Disabled (automatic, handled when bosses are defeated)
+#
+IndividualProgression.MoltenCore.ManualRuneHandling = 0
+
+# IndividualProgression.MoltenCore.AqualEssenceCooldownReduction
+#
+#        Description: Reduces the cooldown of Eternal Quintessences by the amount specified.
+#
+#        Default:     0 - Disabled (1 hour cooldown)
+#                     60 - (No cooldown)
+#
+IndividualProgression.MoltenCore.AqualEssenceCooldownReduction = 0
+
+# IndividualProgression.SerpentshrineCavern.RequireAllBosses
+#
+#        Description: Requires all bosses being killed before accessing Vashj's console panel.
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.SerpentshrineCavern.RequireAllBosses = 1
+
+# IndividualProgression.TheEye.RequireAllBosses
+#
+#        Description: Requires all bosses being killed to open the doors to Kael
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.TheEye.RequireAllBosses = 1
+
+# IndividualProgression.FishingFix
+#
+#        Description: Before patch 3.1, fishing skill had progression and had to be leveled in low level zones before high level areas could add skill
+#                     In patch 3.1, it was changed to allow leveling fishing even when catching junk in high level zones, allowing progression to be skipped
+#                     This reverts that changed.
+#
+#        Default:     1 - Enabled (Pre 3.1 behavior - Fishing requires progression through zone levels)
+#                     0 - Disabled (Post 3.1 behavior - Allow leveling fishing in any area)
+#
+IndividualProgression.FishingFix = 0
+
+# IndividualProgression.SimpleConfigOverride
+#
+#        Description: If enabled, allow IndividualProgression module to set several AzerothCore values to suit individual progression
+#                     Many of these config options were added with IndividualProgression in mind.
+#                     For more advanced individual tuning, disable this option and change the respective values in worldserver.conf
+#
+#                     Changed options include:
+#                     Water Breath Timer to 1 Minute (Vanilla value, changed to 3 Minutes in WotLK)
+#                     Disable Quest Object sparkle and object quest markers (added in patch 2.3)
+#                     Enable PlayerSettings (required by Individual Progression module)
+#                     Do not enforce DBC Item Attributes, so that Vanilla item changes can override client values
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.SimpleConfigOverride = 1
+
+# IndividualProgression.DisableQuestMarkers
+#
+#        Description: Disable Quest Object markers and sparkles (added in patch 2.3)
+#
+#        Default:     1 - Markers and Sparkles Disabled
+#                     0 - Markers and Sparkles Enabled
+#
+IndividualProgression.DisableQuestMarkers = 0
+
+# IndividualProgression.DisableRDF
+#
+#        Description: Enable or disable the Random Dungeon Finder feature within the context of Individual Progression. 
+#                     Queuing for specific dungeons and Holiday Events will still be possible. (Use DungeonFinder.OptionsMask in worldserver.conf to completely disable the LFG tool.)
+#
+#        Default:     0 - RDF Enabled
+#                     1 - RDF Disabled
+#
+IndividualProgression.DisableRDF = 0
+
+# IndividualProgression.MaxMonsterSight
+#
+#        Description: Enable or disable Max Monster Sight.
+#                     The AzerothCore default setting is 50 yards. Enabling this will increase the range to 80 yards.
+#                     The reason behind this is the tower and bunker archers in Alterac Valley.
+#                     These archers should have an 80 yard ranged attack.
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.MaxMonsterSight = 1
+
+# IndividualProgression.ProgressionLimit
+#
+#        Description: If enabled, players will not be able to proceed beyond this progression stage.
+#                     Progression values are completed-stage caps. Setting 7, for example,
+#                     caps players at completed Vanilla/Naxx40 progression before TBC opens.
+#
+#                     Stage values:
+#                       0  - Disabled/no cap when used as ProgressionLimit
+#                       1  - Molten Core completed; Blackwing Lair available
+#                       2  - Onyxia completed
+#                       3  - Blackwing Lair completed; Zul'Gurub/AQ prep available
+#                       4  - Pre-AQ completed; AQ gates/raids available
+#                       5  - AQ war progression completed
+#                       6  - AQ completed; Naxxramas 40/Scourge Invasion available
+#                       7  - Naxxramas 40 completed; Vanilla progression capped
+#                       8  - Pre-TBC completed; Karazhan/Gruul/Magtheridon available
+#                       9  - TBC Tier 1 completed; Serpentshrine Cavern/Tempest Keep tier
+#                       10 - TBC Tier 2 completed; Hyjal Summit/Black Temple tier
+#                       11 - Unused/reserved in this module
+#                       12 - TBC Tier 4 completed; Sunwell Plateau tier
+#                       13 - TBC Tier 5 completed; WotLK Naxx/EoE/OS tier
+#                       14 - WotLK Tier 1 completed; Ulduar tier
+#                       15 - WotLK Tier 2 completed; Trial of the Crusader tier
+#                       16 - WotLK Tier 3 completed; Icecrown Citadel tier
+#                       17 - WotLK Tier 4 completed; Ruby Sanctum tier
+#                       18 - WotLK Tier 5 completed; full progression complete
+#
+#        Default:     0 - Disabled (players may progress up to stage 18, completion of WotLK content)
+#                     1-17 - Set a lower maximum attainable progression stage
+#
+IndividualProgression.ProgressionLimit = 0
+
+# IndividualProgression.tbcRacesStartingProgression
+#
+#        Description: The progression stage at which Draenei and Blood Elf characters will begin.
+#
+#        Default:     0 - Draenei and Blood Elves start at progression 0
+#                     8 - Draenei and Blood Elves start at the beginning of TBC
+#
+IndividualProgression.tbcRacesStartingProgression = 0
+
+# IndividualProgression.StartingProgression
+#
+#        Description: If enabled, players will begin at this progression stage.
+#                     Existing players who are at an earlier stage will be set to this stage upon log in.
+#                     Please refer to IndividualProgression.h/ProgressionState enum for progression stage values.
+#
+#        Default:     0 - Disabled (start at stage 0)
+#                     1-18 - Set higher starting progression stage
+#
+IndividualProgression.StartingProgression = 0
+
+# IndividualProgression.QuestMoneyAtLevelCap
+#
+#        Description: If enabled, players at the level cap for the current progression stage will receive
+#                     extra money when completing quests, as if they were level 80. This feature was added in patch 1.10
+#                     so it is a Vanilla feature.
+#                     Disable to not grant extra money at progression stage level cap. (Please note that completing quests at the level cap of the server,
+#                     configured in worldserver.conf will always provide extra money, as hard-coded in AzerothCore.)
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.QuestMoneyAtLevelCap = 1
+
+# IndividualProgression.RepeatableVanillaQuestsXP
+#
+#        Description: Some repeatable quests in Vanilla gave XP every time they were turned in.
+#                     Enable this feature to allow these quests to have the Vanilla behavior and give XP each turn in.
+#                     Disable to have the WotLK behavior and only grant XP once.
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.RepeatableVanillaQuestsXP = 1
+
+# IndividualProgression.TbcRacesUnlockProgression
+#
+#        Description: The progression stage at which TBC races (Draenei and Blood Elves) will be unlocked.
+#                     Races will be unlocked when the player reaches this level with any character on the account.
+#                     Disable to have TBC races available by default.
+#                     Please refer to IndividualProgression.h/ProgressionState enum for progression stage values.
+#
+#        Default:     0 - TBC races always available to be created
+#                     1-18 - Set a higher required progression stage to create TBC race characters
+#
+IndividualProgression.TbcRacesUnlockProgression = 0
+
+# IndividualProgression.DeathKnightUnlockProgression
+#
+#        Description: The progression stage at which Death Knight characters can be created.
+#                     Death Knights will be available when the player reaches this level with any character on the account.
+#                     Disable to not let Individual Progression influence DK creation.
+#                     Please note that all other Death Knight creation restrictions from worldserver.conf still apply.
+#                     The default value is to not allow Death Knight creation until TBC content is cleared.
+#                     This is due to the game not having a proper progression balancing for Death Knights until WotLK,
+#                     but please adjust as desired.
+#
+#        Default:     13 - TBC must be completed to create Death Knights
+#                     0 - Death Knights always available to be created
+#                     1-12, 14-18 - Set a different required progression stage to create Death Knights
+#
+IndividualProgression.DeathKnightUnlockProgression = 13
+
+# IndividualProgression.DeathKnightStartingProgression
+#
+#        Description: The progression stage at which Death Knight characters will begin.
+#
+#        Default:     13 - Death Knights start at the beginning of WotLK
+#                     0-12, 14-18 - Set a different starting progression stage for Death Knights
+#
+IndividualProgression.DeathKnightStartingProgression = 13
+
+# IndividualProgression.RequiredZulGurubProgression
+#
+#        Description: The progression stage at which Zul'Gurub will be available
+#
+#        Default:     3 - Zul'Gurub unlocks after BWL (Default, Blizzlike)
+#                     0-12, 14-18 - Set a different required progression stage for Zul'Gurub
+#
+IndividualProgression.RequiredZulGurubProgression = 2
+
+# IndividualProgression.DisableDefaultProgression
+#
+#        Description: Disable the regular progression flow, so progression must be advanced through custom creature progression entries
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.DisableDefaultProgression = 0
+
+# IndividualProgression.CustomProgression
+#
+#        Description: A list of creature IDs paired to progression states. When a creature on the list is defeated by a player,
+#                     the player will be set to that progression state. Used for custom, non-standard progression.
+#                     Not needed for regular, Blizz-like progress through expansions, which works by default.
+#                     Example: IndividualProgression.CustomProgression="448 6, 639 11"
+#                     This example would allow players access to TBC content for defeating Hogger (entry 448), and Northrend content for defeating VanCleef (entry 639)
+#                     Leave empty to disable (default.)
+#
+#        Default:     "" - Disabled (default)
+#
+IndividualProgression.CustomProgression = ""
+
+# IndividualProgression.PlayerChange.Enable
+#
+#        Description: Allows players to change their own Individual Progression stage through the .ipstage command
+#                     and through addon messages using the "DinkleIP" addon prefix.
+#                     The server only changes hidden progression quests. Boss-kill achievements that would otherwise
+#                     force the player back to a higher stage are temporarily removed, with their original dates stored
+#                     and restored when the player returns to a high enough progression stage.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.PlayerChange.Enable = 1
+
+# IndividualProgression.PlayerChange.RequireCurrency
+#
+#        Description: Requires a configured item/currency token cost for each player-requested progression change.
+#                     No cost is charged when the requested progression is already active.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.PlayerChange.RequireCurrency = 0
+
+# IndividualProgression.PlayerChange.CurrencyItem
+#
+#        Description: Item entry used as the optional currency cost for player-requested progression changes.
+#                     WotLK currency-tab tokens are item entries, so they can be used here.
+#                     Only used when IndividualProgression.PlayerChange.RequireCurrency is enabled.
+#
+#        Default:     0 - Disabled
+#
+IndividualProgression.PlayerChange.CurrencyItem = 0
+
+# IndividualProgression.PlayerChange.CurrencyCount
+#
+#        Description: Number of IndividualProgression.PlayerChange.CurrencyItem consumed per progression change.
+#                     Only used when IndividualProgression.PlayerChange.RequireCurrency is enabled.
+#
+#        Default:     1
+#
+IndividualProgression.PlayerChange.CurrencyCount = 1
+
+# IndividualProgression.PlayerChange.AllowUnearnedProgression
+#
+#        Description: Allows player-requested progression changes above the highest stage the character has already
+#                     earned or selected. Keep this disabled if the addon should only let players move between
+#                     progression stages they have already unlocked.
+#
+#        Default:     0 - Players can only select already-unlocked progression stages
+#                     1 - Players can select any valid progression stage up to IndividualProgression.ProgressionLimit
+#
+IndividualProgression.PlayerChange.AllowUnearnedProgression = 0
+
+# IndividualProgression.AllowEarlyDungeonSet2
+#
+#        Description: Dungeon Set 2 was introduced in patch 1.10 and requires completing some AQ content that is normally not available until a later phase
+#                     When enabled, this allows the relevant content to be accessed early so that Dungeon Set 2 can be acquired before it is made obsolete
+#                     by raid gear.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.AllowEarlyDungeonSet2 = 0
+
+# IndividualProgression.AllowEarlyScourgeBosses
+#
+#        Description: The Scourge Invasion adds 6 dungeon bosses that are only available during progression tier 6. Players are not likely to go back to low level dungeons at this point.
+#                     When enabled, this allows these bosses to be fought early, before they're made obsolete.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.AllowEarlyScourgeBosses = 1
+
+
+# IndividualProgression.TBC.ArenaSeason
+#
+#        Description: Current TBC arena season id
+#        Default:     1
+#                     1-4
+#
+IndividualProgression.TBC.ArenaSeason = 1
+
+# IndividualProgression.WotLK.ArenaSeason
+#
+#        Description: Current WotLK arena season id
+#        Default:     5
+#                     5-8
+#
+IndividualProgression.WotLK.ArenaSeason = 5
+
+# IndividualProgression.VanillaPvPRankRequirement
+#
+#        Description: Required PvP honor kills during Vanilla for each PvP rank to earn relevant titles and get corresponding items
+#
+IndividualProgression.VanillaPvpKillRequirement.Rank1 = 100
+IndividualProgression.VanillaPvpKillRequirement.Rank2 = 200
+IndividualProgression.VanillaPvpKillRequirement.Rank3 = 400
+IndividualProgression.VanillaPvpKillRequirement.Rank4 = 800
+IndividualProgression.VanillaPvpKillRequirement.Rank5 = 1400
+IndividualProgression.VanillaPvpKillRequirement.Rank6 = 2000
+IndividualProgression.VanillaPvpKillRequirement.Rank7 = 3000
+IndividualProgression.VanillaPvpKillRequirement.Rank8 = 4500
+IndividualProgression.VanillaPvpKillRequirement.Rank9 = 6000
+IndividualProgression.VanillaPvpKillRequirement.Rank10 = 8000
+IndividualProgression.VanillaPvpKillRequirement.Rank11 = 10000
+IndividualProgression.VanillaPvpKillRequirement.Rank12 = 13000
+IndividualProgression.VanillaPvpKillRequirement.Rank13 = 18000
+IndividualProgression.VanillaPvpKillRequirement.Rank14 = 24000
+
+# IndividualProgression.VanillaPvpTitlesPersistAfterVanilla
+#
+#        Description: Players retain their Vanilla PvP titles even after reaching TBC/WotLK
+#
+#        Default:     1 - Enabled (Default, Blizzlike)
+#                     0 - Disabled 
+#
+IndividualProgression.VanillaPvpTitlesPersistAfterVanilla = 1
+
+# IndividualProgression.VanillaPvpEarnTitlesAfterVanilla
+#
+#        Description: Players can continue to earn new Vanilla PvP titles even after reaching TBC/WotLK
+#
+#        Default:     0 - Disabled (Default, Blizzlike)
+#                     1 - Enabled
+#
+IndividualProgression.VanillaPvpEarnTitlesAfterVanilla = 1
+
+# -----------------------------------------------------------------------------
+# Account exclusion migration notes
+# -----------------------------------------------------------------------------
+# The current module split old generic "ExcludedAccounts" bot handling into
+# separate bot-account and excluded-account settings.
+#
+# Old/removed keys preserved below as comments for reference:
+# IndividualProgression.ExcludedAccountsEarnPvPTitles = 0
+# IndividualProgression.ExcludeAccounts = 1
+# IndividualProgression.ExcludedAccountsMaxLevel = 80
+#
+# Your old RNDBOT regex has been moved to BotAccountsRegex below, which preserves
+# the original intent without making bots fall through the generic excluded-account path.
+
+# IndividualProgression.BotAccountsEarnPvPTitles
+#
+#        Description: Enable / Disable bot accounts earning PvP titles.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.BotAccountsEarnPvPTitles = 0
+
+# IndividualProgression.BotAccountsMaxLevel
+#
+#        Description: Set the maximum level for bot accounts.
+#
+#        Default:     80
+#
+IndividualProgression.BotAccountsMaxLevel = 80
+
+# IndividualProgression.BotAccountsRegex
+#
+#        Description: A regular expression to match account names used for bots.
+#                     If the Playerbots module is enabled, "^RNDBOT.*" will match randombot accounts.
+#                     To add more accounts use capital letters and this format: "(^RNDBOT.*|TEST1|TEST2)"
+#
+#        Default:     "^RNDBOT.*"
+#
+IndividualProgression.BotAccountsRegex = "^RNDBOT.*"
+
+# IndividualProgression.ExcludedAccountsRegex
+#
+#        Description: A regular expression to match non-bot account names that should be excluded from Individual Progression.
+#                     This is useful for testing or other accounts where progression should not be enforced.
+#                     Bot accounts should use IndividualProgression.BotAccountsRegex above.
+#                     To add more accounts use capital letters and this format: "(ACCOUNTA|ACCOUNTB)"
+#
+#        Default:     ""
+#
+# Previous value moved to BotAccountsRegex: IndividualProgression.ExcludedAccountsRegex = "^RNDBOT.*"
+IndividualProgression.ExcludedAccountsRegex = ""
+
+# IndividualProgression.EnableAllSpellRanks
+#
+#        Description: Enable this to allow all spell ranks to be cast during WotLK.
+#                     All spell ranks had the same % mana cost during WotLK, there was no reason to cast lower ranks of spells.
+#                     By default Individual Progression will block vanilla and tbc ranks of spells after the player progresses to WotLK.
+#                     This is done because if patch-V is used these vanilla and tbc spells will have their static mana cost restored.
+#                     They should not exist during WotLK. But if you want them to be available anyways, you can enable this config option.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.EnableAllSpellRanks = 0
+
+# IndividualProgression.EnableSetRepCommand
+#
+#        Description: Enable the .ip setrep command for normal AND GM accounts.
+#                     This command sets the reputation of allowed factions to the same value as the character
+#                     that has the highest value on the player's account.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.EnableSetRepCommand = 0
+
+# IndividualProgression.LimitedSetRepCommand
+#
+#        Description: To avoid abuse, the player needs to be at least neutral/friendly/honored already with a faction
+#                     to gain reputation for it. PvP factions require neutral reputation.
+#
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+IndividualProgression.LimitedSetRepCommand = 1
+
+# IndividualProgression.sharedFactionIdsRegex
+#
+#        Description: List of faction IDs that the player can share with other characters on their account.
+#                     IndividualProgression.EnableSetRepCommand must be enabled.
+#
+#        Default:     "59|270|349|509|510|529|576|589|609|729|730|749|889|890|909"
+#
+IndividualProgression.sharedFactionIdsRegex = "59|270|349|509|510|529|576|589|609|729|730|749|889|890|909"
+
+
+
+# Naxxramas 40 tuning
+#
+#        Description: Tuning knobs used by the legacy Naxxramas 40 scripts.
+#                     These defaults match the code defaults and make the behavior explicit.
+#
+Patchwerk.HatefulStrikeMultiplier = 0.4
+Patchwerk.HatefulStrikeMinDamage = 22100
+Patchwerk.HatefulStrikeMaxDamage = 22850
+
+NpcBot.ConsumptionDamage.Avoid = 1
+NpcBot.ConsumptionDamage.Multiplier = 0.0
+Spell.Consumption.DamageMultiplier = 0.75
+
+Grobbulus.IgnoreNpcBotsInPoisonCloud = 1
+Grobbulus.PoisonCloud.MinDamage = 880
+Grobbulus.PoisonCloud.MaxDamage = 990
+
+#The Shit below is stuff that doesn't work due to custom alterations that I'm too lazy to clean out from the coded
+
+# IndividualProgression.doableNaxx40Bosses
+#
+#        Description: If enabled, this will make certain bosses in Naxx40 easier.
+#                     - Razuvious will cast disrupting shout instead of mana burn
+#                     - Four Horsemen's ability damage will be much lower. So they can be fought together without a strategy.
+#                     - Gluth will search for a zombie every 9 seconds instead of 3.
+#
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+IndividualProgression.doableNaxx40Bosses = 0
+
+# Current source options absent from the saved runtime config.
+IndividualProgression.VanillaPvpKeepAllEarnedTitles = 0

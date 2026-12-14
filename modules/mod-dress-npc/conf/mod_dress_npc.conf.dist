@@ -1,0 +1,30 @@
+###################################################################################################
+# Dress NPC module
+#
+# Lets normal creatures use player-style race, gender, customization, and visible item-display data.
+# The creature entry must exist in mod_dress_npc_outfit.
+# Dressed NPC appearances are always enabled for valid outfit rows.
+#
+# Requires the small core hook included in core_hook_patch/ before the module can compile.
+###################################################################################################
+
+###################################################################################################
+# DressNPC.ReplaceCreatureModels
+#
+# Description: When enabled, replaces the creature_template model list in memory with the race/gender
+#              player model resolved from ChrRaces.dbc. This is normally what you want, because the
+#              client needs a humanoid/player-compatible base model for the outfit to render correctly.
+#
+#              Set to 0 only if you are deliberately managing the creature's model elsewhere and merely
+#              want to answer mirror-image packets for entries that already use a compatible display.
+# Default:     1
+###################################################################################################
+DressNPC.ReplaceCreatureModels = 1
+
+###################################################################################################
+# DressNPC.Debug
+#
+# Description: Prints extra load and packet-send information. Keep off unless diagnosing an outfit.
+# Default:     0
+###################################################################################################
+DressNPC.Debug = 0

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Dinklepack.RebuildClient</RootNamespace>
+    <AssemblyName>RebuildClient.Core</AssemblyName>
+  </PropertyGroup>
+</Project>

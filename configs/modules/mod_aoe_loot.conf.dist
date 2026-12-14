@@ -1,0 +1,16 @@
+# Nearby corpse loot is collected after the core validates the clicked corpse.
+AOELoot.Enable = 1
+
+# Notify players at login; .aoeloot on/off controls this login session.
+AOELoot.Message = 1
+
+# Search around the player, in yards. Accepted range: 5 through 100.
+AOELoot.Range = 55.0
+
+# Maximum additional corpses per opening. Accepted range: 1 through 50.
+AOELoot.MaxCorpses = 10
+
+# Include player groups and NPCBot groups. Native loot ownership and rolls still apply.
+AOELoot.Group = 1
+
+# Full bags leave items lootable. Overflow mail is deliberately not used by this adaptation.

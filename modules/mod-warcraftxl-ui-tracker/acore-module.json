@@ -1,0 +1,7 @@
+{
+  "name": "mod-warcraftxl-ui-tracker",
+  "version": "1.0.0",
+  "description": "AzerothCore bridge for WarcraftXL's native quest and corpse tracker.",
+  "author": "Dinklepack",
+  "license": "GPL-2.0-or-later"
+}

@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: Questie - Server Bridge
+## Notes: Server-backed quests, objectives, loot sources and map coordinates.
+## Author: From the Ashes
+## Version: 1.0.0
+## Dependencies: Questie-335
+
+Bridge.lua

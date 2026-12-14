@@ -1,0 +1,6 @@
+# Quartermasters are discovered from titles or reputation-gated vendor items.
+# Additional custom vendors can be included by entry ID; no addon update needed.
+# The master switch is QuartermasterLedger.Enable in worldserver.conf.
+# Do not duplicate it here: module settings load after worldserver.conf.
+QuartermasterLedger.ExtraVendors = ""
+QuartermasterLedger.ExcludedVendors = ""

@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: |cff33ccff[Optional]|r PaperDoll AH
+## Notes: Adds an AH button to the Character window for .ah server scripts
+## Author: Dinkledork
+## Version: 1.0
+
+PaperDollAH.lua

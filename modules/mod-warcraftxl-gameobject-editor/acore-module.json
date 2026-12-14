@@ -1,0 +1,8 @@
+{
+  "name": "mod-warcraftxl-gameobject-editor",
+  "version": "1.0.0",
+  "description": "GM-only live GameObject move and rotation editor for WarcraftXLControl.",
+  "author": "Dinklepack",
+  "license": "GPL-2.0-or-later"
+}
+

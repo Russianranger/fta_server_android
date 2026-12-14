@@ -1,0 +1,26 @@
+# Lightforged Warframe. Copy these settings into worldserver.conf.
+# The summon is granted with .learn 250436; it is not taught automatically.
+LightforgedWarframe.Enable = 1
+# Ground movement and Crusader Leap work with free flight disabled.
+LightforgedWarframe.FreeFlight = 0
+
+# Original combat summon: 45 seconds, 10 minute cooldown.
+# DurationMs = 0 keeps the vehicle until exit, death, logout or teleport.
+# CooldownSeconds = 0 removes the summon cooldown.
+LightforgedWarframe.DurationMs = 45000
+LightforgedWarframe.CooldownSeconds = 600
+
+# Custom Wrath health and movement tuning. Speed values multiply the native movement speeds.
+# Health and ability damage follow a level 1-80 curve through the level 60 and 70 anchors.
+# Health is the level 70 base; HealthAt60 is the level 60 base. Stamina is added after scaling.
+# Ability damage anchors are defined in Spell.dbc.
+LightforgedWarframe.Health = 24500
+LightforgedWarframe.HealthAt60 = 14000
+# Health gained per point of the pilot's Stamina, sampled when summoned.
+LightforgedWarframe.HealthPerStamina = 2
+LightforgedWarframe.GroundSpeed = 1.5
+LightforgedWarframe.FlightSpeed = 2.0
+
+# Comma-separated zone IDs. Empty permits all zones; no unavailable Argus zone is required.
+# Reloading these settings dismisses existing Warframes in newly disallowed zones.
+LightforgedWarframe.AllowedZones = ""

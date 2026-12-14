@@ -1,0 +1,92 @@
+diff --git a/deps/imgui/ImGuizmo.cpp b/deps/imgui/ImGuizmo.cpp
+index 60bd8d0..5d8e377 100644
+--- a/deps/imgui/ImGuizmo.cpp
++++ b/deps/imgui/ImGuizmo.cpp
+@@ -634,6 +634,9 @@ namespace IMGUIZMO_NAMESPACE
+       TranslationLineArrowSize   = 6.0f;
+       RotationLineThickness      = 2.0f;
+       RotationOuterLineThickness = 3.0f;
++      RotationLineHitRadius      = 8.0f;
++      RotationOuterLineHitRadius = 4.0f;
++      RotationFullAxisRings      = false;
+       ScaleLineThickness         = 3.0f;
+       ScaleLineCircleSize        = 6.0f;
+       HatchedAxisLineThickness   = 6.0f;
+@@ -1336,7 +1339,10 @@ namespace IMGUIZMO_NAMESPACE
+             continue;
+          }
+          const bool usingAxis = (gContext.mbUsing && type == MT_ROTATE_Z - axis);
+-         const int circleMul = (hasRSC && !usingAxis) ? 1 : 2;
++         // The stock front-half mode reduces clutter, but it also leaves an analytically pickable
++         // ring with only half of its geometry visible in perspective views. Editors that value
++         // visible/pickable parity can opt into complete axis rings.
++         const int circleMul = (gContext.mStyle.RotationFullAxisRings || !hasRSC || usingAxis) ? 2 : 1;
+ 
+          ImVec2* circlePos = (ImVec2*)alloca(sizeof(ImVec2) * (circleMul * halfCircleSegmentCount + 1));
+          const bool rightHanded = gContext.mProjectionMat.m[2][3] < 0.f;
+@@ -2105,7 +2111,9 @@ namespace IMGUIZMO_NAMESPACE
+ 
+       vec_t deltaScreen = { io.MousePos.x - gContext.mScreenSquareCenter.x, io.MousePos.y - gContext.mScreenSquareCenter.y, 0.f, 0.f };
+       float dist = deltaScreen.Length();
+-      if (Intersects(op, ROTATE_SCREEN) && dist >= (gContext.mRadiusSquareCenter - 4.0f) && dist < (gContext.mRadiusSquareCenter + 4.0f))
++      if (Intersects(op, ROTATE_SCREEN) &&
++          dist >= (gContext.mRadiusSquareCenter - gContext.mStyle.RotationOuterLineHitRadius) &&
++          dist < (gContext.mRadiusSquareCenter + gContext.mStyle.RotationOuterLineHitRadius))
+       {
+          if (!isNoAxesMasked)
+             return MT_NONE;
+@@ -2114,9 +2122,6 @@ namespace IMGUIZMO_NAMESPACE
+ 
+       const vec_t planNormals[] = { gContext.mModel.v.right, gContext.mModel.v.up, gContext.mModel.v.dir };
+ 
+-      vec_t modelViewPos;
+-      modelViewPos.TransformPoint(gContext.mModel.v.position, gContext.mViewMat);
+-
+       for (int i = 0; i < 3 && type == MT_NONE; i++)
+       {
+          if(!Intersects(op, static_cast<OPERATION>(ROTATE_X << i)))
+@@ -2129,12 +2134,16 @@ namespace IMGUIZMO_NAMESPACE
+ 
+          const float len = IntersectRayPlane(gContext.mRayOrigin, gContext.mRayVector, pickupPlan);
+          const vec_t intersectWorldPos = gContext.mRayOrigin + gContext.mRayVector * len;
+-         vec_t intersectViewPos;
+-         intersectViewPos.TransformPoint(intersectWorldPos, gContext.mViewMat);
+-
+-         if (ImAbs(modelViewPos.z) - ImAbs(intersectViewPos.z) < -FLT_EPSILON)
++         if (!gContext.mStyle.RotationFullAxisRings)
+          {
+-            continue;
++            vec_t modelViewPos;
++            modelViewPos.TransformPoint(gContext.mModel.v.position, gContext.mViewMat);
++            vec_t intersectViewPos;
++            intersectViewPos.TransformPoint(intersectWorldPos, gContext.mViewMat);
++            if (ImAbs(modelViewPos.z) - ImAbs(intersectViewPos.z) < -FLT_EPSILON)
++            {
++               continue;
++            }
+          }
+ 
+          const vec_t localPos = intersectWorldPos - gContext.mModel.v.position;
+@@ -2146,7 +2155,7 @@ namespace IMGUIZMO_NAMESPACE
+          const ImVec2 distanceOnScreen = idealPosOnCircleScreen - io.MousePos;
+ 
+          const float distance = makeVect(distanceOnScreen).Length();
+-         if (distance < 8.f) // pixel size
++         if (distance < gContext.mStyle.RotationLineHitRadius)
+          {
+             if ((!isAxisMasked || isMultipleAxesMasked) && !isNoAxesMasked)
+                break;
+diff --git a/deps/imgui/ImGuizmo.h b/deps/imgui/ImGuizmo.h
+index 94aa500..430f586 100644
+--- a/deps/imgui/ImGuizmo.h
++++ b/deps/imgui/ImGuizmo.h
+@@ -331,6 +331,9 @@ namespace IMGUIZMO_NAMESPACE
+       float TranslationLineArrowSize;   // Size of arrow at the end of lines for translation gizmo
+       float RotationLineThickness;      // Thickness of lines for rotation gizmo
+       float RotationOuterLineThickness; // Thickness of line surrounding the rotation gizmo
++      float RotationLineHitRadius;      // Pickup radius in pixels for axis rotation lines
++      float RotationOuterLineHitRadius; // Half-width in pixels of the screen rotation ring pickup band
++      bool RotationFullAxisRings;       // Draw and pick complete axis rings instead of front halves
+       float ScaleLineThickness;         // Thickness of lines for scale gizmo
+       float ScaleLineCircleSize;        // Size of circle at the end of lines for scale gizmo
+       float HatchedAxisLineThickness;   // Thickness of hatched axis lines

@@ -1,0 +1,1130 @@
+#ifndef BOT_AI_H
+#define BOT_AI_H
+
+#include "botcommon.h"
+#include "botitemuse.h"
+#include "botmovement.h"
+
+#include "CreatureAI.h"
+#include "Duration.h"
+#include "EventProcessor.h"
+#include "GroupReference.h"
+//#include "ItemDefines.h"
+#include "Position.h"
+#include "SpellChargeState.h"
+
+#include <array>
+#include <chrono>
+#include <map>
+#include <set>
+
+/*
+NpcBot System by Trickerer (onlysuffering@gmail.com)
+*/
+
+class TeleportHomeEvent;
+class TeleportFinishEvent;
+class AwaitStateRemovalEvent;
+
+enum CombatRating : uint8;
+enum EnchantmentSlot : uint8;
+enum GossipOptionIcon : uint8;
+enum MeleeHitOutcome : uint8;
+enum WeaponAttackType : uint8;
+
+struct CleanDamage;
+struct CalcDamageInfo;
+struct ItemTemplate;
+struct NpcBotData;
+struct NpcBotExtras;
+struct PlayerClassLevelInfo;
+struct SpellNonMeleeDamage;
+
+class Aura;
+class Battleground;
+class DamageInfo;
+class GameObject;
+class Group;
+class Item;
+class Spell;
+class SpellCastTargets;
+class Unit;
+class Vehicle;
+class WanderNode;
+class WorldPacket;
+
+using AoeSafeSpotsVec = std::vector<Position>;
+
+// Encounter-script state queried by NPCBot target policy.
+constexpr uint32 BOT_ENCOUNTER_DATA_ALAR_PHASE_ONE = 0xA1A10001;
+constexpr int32 BOT_ILLIDAN_FLAME_TANK = 1;
+constexpr int32 BOT_ILLIDAN_FLAME_BLADE = 2;
+constexpr int32 BOT_ILLIDAN_PARASITE_TARGET = 3;
+constexpr uint32 BOT_ILLIDAN_FLAME_TETHER = 4;
+constexpr int32 BOT_TWINS_ASSIGNED_TANK = 10;
+constexpr uint32 BOT_TWINS_LINK_RANGE_CM = 11;
+constexpr uint32 BOT_TWINS_TRANSITION = 12;
+
+// Owned by Vek'lor's AI; stores GUIDs rather than keeping unit pointers between updates.
+struct TwinEmperorsBotEncounter
+{
+    virtual ~TwinEmperorsBotEncounter() = default;
+    std::array<Position, 2> anchors;
+    std::array<ObjectGuid, 4> tanks; // Physical, caster for each side. Empty slots use the other side's tank.
+    std::map<ObjectGuid, uint8> healerSides;
+    std::map<ObjectGuid, Position> staging;
+    ObjectGuid requester;
+    std::chrono::steady_clock::time_point deadline;
+    std::chrono::steady_clock::time_point teleportDeadline;
+    uint8 casterSide = 0;
+    bool initialized = false;
+    bool preparing = false;
+    bool opening = false;
+    bool holdDps = true;
+    bool movingCaster = false;
+    bool preparingTeleport = false;
+    bool missingTankReported = false;
+};
+
+enum class BotEncounterHeroismState : uint8
+{
+    NotControlled,
+    Delay,
+    Ready
+};
+
+enum class NpcBotHireResult : int8
+{
+    BERSERK = -1,
+    SUCCESS = 0,
+    HAS_OWNER = 1,
+    MAX_BOTS = 2,
+    NOT_ENOUGH_MONEY = 3,
+    MAX_CLASS_BOTS = 4,
+    MIN_LEVEL = 5,
+    MAX_ACCOUNT_BOTS = 6,
+    NOT_AVAILABLE = 7,
+    FAILED = 8,
+    MAX_ACCOUNT_HERO_BOTS = 9
+};
+
+enum class NpcBotHireContext : uint8
+{
+    DirectGossip,
+    BotGiver
+};
+
+struct NpcBotHireInfo
+{
+    NpcBotHireResult result = NpcBotHireResult::NOT_AVAILABLE;
+    uint32 cost = 0;
+    uint32 current = 0;
+    uint32 limit = 0;
+    uint8 requiredLevel = 0;
+};
+
+class bot_ai : public CreatureAI
+{
+public:
+    virtual ~bot_ai();
+    static Unit* SelectTwinEmperorTank(Creature* boss);
+    static bool GetTwinEmperorPetTarget(Creature* pet, bool melee, Unit*& target);
+    static bool PrepareTwinEmperorPull(Player* player, Creature* target, std::string& message);
+    static bool CancelTwinEmperorPull(Player* player);
+    static void UpdateTwinEmperorEncounter(Creature* boss);
+    static void ResetTwinEmperorEncounter(Creature* boss);
+    static void TwinEmperorTeleported(Creature* boss);
+    static void PrepareTwinEmperorTeleport(Creature* boss);
+    static bool IsTwinEmperorRoamingTank(Creature* boss);
+    static bool GetTwinEmperorAnchor(Creature* boss, Position& anchor);
+    static bool AssistTwinEmperorTeam(Creature* boss, bool force = false);
+    bool IsTwinEmperorCasterTank() const;
+
+    bool canUpdate{ true };
+
+    void InitializeAI() override;
+    //void Reset() override { }
+
+    NpcBotData const* GetBotData() const { return _botData; }
+    NpcBotExtras const* GetBotExtras() const { return _botExtras; }
+
+    void JustDied(Unit*) override;
+    void KilledUnit(Unit* u) override;
+    void AttackStart(Unit* u) override;
+    void JustEngagedWith(Unit* u) override;
+    void JustExitedCombat() override;
+    void MoveInLineOfSight(Unit* u) override;
+    void DamageDealt(Unit* victim, uint32& damage, DamageEffectType damageType, SpellSchoolMask /*damageSchoolMask*/) override;
+    //void DamageTaken(Unit* /*attacker*/, uint32& /*damage*/, DamageEffectType /*damageType*/, SpellInfo const* /*spellInfo*/) override { }
+    void ReceiveEmote(Player* player, uint32 emote) override;
+    void EnterEvadeMode(EvadeReason/* why*/ = EVADE_REASON_OTHER) override {}
+    //void LeavingWorld() override { }
+    void OnSpellStart(SpellInfo const* spellInfo) override { OnBotSpellStart(spellInfo); }
+    bool CanRespawn() override { return IAmFree(); }
+    void OnDeath(Unit* attacker = nullptr);
+    bool CanDoNonCombatActions() const { return _nonCombatActionsTimer <= lastdiff; }
+
+    bool SummonGameobject(uint32 entry, uint32 spell_id, int32 life_time, uint32 cooldown = 0, uint32 text_id = 0, Player* forPlayer = nullptr, bool report_fail = false);
+
+    virtual void OnBotSummon(Creature* /*summon*/) {}
+    virtual void OnBotDespawn(Creature* /*summon*/) {}
+
+    virtual void UnsummonAll(bool /*savePets*/ = true) {}
+    void UnsummonCreature(Creature* creature, bool save);
+    void UnsummonPet(bool save);
+    template<typename C>
+        requires std::is_pointer_v<typename C::value_type>
+    void UnsummonCreatures(C const& container, bool save)
+    {
+        C c2 = container; // copy; original container might get modified from within the loop
+        for (auto c : c2)
+            UnsummonCreature(c, save);
+    }
+
+    virtual void OnBotDamageTaken(Unit* /*attacker*/, uint32 /*damage*/, CleanDamage const* /*cleanDamage*/, DamageEffectType /*damagetype*/, SpellInfo const* /*spellInfo*/) {}
+    virtual void OnBotDamageDealt(Unit* /*victim*/, uint32 /*damage*/, CleanDamage const* /*cleanDamage*/, DamageEffectType /*damagetype*/, SpellInfo const* /*spellInfo*/) {}
+    virtual void OnBotDispelDealt(Unit* /*dispelled*/, uint8 /*num*/) {}
+
+    //bool OnGossipHello(Player* player) override;
+    //bool OnGossipSelect(Player* player, uint32 menuId, uint32 gossipListId) override;
+    //bool OnGossipSelectCode(Player* player, uint32 menuId, uint32 gossipListId, char const* code) override;
+
+    virtual void OnBotEnterVehicle(Vehicle const* /*vehicle*/);
+    virtual void OnBotExitVehicle(Vehicle const* /*vehicle*/);
+    virtual void AfterBotOwnerEnterVehicle();
+    virtual void OnBotOwnerEnterVehicle(Vehicle const* /*vehicle*/);
+    virtual void OnBotOwnerExitVehicle(Vehicle const* /*vehicle*/);
+
+    Unit* SpawnVehicle(uint32 creEntry, uint32 vehEntry);
+    void ChooseVehicleForEncounter(uint32& creEntry, uint32& vehEntry) const;
+
+    static Position GetAbsoluteTransportPosition(WorldObject const* object);
+
+    static const std::string& LocalizedNpcText(Player const* forPlayer, uint32 textId);
+
+    bool OnGossipHello(Player* player, uint32 option);
+    bool OnGossipSelect(Player* player, Creature* creature, uint32 sender, uint32 action);
+    bool OnGossipSelectCode(Player* player, Creature* creature, uint32 sender, uint32 action, char const* code);
+
+    Creature* GetBotsPet() const { return botPet; }
+    static bool IsInCthunStomach(Unit const* unit);
+    static bool IsProtectedJanalaiHatcher(Unit const* unit);
+    static constexpr uint32 JanalaiKillHatcherData = 1001;
+    ObjectGuid GetAlarHatchlingKiteTarget() const { return _alarHatchlingKiteTarget; }
+    void SetAlarHatchlingKiteTarget(ObjectGuid targetGuid);
+    bool HasAlarHatchlingKiteCancellationPending() const { return _alarHatchlingKiteCancellationPending; }
+    uint32 GetAlarHatchlingKiteCancellationCommand() const { return _alarHatchlingKiteCancellationCommand; }
+    void ClearAlarHatchlingKiteCancellation()
+    {
+        _alarHatchlingKiteCancellationPending = false;
+        _alarHatchlingKiteCancellationCommand = 0;
+        _alarHatchlingTargetSuppressed = false;
+    }
+    bool IsAlarHatchlingTargetSuppressed() const { return _alarHatchlingTargetSuppressed; }
+    bool IsAlarPhaseOneHatchlingPetTarget(Unit const* target) const;
+    bool HasAlarRangedFormationControl() const { return _alarRangedFormationControlled; }
+    void SetAlarRangedFormationControl(bool enabled) { _alarRangedFormationControlled = enabled; }
+    bool HasAlarShieldingCubeControl() const { return _alarShieldingCubeControlled; }
+    uint32 GetAlarShieldingCubeRestoreCommand() const { return _alarShieldingCubeRestoreCommand; }
+    void SetAlarShieldingCubeScriptCommand(bool active) { _alarShieldingCubeScriptCommand = active; }
+    void SetAlarShieldingCubeControl(bool enabled);
+    bool HasBotPetCombatMovementOverride() const { return _botPetCombatMovementOverride; }
+    void SetBotPetCombatMovementOverride(bool enabled);
+
+    void Evade();
+    void GetNextEvadeMovePoint(Position& pos, bool& use_path) const;
+
+    EventProcessor* GetEvents() { return &Events; }
+    ObjectGuid::LowType GetBotOwnerGuid() const;
+    bool HasSharedOwner(ObjectGuid::LowType guid_low) const;
+    bool HasOwner(ObjectGuid::LowType guid_low) const;
+    Player* GetBotOwner() const { return master; }
+    bool SetBotOwner(Player* newowner);
+    void CheckOwnerExpiry();
+    uint8 GetBotClass() const { return _botclass; }
+    uint32 GetBotClassMask0() const { return 1ul << (_botclass - 1u); }
+    uint32 GetBotClassMask1() const { return 1ul << _botclass; }
+    uint32 GetLastDiff() const { return lastdiff; }
+    uint32 GetGlobalCooldown() const { return GC_Timer; }
+    virtual void UpdateDeadAI(uint32 diff);
+    void ReturnHome() { _atHome = false; }
+    void CommonTimers(uint32 diff);
+    void ResetBotAI(uint8 resetType);
+    void KillEvents(bool force);
+    void BotMovement(BotMovementType type, Position const* pos, Unit* target = nullptr, bool generatePath = true, float speed = 0.0f) const;
+    bool CanBotMoveVehicle() const;
+    void MoveToSendPosition(uint32 point_id);
+    void MoveToSendPosition(Position const& mpos);
+    uint64 BeginMovementSequence();
+    void QueueSendPosition(Position const& destination, uint32 delayMs);
+    void QueueMovementStep(Position const& destination, uint32 delayMs, uint64 sequence,
+        Creature* boss = nullptr, uint32 encounter = 0, float maxDistance = 100.0f);
+    void MoveToLastSendPosition() { MoveToSendPosition(sendlastpos); }
+    void MarkSendPosition(uint32 point_id);
+    void SetBotCommandState(uint32 st, bool force = false, Position* newpos = nullptr, float* speed = nullptr);
+    void RemoveBotCommandState(uint32 st);
+    bool HasBotCommandState(uint32 st) const { return (_botCommandState & st); }
+    void SetBotAwaitState(uint8 state);
+    inline void RemoveBotAwaitState(uint8 state) { _botAwaitState &= ~state; }
+    inline bool HasBotAwaitState(uint8 state) const { return !!(_botAwaitState & state); }
+    void EventRemoveBotAwaitState(uint8 state);
+    void AbortAwaitStateRemoval();
+    uint32 GetBotCommandState() const { return _botCommandState; }
+    void RestoreEncounterCommandState(uint32 state);
+    bool IsInBotParty(Unit const* unit) const;
+    bool IsInBotParty(ObjectGuid guid) const;
+    bool CanBotAttack(Unit const* target, int8 byspell = 0, bool secondary = false) const;
+    bool CanBotAttackOnVehicle() const;
+    void ApplyBotDamageMultiplierMelee(uint32& damage, CalcDamageInfo& damageinfo) const;
+    void ApplyBotDamageMultiplierMelee(int32& damage, SpellNonMeleeDamage& damageinfo, SpellInfo const* spellInfo, WeaponAttackType attackType, bool iscrit) const;
+    void ApplyBotDamageMultiplierSpell(int32& damage, SpellNonMeleeDamage& damageinfo, SpellInfo const* spellInfo, WeaponAttackType attackType, bool iscrit) const;
+    void ApplyBotDamageMultiplierHeal(Unit const* victim, float& heal, SpellInfo const* spellInfo, DamageEffectType damagetype, uint32 stack) const;
+    void ApplyBotCritMultiplierAll(Unit const* victim, float& crit_chance, SpellInfo const* spellInfo, SpellSchoolMask schoolMask, WeaponAttackType attackType) const;
+    void ApplyBotSpellCostMods(SpellInfo const* spellInfo, int32& cost) const;
+    void ApplyBotSpellCastTimeMods(SpellInfo const* spellInfo, int32& casttime) const;
+    void ApplyBotSpellNotLoseCastTimeMods(SpellInfo const* spellInfo, int32& delayReduce) const;
+    void ApplyBotSpellCooldownMods(SpellInfo const* spellInfo, uint32& cooldown) const;
+    void ApplyBotSpellCategoryCooldownMods(SpellInfo const* spellInfo, uint32& cooldown) const;
+    void ApplyBotSpellGlobalCooldownMods(SpellInfo const* spellInfo, float& cooldown) const;
+    void ApplyBotSpellRadiusMods(SpellInfo const* spellInfo, float& radius) const;
+    void ApplyBotSpellRangeMods(SpellInfo const* spellInfo, float& maxrange) const;
+    void ApplyBotSpellMaxTargetsMods(SpellInfo const* spellInfo, uint32& targets) const;
+    void ApplyBotSpellChanceOfSuccessMods(SpellInfo const* spellInfo, float& chance) const;
+    void ApplyBotEffectMods(SpellInfo const* spellInfo, uint8 effIndex, float& value) const;
+    void ApplyBotThreatMods(SpellInfo const* spellInfo, float& threat) const;
+    void ApplyBotEffectValueMultiplierMods(SpellInfo const* spellInfo, SpellEffIndex effIndex, float& multiplier) const;
+    virtual uint8 GetBotStance() const;
+    uint32 GetBotRoles() const { return _roleMask; }
+    bool HasRole(uint32 role) const { return _roleMask & role; }
+    GossipOptionIcon GetRoleIcon(uint32 role) const;
+    static uint32 GetRoleString(uint32 role);
+    void ToggleRole(uint32 role, bool force);
+    bool IsTank(Unit const* unit = nullptr) const;
+    bool IsOffTank(Unit const* unit = nullptr) const;
+
+    uint32 GetLastZoneId() const { return _lastZoneId; }
+    bool IsInHeroicOrRaid() const;
+
+    bool IAmFree() const;
+
+    //wandering bots
+    bool IsWanderer() const { return _wanderer; }
+    void SetWanderer();
+    static bool IsWanderNodeAvailableForBotFaction(WanderNode const* wp, uint32 factionTemplateId, bool teleport, bool spawn = false);
+    WanderNode const* GetClosestWanderNode() const;
+    WanderNode const* GetNextWanderNode(Position const* fromPos, uint8 lvl, bool random, uint32 requiredZoneId = 0) const;
+    WanderNode const* GetNextTravelNode(Position const* from, bool random, uint32 requiredZoneId = 0) const;
+    WanderNode const* GetRandomWanderNodeInZone(uint32 zoneId, bool spawnOnly, bool excludeCurrent) const;
+    uint32 GetWandererAssignedZoneId() const;
+    WanderNode const* GetNextBGTravelNode() const;
+    void OnWanderNodeReached();
+    void OnBotEnterBattleground();
+
+    Group* GetGroup() { return _group.getTarget(); }
+    Group const* GetGroup() const { return _group.getTarget(); }
+    void SetGroup(Group* group, int8 subgroup);
+    uint8 GetSubGroup() const { return _group.getSubGroup(); }
+    void SetSubGroup(uint8 subgroup) { _group.setSubGroup(subgroup); }
+    void SetGroupUpdateFlag(uint32 flag) { _groupUpdateMask |= flag; }
+    uint32 GetGroupUpdateFlag() const { return _groupUpdateMask; }
+    uint64 GetAuraUpdateMaskForRaid() const { return _auraRaidUpdateMask; }
+    void SetAuraUpdateMaskForRaid(uint8 slot) { _auraRaidUpdateMask |= (uint64(1) << slot); }
+    void ResetAuraUpdateMaskForRaid() { _auraRaidUpdateMask = 0; }
+    void SendUpdateToOutOfRangeBotGroupMembers();
+    void SetBattlegroundOrBattlefieldRaid(Group* group, int8 subgroup);
+    void RemoveFromBattlegroundOrBattlefieldRaid();
+    Group* GetOriginalGroup() const { return _originalGroup.getTarget(); }
+    void SetOriginalGroup(Group* group, int8 subgroup);
+    uint8 GetOriginalSubGroup() const { return _originalGroup.getSubGroup(); }
+    void SetOriginalSubGroup(uint8 subgroup) { _originalGroup.setSubGroup(subgroup); }
+
+    Battleground* GetBG() const { return _bg; }
+    void SetBG(Battleground* bg) { _bg = bg; }
+
+    static bool CCed(Unit const* target, bool root = false);
+
+    void TeleportHomeStart(bool reset);
+    void TeleportHome(bool reset);
+    bool FinishTeleport(bool reset);
+
+    bool IsDuringTeleport() const { return teleFinishEvent || teleHomeEvent || _duringTeleport; }
+    uint64 GetTeleportGeneration() const { return _teleportGeneration; }
+    bool IsTeleportGenerationCurrent(uint64 generation) const { return generation == _teleportGeneration; }
+    void SetTeleportFinishEvent(TeleportFinishEvent* tfevent) { ASSERT(!teleFinishEvent); teleFinishEvent = tfevent; }
+    void AbortTeleport();
+    void SetIsDuringTeleport(bool value)
+    {
+        if (value)
+            _movementSequence.Cancel();
+        _duringTeleport = value;
+    }
+
+    uint8 GetPlayerClass() const;
+    uint8 GetPlayerRace() const;
+
+    bool IsTempBot() const;
+    bool IsSharedBot() const;
+    bool CanAppearInWorld() const;
+    void SetCanAppearInWorld(bool canAppear) { _canAppearInWorld = canAppear; }
+    void MarkWandererZoneActive();
+    void SetShouldUpdateStats() { shouldUpdateStats = true; }
+    void UpdateHealth() { doHealth = true; }
+    void UpdateMana() { doMana = true; }
+
+    //float GetHitRating() const { return hit; }
+    int32 GetHaste() const { return haste; }
+    float GetBotParryChance() const { return parry; }
+    float GetBotDodgeChance() const { return dodge; }
+    float GetBotBlockChance() const { return block; }
+    float GetBotCritChance() const { return crit; }
+    float GetBotMissChance() const { return -hit; }
+    float GetBotDamageTakenMod(bool magic) const { return magic ? dmg_taken_mag : dmg_taken_phy; }
+    float GetBotResilience() const { return resilience; }
+    uint32 GetBotExpertise() const { return expertise; }
+    uint32 GetBotSpellPenetration() const { return spellpen; }
+    uint32 GetBotSpellPower() const { return spellpower; }
+    uint32 GetBotSpellDamageBonus() const { return spelldamage; }
+    uint32 GetBotSpellHealingBonus() const { return spellhealing; }
+    uint32 GetBotDefense() const { return defense; }
+    uint32 GetShieldBlockValue() const { return blockvalue; }
+    int32 GetBotResistanceBonus(SpellSchoolMask mask) const;
+    int32 GetBotResistanceBonus(uint8 school) const { return (school > SPELL_SCHOOL_NORMAL && school < MAX_SPELL_SCHOOL) ? resistbonus[school - 1] : 0; }
+    bool CanBlock() const;
+    bool CanParry() const;
+    bool CanDodge() const;
+    bool CanCrit() const;
+    bool CanMiss() const;
+    bool CanSheath() const;
+    bool CanSit() const;
+    virtual bool CanEat() const;
+    bool CanDrink() const;
+    bool CanRegenInCombat() const;
+    bool CanMount() const;
+    bool CanUseAmmo() const;
+    static bool CanUseConsumable(ItemTemplate const* item, Creature const* bot);
+    bool RespectEquipsAttackTime() const;
+    bool CanDisplayNonWeaponEquipmentChanges() const;
+    bool IsValidTransmog(uint8 slot, ItemTemplate const* source) const;
+    bool CanChangeEquip(uint8 slot) const;
+    virtual bool CanSeeEveryone() const { return false; }
+    virtual float GetBotArmorPenetrationCoef() const { return armor_pen; }
+    void InitMiscValues();
+    void ResetAllMiscValues();
+    virtual uint32 GetAIMiscValue(uint32 /*data*/) const { return 0; }
+    virtual void SetAIMiscValue(uint32 data, uint32 value);
+    uint8 GetBotComboPoints() const;
+    float GetBotAmmoDPS() const;
+
+    MeleeHitOutcome BotRollCustomMeleeOutcomeAgainst(Unit const* victim, WeaponAttackType attType) const;
+
+    float GetTotalBotStat(BotStatMods stat) const { return _getTotalBotStat(stat); }
+
+    Item* GetEquips(uint8 slot) const { return _equips[slot]; }
+    Item* GetEquipsByGuid(ObjectGuid itemGuid) const;
+    SpellCastResult CheckBotItemUse(NPCBots::ItemUseContext const& context) const;
+    SpellCastResult CommitBotItemUse(NPCBots::ItemUseContext& context);
+    uint32 GetEquipDisplayId(uint8 slot) const;
+    [[nodiscard]] BotEquipResult UnEquipAll(ObjectGuid receiver, bool store_to_bank);
+    uint8 GetRealEquippedItemsCount() const;
+    bool HasRealEquipment() const { return !!GetRealEquippedItemsCount(); }
+    float GetAverageItemLevel() const;
+    std::pair<float, float> GetBotGearScores() const;
+
+    void CastBotItemCombatSpell(DamageInfo const& damageInfo);
+    void CastBotItemCombatSpell(DamageInfo const& damageInfo, Item* item, ItemTemplate const* proto);
+    void OnBotSpellStart(SpellInfo const* spellInfo);
+    void OnBotSpellInterrupted(SpellSchoolMask schoolMask, uint32 unTimeMs);
+    void OnBotSpellGo(Spell const* spell, bool ok = true);
+    void OnBotOwnerSpellGo(Spell const* spell, bool ok = true);
+    void OnBotChannelFinish(Spell const* spell);
+    void OnOwnerVehicleDamagedBy(Unit* attacker);
+    void OnAttackStop(Unit const* target);
+    virtual void OnClassSpellStart(SpellInfo const* /*spellInfo*/) {}
+    virtual void OnClassSpellGo(SpellInfo const* /*spell*/) {}
+    virtual void OnClassChannelFinish(Spell const* /*spell*/) {}
+
+    void SpawnKillReward(Player* looter) const;
+    void FillKillReward(GameObject* go) const;
+
+    uint32 GetReviveTimer() const { return _reviveTimer; }
+    void SetReviveTimer(uint32 newtime) { _reviveTimer = newtime; }
+    void UpdateReviveTimer(uint32 diff);
+    uint32 GetSelfRezSpell() const { return _selfrez_spell_id; }
+
+    uint32 GetEngageTimer() const { return _engageTimer; }
+    void ResetEngageTimer(uint32 delay);
+
+    uint8 GetHealHpPctThreshold() const { return _healHpPctThreshold; }
+    void SetHealHpPctThreshold(uint8 threshold) { _healHpPctThreshold = threshold; }
+
+    bool HasSpell(uint32 basespell) const;
+    uint32 GetSpell(uint32 basespell) const;
+    uint32 GetBotSpellId(uint32 basespell) const;
+    bool CanUseIllidariCouncilSpell(Unit const* target, uint32 baseSpell, bool waitForCurrentCast = false) const;
+    uint32 GetBaseSpell(std::string_view spell_name, LocaleConstant locale) const;
+    uint32 GetSpellCooldown(uint32 basespell) const;
+    bool IsSpellReady(uint32 basespell, uint32 diff, bool checkGCD = true) const;
+    void SetSpellCooldown(uint32 basespell, uint32 msCooldown);
+    void SetSpellCategoryCooldown(SpellInfo const* spellInfo, uint32 msCooldown, uint32 chargePool = 0);
+    void ReleaseSpellCooldown(uint32 basespell);
+
+    virtual void SpendRunes(SpellInfo const* /*spellInfo*/, bool /*didHit*/) {}
+
+    void ReInitFaction() { InitFaction(); }
+    void SetSpec(uint8 spec, bool activate = true);
+    uint8 GetSpec() const;
+
+    AoeSpotsVec const& GetAoeSpots() const;
+    void SetAoeSpots(AoeSpotsVec const* sharedSpots);
+    void RefreshAoeSpots(AoeSpotsVec const* sharedSpots = nullptr);
+    static void CalculateAoeSpots(Unit const* unit, AoeSpotsVec& spots);
+    AoeSafeSpotsVec CalculateAoeSafeSpots(Unit* target, float maxdist) const;
+
+    //Pet stuff
+    static uint32 GetPetOriginalEntry(uint32 entry);
+    static bool IsPetMelee(uint32 entry);
+    virtual uint8 GetPetPositionNumber(Creature const* /*summon*/) const { return 0; }
+
+    Unit* HelpFindStunTarget(float dist = 20) const { return FindStunTarget(dist); }
+    Unit* HelpFindCastingTarget(float maxdist = 10, float mindist = 0, uint32 spellId = 0, uint8 minHpPct = 0) const { return FindCastingTarget(maxdist, mindist, spellId, minHpPct); }
+    Unit* HelpFindAOETarget(float dist, WorldObject const* src) const { return FindAOETarget(dist, src); }
+    void HelpGetNearbyTargetsList(std::list<Unit*>& targets, float maxdist, uint8 CCoption, WorldObject const* source = nullptr) const { GetNearbyTargetsList(targets, maxdist, CCoption, source); }
+
+    bool IsPointedTarget(Unit const* target, uint8 targetFlags) const;
+    bool IsPointedHealTarget(Unit const* target) const;
+    bool IsPointedTankingTarget(Unit const* target) const;
+    bool IsPointedOffTankingTarget(Unit const* target) const;
+    bool IsPointedDPSTarget(Unit const* target) const;
+    bool IsPointedRangedDPSTarget(Unit const* target) const;
+    bool IsPointedNoDPSTarget(Unit const* target) const;
+    bool IsPointedAnyAttackTarget(Unit const* target) const;
+
+    static bool IsDamagingSpell(SpellInfo const* spellInfo);
+    bool CanApplyControlSpell(Unit const* target, SpellInfo const* spellInfo, bool requireControl = false) const;
+
+    bool IsImmunedToMySpellEffect(Unit const* unit, SpellInfo const* spellInfo, SpellEffIndex index) const;
+
+    bool IsContestedPvP() const;
+    void SetContestedPvP();
+    void ResetContestedPvP();
+    void UpdateContestedPvP();
+
+    static bool IsFlagCarrier(Unit const* unit, BattlegroundTypeId bgTypeId = BATTLEGROUND_TYPE_NONE);
+    // Custom Dinkle
+    bool CanPlayerChangeEquipment(Player const* player) const;
+    bool CanPlayerInspectEquipment(Player const* player) const;
+    bool CanPlayerRename(Player const* player) const;
+    bool CanPlayerRuneforge(Player const* player) const;
+    NpcBotHireInfo GetHireInfo(Player const* player, bool includeFinalChecks = true,
+        NpcBotHireContext context = NpcBotHireContext::DirectGossip) const;
+    NpcBotHireResult HireBot(Player* player, bool allowSuccessfulHire = true,
+        NpcBotHireContext context = NpcBotHireContext::DirectGossip);
+    bool ShouldProvisionHireStarterGear() const;
+    bool HasPendingHireStarterGear() const;
+    uint8 StageHireStarterGearPersistence(Player const* player);
+    void RestoreHireStarterGearPersistence(uint8 spec);
+    uint8 GetPersistentSpec() const;
+    bool GrantHireStarterGear(Player* player, bool resetTransmog);
+    [[nodiscard]] BotEquipResult PaperdollEquip(Player* player, uint8 slot, Item* item);
+    [[nodiscard]] BotEquipResult PaperdollRemove(Player* player, uint8 slot);
+    void ReloadAltBotEquipment();
+    void BuildMirrorImageData(WorldPacket& data) const;
+    [[nodiscard]] bool PaperdollRuneforge(Player* player, uint8 slot, uint32 spellId);
+    [[nodiscard]] bool PaperdollEnchant(Player* player, ObjectGuid itemGuid, uint32 enchantId);
+    [[nodiscard]] bool PaperdollEvaluateItem(uint8 slot, Item const* item, float& currentScore, float& candidateScore, float& displacedScore) const;
+    void PaperdollWhisperEquipment(Player* player) const;
+    void PaperdollWhisperRoster(Player* player) const;
+    void PaperdollWhisperIdentity(Player* player) const;
+    bool CanPrePullHeal() const;
+    bool IsPrePullHealingEnabled() const;
+    void SetPrePullHealingEnabled(bool enabled);
+    static uint32 DefaultRolesForClass(uint8 m_class, uint8 spec);
+    bool TryZangarmarshTowerMove();
+    // Custom Dinkle end
+protected:
+    explicit bot_ai(Creature* creature);
+
+    virtual void ReduceCD(uint32 /*diff*/) {}
+    bool GlobalUpdate(uint32 diff);
+
+    virtual bool HealTarget(Unit* /*target*/, uint32 /*diff*/) { return false; }
+    virtual bool BuffTarget(Unit* /*target*/, uint32 /*diff*/) { return false; }
+
+    void BuffAndHealGroup(uint32 diff);
+    void ResurrectGroup(uint32 REZZ);
+    void CureGroup(uint32 cureSpell, uint32 diff);
+    void SetStats(bool force);
+    void DefaultInit();
+    void InitUnitFlags(); // call only in constructor
+
+    void OnOwnerDamagedBy(Unit* attacker);
+
+    static uint32 InitSpell(Unit const* caster, uint32 spell);
+    void InitSpellMap(uint32 basespell, bool forceadd = false, bool forwardRank = true);
+    void ResetSpellCooldown(uint32 basespell);
+    void RemoveSpell(uint32 basespell);
+    //void RemoveAllSpells();
+    void EnableAllSpells(bool save);
+    void SpellTimers(uint32 diff);
+    static uint32 RaceSpellForClass(uint8 myrace, uint8 myclass);
+
+    virtual bool CanUseManually(uint32 /*basespell*/) const { return false; }
+    virtual bool HasAbilitiesSpecifics() const { return false; }
+    virtual void FillAbilitiesSpecifics(Player const* /*player*/, std::list<std::string>&/*specList*/) {}
+
+    virtual std::vector<uint32> const* GetDamagingSpellsList() const { return nullptr; }
+    virtual std::vector<uint32> const* GetCCSpellsList() const { return nullptr; }
+    virtual std::vector<uint32> const* GetHealingSpellsList() const { return nullptr; }
+    virtual std::vector<uint32> const* GetSupportSpellsList() const { return nullptr; }
+
+    uint32 GetDPSTaken(Unit const* u) const;
+    int32 GetHPSTaken(Unit const* u) const;
+    int32 GetHPS(Unit const* u) const;
+    int64 GetExpectedHealth(Unit const* unit, uint32 horizonMs) const;
+    int32 GetHPPCTPS(Unit const* u) const;
+    uint8 GetExpectedHPPCT(Unit const* u, uint32 mseconds) const;
+
+    void RefreshAura(uint32 spellId, int8 count = 1, Unit* target = nullptr) const;
+    bool CheckAttackTarget();
+    bool TryGurtoggTankSwap(uint32 diff);
+    bool TryKurinnaxxTankSwap(uint32 diff);
+    bool TryBrutallusTankSwap(uint32 diff);
+    bool TryFelmystTankSwap(uint32 diff);
+    bool TryBrutallusBurnSurvival(uint32 diff);
+    bool TryReliquarySupport(uint32 diff);
+    bool TryIllidariCouncilSupport(uint32 diff);
+    BotEncounterHeroismState GetMuruEntropiusHeroismState() const;
+    BotEncounterHeroismState GetIllidanPhaseTwoHeroismState() const;
+    BotEncounterHeroismState GetKiljaedenFinalPhaseHeroismState() const;
+    bool TryCastIllidanPhaseTwoDrumsOfWar() const;
+    void MoveBehind(Unit const* target) const;
+
+    void OnStartAttack(Unit const* u);
+    bool StartAttack(Unit const* u, bool force = false);
+
+    virtual void BreakCC(uint32 diff);
+    void CheckRacials(uint32 diff);
+
+    void DrinkPotion(bool mana);
+    bool IsPotionReady() const;
+    uint32 GetPotion(bool mana) const;
+
+    //everything cast-related
+    bool doCast(Unit* victim, uint32 spellId, bool triggered = false);
+    bool doCast(Unit* victim, uint32 spellId, TriggerCastFlags flags);
+    SpellCastResult CheckBotCast(Unit const* victim, uint32 spellId) const;
+    virtual bool removeShapeshiftForm() { return true; }
+
+    bool CanRemoveReflectSpells(Unit const* target, uint32 spellId) const;
+    bool CanTauntTarget(Unit const* target, float dist) const;
+    bool CanTauntDistantTarget(Unit const* target) const;
+
+    bool IsMelee() const;
+    bool IsRanged() const;
+
+    bool IsShootingWand(Unit const* u = nullptr) const;
+
+    bool IsChanneling(Unit const* u = nullptr) const;
+    bool IsCasting(Unit const* u = nullptr) const;
+    bool JumpingFlyingOrFalling() const;
+    bool JumpingOrFalling() const;
+    bool Jumping() const;
+    bool IsIndoors() const;
+    bool IsOutdoors() const;
+    bool IsInContactWithWater() const;
+
+    float CalcSpellMaxRange(uint32 spellId, bool enemy = true) const;
+
+    static bool IsPeriodicDynObjAOEDamage(SpellInfo const* spellInfo);
+    bool IsWithinAoERadius(Position const& pos) const;
+
+    float InitAttackRange(float origRange, bool ranged) const;
+    bool ValidateArenaCombatPosition(Position& pos) const;
+    void CalculateIllidanPosition(Unit* target, Position& pos, bool* emergency = nullptr) const;
+    void CalculateTwinEmperorPosition(Position& pos, bool* emergency = nullptr, bool teleport = false) const;
+    void CalculateIllidariCouncilPosition(Unit* target, Position& pos, Position const* preferred) const;
+    void CalculateMalchezaarPosition(Creature* prince, Position& pos, bool* emergency = nullptr) const;
+    void CalculateAttackPos(Unit* target, Position& pos, bool& force,
+        Position const* knownCouncilPosition = nullptr,
+        std::list<Creature*> const* knownMuruSingularities = nullptr) const;
+    void GetInPosition(bool force, Unit* newtarget, Position* pos = nullptr);
+    bool AdjustTankingPosition(Unit const* mytarget) const;
+    virtual float GetSpellAttackRange(bool longRange) const { return longRange ? 23.f : 15.f; }
+    virtual void CheckAttackState();
+    void OnSpellHit(Unit* caster, SpellInfo const* spell);
+    void OnSpellHitTarget(Unit* /*target*/, SpellInfo const* spell);
+
+    //Searchers
+    WorldObject* GetNearbyRezTarget(float dist = 30) const;
+    Unit* FindImmunityShieldDispelTarget(float dist = 30) const;
+    Unit* FindHostileDispelTarget(float dist = 30, bool stealable = false) const;
+    Unit* FindAffectedTarget(uint32 spellId, ObjectGuid caster = ObjectGuid::Empty, float dist = DEFAULT_VISIBILITY_DISTANCE, uint8 hostile = 0) const;
+    Unit* FindPolyTarget(float dist = 30) const;
+    Unit* FindFearTarget(float dist = 30) const;
+    Unit* FindStunTarget(float dist = 20) const;
+    Unit* FindUndeadCCTarget(float dist, uint32 spellId, bool unattacked = true) const;
+    Unit* FindRootTarget(float dist, uint32 spellId) const;
+    Unit* FindCastingTarget(float maxdist = 10, float mindist = 0, uint32 spellId = 0, uint8 minHpPct = 0) const;
+    Unit* FindAOETarget(float dist, WorldObject const* src = nullptr) const;
+    Unit* FindSplashTarget(float dist = 5, Unit* To = nullptr, float splashdist = 4) const;
+    Unit* FindSplashTarget(float dist, Unit* To, float splashdist, uint8 minTargets) const;
+    Unit* FindTranquilTarget(float mindist = 5, float maxdist = 35) const;
+    Unit* FindDistantTauntTarget(float maxdist = 30, bool ally = false) const;
+    Unit* FindDrainTarget(float maxdist = 30) const;
+    void GetNearbyTargetsList(std::list<Unit*>& targets, float maxdist, uint8 CCoption, WorldObject const* source = nullptr) const;
+    void GetNearbyTargetsInConeList(std::list<Unit*>& targets, float maxdist = 10) const;
+    void GetNearbyFriendlyTargetsList(std::list<Unit*>& targets, float maxdist = 30) const;
+
+    //Bot specific player-like mods hooks
+    //todo remove &damage ApplyClassDamageMultiplierMelee (uint&, CalcDamageInfo&)
+    virtual void ApplyClassDamageMultiplierMelee(uint32& /*damage*/, CalcDamageInfo& /*damageinfo*/) const {}
+    virtual void ApplyClassDamageMultiplierMeleeSpell(int32& /*damage*/, SpellNonMeleeDamage& /*damageinfo*/, SpellInfo const* /*spellInfo*/, WeaponAttackType /*attackType*/, bool /*crit*/) const {}
+    virtual void ApplyClassDamageMultiplierSpell(int32& /*damage*/, SpellNonMeleeDamage& /*damageinfo*/, SpellInfo const* /*spellInfo*/, WeaponAttackType /*attackType*/, bool /*crit*/) const {}
+    virtual void ApplyClassDamageMultiplierHeal(Unit const* /*victim*/, float& /*heal*/, SpellInfo const* /*spellInfo*/, DamageEffectType /*damagetype*/, uint32 /*stack*/) const {}
+    virtual void ApplyClassSpellCritMultiplierAll(Unit const* /*victim*/, float& /*crit_chance*/, SpellInfo const* /*spellInfo*/, SpellSchoolMask /*schoolMask*/, WeaponAttackType /*attackType*/) const {}
+    virtual void ApplyClassSpellCostMods(SpellInfo const* /*spellInfo*/, int32& /*cost*/) const {}
+    virtual void ApplyClassSpellCastTimeMods(SpellInfo const* /*spellInfo*/, int32& /*casttime*/) const {}
+    virtual void ApplyClassSpellNotLoseCastTimeMods(SpellInfo const* /*spellInfo*/, int32& /*delayReduce*/) const {}
+    virtual void ApplyClassSpellCooldownMods(SpellInfo const* /*spellInfo*/, uint32& /*cooldown*/) const {}
+    virtual void ApplyClassSpellCategoryCooldownMods(SpellInfo const* /*spellInfo*/, uint32& /*cooldown*/) const {}
+    virtual void ApplyClassSpellGlobalCooldownMods(SpellInfo const* /*spellInfo*/, float& /*cooldown*/) const {}
+    virtual void ApplyClassSpellRadiusMods(SpellInfo const* /*spellInfo*/, float& /*radius*/) const {}
+    virtual void ApplyClassSpellRangeMods(SpellInfo const* /*spellInfo*/, float& /*maxrange*/) const {}
+    virtual void ApplyClassSpellMaxTargetsMods(SpellInfo const* /*spellInfo*/, uint32& /*targets*/) const {}
+    virtual void ApplyClassSpellChanceOfSuccessMods(SpellInfo const* /*spellInfo*/, float& /*chance*/) const {}
+    virtual void ApplyClassEffectMods(SpellInfo const* /*spellInfo*/, uint8 /*effIndex*/, float& /*value*/) const {}
+    virtual void ApplyClassThreatMods(SpellInfo const* /*spellInfo*/, float& /*threat*/) const {}
+    virtual void ApplyClassEffectValueMultiplierMods(SpellInfo const* /*spellInfo*/, SpellEffIndex /*effIndex*/, float& /*multiplier*/) const {}
+
+    virtual void InitPowers() {}
+    virtual void InitSpells() = 0;
+    virtual void ApplyClassPassives() const = 0;
+    virtual void InitHeals() {}
+
+    void Regenerate();
+    void RegenerateEnergy();
+    bool Feasting() const;
+    uint32 GetRation(bool drink) const;
+
+    bool Wait();
+    uint16 Rand() const { return _rand; }
+    void GenerateRand();
+
+    static uint32 GetLostHP(Unit const* unit);
+    static uint8 GetHealthPCT(Unit const* u);
+    static uint8 GetManaPCT(Unit const* u);
+
+    virtual MeleeHitOutcome GetNextAttackMeleeOutCome() const;
+
+    //event helpers
+    void BotJumpInPlaceInFrontOf(Position const* pos, float speedXY, float maxHeight);
+    void DismountBot();
+
+    void BotSay(std::string_view text, Player const* target = nullptr) const;
+    void BotWhisper(std::string_view text, Player const* target = nullptr) const;
+    void BotYell(std::string_view text, Player const* target = nullptr) const;
+
+    void ReportSpellCast(uint32 spellId, const std::string& followedByString, Player const* target) const;
+
+    void ApplyItemEnchantment(Item* item, EnchantmentSlot eslot, uint8 slot);
+    void RemoveItemClassEnchantment(uint8 slot);
+
+    bool IsCastingOnMyParty(Unit const* unit, int32 cast_time = 0) const;
+
+    //Vehicles
+    bool HasAuraTypeWithValueAtLeast(AuraType auratype, int32 minvalue, Unit const* unit = nullptr) const;
+    void DoSkytalonVehicleStrats(uint32 diff);
+    void DoRubyDrakeVehicleStrats(uint32 diff);
+    void DoEmeraldDrakeVehicleStrats(uint32 diff);
+    void DoAmberDrakeVehicleStrats(uint32 diff);
+    void DoArgentMountVehicleStrats(uint32 diff);
+    void DoDemolisherVehicleStrats(uint32 diff);
+    void DoSiegeEngineVehicleStrats(uint32 diff);
+    void DoChopperVehicleStrats(uint32 diff);
+    void DoGenericVehicleStrats(uint32 diff);
+    void DoVehicleStrats(BotVehicleStrats strat, uint32 diff);
+    void DoVehicleActions(uint32 diff);
+    bool CheckVehicleAttackTarget(BotVehicleStrats /*strat*/);
+    bool HasVehicleRoleOverride(uint32 role) const;
+    float GetVehicleAttackDistanceOverride() const;
+    uint8 LivingVehiclesCount(uint32 entry = 0) const;
+
+    bool ProcessImmediateNonAttackTarget();
+
+    static bool IsUsableItem(Item const* item);
+    uint32 GetItemSpellCooldown(uint32 spellid) const;
+    void CheckUsableItems(uint32 diff);
+
+    uint32 GetLastWMOArea() const { return _lastWMOAreaId; }
+
+    uint8 _botclass{};
+    uint8 _spec{};
+    uint8 _newspec{};
+    int8 _primaryIconTank{ -1 };
+    int8 _primaryIconDamage{ -1 };
+
+    Player* master{};
+    Player* _prevRRobin{};
+    Unit* opponent{};
+    Unit* disttarget{};
+    Creature* botPet{};
+    EventProcessor Events;
+    ObjectGuid aftercastTargetGuid;
+    uint32 GC_Timer{};
+
+private:
+    void FindMaster();
+    uint32 CalculateOwnershipCheckTime();
+
+    void _OnHealthUpdate() const;
+    void _OnManaUpdate() const;
+    void _OnManaRegenUpdate() const;
+
+    void _UpdateWMOArea();
+    void _OnZoneUpdate(uint32 zoneId, uint32 areaId);
+    void _OnAreaUpdate(uint32 areaId);
+
+    void RemoveItemBonuses(uint8 slot);
+    void RemoveItemEnchantments(Item const* item);
+    void RemoveItemEnchantment(Item const* item, EnchantmentSlot eslot);
+    void RemoveItemClassEnchantments();
+    void ApplyItemBonuses(uint8 slot);
+    void ApplyItemEnchantments(Item* item, uint8 slot);
+    void ApplyItemEquipSpells(Item* item, bool apply);
+    void ApplyItemEquipEnchantmentSpells(Item* item);
+    void ApplyItemSetBonuses(Item* item, bool apply);
+    void ApplyItemsSpells();
+
+    bool IsPotionSpell(uint32 spellId) const;
+    void StartPotionTimer();
+
+    void BotJump(Position const* pos, bool count = true);
+    bool UpdateImpossibleChase(Unit const* target);
+    void ResetChaseTimer(Position const* pos);
+    void ResetChase(Position const* pos);
+
+    void ApplyRacials();
+    void InitRoles();
+    void InitSpec();
+    void InitEquips();
+    void InitFaction();
+    void InitRace();
+
+    bool CanPlayerUseBotGossip(Player const* player) const;
+    bool CanPlayerUseBotGiverHire(Player const* player) const;
+
+    bool _canCureTarget(Unit const* target, uint32 cureSpell) const;
+    void _getBotDispellableAuraList(Unit const* target, uint32 dispelMask, std::list<Aura const*>& dispelList) const;
+    void _calculatePos(Unit const* followUnit, Position& pos, float* speed = nullptr) const;
+    uint32 _selectMountSpell() const;
+    void _updateMountedState();
+    void _updateStandState() const;
+    void _updateRations();
+    void _updateEquips(uint8 slot, Item* item);
+
+    uint32 _getLootQualityMask() const;
+    uint32 _getLootQualityThreshold() const;
+    bool _canLootItemForPlayer(Player* player, Creature* creature, uint8 slot) const;
+    bool _canLootCreatureForPlayer(Player* player, Creature* creature, uint32 lootQualityMask, uint32 lootThreshold) const;
+    bool _canLootCreature(Creature* creature) const;
+    void _autoLootCreatureGold(Creature* creature) const;
+    void _autoLootCreatureItems(Player* receiver, Creature* creature, uint32 lootQualityMask, uint32 lootThreshold) const;
+    void _autoLootCreature(Creature* creature);
+
+    bool _canUseOffHand(ItemTemplate const* with = nullptr, bool ignore_mh = false) const;
+    bool _canUseRanged() const;
+    bool _canUseRelic() const;
+    bool _canCombineWeapons(ItemTemplate const* mh, ItemTemplate const* oh) const;
+    bool _canEquip(ItemTemplate const* newProto, uint8 slot, bool ignoreItemLevel, Item const* newItem = nullptr, bool ignore_combine = false) const;
+    enum class BotEquipUniqueReason : uint8
+    {
+        BOT_EQUIP_UNIQUE_NONE,
+        BOT_EQUIP_UNIQUE_ITEM,
+        BOT_EQUIP_UNIQUE_ITEM_LIMIT_CATEGORY,
+        BOT_EQUIP_UNIQUE_GEM,
+        BOT_EQUIP_UNIQUE_GEM_LIMIT_CATEGORY
+    };
+
+    struct BotEquipUniqueCheckResult
+    {
+        BotEquipUniqueReason reason = BotEquipUniqueReason::BOT_EQUIP_UNIQUE_NONE;
+        uint32 itemId = 0;
+        uint32 limitCategory = 0;
+    };
+
+    bool _canEquipUniqueItem(Item const* newItem, uint8 slot, BotEquipUniqueCheckResult* checkResult = nullptr,
+        std::array<Item const*, BOT_INVENTORY_SIZE> const* equips = nullptr, uint32 ignoreSlotMask = 0) const;
+    uint32 _getEquipUniqueIgnoreSlotMask(ItemTemplate const* proto, uint8 slot) const;
+    void _whisperEquipUniqueFailure(Player const* player, Item const* item, BotEquipUniqueCheckResult const& checkResult) const;
+    void _removeEquipment(uint8 slot);
+    bool _canDeathKnightRuneforge(uint8 slot, Item const* item) const;
+    bool _applyDeathKnightRuneforge(uint8 slot, uint32 spellId);
+    bool _clearDeathKnightRuneforge(Item* item) const;
+    bool _canIgnoreDeathKnightRuneforgeLevel(uint32 enchantId, EnchantmentSlot eslot) const;
+    bool _isItemFitForGeneratedBot(uint8 category, uint8 slot, ItemTemplate const* proto) const;
+    [[nodiscard]] BotEquipResult _unequip(uint8 slot, ObjectGuid receiver, bool store_to_bank, bool on_equip_from_bank = false);
+    [[nodiscard]] BotEquipResult _equip(uint8 slot, Item* newItem, ObjectGuid receiver, bool store_to_bank, bool from_bank = false);
+    [[nodiscard]] BotEquipResult _resetEquipment(uint8 slot, ObjectGuid receiver, bool store_to_bank);
+
+    void _castBotItemUseSpell(Item const* item, SpellCastTargets const& targets/*, uint8 cast_count = 0, uint32 glyphIndex = 0*/);
+    Item* _resolveBotUseItem(NPCBots::ItemUseContext const& context) const;
+    void _finishBotItemUse(Spell const& spell);
+    void _startBotItemUseCooldowns(NPCBots::ItemUseContext const& context);
+    std::map<uint32, TimePoint> _itemUseCategoryCooldowns;
+
+    std::pair<Unit*, Unit*> _getTargets(bool byspell, bool ranged, bool& reset) const;
+    Unit* _getVehicleTarget(BotVehicleStrats strat) const;
+    void _listAuras(Player const* player, Unit const* unit) const;
+    bool _checkImmunities(Unit const* target, SpellInfo const* spellInfo) const;
+    bool _isSendMoveComplete() const;
+    bool _shouldDelaySendMoveCast(SpellInfo const* spellInfo) const;
+    void _updateSendMoveState();
+    static float _getAttackDistance(float distance) { return distance * 0.72f; }
+    void _extendAttackRange(float& dist) const;
+    bool _canSwitchToTarget(Unit const* from, Unit const* newTarget, int8 byspell) const;
+
+    //for moved
+    void GetHomePosition(uint16& mapid, Position* pos) const;
+
+    //utilities
+    void _AddItemTemplateLink(Player const* forPlayer, ItemTemplate const* item, std::ostringstream& str) const;
+    void _AddItemLink(Player const* forPlayer, Item const* item, std::ostringstream& str, bool addIcon = true) const;
+    void _AddQuestLink(Player const* forPlayer, Quest const* quest, std::ostringstream& str) const;
+    void _AddWeaponSkillLink(Player const* forPlayer, SpellInfo const* spellInfo, std::ostringstream& str, uint32 skillid) const;
+    void _AddSpellLink(Player const* forPlayer, SpellInfo const* spellInfo, std::ostringstream& str, bool color = true) const;
+    void _AddProfessionLink(Player const* forPlayer, SpellInfo const* spellInfo, std::ostringstream& str, uint32 skillId) const;
+    void _LocalizeItem(Player const* forPlayer, std::string& itemName, uint32 entry) const;
+    void _LocalizeItem(Player const* forPlayer, std::string& itemName, std::string& suffix, Item const* item) const;
+    void _LocalizeQuest(Player const* forPlayer, std::string& questTitle, uint32 entry) const;
+    void _LocalizeCreature(Player const* forPlayer, std::string& creatureName, uint32 entry) const;
+    void _LocalizeGameObject(Player const* forPlayer, std::string& gameobjectName, uint32 entry) const;
+    void _LocalizeSpell(Player const* forPlayer, std::string& spellName, uint32 entry) const;
+
+    float _getBotStat(uint8 slot, BotStatMods stat) const;
+    float _getTotalBotStat(BotStatMods stat) const;
+    float _getRatingMultiplier(CombatRating cr) const;
+
+    float _getStatScore(uint8 stat) const;
+    float _getItemGearStatScore(ItemTemplate const* iproto, uint8 forslot, Item const* item) const;
+
+    void _saveStats();
+
+    NpcBotData* const _botData;
+    NpcBotExtras const* const _botExtras;
+
+    SpellInfo const* m_botSpellInfo{};
+    Position homepos{}, movepos{}, attackpos{}, sendlastpos{};
+    Position sendmovepos{};
+    Position sendpos[MAX_SEND_POINTS]{};
+    AoeSpotsVec _aoeSpots;
+    bool _illidanCagePullActive = false;
+
+    uint32 _botCommandState{};
+    uint8 _botAwaitState{};
+
+    uint16 _rand{};
+
+    //stats
+    float hit{}, parry{}, dodge{}, block{}, crit{}, armor_pen{}, resilience{};
+    float dmg_taken_phy{ 1.f }, dmg_taken_mag{ 1.f };
+    uint32 expertise{}, spellpower{}, spelldamage{}, spellhealing{}, spellpen{}, defense{};
+    uint32 blockvalue{ 1 };
+    int32 haste{};
+    int32 resistbonus[MAX_SPELL_SCHOOL - 1]{};
+
+    //timers
+    uint32 _reviveTimer{}, _powersTimer{}, _chaseTimer{}, _engageTimer{}, _potionTimer{};
+    uint32 lastdiff{}, checkAurasTimer{}, roleTimer{}, actionsTimer{}, regenTimer{}, _updateTimerLong{}, _updateTimerMedium{}, _updateTimerEx1{}, _updateTimerEx2{};
+    uint32 _checkOwershipTimer{}, _checkMasterTimer{};
+    uint32 _moveBehindTimer{};
+    uint32 _rentTimer{};
+    uint32 _wmoAreaUpdateTimer{};
+    uint32 waitTimer{};
+    uint32 itemsAutouseTimer{};
+    uint32 evadeDelayTimer{};
+    uint32 indoorsTimer{};
+    uint32 outdoorsTimer{};
+    uint32 _nonCombatActionsTimer{};
+    uint32 _contestedPvPTimer{};
+    uint32 _groupUpdateTimer{ BOT_GROUP_UPDATE_TIMER };
+    //save timers
+    uint32 _saveDisabledSpellsTimer{};
+    uint32 _saveMiscValuesTimer{};
+
+    uint32 _lastZoneId{}, _lastAreaId{}, _lastWMOAreaId{};
+    uint32 _selfrez_spell_id{};
+    ObjectGuid _alarHatchlingKiteTarget;
+
+    uint8 _unreachableCount{};
+    uint8 _jumpCount{};
+    uint8 _evadeCount{};
+    uint8 _healHpPctThreshold{ 95u };
+    uint32 _roleMask{};
+    uint32 _usableItemSlotsMask{};
+    ObjectGuid _lastTargetGuid;
+
+    BotVehicleStrats _curVehStrat{};
+    uint8 _vehcomboPoints{};
+    bool shouldEnterVehicle{};
+
+    bool doHealth{}, doMana{}, shouldUpdateStats{};
+    bool feast_health{}, feast_mana{};
+    bool spawned{};
+    bool firstspawn{ true };
+    bool _evadeMode{};
+    bool _atHome{ true };
+    bool _duringTeleport{};
+    uint64 _teleportGeneration{};
+    uint32 _alarHatchlingKiteCancellationCommand{};
+    uint32 _alarShieldingCubeRestoreCommand{};
+    bool _canAppearInWorld{};
+    bool _sendMoveActive{};
+    NPCBots::MovementSequence _movementSequence;
+    uint64 _nextEncounterReactionMs = 0;
+    bool _malchezaarEscapeActive = false;
+    bool _alarHatchlingKiteCancellationPending{};
+    bool _alarHatchlingTargetSuppressed{};
+    bool _alarRangedFormationControlled{};
+    bool _alarShieldingCubeControlled{};
+    bool _alarShieldingCubeScriptCommand{};
+    bool _botPetCombatMovementOverride{};
+    //Custom Dinkle
+    uint32 _towerHoldTimer{};
+    //Custom Dinkle end
+    //save flags
+    bool _saveDisabledSpells{};
+    bool _saveMiscValues{};
+    uint32 _wandererZoneActivityTimer{};
+    bool _wandererZoneHasPlayer{ true };
+    mutable uint8 _avObjectiveRole{};
+    mutable uint64 _avObjectiveRoleExpireTime{};
+
+    bool IsWandererZoneInactive() const { return IsWanderer() && !_wandererZoneHasPlayer; }
+
+    //wandering bots
+    bool _wanderer{};
+    uint8 _baseLevel{};
+    WanderNode const* _travel_node_last{};
+    WanderNode const* _travel_node_cur{};
+    uint32 _wandererAssignedZoneId{};
+    uint32 _wandererSameNodeTimer{};
+
+    uint32 _groupUpdateMask{};
+    uint64 _auraRaidUpdateMask{};
+    GroupBotReference _group;
+    GroupBotReference _originalGroup;
+    Battleground* _bg{};
+
+    float _energyFraction{};
+
+    //counters (this session)
+    uint16 _deathsCount{};
+    uint16 _killsCount{};
+    uint16 _pvpKillsCount{};
+    uint16 _playerKillsCount{};
+
+    TeleportHomeEvent* teleHomeEvent{};
+    TeleportFinishEvent* teleFinishEvent{};
+    AwaitStateRemovalEvent* awaitStateRemEvent{};
+
+    struct BotSpell
+    {
+        BotSpell() = default;
+        BotSpell(BotSpell const&) = delete;
+        BotSpell(BotSpell&&) = delete;
+        BotSpell& operator=(BotSpell const&) = delete;
+        BotSpell& operator=(BotSpell&&) = delete;
+        uint32 spellId = 0;
+        uint32 cooldown = 0;
+        bool enabled = true;
+    };
+
+    int32 _stats[BOT_INVENTORY_SIZE][MAX_BOT_ITEM_MOD]{};
+    std::array<Item*, BOT_INVENTORY_SIZE> _equips{};
+    bool _suppressEquipPersistence = false;
+
+public:
+    using BotSpellMap = std::unordered_map<uint32 /*firstrankspellid*/, BotSpell /*spell*/>;
+    BotSpellMap const& GetSpellMap() const { return _spells; }
+
+protected:
+    BotSpellMap& GetSpellMap() { return _spells; }
+
+private:
+    BotSpellMap _spells;
+    std::unordered_map<uint32, SpellChargeState> _spellCharges;
+    uint32 GetSpellChargeCooldown(uint32 basespell) const;
+    void _startSpellCooldown(SpellInfo const* spellInfo, bool instantCast);
+
+public:
+    //much simplier than SmartAI I guess...
+    // Dinkle: note that BotAction is ordered by execution point and then by sequence, so actions with same execution point will be executed in order they were added to queue
+    struct BotAction
+    {
+        friend class bot_ai;
+
+        explicit BotAction(BotActionTypes action_type, Milliseconds delay = 0s, Milliseconds timeout = 1s);
+        BotAction(BotAction&&) noexcept = default;
+        BotAction& operator=(BotAction&&) = default;
+
+        BotAction(BotAction const&) = delete;
+        BotAction& operator=(BotAction const&) = delete;
+
+        inline constexpr TimePoint GetTimeout() const noexcept { return _exec_point + Milliseconds{ _exec_window }; }
+
+        inline constexpr bool operator==(BotAction const& other) const noexcept { return _sequence == other._sequence; }
+        inline constexpr std::strong_ordering operator<=>(BotAction const& other) const noexcept
+        {
+            if (auto cmp = _exec_point <=> other._exec_point; cmp != 0)
+                return cmp;
+
+            return _sequence <=> other._sequence;
+        }
+
+        BotActionTypes _type;
+        uint32 _exec_window;
+        TimePoint _exec_point;
+        uint64 _sequence = 0;
+
+        union
+        {
+            struct
+            {
+                ObjectGuid target_guid;
+                uint32 base_spell;
+                bool interrupt_self;
+                bool counter;
+            } spell_cast_params;
+
+            struct
+            {
+                ObjectGuid target_guid;
+            } pull_params;
+
+        } params;
+    };
+    //end Dinkle
+    bool HasQueuedActions() const { return !_action_queue.empty(); }
+    bool HasQueuedSpellAction(uint32 base_spell) const { return HasQueuedAction(BotActionTypes::BOT_ACTION_SPELLCAST, ObjectGuid::Empty, base_spell); }
+    bool HasQueuedAction(BotActionTypes action_type, ObjectGuid guid_param, uint32 uparam, Optional<bool> bparam = std::nullopt) const;
+    bool IsActionNext(BotActionTypes action_type, uint32 param1 = 0, ObjectGuid guidparam1 = ObjectGuid::Empty) const;
+    BotAction const& GetFirstActionInQueue() const { ASSERT(HasQueuedActions()); return *_action_queue.cbegin(); }
+    std::size_t GetActionsQueueSize() const { return _action_queue.size(); }
+    bool EnqueueAction(BotAction&& action, bool is_order);
+    void CancelAction(BotAction const& action);
+    void CompleteAction(BotAction const& action);
+    void CancelAllActions();
+    //Utils
+    bool EnqueueCounterSpellAction(ObjectGuid target_guid, uint32 base_spell, bool interrupt_self_cast);
+
+private:
+    void _processQueuedActions();
+    bool CanExecuteQueuedCounter(Unit const* target, SpellInfo const* spellInfo) const;
+    //Dinkle: to avoid possible overflow of sequence number (and thus breaking order of actions in queue) we will reset sequence number back to 1 when it reaches some very big value, and also clear the queue just in case if there are some very long delayed actions there
+    uint64 _next_action_sequence = 1;
+    //end Dinkle
+    using ActionsQueue = std::set<BotAction>;
+    ActionsQueue _action_queue;
+};
+
+#endif

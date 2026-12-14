@@ -1,0 +1,3 @@
+# WarcraftXL corpse loot colours. Client rendering is independently optional.
+# No loot rules, drop rates, NPCBot behaviour, opcodes, or database changes.
+LootBeam.Enable = 1

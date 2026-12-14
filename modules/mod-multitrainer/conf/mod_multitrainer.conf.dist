@@ -1,0 +1,77 @@
+[worldserver]
+
+###################################################################################################
+# MULTITRAINER
+#
+#    MultiTrainer.Enable
+#        Description: Enables the C++ multi-trainer gossip and purchase router.
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+#    MultiTrainer.SelectionTimeoutSeconds
+#        Description: Maximum idle time for the server-side trainer route. Purchases from an expired
+#                     route are rejected. Values are clamped to 30-3600.
+#        Default:     300
+#
+#    MultiTrainer.EnableClassTraining
+#    MultiTrainer.EnableProfessionTraining
+#    MultiTrainer.EnableWeaponTraining
+#    MultiTrainer.EnableRidingTraining
+#    MultiTrainer.EnablePetTraining
+#        Description: Independently enables each C++-defined training group.
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+#    MultiTrainer.HideJewelcraftingBeforeTBC
+#        Description: When IndividualProgression.Enable is enabled, hides the Jewelcrafting route
+#                     from Vanilla-stage players. This controls menu visibility independently from
+#                     MultiTrainer.RespectIndividualProgression and does not change spell filtering.
+#                     Game Masters bypass the hide. If Individual Progression is unavailable, the
+#                     route remains visible.
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+#    MultiTrainer.HideInscriptionBeforeWotLK
+#        Description: When IndividualProgression.Enable is enabled, hides the Inscription route from
+#                     Vanilla- and TBC-stage players. This controls menu visibility independently from
+#                     MultiTrainer.RespectIndividualProgression and does not change spell filtering.
+#                     Game Masters bypass the hide. If Individual Progression is unavailable, the
+#                     route remains visible.
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+#    MultiTrainer.RespectIndividualProgression
+#        Description: When both this option and IndividualProgression.Enable are enabled, limits
+#                     class, profession, and riding catalogs to each player's current progression
+#                     expansion, including any IndividualProgression.ProgressionLimit. Vanilla stages
+#                     allow class spells through level 60, profession skill through 300, and basic
+#                     riding. TBC stages allow class spells through level 70,
+#                     profession skill through 375, and Outland flying. WotLK stages use the full
+#                     catalogs. Weapon and Hunter pet training are unaffected. Game Masters bypass
+#                     the limits. If Individual Progression is unavailable, the module logs a warning
+#                     and does not apply progression catalog limits.
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+#    MultiTrainer.Debug
+#        Description: Logs trainer selection, purchase routing, and rejected menu actions.
+#        Default:     0 - Disabled
+#                     1 - Enabled
+#
+###################################################################################################
+
+MultiTrainer.Enable = 1
+MultiTrainer.SelectionTimeoutSeconds = 300
+
+MultiTrainer.EnableClassTraining = 1
+MultiTrainer.EnableProfessionTraining = 1
+MultiTrainer.EnableWeaponTraining = 1
+MultiTrainer.EnableRidingTraining = 1
+MultiTrainer.EnablePetTraining = 1
+
+MultiTrainer.HideJewelcraftingBeforeTBC = 0
+MultiTrainer.HideInscriptionBeforeWotLK = 0
+
+MultiTrainer.RespectIndividualProgression = 1
+
+MultiTrainer.Debug = 0

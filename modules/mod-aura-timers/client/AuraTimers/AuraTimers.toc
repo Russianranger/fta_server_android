@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: Aura Timers
+## Notes: Displays configurable player-aura countdown bars from mod-aura-timers.
+## Author: Dinklepack + GPT-5
+## Version: 1.0.0
+## SavedVariables: AuraTimersDB
+
+AuraTimers.lua

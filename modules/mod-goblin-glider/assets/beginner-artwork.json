@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "method": "imagegen edit from current native atlas; icon from offline native-model preview",
+  "atlas": {
+    "path": "textures/Beginner.png",
+    "sha256": "96131324554784fa9d0d044a2264dda34e6b3f44c3d460a903a6dec6eb122a68",
+    "reference_blp_sha256": "5593fed2c880605357447026dd54133ebcc51d4ae9816418137a448175e5ca2c",
+    "prompt": "Edit this supplied square 512x512 game-model UV texture atlas into a distinct BEGINNER GLIDER texture. This is a production texture atlas for an existing WoW-style hand-painted fantasy glider model, not a presentation or picture of a glider. Preserve the EXACT positions, outlines, dimensions, diagonal cloth seam lines, stitches, dark border shapes, bolts, rivets and hardware islands from the source; every pixel region still belongs to the same UV island. No rotation, layout changes, added margins, text, watermark, perspective or object render. Change materials and colors only within their existing regions: large diagonal yellow/green fabric panels become warm ivory and faded sky-blue patchwork canvas, with the original large diagonal band alternating ivory/blue and subtle woven cloth shading; metal strips and curved lower-left assembly become well-worn muted bronze/iron; the small red wrapping on right becomes brown leather; wood strip stays warm oak. Modest improvised novice equipment, sturdy but cheap, clean readable in-game, no glow or magical runes. Keep all existing painted folds and dark seam shadows anchored precisely. Preserve native opaque full-atlas background, completely filled edge to edge. Output a single square texture atlas, preserving layout exactly.",
+    "packaging": "Resample RGB to native 512x512; restore native alpha; encode BLP2 DXT5; copy original alpha blocks in all ten mip levels. No native model UV, geometry, animation or skin edits."
+  },
+  "icon": {
+    "path": "icons/Beginner_icon.png",
+    "size": [64, 64],
+    "prompt": "Create one square World of Warcraft-style inventory icon for this exact beginner glider. Use the supplied 3D model preview as the object reference: two ragged canvas bat-shaped wings with alternating faded sky-blue and ivory stitched cloth panels, wooden struts with bronze bolts, connected to a simple small central metal harness. Present the glider flying with wings spread broadly left-to-right on a modest diagonal and a clear recognizable silhouette. Keep its beginner cobbled-together materials and the distinctive blue/ivory patchwork. Hand-painted fantasy game item icon, bold compact forms readable at 64x64, highlighted from upper left, dark navy background with a subtle warm glow behind the object. Object fills about 90 percent of frame. No text, letters, numbers, border, UI, people, logos, or extra objects. A complete square icon, opaque background.",
+    "packaging": "Resample the generated square icon to 64x64, then encode BLP2 DXT5."
+  },
+  "visual_validation": "Offline native model/UV/Opened-animation render inspected; in-game verification pending."
+}

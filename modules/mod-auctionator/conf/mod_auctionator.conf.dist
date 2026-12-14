@@ -1,0 +1,432 @@
+#
+# Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license:
+# https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
+#
+
+[worldserver]
+
+###################################################################################################
+# SECTION INDEX
+#
+#  GENERAL AND SYNTHETIC SESSION IDENTITY
+#  SELLER
+#    HOUSE LIMITS, CYCLE TIME, AND HOUSE PRICE MULTIPLIERS
+#    CYCLE AND CANDIDATE SELECTION
+#    FILL PRESSURE, CATEGORY REFILL, AND DUPLICATE GUARDS
+#    PRICING BEHAVIOR AND FALLBACK MULTIPLIERS
+#    ITEM ORIGIN, EXPANSION MIX, AND EXPANSION QUALITY
+#    ITEM-FAMILY AND EXPANSION EXCLUSIONS
+#  BIDDER
+#    HOUSE ACTIVITY, CANDIDATE SELECTION, AND BUYING POLICY
+#    PRICE LIMITS
+#  LOGGING
+###################################################################################################
+
+###################################################################################################
+# GENERAL AND SYNTHETIC SESSION IDENTITY
+###################################################################################################
+#
+# Auctionator creates seller-generated auctions and optional buyer/bidder activity for selected
+# auction houses. The seller side fills the AH. The bidder side creates turnover by buying or
+# bidding on eligible auctions.
+#
+# Values:
+#   0 = Disabled
+#   1 = Enabled
+#
+
+Auctionator.Enabled = 1
+
+# Numeric account identifier assigned to Auctionator's internal WorldSession. The module creates the
+# synthetic session directly; this does not select a logged-in player. A value of 0 falls back to 1.
+Auctionator.CharacterId = 2
+
+# Low player GUID/counter used as the owner and buyer identity for Auctionator activity. Reserve this
+# value for Auctionator so it cannot collide with a real character or another automated auction tool.
+Auctionator.CharacterGuid = 5
+
+
+###################################################################################################
+# SELLER HOUSE LIMITS, CYCLE TIME, AND HOUSE PRICE MULTIPLIERS
+###################################################################################################
+#
+# Each seller house can be enabled independently.
+#
+# MaxAuctions
+#   Hard cap for the selected auction house. Auctionator will not intentionally create auctions
+#   at or above this cap. A value of 0 disables that house's seller even if Enabled = 1.
+#
+# CycleMinutes
+#   How often the seller for that house wakes up. Values below 1 are treated as 1 minute.
+#   Higher values reduce seller DB work. Lower values refill the AH faster.
+#
+# PriceMultiplier
+#   Final per-house seller price modifier. This applies after the imported market price or fallback
+#   price has been calculated and after normal price fluctuation.
+#
+#   Useful examples:
+#     Alliance/Horde = 1.00 for normal faction AH prices.
+#     Neutral = 1.10-1.25 for goblin-market markup.
+#
+#   Minimum effective value in code: 0.01
+#
+
+Auctionator.AllianceSeller.Enabled = 1
+Auctionator.AllianceSeller.MaxAuctions = 10000
+Auctionator.AllianceSeller.CycleMinutes = 1
+Auctionator.AllianceSeller.PriceMultiplier = 1.00
+
+Auctionator.HordeSeller.Enabled = 1
+Auctionator.HordeSeller.MaxAuctions = 10000
+Auctionator.HordeSeller.CycleMinutes = 1
+Auctionator.HordeSeller.PriceMultiplier = 1.00
+
+Auctionator.NeutralSeller.Enabled = 1
+Auctionator.NeutralSeller.MaxAuctions = 18000
+Auctionator.NeutralSeller.CycleMinutes = 1
+Auctionator.NeutralSeller.PriceMultiplier = 1
+
+
+###################################################################################################
+# SELLER CYCLE AND CANDIDATE SELECTION
+###################################################################################################
+#
+# Auctionator.Seller.AuctionsPerRun
+#   Maximum number of auctions the seller tries to create per seller cycle, per house.
+#
+# Auctionator.Seller.QueryLimit
+#   Requested number of item_template candidates loaded per seller query pass. At runtime, the
+#   effective value is never lower than AuctionsPerRun.
+#   If this is too close to AuctionsPerRun, duplicate caps and category filtering may leave the
+#   seller with too few usable items. Raise it for more variety.
+#
+# Auctionator.Seller.DefaultPrice
+#   Fallback unit price in copper when the normal item price calculation has no usable value.
+#
+# Auctionator.Seller.MaxItemEntry
+#   Highest item_template.entry eligible for seller selection.
+#   0 = auto-detect MAX(entry) from item_template. Recommended with the origin manifest.
+#   Use Auctionator.Exclude.CustomItems and the Custom seller weight instead of numeric ceilings.
+#
+
+Auctionator.Seller.AuctionsPerRun = 500
+Auctionator.Seller.QueryLimit = 2500
+Auctionator.Seller.DefaultPrice = 5000
+Auctionator.Seller.MaxItemEntry = 56000
+
+
+###################################################################################################
+# SELLER PRICING BEHAVIOR
+###################################################################################################
+#
+# Auctionator.Seller.AuctionStartBidPct
+#   Starting-bid fraction used when a generated AuctionatorItem supplies bid = 0. The resulting
+#   auction receives a real starting bid but no fake current bidder.
+#   Example: 0.80 means the starting bid is 80% of buyout. Values are clamped to 0.01-1.00.
+#
+# Auctionator.Seller.FluctuationMin / Auctionator.Seller.FluctuationMax
+#   Random price variation applied to generated auctions.
+#   Example: 0.94 / 1.06 allows prices between 94% and 106% of base price.
+#
+
+Auctionator.Seller.AuctionStartBidPct = 0.80
+Auctionator.Seller.FluctuationMin = 0.94
+Auctionator.Seller.FluctuationMax = 1.06
+
+
+###################################################################################################
+# SELLER FILL PRESSURE, CATEGORY REFILL, AND DUPLICATE GUARDS
+###################################################################################################
+#
+# Auctionator.Seller.SkipIfHouseAtOrAbovePct
+#   Near-full threshold based on total house count.
+#   0   = disable near-full behavior
+#   95  = stronger performance protection
+#   98/99 = softer compromise
+#   100 = only trigger at the hard cap
+#
+# Auctionator.Seller.CategoryAwareFill
+#   When enabled, a near-full house can still run a deficit-only refill pass. This prevents the
+#   classic failure mode where the AH is full of random junk while herbs, ore, cloth, glyphs, or
+#   recipes are empty.
+#
+# Auctionator.Seller.CategoryRefillThreshold
+#   Minimum desired count per item class/subclass bucket during category-aware refill.
+#   Example: class 7/subclass 7 and class 7/subclass 9 are treated as separate buckets.
+#   A value of 0 treats every category as needing stock.
+#
+# Auctionator.Seller.MaxDuplicateAuctionsPerItem
+#   Duplicate cap for normal/non-commodity items. A value of 0 disables this cap.
+#
+# Auctionator.Seller.MaxDuplicateAuctionsPerCommodity
+#   Duplicate cap for stackable economic items such as trade goods, consumables, gems, glyphs,
+#   recipes, and projectiles. These can safely have deeper stock than a random sword. A value of 0
+#   disables this cap.
+#
+
+Auctionator.Seller.SkipIfHouseAtOrAbovePct = 0
+Auctionator.Seller.CategoryAwareFill = 1
+Auctionator.Seller.CategoryRefillThreshold = 5
+Auctionator.Seller.MaxDuplicateAuctionsPerItem = 3
+Auctionator.Seller.MaxDuplicateAuctionsPerCommodity = 20
+
+
+###################################################################################################
+# SELLER PRICE MULTIPLIERS
+###################################################################################################
+#
+# Final fallback price uses quality, class, expansion-quality, and random fluctuation multipliers.
+# Market prices from mod_auctionator_market_price override these fallback calculations.
+#
+# Rough shape:
+#   base item price * quality multiplier * class multiplier * expansion-quality multiplier * fluctuation
+#
+# Base price preference:
+#   1. mod_auctionator_market_price, when present
+#   2. item_template.BuyPrice
+#   3. item_template.SellPrice fallback
+#   4. final fallback from Auctionator.Seller.DefaultPrice / generated fallback logic
+#
+
+# Quality multipliers.
+Auctionator.Multipliers.Seller.Poor = 1.0
+Auctionator.Multipliers.Seller.Normal = 1.15
+Auctionator.Multipliers.Seller.Uncommon = 1.5
+Auctionator.Multipliers.Seller.Rare = 2
+Auctionator.Multipliers.Seller.Epic = 4
+Auctionator.Multipliers.Seller.Legendary = 4.0
+
+# Class multipliers.
+Auctionator.Multipliers.Seller.Consumables = 2
+Auctionator.Multipliers.Seller.Container = 1.5
+Auctionator.Multipliers.Seller.Weapon = 1.2
+Auctionator.Multipliers.Seller.Gem = 1.2
+Auctionator.Multipliers.Seller.Armor = 1.1
+Auctionator.Multipliers.Seller.Reagent = 1.05
+Auctionator.Multipliers.Seller.Projectile = 1.15
+Auctionator.Multipliers.Seller.TradeGoods = 2.35
+Auctionator.Multipliers.Seller.Recipe = 1.25
+Auctionator.Multipliers.Seller.Quiver = 1.0
+Auctionator.Multipliers.Seller.Key = 1.0
+Auctionator.Multipliers.Seller.Miscellaneous = 1.1
+Auctionator.Multipliers.Seller.Glyph = 1.2
+
+
+###################################################################################################
+# ITEM ORIGIN MANIFEST AND SELLER EXPANSION MIX
+###################################################################################################
+#
+# Auctionator now uses world.item_origin_manifest as the authoritative source for an item's origin.
+# This avoids brittle entry ranges: later-expansion items with low IDs remain in their real expansion.
+# Import sql/item_origin_manifest.sql into the WORLD database before starting worldserver.
+#
+# Enabled
+#   1 = classify through item_origin_manifest
+#   0 = use the old entry/RequiredLevel fallback
+#
+# Required
+#   1 = fail closed for expansion-filtered seller/bidder queries if the manifest is missing
+#   0 = fall back to the old approximate classifier
+#
+# MinimumRows
+#   Refuses an obviously partial import. The supplied manifest contains 36,737 rows.
+#
+# MissingItemsAreCustom
+#   1 = item_template rows absent from the manifest enter the Custom bucket
+#   0 = absent rows are Unknown and rejected by expansion-aware filtering
+#
+
+Auctionator.ItemOriginManifest.Enabled = 1
+Auctionator.ItemOriginManifest.Required = 1
+Auctionator.ItemOriginManifest.MinimumRows = 30000
+Auctionator.ItemOriginManifest.MissingItemsAreCustom = 1
+
+# When enabled, category refill counts Vanilla/TBC/WotLK/Custom separately. Thus five Vanilla herbs
+# cannot satisfy the refill target for TBC herbs merely because both share the same class/subclass.
+Auctionator.Seller.ExpansionAwareCategoryFill = 1
+
+# Relative candidate shares for seller-generated auctions. These are weights, not percentages.
+# A zero weight produces no seller stock from that origin. Expansion exclusions still take precedence.
+# WotLK has a small nonzero weight here because WotLK is excluded below but glyph bypass is enabled;
+# the WotLK query therefore contributes glyphs without opening the rest of the Wrath catalog.
+Auctionator.Seller.ExpansionWeight.Vanilla = 55
+Auctionator.Seller.ExpansionWeight.TBC = 40
+Auctionator.Seller.ExpansionWeight.WotLK = 5
+Auctionator.Seller.ExpansionWeight.Custom = 0
+
+
+###################################################################################################
+# SELLER EXPANSION QUALITY MULTIPLIERS
+###################################################################################################
+#
+# These multiply on top of the normal seller quality/class multipliers for fallback prices.
+# The bucket now comes directly from item_origin_manifest rather than item level or entry ranges.
+# Imported market prices still override fallback pricing.
+#
+
+# Vanilla.
+Auctionator.ExpansionQualityMultipliers.Vanilla.Poor = 1.0
+Auctionator.ExpansionQualityMultipliers.Vanilla.Normal = 1.0
+Auctionator.ExpansionQualityMultipliers.Vanilla.Uncommon = 0.82
+Auctionator.ExpansionQualityMultipliers.Vanilla.Rare = 0.85
+Auctionator.ExpansionQualityMultipliers.Vanilla.Epic = 2.0
+Auctionator.ExpansionQualityMultipliers.Vanilla.Legendary = 1.0
+
+# The Burning Crusade.
+Auctionator.ExpansionQualityMultipliers.TBC.Poor = 1.0
+Auctionator.ExpansionQualityMultipliers.TBC.Normal = 2.0
+Auctionator.ExpansionQualityMultipliers.TBC.Uncommon = 1.0
+Auctionator.ExpansionQualityMultipliers.TBC.Rare = 1.0
+Auctionator.ExpansionQualityMultipliers.TBC.Epic = 1.5
+Auctionator.ExpansionQualityMultipliers.TBC.Legendary = 1.0
+
+# Wrath of the Lich King.
+Auctionator.ExpansionQualityMultipliers.WotLK.Poor = 1.0
+Auctionator.ExpansionQualityMultipliers.WotLK.Normal = 2.0
+Auctionator.ExpansionQualityMultipliers.WotLK.Uncommon = 1
+Auctionator.ExpansionQualityMultipliers.WotLK.Rare = 1.2
+Auctionator.ExpansionQualityMultipliers.WotLK.Epic = 2.5
+Auctionator.ExpansionQualityMultipliers.WotLK.Legendary = 1.0
+
+# Custom items: entries absent from the manifest when MissingItemsAreCustom = 1,
+# plus any explicit origin_expansion = 3 rows.
+Auctionator.ExpansionQualityMultipliers.Custom.Poor = 1.0
+Auctionator.ExpansionQualityMultipliers.Custom.Normal = 1.0
+Auctionator.ExpansionQualityMultipliers.Custom.Uncommon = 1.0
+Auctionator.ExpansionQualityMultipliers.Custom.Rare = 1.0
+Auctionator.ExpansionQualityMultipliers.Custom.Epic = 1.0
+Auctionator.ExpansionQualityMultipliers.Custom.Legendary = 1.0
+
+
+###################################################################################################
+# SELLER EXCLUSIONS AND PRIORITIES
+###################################################################################################
+#
+# These control which item families the seller is allowed to list.
+# The broad exclusions happen before seller category refill, so excluded types cannot be refilled.
+#
+
+# Exclude armor and weapons from seller-generated auctions.
+Auctionator.Exclude.ArmorAndWeapons = 1
+
+# Exclude all gems from seller-generated auctions.
+Auctionator.Exclude.Gems = 0
+
+# Exclude only epic-quality gems from seller-generated auctions. This supports progression rules where
+# epic gems are intentionally held back until later content phases.
+Auctionator.Exclude.EpicGems = 0
+
+# Exclude enchant items such as scrolls.
+Auctionator.Exclude.Enchants = 1
+
+# Exclude trade goods.
+Auctionator.Exclude.TradeGoods = 0
+
+# Exclude glyphs. This final veto wins even when IncludeGlyphsWithExpansionFilters is enabled below.
+Auctionator.Exclude.Glyphs = 0
+
+# Exclude poor/gray-quality items.
+Auctionator.Seller.ExcludePoorQualityItems = 1
+
+# Prioritize trade goods during seller candidate selection.
+# To get plenty of non-trade-goods while this is enabled, keep QueryLimit comfortably above AuctionsPerRun.
+Auctionator.Prioritize.TradeGoods = 0
+
+
+###################################################################################################
+# EXPANSION EXCLUSIONS
+###################################################################################################
+#
+# With ItemOriginManifest.Enabled = 1 these are exact origin filters, not numeric range guesses.
+# They affect sellers and, when Auctionator.Bidder.RespectExpansionExclusions = 1, bidders.
+# The Custom bucket covers item_template entries absent from the manifest when configured above.
+#
+
+Auctionator.Exclude.VanillaItems = 0
+Auctionator.Exclude.TBCItems = 0
+Auctionator.Exclude.WotLKItems = 1
+Auctionator.Exclude.CustomItems = 1
+
+# Keep glyphs eligible when their origin bucket is excluded. Auctionator.Exclude.Glyphs still wins.
+# Give WotLK a small nonzero seller weight above if Wrath is excluded but glyphs should remain stocked.
+Auctionator.Seller.IncludeGlyphsWithExpansionFilters = 1
+
+
+###################################################################################################
+# BIDDER HOUSE ACTIVITY, CANDIDATE SELECTION, AND BUYING POLICY
+###################################################################################################
+#
+# Each auction house bidder runs independently. CycleMinutes is the wake interval and values below 1
+# are treated as 1 minute. MaxPerCycle limits successful bids or buyouts per run; 0 performs no actions.
+#
+
+Auctionator.AllianceBidder.Enabled = 1
+Auctionator.AllianceBidder.CycleMinutes = 5
+Auctionator.AllianceBidder.MaxPerCycle = 500
+
+Auctionator.HordeBidder.Enabled = 1
+Auctionator.HordeBidder.CycleMinutes = 5
+Auctionator.HordeBidder.MaxPerCycle = 500
+
+Auctionator.NeutralBidder.Enabled = 1
+Auctionator.NeutralBidder.CycleMinutes = 5
+Auctionator.NeutralBidder.MaxPerCycle = 500
+
+# Permit the automated bidder to act on Auctionator's own listings.
+Auctionator.Bidder.BidOnOwn = 0
+
+# Candidate queries inspect at least MaxPerCycle, CandidateMinimumLimit, or
+# MaxPerCycle * CandidateLimitMultiplier rows, whichever is greatest.
+Auctionator.Bidder.CandidateLimitMultiplier = 200
+Auctionator.Bidder.CandidateMinimumLimit = 5000
+
+# Inspect auctions with imported market data before fallback-priced auctions.
+Auctionator.Bidder.PrioritizeMarketPriceAuctions = 1
+
+# Apply the expansion exclusion switches above to automated bidders as well as sellers.
+# Set to 0 to let bidders buy acceptable player listings from excluded seller expansion buckets.
+Auctionator.Bidder.RespectExpansionExclusions = 1
+
+
+###################################################################################################
+# BIDDER PRICE LIMITS
+###################################################################################################
+#
+# Quality multipliers control fallback valuations when no imported market price is available.
+# Higher values allow the bidder to accept more expensive auctions of that quality.
+#
+
+Auctionator.Multipliers.Bidder.Poor = 2.0
+Auctionator.Multipliers.Bidder.Normal = 3
+Auctionator.Multipliers.Bidder.Uncommon = 4
+Auctionator.Multipliers.Bidder.Rare = 5
+Auctionator.Multipliers.Bidder.Epic = 7
+Auctionator.Multipliers.Bidder.Legendary = 10.0
+
+# With imported market data, the acceptable buyout cap is:
+# average unit price * stack size * house price multiplier * MarketPricePadding.
+# Values below 0.01 are treated as 0.01.
+Auctionator.Bidder.MarketPricePadding = 1.75
+
+
+###################################################################################################
+# AUCTIONATOR LOGGING
+###################################################################################################
+#
+# NOTE:
+#   Depending on your AzerothCore configuration, you may need to copy the Appender.* and
+#   Logger.auctionator lines into worldserver.conf directly for the logger to initialize.
+#
+# Log levels:
+#   0 = Disabled, 1 = Fatal, 2 = Error, 3 = Warning, 4 = Info, 5 = Debug, 6 = Trace
+#
+
+Appender.AuctionatorLog = 2,6,15,auctionator.log,w
+Appender.AuctionatorConsole = 1,6,7,"1 9 3 6 5 8"
+Logger.auctionator = 0,Console
+
+# One-line INFO summaries for seller/bidder cycles. Safe for normal use.
+Auctionator.Logging.CycleSummaryInfo = 0
+
+# Per-action bidder logging. Useful while debugging, noisy during normal operation.
+Auctionator.Logging.ItemActionInfo = 0

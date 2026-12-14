@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.20)
+project(LootBeamPolicyVerification LANGUAGES CXX)
+add_executable(verify-loot-policy PolicyTests.cpp)
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/stubs")
+foreach(name IN ITEMS Config Creature GameTime Group ItemTemplate Log LootMgr ObjectMgr Player ScriptMgr
+    UnitUtils UpdateFieldFlags)
+  file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/stubs/${name}.h" "#pragma once\n#include \"Fixture.h\"\n")
+endforeach()
+target_include_directories(verify-loot-policy PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/stubs" stubs)
+target_compile_features(verify-loot-policy PRIVATE cxx_std_20)
+set_property(TARGET verify-loot-policy PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+enable_testing()
+add_test(NAME loot-beam-production-module-policy COMMAND verify-loot-policy)

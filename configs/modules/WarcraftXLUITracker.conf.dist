@@ -1,0 +1,15 @@
+# Enable the server-authoritative WarcraftXL quest/corpse tracker bridge.
+WarcraftXL.UITracker.Enable = 1
+
+# Minimum delay between SELECT requests from one character. HELLO, CLEAR, and
+# CORPSE remain responsive. The addon also debounces locally; this server limit
+# prevents malformed clients from flooding expensive objective resolution.
+WarcraftXL.UITracker.RequestThrottleMs = 250
+
+# Maximum creature entries sent for native objective rings (hard maximum 16).
+# The wire payload can adaptively send fewer when long custom IDs/coordinates
+# would exceed the stock 3.3.5a addon-message limit.
+WarcraftXL.UITracker.MaxObjectiveEntries = 16
+
+# Extra height placed above creature/gameobject spawn coordinates for the marker.
+WarcraftXL.UITracker.MarkerHeight = 3.5

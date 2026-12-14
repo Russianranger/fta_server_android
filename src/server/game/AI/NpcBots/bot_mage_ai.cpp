@@ -1,0 +1,2536 @@
+#include "bot_ai.h"
+#include "botlogtraits.h"
+#include "botmgr.h"
+#include "botspell.h"
+#include "bottraits.h"
+#include "GameEventMgr.h"
+#include "Group.h"
+#include "Item.h"
+#include "Map.h"
+#include "MotionMaster.h"
+#include "ObjectAccessor.h"
+#include "ObjectMgr.h"
+#include "Player.h"
+#include "OutlandGlyphs.h"
+#include "ScriptMgr.h"
+#include "Spell.h"
+#include "SpellAuraEffects.h"
+#include "SpellMgr.h"
+#include "TemporarySummon.h"
+/*
+Mage NpcBot (reworked by Trickerer onlysuffering@gmail.com)
+Complete - 92-97%
+TODO: slow (pvp), mana shield
+*/
+
+enum MageBaseSpells
+{
+    DAMPENMAGIC_1 = 604,
+    AMPLIFYMAGIC_1 = 1008,//manual use only
+    ARCANEINTELLECT_1 = 1459,
+    ARCANEMISSILES_1 = 5143,
+    ARCANE_BLAST_1 = 601334,
+    ARCANE_BARRAGE_1 = 44425,
+    SLOW_1 = 31589,
+    POLYMORPH_1 = 118,
+    COUNTERSPELL_1 = 2139,
+    SPELLSTEAL_1 = 30449,
+    EVOCATION_1 = 12051,
+    BLINK_1 = 1953,
+    REMOVE_CURSE_1 = 475,
+    INVISIBILITY_1 = 66,
+    SCORCH_1 = 2948,
+    BLAST_WAVE_1 = 11113,
+    DRAGON_BREATH_1 = 31661,
+    FIRE_BLAST_1 = 2136,
+    PYROBLAST_1 = 11366,
+    LIVING_BOMB_1 = 44457,
+    FLAMESTRIKE_1 = 2120,
+    COMBUSTION_1 = 11129,
+    FROSTFIRE_BOLT_1 = 601337,
+    FIREBALL_1 = 133,
+    FROSTBOLT_1 = 116,
+    FROST_NOVA_1 = 122,
+    CONE_OF_COLD_1 = 120,
+    BLIZZARD_1 = 10,
+    FROST_ARMOR_1 = 168,
+    MAGE_ARMOR_1 = 6117,
+    ICE_ARMOR_1 = 7302,
+    MOLTEN_ARMOR_1 = 30482,
+    ICE_BARRIER_1 = 11426,
+    ICE_BLOCK_1 = 45438,
+    FOCUS_MAGIC_1 = 54646,
+    PRESENCE_OF_MIND_1 = 12043,
+    ARCANE_POWER_1 = 12042,
+    SLOW_FALL_1 = 130,
+    ICE_LANCE_1 = 30455,
+    ICY_VEINS_1 = 12472,
+    COLD_SNAP_1 = 11958,
+    DEEP_FREEZE_1 = 44572,
+    FROST_WARD_1 = 6143,
+    FIRE_WARD_1 = 543,
+    MIRROR_IMAGE_1 = 55342,
+    TIME_WARP_1 = 832182,
+    //Special
+    ARCANE_MISSILES_DAMAGE_1 = 7268,
+    BLIZZARD_DAMAGE_1 = 42208,
+    LIVING_BOMB_DAMAGE_1 = 44461,
+    CONJURE_MANA_GEM_1 = 759,
+    MANA_GEM_1 = 5405,
+
+    SUMMON_WATER_ELEMENTAL_1 = 300338 // Dinkle: Fixed a stupid client crash.
+};
+
+enum MagePassives
+{
+    //Talents
+    FROSTBITE1 = 11071,
+    FROSTBITE2 = 12496,
+    FROSTBITE3 = 12497,
+    ARCANE_CONCENTRATION = 12577,//rank 5, clearcast
+    IGNITE = 12848,//rank 5
+    BURNING_DETERMINATION = 54749,//rank 2
+    FROST_WARDING = 28332,//rank 2
+    IMPROVED_COUNTERSPELL1 = 11255,
+    IMPROVED_COUNTERSPELL2 = 12598,
+    ARCANE_MEDITATION = 18464,//rank 3
+    TORMENT_THE_WEAK = 55340,//rank 3
+    IMPACT = 12358,//rank 3
+    IMPROVED_BLIZZARD = 12488,//rank 3
+    IMPROVED_SCORCH = 12873,//rank 3
+    MOLTEN_SHIELDS = 13043,//rank 2
+    MASTER_OF_ELEMENTS = 29076,//rank 3
+    SHATTER1 = 11170,
+    SHATTER2 = 12982,
+    SHATTER3 = 12983,
+    ARCANE_POTENCY1 = 31571,
+    ARCANE_POTENCY2 = 31572,
+    BLAZING_SPEED = 31642,//rank 2
+    WINTERS_CHILL1 = 11180,
+    WINTERS_CHILL2 = 28592,
+    WINTERS_CHILL3 = 28593,
+    ARCANE_EMPOWERMENT = 31583,//rank 3
+    INCANTERS_ABSORPTION1 = 44394,
+    INCANTERS_ABSORPTION2 = 44395,
+    INCANTERS_ABSORPTION3 = 44396,
+    MISSILE_BARRAGE = 54490,//rank 5
+    PYROMANIAC = 34296,//rank 3
+    SHATTERED_BARRIER = 54787,//rank 2
+    //ARCTIC_WINDS                        = 31678,//rank 5
+    FINGERS_OF_FROST = 44545,//rank 2
+    FIRESTARTER1 = 44442,
+    FIRESTARTER2 = 44443,
+    HOT_STREAK = 44448,//rank 3
+    BRAIN_FREEZE1 = 44546,
+    BRAIN_FREEZE2 = 44548,
+    BRAIN_FREEZE3 = 44549,
+    DEEP_FREEZE_IMMUNITY_STATE = 71761,
+
+    GLYPH_POLYMORPH = 56375,
+    GLYPG_REMOVE_CURSE = 56364,
+    GLYPH_ICY_VEINS = 56374,
+    GLYPH_LIVING_BOMB = 63091,
+    GLYPH_ICE_LANCE = 56377
+};
+enum MageSpecial
+{
+    ARCANE_CONCENTRATION_BUFF = 12536,
+    IMPACT_BUFF = 64343,
+    FIRESTARTER_BUFF = 54741,
+    ARCANE_POTENCY_BUFF1 = 57529,
+    ARCANE_POTENCY_BUFF2 = 57531,
+    COMBUSTION_BUFF = 28682,
+    BRAIN_FREEZE_BUFF = 57761,
+    HOT_STREAK_BUFF = 48108,
+    // Custom Hot Streak helper aura. Change this id if your core uses a different spell for Heating Up.
+    HEATING_UP_BUFF = 48107,
+    FINGERS_OF_FROST_BUFF = 44544,
+    ARCANE_BLAST_DEBUFF = 36032,
+    MISSILE_BARRAGE_BUFF = 44401,
+    NETHERWIND_FOCUS_BUFF = 22008,
+    IMPROVED_BLIZZARD_CHILL = 12486,//rank 3
+    FROSTBITE_TRIGGERED = 12494,
+    WINTERS_CHILL_TRIGGERED = 12579,
+    IGNITE_TRIGGERED = 12654,
+    FIRE_BLAST_CRIT_AURA = 300140,
+    BLOODLUST_HASTE_AURA = 2825,
+    HEROISM_HASTE_AURA = 32182,
+    EXHAUSTION_AURA = 57723,
+    SATED_AURA = 57724
+};
+
+enum MageEvents
+{
+    EVENT_TIME_WARP_CHECK = 1
+};
+
+static const std::vector<uint32> Mage_spells_damage
+{ ARCANEMISSILES_1, ARCANE_BLAST_1, ARCANE_BARRAGE_1, BLAST_WAVE_1, BLIZZARD_1, CONE_OF_COLD_1, DEEP_FREEZE_1, DRAGON_BREATH_1, FIREBALL_1,
+FIRE_BLAST_1, FLAMESTRIKE_1, FROSTBOLT_1, FROSTFIRE_BOLT_1, FROST_NOVA_1, ICE_LANCE_1, LIVING_BOMB_1, PYROBLAST_1, SCORCH_1 };
+static const std::vector<uint32> Mage_spells_cc{ COUNTERSPELL_1, DRAGON_BREATH_1, DEEP_FREEZE_1, FROST_NOVA_1, POLYMORPH_1, SLOW_1 };
+static const std::vector<uint32> Mage_spells_support
+{ AMPLIFYMAGIC_1, ARCANEINTELLECT_1, BLINK_1, COMBUSTION_1, DAMPENMAGIC_1, EVOCATION_1, FIRE_WARD_1, FROST_WARD_1,
+    FROST_ARMOR_1, FOCUS_MAGIC_1, ICE_BARRIER_1, ICE_BLOCK_1, ICY_VEINS_1, INVISIBILITY_1, MAGE_ARMOR_1, ICE_ARMOR_1, MOLTEN_ARMOR_1,
+    SLOW_FALL_1, SPELLSTEAL_1, REMOVE_CURSE_1, CONJURE_MANA_GEM_1, RITUAL_OF_REFRESHMENT_1, SUMMON_WATER_ELEMENTAL_1,
+    COLD_SNAP_1, PRESENCE_OF_MIND_1, ARCANE_POWER_1, ARCANE_BARRAGE_1, SLOW_1, TIME_WARP_1 };
+
+class mage_bot : public CreatureScript
+{
+public:
+    mage_bot() : CreatureScript("mage_bot") {}
+
+    CreatureAI* GetAI(Creature* creature) const override
+    {
+        return new mage_botAI(creature);
+    }
+
+    bool OnGossipHello(Player* player, Creature* creature) override
+    {
+        return creature->GetBotAI()->OnGossipHello(player, 0);
+    }
+
+    bool OnGossipSelect(Player* player, Creature* creature, uint32 sender, uint32 action) override
+    {
+        if (bot_ai* ai = creature->GetBotAI())
+            return ai->OnGossipSelect(player, creature, sender, action);
+        return true;
+    }
+
+    bool OnGossipSelectCode(Player* player, Creature* creature, uint32 sender, uint32 action, char const* code) override
+    {
+        if (bot_ai* ai = creature->GetBotAI())
+            return ai->OnGossipSelectCode(player, creature, sender, action, code);
+        return true;
+    }
+
+    struct mage_botAI : public bot_ai
+    {
+        mage_botAI(Creature* creature) : bot_ai(creature)
+        {
+            _botclass = BOT_CLASS_MAGE;
+
+            InitUnitFlags();
+        }
+
+        bool doCast(Unit* victim, uint32 spellId)
+        {
+            if (CheckBotCast(victim, spellId) != SPELL_CAST_OK)
+                return false;
+            return bot_ai::doCast(victim, spellId);
+        }
+
+        void JustEngagedWith(Unit* u) override { canFrostWard = false; canFireWard = false; bot_ai::JustEngagedWith(u); }
+        void KilledUnit(Unit* u) override { bot_ai::KilledUnit(u); }
+        void EnterEvadeMode(EvadeReason why = EVADE_REASON_OTHER) override { bot_ai::EnterEvadeMode(why); }
+        void MoveInLineOfSight(Unit* u) override { bot_ai::MoveInLineOfSight(u); }
+        void JustDied(Unit* u) override { UnsummonAll(false); bot_ai::JustDied(u); }
+
+        void StartAttack(Unit* u, bool force = false)
+        {
+            if (!bot_ai::StartAttack(u, force))
+                return;
+            GetInPosition(force, u);
+        }
+
+        bool HasGroupHasteOrLockout(Unit const* unit) const
+        {
+            return unit->HasAura(TIME_WARP_1) || unit->HasAura(BLOODLUST_HASTE_AURA) ||
+                unit->HasAura(HEROISM_HASTE_AURA) || unit->HasAura(EXHAUSTION_AURA) || unit->HasAura(SATED_AURA);
+        }
+
+        bool CheckTimeWarp(Unit const* target, uint32 diff)
+        {
+            if (!target || IsCasting() || me->HasInvisibilityAura() || me->IsMounted() ||
+                (!me->IsInCombat() && !master->IsInCombat()) ||
+                events.ExecuteEvent() != EVENT_TIME_WARP_CHECK)
+                return false;
+
+            events.ScheduleEvent(EVENT_TIME_WARP_CHECK, 3s);
+
+            BotEncounterHeroismState const muruState = GetMuruEntropiusHeroismState();
+            BotEncounterHeroismState const illidanState = GetIllidanPhaseTwoHeroismState();
+            BotEncounterHeroismState const kiljaedenState = GetKiljaedenFinalPhaseHeroismState();
+            if (muruState == BotEncounterHeroismState::Delay || illidanState == BotEncounterHeroismState::Delay ||
+                kiljaedenState == BotEncounterHeroismState::Delay)
+            {
+                events.RescheduleEvent(EVENT_TIME_WARP_CHECK, 1s);
+                return false;
+            }
+
+            bool const encounterReady = muruState == BotEncounterHeroismState::Ready ||
+                illidanState == BotEncounterHeroismState::Ready || kiljaedenState == BotEncounterHeroismState::Ready;
+            if (encounterReady)
+                events.RescheduleEvent(EVENT_TIME_WARP_CHECK, 1s);
+
+            if ((!encounterReady && me->GetDistance(master) > 30.0f) || !IsSpellReady(TIME_WARP_1, diff) ||
+                HasGroupHasteOrLockout(me) || HasGroupHasteOrLockout(master))
+                return false;
+
+            Creature const* creature = target->ToCreature();
+            bool const bossTarget = creature && (creature->IsDungeonBoss() || creature->isWorldBoss());
+            // Preserve the existing raid encounter policy: inflated raid trash is not a haste target.
+            bool const shouldCast = encounterReady || bossTarget || (!me->GetMap()->IsRaid() &&
+                (target->IsPlayer() || target->GetHealth() > me->GetMaxHealth() * 10 ||
+                    me->getAttackers().size() + master->getAttackers().size() >= 5));
+            if (!shouldCast || !doCast(me, GetSpell(TIME_WARP_1)))
+                return false;
+
+            if (illidanState == BotEncounterHeroismState::Ready)
+                TryCastIllidanPhaseTwoDrumsOfWar();
+
+            return true;
+        }
+
+        void Counter(uint32 diff)
+        {
+            if (Rand() > 30)
+                return;
+
+            if (IsSpellReady(COUNTERSPELL_1, diff, false) && !HasQueuedSpellAction(COUNTERSPELL_1))
+                if (Unit const* target = FindCastingTarget(CalcSpellMaxRange(COUNTERSPELL_1), 0, COUNTERSPELL_1))
+                    if (EnqueueCounterSpellAction(target->GetGUID(), COUNTERSPELL_1, true))
+                        return;
+            if (IsSpellReady(DEEP_FREEZE_1, diff, false) && me->HasAuraType(SPELL_AURA_ABILITY_IGNORE_AURASTATE) && !HasQueuedSpellAction(DEEP_FREEZE_1))
+                if (Unit const* target = FindCastingTarget(CalcSpellMaxRange(DEEP_FREEZE_1), 0, DEEP_FREEZE_1))
+                    if (EnqueueCounterSpellAction(target->GetGUID(), DEEP_FREEZE_1, true))
+                        return;
+            if (IsSpellReady(FIRE_BLAST_1, diff, false) && me->HasAura(IMPACT_BUFF) && !HasQueuedSpellAction(FIRE_BLAST_1))
+                if (Unit const* target = FindCastingTarget(CalcSpellMaxRange(FIRE_BLAST_1), 0, FIRE_BLAST_1))
+                    if (EnqueueCounterSpellAction(target->GetGUID(), FIRE_BLAST_1, true))
+                        return;
+            if (!IsCasting() && IsSpellReady(POLYMORPH_1, diff, false) && !HasQueuedSpellAction(POLYMORPH_1))
+                if (Unit const* target = FindCastingTarget(CalcSpellMaxRange(POLYMORPH_1), 0, POLYMORPH_1, 75))
+                    if (IsCastingOnMyParty(target, 1500))
+                        if (EnqueueCounterSpellAction(target->GetGUID(), POLYMORPH_1, true))
+                            return;
+        }
+
+        void CheckSpellSteal(uint32 diff)
+        {
+            if (!me->IsAlive() || HasBotCommandState(BOT_COMMAND_NO_CAST | BOT_COMMAND_INACTION) ||
+                !IsSpellReady(SPELLSTEAL_1, diff) || IsCasting())
+                return;
+
+            if (Unit* currentTarget = me->GetVictim())
+            {
+                bool const kroshShield = currentTarget->GetEntry() == 18832 && currentTarget->HasAura(33054);
+                if ((kroshShield || HasStealableMagicAura(currentTarget)) && CanSpellStealTarget(currentTarget))
+                {
+                    if (doCast(currentTarget, GetSpell(SPELLSTEAL_1)))
+                        return;
+
+                    SetSpellCooldown(SPELLSTEAL_1, 750);
+                    return;
+                }
+            }
+
+            if (Rand() > 15)
+                return;
+
+            Unit* target = FindHostileDispelTarget(CalcSpellMaxRange(SPELLSTEAL_1), true);
+            if (target && doCast(target, GetSpell(SPELLSTEAL_1)))
+                return;
+        }
+
+        bool CanSpellStealTarget(Unit const* target) const
+        {
+            if (!target || !target->IsAlive())
+                return false;
+
+            if (!target->IsInWorld() || target->GetMap() != me->GetMap())
+                return false;
+
+            if (!target->isTargetableForAttack(false) || !me->IsValidAttackTarget(target))
+                return false;
+
+            if (!(CanSeeEveryone() || (me->CanSeeOrDetect(target) && target->InSamePhase(me))))
+                return false;
+
+            if (!me->IsWithinLOSInMap(target))
+                return false;
+
+            if (me->GetDistance(target) > CalcSpellMaxRange(SPELLSTEAL_1))
+                return false;
+
+            uint32 const spellsteal = GetSpell(SPELLSTEAL_1);
+            if (!spellsteal || target->IsImmunedToSpell(sSpellMgr->GetSpellInfo(spellsteal)))
+                return false;
+
+            return CheckBotCast(target, spellsteal) == SPELL_CAST_OK;
+        }
+
+        bool HasStealableMagicAura(Unit const* target) const
+        {
+            if (!target)
+                return false;
+
+            for (auto const& [_, auraApp] : target->GetAppliedAuras())
+            {
+                SpellInfo const* info = auraApp->GetBase()->GetSpellInfo();
+                if (!info)
+                    continue;
+
+                if (!auraApp->IsPositive() || info->Dispel != DISPEL_MAGIC)
+                    continue;
+
+                if (info->Attributes & (SPELL_ATTR0_PASSIVE | SPELL_ATTR0_DO_NOT_DISPLAY))
+                    continue;
+
+                if (info->AttributesEx4 & SPELL_ATTR4_CANNOT_BE_STOLEN)
+                    continue;
+
+                uint32 id = info->Id;
+                if (id == 20050 || id == 20052 || id == 20053 ||
+                    id == 50447 || id == 50448 || id == 50449)
+                    continue;
+
+                Aura const* aura = auraApp->GetBase();
+                if (((info->AttributesEx7 & SPELL_ATTR7_DISPEL_REMOVES_CHARGES) ? aura->GetCharges() : aura->GetStackAmount()) > 0)
+                    return true;
+            }
+
+            return false;
+        }
+
+        void DoNonCombatActions(uint32 diff)
+        {
+            if (GC_Timer > diff || me->IsMounted() || Feasting() || Rand() > 25)
+                return;
+
+            //slow fall
+            if (GetSpell(SLOW_FALL_1) && !IAmFree())
+            {
+                Player* fPlayer = nullptr;
+                Group const* gr = master->GetGroup();
+                if (gr)
+                {
+                    for (GroupReference const* ref = gr->GetFirstMember(); ref != nullptr; ref = ref->next())
+                    {
+                        Player* pl = ref->GetSource();
+                        if (pl && pl->IsAlive() && pl->FindMap() == me->GetMap() && pl->GetDistance(me) < 30 &&
+                            pl->IsFalling() && pl->m_movementInfo.fallTime > 1000 &&
+                            !pl->HasAuraType(SPELL_AURA_FEATHER_FALL))
+                        {
+                            fPlayer = pl;
+                            break;
+                        }
+                    }
+                }
+                else if (master->IsAlive() && master->GetDistance(me) < 30 && master->IsFalling() &&
+                    master->m_movementInfo.fallTime > 1000 && !master->HasAuraType(SPELL_AURA_FEATHER_FALL))
+                    fPlayer = master;
+
+                if (fPlayer && doCast(fPlayer, GetSpell(SLOW_FALL_1)))
+                    return;
+            }
+
+            //ARMOR
+            uint32 MAGEARMOR = GetSpell(MAGE_ARMOR_1);
+            uint32 MOLTENARMOR = GetSpell(MOLTEN_ARMOR_1);
+            uint32 ICEARMOR = GetSpell(ICE_ARMOR_1) ? GetSpell(ICE_ARMOR_1) : GetSpell(FROST_ARMOR_1);
+            uint32 ARMOR = GetSpec() == BOT_SPEC_MAGE_ARCANE ? (MAGEARMOR ? MAGEARMOR : (MOLTENARMOR ? MOLTENARMOR : ICEARMOR)) :
+                (MOLTENARMOR ? MOLTENARMOR : (MAGEARMOR ? MAGEARMOR : ICEARMOR));
+            if (ARMOR && !me->HasAura(ARMOR))
+            {
+                if (doCast(me, ARMOR))
+                    return;
+            }
+
+            if (GetSpell(CONJURE_MANA_GEM_1))
+            {
+                if (manaGemCharges == 0 &&
+                    doCast(me, GetSpell(CONJURE_MANA_GEM_1)))
+                    return;
+            }
+            if (GetSpell(DAMPENMAGIC_1))
+            {
+                if (!me->HasAuraTypeWithFamilyFlags(SPELL_AURA_MOD_DAMAGE_TAKEN, SPELLFAMILY_MAGE, 0x2000)
+                    /*!HasAuraName(me, DAMPENMAGIC_1)*/ &&
+                    doCast(me, GetSpell(DAMPENMAGIC_1)))
+                    return;
+            }
+        }
+
+        bool BuffTarget(Unit* target, uint32 /*diff*/) override
+        {
+            if ((me->IsInCombat() || !CanDoNonCombatActions()) && !master->GetMap()->IsRaid()) return false;
+
+            if (GetSpell(ARCANEINTELLECT_1) && target->GetMaxPower(POWER_MANA) > 1 &&
+                !target->HasAuraTypeWithFamilyFlags(SPELL_AURA_MOD_STAT, SPELLFAMILY_MAGE, 0x400)
+                /*!HasAuraName(target, ARCANEINTELLECT_1)*/)
+            {
+                if (doCast(target, GetSpell(ARCANEINTELLECT_1)))
+                    return true;
+            }
+
+            return false;
+        }
+
+        void UpdateAI(uint32 diff) override
+        {
+            events.Update(diff);
+
+            if (!GlobalUpdate(diff))
+                return;
+
+            DoVehicleActions(diff);
+            if (!CanBotAttackOnVehicle())
+                return;
+
+            // Preserve the next offensive GCD for Hot Streak without suppressing survival actions.
+            // These helpers retain their normal cast guards, so a pending proc never clips a hard-cast.
+            bool const hotStreakWaiting = HasHotStreakPyroblastPending();
+
+            CheckPots(diff, hotStreakWaiting);
+
+            if (!hotStreakWaiting)
+                CheckPoly(diff);
+
+            CheckBlink(diff, hotStreakWaiting);
+            CheckIceBlock(diff);
+
+            if (!hotStreakWaiting)
+            {
+                CheckRacials(diff);
+
+                CheckShield(diff);
+                CureGroup(GetSpell(REMOVE_CURSE_1), diff);
+                CheckWard(diff);
+
+                CheckFocusMagic(diff);
+                BuffAndHealGroup(diff);
+
+                if (!me->IsInCombat())
+                    DoNonCombatActions(diff);
+
+                //pet
+                if ((!botPet || !botPet->IsAlive()) &&
+                    IsSpellReady(SUMMON_WATER_ELEMENTAL_1, diff) && !IsCasting() && (IAmFree() || master->IsInCombat()))
+                    if (doCast(me, GetSpell(SUMMON_WATER_ELEMENTAL_1)))
+                        return;
+            }
+
+            if (ProcessImmediateNonAttackTarget())
+                return;
+
+            if (!CheckAttackTarget())
+                return;
+
+            Unit* hotStreakTarget = opponent ? opponent : disttarget ? disttarget : nullptr;
+            if (CheckTimeWarp(hotStreakTarget, diff))
+                return;
+
+            if (hotStreakTarget)
+            {
+                const auto [can_do_frost, can_do_fire, can_do_arcane] =
+                    CanAffectVictimBools(hotStreakTarget, SPELL_SCHOOL_FROST, SPELL_SCHOOL_FIRE, SPELL_SCHOOL_ARCANE);
+                (void)can_do_frost;
+                (void)can_do_arcane;
+
+                if (TryHotStreakPyroblast(hotStreakTarget, diff, can_do_fire))
+                    return;
+            }
+
+            CheckPolymorph(diff);//this should go AFTER getting target
+
+            Counter(diff);
+            CheckSpellSteal(diff);
+            CheckColdSnap(diff);
+
+            if (IsCasting())
+            {
+                Unit* mytar = opponent ? opponent : disttarget ? disttarget : nullptr;
+
+                // Fire Blast can be woven during hard-casts, but with the custom
+                // guaranteed-crit passive it should be used as the second crit only.
+                if (!HasHotStreakPyroblastPending() && TryFireBlastForHeatingUp(mytar, diff))
+                    return;
+
+                return;
+            }
+
+            if (me->HasInvisibilityAura())
+                return;
+
+            CheckUsableItems(diff);
+
+            DoNormalAttack(diff);
+        }
+
+        bool HasCombustionActive() const
+        {
+            return me->HasAura(COMBUSTION_1) || me->HasAura(COMBUSTION_BUFF);
+        }
+
+        bool IsDurableMageTarget(Unit const* target) const
+        {
+            if (!target)
+                return false;
+
+            if (target->IsPlayer())
+                return true;
+
+            if (Creature const* creature = target->ToCreature())
+            {
+                if (creature->isWorldBoss() || creature->IsDungeonBoss())
+                    return true;
+
+                if (creature->GetCreatureTemplate()->rank != CREATURE_ELITE_NORMAL)
+                    return true;
+            }
+
+            return target->GetMaxHealth() > master->GetMaxHealth() * 2;
+        }
+
+        bool HasImprovedScorchDebuff(Unit const* target) const
+        {
+            return target && target->GetAuraEffect(SPELL_AURA_MOD_ATTACKER_SPELL_CRIT_CHANCE, SPELLFAMILY_MAGE, 0x0, 0x2000, 0x0);
+        }
+
+        bool HasLivingBomb(Unit const* target) const
+        {
+            return target && target->GetAuraEffect(SPELL_AURA_PERIODIC_DAMAGE, SPELLFAMILY_MAGE, 0x0, 0x20000, 0x0, me->GetGUID());
+        }
+
+        bool IsWorthLivingBomb(Unit const* target, Unit const* primary) const
+        {
+            if (!target || !target->IsAlive() || target->IsPolymorphed() || HasLivingBomb(target))
+                return false;
+
+            if (IsDurableMageTarget(target))
+                return true;
+
+            // Do not spend a GCD on Living Bomb if the target is likely to die before the explosion.
+            if (target == primary)
+                return target->GetHealth() > me->GetMaxHealth();
+
+            return target->GetHealth() > me->GetMaxHealth() * 2;
+        }
+
+        Unit* FindLivingBombTarget(Unit* primary, float maxRange) const
+        {
+            if (primary && me->GetDistance(primary) <= maxRange && IsWorthLivingBomb(primary, primary))
+                return primary;
+
+            std::list<Unit*> targets;
+            GetNearbyTargetsList(targets, maxRange, 1);
+
+            Unit* best = nullptr;
+            uint64 bestScore = 0;
+
+            for (Unit* target : targets)
+            {
+                if (!target || target == primary || !IsWorthLivingBomb(target, primary))
+                    continue;
+
+                uint64 score = target->GetHealth();
+                if (score > 5000000)
+                    score = 5000000;
+
+                if (IsDurableMageTarget(target))
+                    score += 5000000;
+                if (target->GetVictim() == master || target->GetVictim() == me)
+                    score += 1000000;
+
+                if (!best || score > bestScore)
+                {
+                    best = target;
+                    bestScore = score;
+                }
+            }
+
+            return best;
+        }
+
+        bool FireTargetPrimedForCombustion(Unit const* target) const
+        {
+            if (!target)
+                return false;
+
+            bool const scorchReady = me->GetLevel() < 25 || !GetSpell(SCORCH_1) || HasImprovedScorchDebuff(target);
+            bool const bombReady = me->GetLevel() < 60 || !GetSpell(LIVING_BOMB_1) || HasLivingBomb(target);
+
+            return scorchReady && bombReady;
+        }
+
+        Unit* FindFireAoETarget(float maxRange, float radius, uint8 minTargets) const
+        {
+            std::list<Unit*> targets;
+            GetNearbyTargetsList(targets, maxRange, 1);
+
+            Unit* best = nullptr;
+            uint8 bestCount = 0;
+            float bestDistance = maxRange + 1.0f;
+
+            for (Unit* center : targets)
+            {
+                if (!center || !center->IsAlive() || center->IsPolymorphed())
+                    continue;
+
+                uint8 count = 0;
+                for (Unit* target : targets)
+                {
+                    if (target && target->IsAlive() && !target->IsPolymorphed() &&
+                        target->GetDistance2d(center->GetPositionX(), center->GetPositionY()) <= radius)
+                        ++count;
+                }
+
+                float const dist = me->GetDistance(center);
+                if (count > bestCount || (count == bestCount && dist < bestDistance))
+                {
+                    best = center;
+                    bestCount = count;
+                    bestDistance = dist;
+                }
+            }
+
+            return bestCount >= minTargets ? best : nullptr;
+        }
+
+        bool DoFireLivingBomb(Unit* mytar, uint32 diff)
+        {
+            if (!mytar || !IsSpellReady(LIVING_BOMB_1, diff))
+                return false;
+
+            Unit* bombTarget = FindLivingBombTarget(mytar, CalcSpellMaxRange(LIVING_BOMB_1));
+            if (!bombTarget)
+                return false;
+
+            if (doCast(bombTarget, GetSpell(LIVING_BOMB_1)))
+                return true;
+
+            SetSpellCooldown(LIVING_BOMB_1, 1000);
+            return false;
+        }
+
+        bool HasHotStreakPyroblastPending() const
+        {
+            return GetSpec() == BOT_SPEC_MAGE_FIRE && HasRole(BOT_ROLE_DPS) &&
+                me->HasAura(HOT_STREAK_BUFF) && !me->HasInvisibilityAura();
+        }
+
+        bool HasHeatingUpActive() const
+        {
+            return GetSpec() == BOT_SPEC_MAGE_FIRE && HasRole(BOT_ROLE_DPS) &&
+                me->HasAura(HEATING_UP_BUFF) && !me->HasAura(HOT_STREAK_BUFF) &&
+                !me->HasInvisibilityAura();
+        }
+
+        bool CastFireBlastWhileCasting(Unit* target, uint32 spellId)
+        {
+            if (!target || !spellId)
+                return false;
+
+            SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(spellId);
+            if (!spellInfo)
+                return false;
+
+            spellInfo = spellInfo->TryGetSpellInfoOverride(me);
+
+            SpellCastTargets targets;
+            targets.SetUnitTarget(target);
+
+            // bot_ai::doCast() refuses while IsCasting() is true. This custom Fire Blast
+            // is allowed to weave through a hard-cast, so bypass only that bot-side gate.
+            Spell* spell = new Spell(me, spellInfo, TRIGGERED_IGNORE_CAST_IN_PROGRESS);
+            SpellCastResult result = spell->prepare(&targets);
+            if (result != SPELL_CAST_OK)
+                return false;
+
+            SetSpellCooldown(FIRE_BLAST_1, 10000);
+            return true;
+        }
+
+        bool TryFireBlastForHeatingUp(Unit* mytar, uint32 diff)
+        {
+            if (!mytar || GetSpec() != BOT_SPEC_MAGE_FIRE || !HasRole(BOT_ROLE_DPS))
+                return false;
+
+            if (me->HasInvisibilityAura() || mytar->IsPolymorphed())
+                return false;
+
+            // Hot Streak Pyroblast owns the next GCD. Do not weave Fire Blast while it is waiting.
+            if (HasHotStreakPyroblastPending())
+                return false;
+
+            // With the custom guaranteed-crit passive, Fire Blast is no longer a raw
+            // on-cooldown nuke. Save it for Heating Up so it forces the second crit
+            // and converts directly into Hot Streak.
+            if (!me->HasAura(FIRE_BLAST_CRIT_AURA) || !HasHeatingUpActive() ||
+                !IsSpellReady(FIRE_BLAST_1, diff, false))
+                return false;
+
+            if (me->GetDistance(mytar) > CalcSpellMaxRange(FIRE_BLAST_1))
+                return false;
+
+            const auto [can_do_frost, can_do_fire, can_do_arcane] =
+                CanAffectVictimBools(mytar, SPELL_SCHOOL_FROST, SPELL_SCHOOL_FIRE, SPELL_SCHOOL_ARCANE);
+            (void)can_do_frost;
+            (void)can_do_arcane;
+            if (!can_do_fire)
+                return false;
+
+            // Do not spend the guaranteed crit into a spell reflection. Normal reflect clearing
+            // can use cheaper frost options in DoNormalAttack() when the bot is not mid-cast.
+            if (CanRemoveReflectSpells(mytar, FIRE_BLAST_1))
+                return false;
+
+            uint32 spellId = GetSpell(FIRE_BLAST_1);
+            if (!spellId || CheckBotCast(mytar, spellId) != SPELL_CAST_OK)
+                return false;
+
+            if (IsCasting())
+            {
+                if (CastFireBlastWhileCasting(mytar, spellId))
+                    return true;
+            }
+            else if (doCast(mytar, spellId))
+                return true;
+
+            SetSpellCooldown(FIRE_BLAST_1, 500);
+            return false;
+        }
+
+        bool TryHotStreakPyroblast(Unit* mytar, uint32 diff, bool can_do_fire)
+        {
+            if (!HasHotStreakPyroblastPending() || !mytar || !can_do_fire)
+                return false;
+
+            if (mytar->IsPolymorphed())
+                return false;
+
+            // Never interrupt a hard-cast for Hot Streak. Bank the proc and spend it as soon
+            // as the current spell finishes and the next GCD is legal.
+            if (IsCasting() || GC_Timer > diff)
+                return false;
+
+            if (me->GetDistance(mytar) > CalcSpellMaxRange(PYROBLAST_1))
+                return false;
+
+            // Do not throw the proc into reflect. Let the normal reflect-clearing code work first.
+            if (CanRemoveReflectSpells(mytar, PYROBLAST_1))
+                return false;
+
+            // Pyroblast has no real cooldown when Hot Streak is active. Clear the bot's old
+            // 3 sec anti-doublecast guard so Pyro crits can chain into real Pyro usage.
+            if (!IsSpellReady(PYROBLAST_1, diff, false))
+                ResetSpellCooldown(PYROBLAST_1);
+
+            hotStreakPyroQueued = true;
+            if (doCast(mytar, GetSpell(PYROBLAST_1)))
+                return true;
+
+            hotStreakPyroQueued = false;
+            SetSpellCooldown(PYROBLAST_1, 250);
+            return false;
+        }
+
+        bool HasMissileBarrage() const
+        {
+            return me->GetAuraEffect(SPELL_AURA_ADD_FLAT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x2, 0x0);
+        }
+
+        bool TargetHasSlowLikeDebuff(Unit const* target) const
+        {
+            if (!target)
+                return false;
+
+            return target->HasAuraType(SPELL_AURA_MOD_DECREASE_SPEED) ||
+                target->HasAuraType(SPELL_AURA_MOD_ATTACKSPEED);
+        }
+
+        void TryMageOffensiveCooldowns(Unit* mytar, uint32 diff)
+        {
+            if (!mytar || !me->IsInCombat() || GetManaPCT(me) <= 20)
+                return;
+
+            bool const durable = IsDurableMageTarget(mytar);
+            bool const pressured = master->getAttackers().size() > 1 || me->getAttackers().size() > 1;
+            bool const execute = mytar->HasAuraState(AURA_STATE_HEALTHLESS_35_PERCENT);
+
+            // Custom fork Combustion: 12 sec fire crit window, no charges, castable while casting.
+            // Do not blow it on the first naked Fireball if the target still needs Scorch/Living Bomb setup.
+            bool const fireBurstReady = GetSpec() != BOT_SPEC_MAGE_FIRE || FireTargetPrimedForCombustion(mytar) || pressured || execute;
+            if (GetSpec() == BOT_SPEC_MAGE_FIRE && IsSpellReady(COMBUSTION_1, diff, false) &&
+                !HasCombustionActive() && fireBurstReady && (durable || pressured || execute) && Rand() < 90)
+                doCast(me, GetSpell(COMBUSTION_1));
+
+            if (IsSpellReady(ICY_VEINS_1, diff, false) && (GetSpec() == BOT_SPEC_MAGE_FROST || GetSpec() == BOT_SPEC_MAGE_ARCANE) &&
+                (durable || pressured) && Rand() < 70)
+                doCast(me, GetSpell(ICY_VEINS_1));
+
+            if (GetSpec() == BOT_SPEC_MAGE_ARCANE && IsSpellReady(ARCANE_POWER_1, diff, false) && GetManaPCT(me) > 50 &&
+                (durable || pressured) && Rand() < 85 &&
+                !me->GetAuraEffect(SPELL_AURA_ADD_PCT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x20, 0x0))
+                doCast(me, GetSpell(ARCANE_POWER_1));
+
+            if ((GetSpec() == BOT_SPEC_MAGE_ARCANE || GetSpec() == BOT_SPEC_MAGE_FIRE) &&
+                IsSpellReady(PRESENCE_OF_MIND_1, diff, false) && GetManaPCT(me) > 10 && (durable || execute) && Rand() < 45 &&
+                !(GetSpec() == BOT_SPEC_MAGE_FIRE && me->HasAura(HOT_STREAK_BUFF)) &&
+                !me->GetAuraEffect(SPELL_AURA_ADD_PCT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x80000, 0x0))
+                doCast(me, GetSpell(PRESENCE_OF_MIND_1));
+        }
+
+        bool DoMageDefensiveControl(Unit* mytar, uint32 diff)
+        {
+            if (!mytar)
+                return false;
+
+            if ((IsSpellReady(FROST_NOVA_1, diff) || IsSpellReady(BLAST_WAVE_1, diff)) && Rand() < 85)
+            {
+                std::list<Unit*> targets;
+                GetNearbyTargetsList(targets, 8.5f, 1);
+                if (!targets.empty())
+                {
+                    bool oneOnOne = (*targets.begin()) == mytar;
+                    bool useControl = targets.size() > 1 || oneOnOne || !me->getAttackers().empty();
+
+                    if (useControl && IsSpellReady(FROST_NOVA_1, diff))
+                    {
+                        if (doCast(me, GetSpell(FROST_NOVA_1)))
+                        {
+                            GetInPosition(true, mytar);
+                            return true;
+                        }
+                    }
+
+                    if (useControl && GetSpec() == BOT_SPEC_MAGE_FIRE && IsSpellReady(BLAST_WAVE_1, diff))
+                        if (doCast(me, GetSpell(BLAST_WAVE_1)))
+                            return true;
+                }
+            }
+
+            return false;
+        }
+
+        bool DoMageMirrorImage(Unit* mytar, uint32 diff)
+        {
+            if (!mytar || !IsSpellReady(MIRROR_IMAGE_1, diff))
+                return false;
+
+            if ((mytar->IsPlayer() || IsDurableMageTarget(mytar) || me->getAttackers().size() > 1) && Rand() < 35)
+                if (doCast(me, GetSpell(MIRROR_IMAGE_1)))
+                    return true;
+
+            return false;
+        }
+
+        bool DoFireMageAoE(Unit* mytar, uint32 diff, bool can_do_fire)
+        {
+            if (!can_do_fire || !mytar)
+                return false;
+
+            if ((IsSpellReady(DRAGON_BREATH_1, diff) || IsSpellReady(BLAST_WAVE_1, diff)) && Rand() < 65)
+            {
+                std::list<Unit*> targets;
+                GetNearbyTargetsInConeList(targets, 8);
+                if (!targets.empty())
+                {
+                    if (IsSpellReady(DRAGON_BREATH_1, diff))
+                        if (doCast(me, GetSpell(DRAGON_BREATH_1)))
+                            return true;
+
+                    if (IsSpellReady(BLAST_WAVE_1, diff))
+                        if (doCast(me, GetSpell(BLAST_WAVE_1)))
+                            return true;
+                }
+            }
+
+            if (IsSpellReady(FLAMESTRIKE_1, diff))
+            {
+                float const flamestrikeRange = CalcSpellMaxRange(FLAMESTRIKE_1);
+
+                if (me->HasAura(FIRESTARTER_BUFF) && Rand() < 95)
+                {
+                    if (Unit* flamestrikeTarget = FindFireAoETarget(flamestrikeRange, 8.0f, 3))
+                        if (doCast(flamestrikeTarget, GetSpell(FLAMESTRIKE_1)))
+                            return true;
+
+                    SetSpellCooldown(FLAMESTRIKE_1, 1000);
+                }
+                else if (!me->isMoving() && !JumpingOrFalling() && !me->HasAura(HOT_STREAK_BUFF) && Rand() < 70)
+                {
+                    if (Unit* flamestrikeTarget = FindFireAoETarget(flamestrikeRange, 8.0f, 4))
+                        if (doCast(flamestrikeTarget, GetSpell(FLAMESTRIKE_1)))
+                            return true;
+
+                    SetSpellCooldown(FLAMESTRIKE_1, 1500);
+                }
+            }
+
+            return false;
+        }
+
+        bool DoFrostMageAoE(Unit* /*mytar*/, uint32 diff, bool can_do_frost)
+        {
+            if (!can_do_frost || JumpingOrFalling())
+                return false;
+
+            if (IsSpellReady(BLIZZARD_1, diff) && Rand() < 65)
+            {
+                if (Unit* blizzardTarget = FindAOETarget(CalcSpellMaxRange(BLIZZARD_1)))
+                    if (doCast(blizzardTarget, GetSpell(BLIZZARD_1)))
+                        return true;
+
+                SetSpellCooldown(BLIZZARD_1, 1500);
+            }
+
+            return false;
+        }
+
+        bool DoArcaneActions(Unit* mytar, uint32 diff, bool can_do_arcane, bool can_do_fire, bool can_do_frost)
+        {
+            if (!mytar)
+                return false;
+
+            float const dist = me->GetDistance(mytar);
+            bool const durable = IsDurableMageTarget(mytar);
+            bool const moving = me->isMoving();
+            bool const missileBarrage = HasMissileBarrage();
+            bool const lowMana = GetManaPCT(me) < 35;
+
+            if (IsSpellReady(SLOW_1, diff) && can_do_arcane && durable && dist < CalcSpellMaxRange(SLOW_1) && Rand() < 65 &&
+                !TargetHasSlowLikeDebuff(mytar))
+            {
+                if (doCast(mytar, GetSpell(SLOW_1)))
+                    return true;
+            }
+
+            if (IsSpellReady(ARCANEMISSILES_1, diff) && can_do_arcane && dist < CalcSpellMaxRange(ARCANEMISSILES_1) &&
+                (!GetSpell(ARCANE_BLAST_1) || (missileBarrage && (arcaneBlastStack >= 3 || lowMana))))
+            {
+                if (doCast(mytar, GetSpell(ARCANEMISSILES_1)))
+                    return true;
+            }
+
+            if (IsSpellReady(ARCANE_BLAST_1, diff) && can_do_arcane && dist < CalcSpellMaxRange(ARCANE_BLAST_1) &&
+                (!lowMana || arcaneBlastStack < 2) && (arcaneBlastStack < 4 || !missileBarrage))
+            {
+                if (doCast(mytar, GetSpell(ARCANE_BLAST_1)))
+                    return true;
+            }
+
+            if (IsSpellReady(ARCANE_BARRAGE_1, diff) && can_do_arcane && dist < CalcSpellMaxRange(ARCANE_BARRAGE_1) &&
+                (moving || lowMana || arcaneBlastStack >= 3 || mytar->GetHealth() < me->GetMaxHealth()))
+            {
+                if (doCast(mytar, GetSpell(ARCANE_BARRAGE_1)))
+                    return true;
+            }
+
+            if (IsSpellReady(ARCANEMISSILES_1, diff) && can_do_arcane && dist < CalcSpellMaxRange(ARCANEMISSILES_1) &&
+                (!GetSpell(ARCANE_BLAST_1) || lowMana))
+            {
+                if (doCast(mytar, GetSpell(ARCANEMISSILES_1)))
+                    return true;
+            }
+
+            // Fallbacks for low-level arcane mages or arcane-immune targets.
+            if (can_do_fire && IsSpellReady(FIREBALL_1, diff) && dist < CalcSpellMaxRange(FIREBALL_1))
+                if (doCast(mytar, GetSpell(FIREBALL_1)))
+                    return true;
+
+            if (can_do_frost && IsSpellReady(FROSTBOLT_1, diff) && dist < CalcSpellMaxRange(FROSTBOLT_1))
+                if (doCast(mytar, GetSpell(FROSTBOLT_1)))
+                    return true;
+
+            return false;
+        }
+
+        bool DoFireActions(Unit* mytar, uint32 diff, bool can_do_fire, bool can_do_frost)
+        {
+            if (!mytar)
+                return false;
+
+            float const dist = me->GetDistance(mytar);
+            bool const execute = mytar->HasAuraState(AURA_STATE_HEALTHLESS_35_PERCENT);
+            bool const fiveManDungeon = me->GetMap()->IsDungeon() && !me->GetMap()->IsRaid();
+            bool const durable = IsDurableMageTarget(mytar);
+            bool const scorchIsPreferredFiller = fiveManDungeon || execute;
+
+            if (!can_do_fire)
+            {
+                if (can_do_frost && IsSpellReady(FROSTBOLT_1, diff) && dist < CalcSpellMaxRange(FROSTBOLT_1))
+                    if (doCast(mytar, GetSpell(FROSTBOLT_1)))
+                        return true;
+                return false;
+            }
+
+            if (TryHotStreakPyroblast(mytar, diff, can_do_fire))
+                return true;
+
+            if (IsSpellReady(PYROBLAST_1, diff) && dist < CalcSpellMaxRange(PYROBLAST_1) &&
+                (me->HasAura(PRESENCE_OF_MIND_1) ||
+                    me->HasAura(NETHERWIND_FOCUS_BUFF) ||
+                    (mytar->IsPolymorphed() && (me->getAttackers().empty() || *me->getAttackers().begin() == mytar))))
+            {
+                if (doCast(mytar, GetSpell(PYROBLAST_1)))
+                    return true;
+            }
+
+            if (IsSpellReady(SCORCH_1, diff) && me->GetLevel() >= 25 && dist < CalcSpellMaxRange(SCORCH_1) &&
+                (durable || scorchIsPreferredFiller) && !HasImprovedScorchDebuff(mytar))
+            {
+                if (doCast(mytar, GetSpell(SCORCH_1)))
+                    return true;
+            }
+
+            if (DoFireLivingBomb(mytar, diff))
+                return true;
+
+            if (DoFireMageAoE(mytar, diff, can_do_fire))
+                return true;
+
+            if (TryFireBlastForHeatingUp(mytar, diff))
+                return true;
+
+            // Custom fork behavior: Scorch is strong execute below 35%, and in 5-man dungeons
+            // it receives a flat 30% bonus all the time. Treat it as Fire's preferred filler there.
+            if (scorchIsPreferredFiller && IsSpellReady(SCORCH_1, diff) && dist < CalcSpellMaxRange(SCORCH_1))
+            {
+                if (doCast(mytar, GetSpell(SCORCH_1)))
+                    return true;
+            }
+
+            if (me->HasAura(BRAIN_FREEZE_BUFF) && IsSpellReady(FROSTFIREBOLT, diff) && (can_do_fire || can_do_frost) &&
+                dist < CalcSpellMaxRange(FROSTFIREBOLT))
+            {
+                if (doCast(mytar, GetSpell(FROSTFIREBOLT)))
+                    return true;
+            }
+
+            if (IsSpellReady(FIREBALL_1, diff) && dist < CalcSpellMaxRange(FIREBALL_1))
+            {
+                if (doCast(mytar, GetSpell(FIREBALL_1)))
+                    return true;
+            }
+
+            if (IsSpellReady(FROSTFIREBOLT, diff) && (can_do_fire || can_do_frost) && dist < CalcSpellMaxRange(FROSTFIREBOLT))
+            {
+                if (doCast(mytar, GetSpell(FROSTFIREBOLT)))
+                    return true;
+            }
+
+            return false;
+        }
+
+        bool DoFrostActions(Unit* mytar, uint32 diff, bool can_do_frost, bool can_do_fire)
+        {
+            if (!mytar)
+                return false;
+
+            float const dist = me->GetDistance(mytar);
+            bool const frozenOrFoF = mytar->isFrozen() || me->HasAuraType(SPELL_AURA_ABILITY_IGNORE_AURASTATE);
+            bool const durable = IsDurableMageTarget(mytar);
+            Creature const* creature = mytar->ToCreature();
+            bool const permanentStunImmunity = creature &&
+                creature->HasMechanicTemplateImmunity(1ULL << MECHANIC_STUN);
+
+            if (!can_do_frost)
+            {
+                if (can_do_fire && IsSpellReady(FIREBALL_1, diff) && dist < CalcSpellMaxRange(FIREBALL_1))
+                    if (doCast(mytar, GetSpell(FIREBALL_1)))
+                        return true;
+                return false;
+            }
+
+            if (DoFrostMageAoE(mytar, diff, can_do_frost))
+                return true;
+
+            if (IsSpellReady(DEEP_FREEZE_1, diff) && dist < CalcSpellMaxRange(DEEP_FREEZE_1) && Rand() < 85 &&
+                frozenOrFoF && (mytar->IsPlayer() || permanentStunImmunity || durable))
+            {
+                SpellInfo const* freeze = sSpellMgr->GetSpellInfo(GetSpell(DEEP_FREEZE_1));
+                if (freeze && CanApplyControlSpell(mytar, freeze->TryGetSpellInfoOverride(me)))
+                    if (doCast(mytar, GetSpell(DEEP_FREEZE_1)))
+                        return true;
+            }
+
+            if (frozenOrFoF && IsSpellReady(ICE_LANCE_1, diff) && dist < CalcSpellMaxRange(ICE_LANCE_1) &&
+                (mytar->IsPlayer() || mytar->GetHealth() < me->GetMaxHealth() * 2 || me->HasAuraType(SPELL_AURA_ABILITY_IGNORE_AURASTATE)))
+            {
+                if (doCast(mytar, GetSpell(ICE_LANCE_1)))
+                    return true;
+            }
+
+            if (me->HasAura(BRAIN_FREEZE_BUFF) && IsSpellReady(FROSTFIREBOLT, diff) && (can_do_fire || can_do_frost) &&
+                dist < CalcSpellMaxRange(FROSTFIREBOLT))
+            {
+                if (doCast(mytar, GetSpell(FROSTFIREBOLT)))
+                    return true;
+            }
+
+            if (IsSpellReady(CONE_OF_COLD_1, diff) && Rand() < 45)
+            {
+                std::list<Unit*> targets;
+                GetNearbyTargetsInConeList(targets, 8);
+                if (!targets.empty())
+                    if (doCast(me, GetSpell(CONE_OF_COLD_1)))
+                        return true;
+            }
+
+            if (IsSpellReady(FROSTBOLT_1, diff) && dist < CalcSpellMaxRange(FROSTBOLT_1))
+            {
+                if (doCast(mytar, GetSpell(FROSTBOLT_1)))
+                    return true;
+            }
+
+            if (IsSpellReady(FROSTFIREBOLT, diff) && (can_do_frost || can_do_fire) && dist < CalcSpellMaxRange(FROSTFIREBOLT))
+            {
+                if (doCast(mytar, GetSpell(FROSTFIREBOLT)))
+                    return true;
+            }
+
+            return false;
+        }
+
+        bool DoDefaultMageActions(Unit* mytar, uint32 diff, bool can_do_frost, bool can_do_fire, bool can_do_arcane)
+        {
+            if (!mytar)
+                return false;
+
+            float const dist = me->GetDistance(mytar);
+
+            if (can_do_fire && IsSpellReady(FIREBALL_1, diff) && dist < CalcSpellMaxRange(FIREBALL_1))
+                if (doCast(mytar, GetSpell(FIREBALL_1)))
+                    return true;
+
+            if (can_do_frost && IsSpellReady(FROSTBOLT_1, diff) && dist < CalcSpellMaxRange(FROSTBOLT_1))
+                if (doCast(mytar, GetSpell(FROSTBOLT_1)))
+                    return true;
+
+            if (can_do_arcane && IsSpellReady(ARCANEMISSILES_1, diff) && dist < CalcSpellMaxRange(ARCANEMISSILES_1))
+                if (doCast(mytar, GetSpell(ARCANEMISSILES_1)))
+                    return true;
+
+            return false;
+        }
+
+        void DoWandFallback(Unit* mytar, uint32 diff)
+        {
+            if (!mytar)
+                return;
+
+            if (Spell const* shot = me->GetCurrentSpell(CURRENT_AUTOREPEAT_SPELL))
+            {
+                if (shot->GetSpellInfo()->Id == SHOOT_WAND && shot->m_targets.GetUnitTarget() != mytar)
+                    me->InterruptSpell(CURRENT_AUTOREPEAT_SPELL);
+            }
+            else if (IsSpellReady(SHOOT_WAND, diff) && !me->isMoving() && me->GetDistance(mytar) < 30 && GetEquips(BOT_SLOT_RANGED))
+                doCast(mytar, SHOOT_WAND);
+        }
+
+        void DoNormalAttack(uint32 diff)
+        {
+            Unit* mytar = opponent ? opponent : disttarget ? disttarget : nullptr;
+            if (!mytar)
+                return;
+
+            StartAttack(mytar, IsMelee());
+
+            CheckAttackState();
+            if (!me->IsAlive() || !mytar->IsAlive())
+                return;
+
+            MoveBehind(mytar);
+
+            if (!HasRole(BOT_ROLE_DPS))
+                return;
+
+            float const dist = me->GetDistance(mytar);
+            const auto [can_do_frost, can_do_fire, can_do_arcane] = CanAffectVictimBools(mytar, SPELL_SCHOOL_FROST, SPELL_SCHOOL_FIRE, SPELL_SCHOOL_ARCANE);
+
+            // Optional cooldowns must not steal the first GCD after a Hot Streak proc.
+            if (!HasHotStreakPyroblastPending())
+                TryMageOffensiveCooldowns(mytar, diff);
+
+            if (GC_Timer > diff)
+                return;
+
+            // Spell reflections: use cheap/instant options before entering spec rotation.
+            if (IsSpellReady(ICE_LANCE_1, diff) && can_do_frost && dist < CalcSpellMaxRange(ICE_LANCE_1) && CanRemoveReflectSpells(mytar, ICE_LANCE_1) &&
+                doCast(mytar, ICE_LANCE_1))
+                return;
+            if (IsSpellReady(FROSTBOLT_1, diff) && can_do_frost && dist < CalcSpellMaxRange(FROSTBOLT_1) && CanRemoveReflectSpells(mytar, FROSTBOLT_1) &&
+                doCast(mytar, FROSTBOLT_1))
+                return;
+
+            // Hot Streak Pyroblast beats defensive control, Mirror Image, AoE, Living Bomb,
+            // Fire Blast, and fillers. The only thing ahead of it is reflect clearing.
+            if (TryHotStreakPyroblast(mytar, diff, can_do_fire))
+                return;
+
+            if (DoMageDefensiveControl(mytar, diff))
+                return;
+
+            if (DoMageMirrorImage(mytar, diff))
+                return;
+
+            switch (GetSpec())
+            {
+            case BOT_SPEC_MAGE_ARCANE:
+                if (DoArcaneActions(mytar, diff, can_do_arcane, can_do_fire, can_do_frost))
+                    return;
+                break;
+            case BOT_SPEC_MAGE_FIRE:
+                if (DoFireActions(mytar, diff, can_do_fire, can_do_frost))
+                    return;
+                break;
+            case BOT_SPEC_MAGE_FROST:
+                if (DoFrostActions(mytar, diff, can_do_frost, can_do_fire))
+                    return;
+                break;
+            default:
+                if (DoDefaultMageActions(mytar, diff, can_do_frost, can_do_fire, can_do_arcane))
+                    return;
+                break;
+            }
+
+            DoWandFallback(mytar, diff);
+        }
+        void CheckPoly(uint32 diff)
+        {
+            if (polyCheckTimer <= diff)
+            {
+                poly = FindAffectedTarget(GetSpell(POLYMORPH_1), me->GetGUID());
+                polyCheckTimer = 2000;
+            }
+        }
+
+        void CheckPolymorph(uint32 diff)
+        {
+            if (poly == false && IsSpellReady(POLYMORPH_1, diff) && !IsCasting())
+            {
+                if (Unit* target = FindPolyTarget(CalcSpellMaxRange(POLYMORPH_1)))
+                {
+                    if (doCast(target, GetSpell(POLYMORPH_1)))
+                        return;
+                }
+            }
+        }
+
+        void CheckPots(uint32 diff, bool emergencyOnly)
+        {
+            if (me->IsMounted() || IsCasting())
+                return;
+
+            if (IsPotionReady())
+            {
+                if (GetHealthPCT(me) < 50)
+                    DrinkPotion(false);
+            }
+            if (emergencyOnly)
+                return;
+
+            if (Rand() < 35)
+            {
+                if (IsSpellReady(EVOCATION_1, diff) && GetManaPCT(me) < 15 && uint8(me->getAttackers().size()) < (shielded ? 3 : 1))
+                {
+                    if (doCast(me, GetSpell(EVOCATION_1)))
+                        return;
+                }
+                if (manaGemCharges > 0 && GetManaPCT(me) < 50 && IsSpellReady(MANA_GEM_1, diff, false))
+                {
+                    if (doCast(me, GetSpell(MANA_GEM_1)))
+                        return;
+                }
+                if (IsPotionReady() && GetManaPCT(me) < 40)
+                    DrinkPotion(true);
+            }
+        }
+
+        void CheckBlink(uint32 diff, bool emergencyOnly)
+        {
+            if (!me->IsAlive())
+                return;
+            if (me->GetVehicle())
+                return;
+            if (HasBotCommandState(BOT_COMMAND_STAY) || me->IsMounted())
+                return;
+            if (!IsSpellReady(BLINK_1, diff) || IsCasting() || Rand() > 70)
+                return;
+
+            bool cast = false;
+            Unit* u = nullptr;
+            if (!emergencyOnly && !IAmFree())
+            {
+                if (!me->IsInCombat() && me->GetExactDist2d(master) > std::max<uint8>(master->GetBotMgr()->GetBotFollowDist(), 35) &&
+                    me->HasInArc(float(M_PI) * 0.67f, master))
+                {
+                    cast = true;
+                }
+            }
+            if (!cast && me->IsInCombat() && !me->getAttackers().empty() && HasRole(BOT_ROLE_RANGED))
+            {
+                cast = me->HasAuraWithMechanic((1u << MECHANIC_STUN) | (1u << MECHANIC_ROOT));
+                if (!cast)
+                {
+                    u = me->SelectNearestTarget(7);
+                    cast = (u && u->GetVictim() == me && u->IsWithinLOSInMap(me, VMAP::ModelIgnoreFlags::M2, LINEOFSIGHT_ALL_CHECKS));
+                }
+                if (!cast)
+                {
+                    u = (*me->getAttackers().begin());
+                    cast = (u && (!CCed(u, true) || me->getAttackers().size() > 1) && u->GetDistance(me) < 5.f &&
+                        u->IsWithinLOSInMap(me, VMAP::ModelIgnoreFlags::M2, LINEOFSIGHT_ALL_CHECKS));
+                }
+            }
+            if (!cast && !emergencyOnly && IsWanderer() &&
+                (me->HasUnitMovementFlag(MOVEMENTFLAG_FORWARD) || me->HasUnitState(UNIT_STATE_ROOT)))
+            {
+                u = nullptr;
+                InstanceTemplate const* instt = sObjectMgr->GetInstanceTemplate(me->GetMap()->GetId());
+                bool map_allows_mount = (!me->GetMap()->IsDungeon() || me->GetMap()->IsBattlegroundOrArena()) && (!instt || instt->AllowMount);
+                if (!me->GetVictim() ?
+                    (me->IsInCombat() || !map_allows_mount || !IsOutdoors() || IsFlagCarrier(me)) :
+                    !me->IsWithinDist(me->GetVictim(), 15.0f + GetSpellAttackRange(true)))
+                {
+                    Position forwardPos = me->GetFirstCollisionPosition(30.0f, 0.0f);
+                    cast = me->GetExactDist2d(forwardPos) > 15.0f;
+                }
+            }
+            if (cast)
+            {
+                if (u)
+                {
+                    //turn away from target
+                    me->AttackStop();
+                    me->SetOrientation(me->GetAbsoluteAngle(u) + float(M_PI) * frand(0.85f, 1.15f));
+                }
+                if (doCast(me, GetSpell(BLINK_1)))
+                    return;
+            }
+        }
+
+        void CheckFocusMagic(uint32 diff)
+        {
+            if (fmCheckTimer > diff || GC_Timer > diff || IAmFree() || me->GetLevel() < 20 || IsCasting() || Rand() > 50)
+                return;
+
+            uint32 FOCUSMAGIC = GetSpell(FOCUS_MAGIC_1);
+            if (!FOCUSMAGIC)
+                return;
+
+            if (FindAffectedTarget(FOCUSMAGIC, me->GetGUID(), 70, 3))
+            {
+                fmCheckTimer = 15000;
+                return;
+            }
+
+            std::set<Unit*> targets;
+            if (Group const* gr = master->GetGroup())
+            {
+                std::vector<Unit*> members = BotMgr::GetAllGroupMembers(gr);
+                for (auto i : NPCBots::index_array<uint8, 3>)
+                {
+                    if (!targets.empty())
+                        break;
+                    for (Unit* member : members)
+                    {
+                        if (!(i == 0 ? member->IsPlayer() : member->IsNPCBot()) || me->GetMap() != member->FindMap() ||
+                            !member->IsAlive() || member->GetPowerType() != POWER_MANA || me->GetExactDist(member) > 30 ||
+                            member->HasAura(FOCUSMAGIC))
+                            continue;
+                        if (i > 0)
+                        {
+                            Creature const* bot = member->ToCreature();
+                            if (bot->GetBotAI()->HasRole(BOT_ROLE_TANK) ||
+                                bot->GetBotClass() == BOT_CLASS_BM || bot->GetBotClass() == BOT_CLASS_HUNTER ||
+                                bot->GetBotClass() == BOT_CLASS_SPELLBREAKER || bot->GetBotClass() == BOT_CLASS_DARK_RANGER ||
+                                bot->GetBotClass() == BOT_CLASS_SEA_WITCH)
+                                continue;
+                            if (i < 2 && bot->GetBotAI()->HasRole(BOT_ROLE_DPS))
+                                continue;
+                        }
+                        targets.insert(member);
+                    }
+                }
+            }
+            else
+            {
+                if (master->GetPowerType() == POWER_MANA && me->GetExactDist(master) < 30 && !master->HasAura(FOCUSMAGIC))
+                    targets.insert(master);
+            }
+
+            if (!targets.empty())
+            {
+                Unit* target = targets.size() == 1u ? *targets.begin() : Bcore::Containers::SelectRandomContainerElement(targets);
+                if (doCast(target, FOCUSMAGIC))
+                {
+                    fmCheckTimer = 30000;
+                    return;
+                }
+            }
+
+            fmCheckTimer = 5000; //fail
+        }
+
+        void CheckIceBlock(uint32 diff)
+        {
+            if (!me->IsAlive() || GC_Timer > diff || me->GetVehicle() || !GetSpell(ICE_BLOCK_1) || Rand() > 60 || IsTank() || IsFlagCarrier(me))
+                return;
+
+            if (iceblockCheckTimer <= diff)
+            {
+                if (me->getAttackers().empty() && (!me->IsInCombat() || (GetManaPCT(me) > 45 && GetHealthPCT(me) > 80)))
+                {
+                    me->RemoveAurasDueToSpell(GetSpell(ICE_BLOCK_1));
+                    return;
+                }
+                iceblockCheckTimer = 1000;
+            }
+
+            if (!IsSpellReady(ICE_BLOCK_1, diff))
+                return;
+
+            if (me->IsInCombat() && !me->getAttackers().empty() &&
+                (CCed(me, true) || me->getAttackers().size() > 2 || GetHealthPCT(me) < 40))
+            {
+                if (doCast(me, GetSpell(ICE_BLOCK_1)))
+                    return;
+            }
+        }
+
+        void CheckColdSnap(uint32 diff)
+        {
+            if (!IsSpellReady(COLD_SNAP_1, diff) || !me->IsInCombat() || me->IsMounted() || Rand() > 50)
+                return;
+
+            //TODO: recheck priorities
+            uint32 needFactor = 0;
+            uint32 cooldown;
+            cooldown = GetSpellCooldown(FROST_NOVA_1);
+            needFactor += !cooldown ? 0 : 3 * cooldown / 220;  //0-100 x3
+            cooldown = GetSpellCooldown(ICE_BLOCK_1);
+            needFactor += !cooldown ? 0 : 3 * cooldown / 2400; //0-100 x3
+            cooldown = shielded ? 0 : GetSpellCooldown(ICE_BARRIER_1);
+            needFactor += !cooldown ? 0 : 3 * cooldown / 240;  //0-100 x3
+            cooldown = GetSpellCooldown(FROST_WARD_1);
+            needFactor += !cooldown ? 0 : 2 * cooldown / 300;  //0-100 x2
+            cooldown = GetSpellCooldown(ICY_VEINS_1);
+            needFactor += !cooldown ? 0 : 2 * cooldown / 1500; //0-100 x2
+            cooldown = (botPet && botPet->IsAlive()) ? 0 : GetSpellCooldown(SUMMON_WATER_ELEMENTAL_1);
+            needFactor += !cooldown ? 0 : 1 * cooldown / 1500; //0-100
+            cooldown = GetSpellCooldown(DEEP_FREEZE_1);
+            needFactor += !cooldown ? 0 : 1 * cooldown / 240;  //0-100
+            cooldown = GetSpellCooldown(CONE_OF_COLD_1);
+            needFactor += !cooldown ? 0 : 1 * cooldown / 80;   //0-100
+            //0-1600
+
+            if (needFactor >= 700 && doCast(me, GetSpell(COLD_SNAP_1)))
+                return;
+        }
+
+        void CheckShield(uint32 diff)
+        {
+            //TODO: Mana Shield
+            if (!GetSpell(ICE_BARRIER_1))
+                return;
+
+            if (shieldCheckTimer <= diff)
+            {
+                shieldCheckTimer = 1500;
+                shielded = me->GetTotalAuraModifierByMiscValue(SPELL_AURA_SCHOOL_ABSORB, 127) > 0;
+                shielded = shielded ? shielded : me->HasAura(GetSpell(ICE_BARRIER_1));
+            }
+
+            if (shielded || !IsSpellReady(ICE_BARRIER_1, diff) || IsCasting())
+                return;
+
+            if ((me->IsInCombat() && me->GetMap()->Instanceable()) ||
+                !me->getAttackers().empty() || GetHealthPCT(me) < 90)
+            {
+                if (doCast(me, GetSpell(ICE_BARRIER_1)))
+                    return;
+            }
+        }
+
+        void CheckWard(uint32 diff)
+        {
+            if ((!me->IsInCombat() && !me->HasAuraType(SPELL_AURA_PERIODIC_DAMAGE)) || me->HasAuraType(SPELL_AURA_REFLECT_SPELLS_SCHOOL) ||
+                !IsSpellReady(FROST_WARD_1, diff) || IsCasting())
+                return;
+
+            uint32 FROSTWARD = canFrostWard ? GetSpell(FROST_WARD_1) : 0;
+            uint32 FIREWARD = canFireWard ? GetSpell(FIRE_WARD_1) : 0;
+
+            if (FIREWARD && doCast(me, FIREWARD))
+                return;
+
+            if (FROSTWARD && doCast(me, FROSTWARD))
+                return;
+        }
+
+        void ApplyClassSpellCritMultiplierAll(Unit const* /*victim*/, float& crit_chance, SpellInfo const* spellInfo, SpellSchoolMask /*schoolMask*/, WeaponAttackType /*attackType*/) const override
+        {
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+            uint8 lvl = me->GetLevel();
+
+            //Shatter
+            //SHATTER IS HANDLED IN Unit::isSpCrit()
+
+            //Arcane Potency: 15%/30% additional crit chance for All spells
+            if (me->HasAura(ARCANE_POTENCY_BUFF2))
+                crit_chance += 30.f;
+            else if (me->HasAura(ARCANE_POTENCY_BUFF1))
+                crit_chance += 15.f;
+
+            //Custom Combustion: +100% critical strike chance for fire spells for 12 sec, no charges.
+            if ((SPELL_SCHOOL_MASK_FIRE & spellInfo->GetSchoolMask()) && HasCombustionActive())
+                crit_chance += me->HasAura(OutlandGlyphs::TEMPERED_COMBUSTION) ? 80.f : 100.f;
+
+            if (baseId == FIRE_BLAST_1 && me->HasAura(FIRE_BLAST_CRIT_AURA))
+                crit_chance += 100.f;
+
+            //Incineration: 6% additional crit chance for Fire Blast, Scorch, Arcane Blast and Cone of Cold
+            if (lvl >= 10 &&
+                (baseId == FIRE_BLAST_1 || baseId == SCORCH_1 ||
+                    baseId == ARCANE_BLAST_1 || baseId == CONE_OF_COLD_1))
+                crit_chance += 6.f;
+            //World In Flames: 6% additional critical chance for Flamestrike, Pyroblast, Blast Wave, Dragon's Breath, Living Bomb, Blizzard and Arcane Explosion
+            if (lvl >= 15 &&
+                (baseId == FLAMESTRIKE_1 || baseId == PYROBLAST_1 ||
+                    baseId == BLAST_WAVE_1 || baseId == DRAGON_BREATH_1 ||
+                    baseId == BLIZZARD_DAMAGE_1/* || spellId == ARCANEXPLOSION*/ ||
+                    baseId == LIVING_BOMB_1 || baseId == LIVING_BOMB_DAMAGE_1))
+                crit_chance += 6.f;
+            //Improved Scorch part 1: 3% additional critical chance for Scorch, Fireball and Frostfire Bolt
+            if (lvl >= 20 && (baseId == SCORCH_1 || baseId == FIREBALL_1 || baseId == FROSTFIRE_BOLT_1))
+                crit_chance += 3.f;
+            //Critical Mass: 6% additional critical chance for Fire spells
+            if ((GetSpec() == BOT_SPEC_MAGE_FIRE) && lvl >= 30 && (SPELL_SCHOOL_MASK_FIRE & spellInfo->GetSchoolMask()))
+                crit_chance += 6.f;
+            //Winter's chill part 1: 3% additional crit chance for Frostbolt
+            if ((GetSpec() == BOT_SPEC_MAGE_FROST) && lvl >= 35 && baseId == FROSTBOLT_1)
+                crit_chance += 3.f;
+
+            //Glyph of Frostfire Bolt part 2: 2% additional critical chance for Frostfire Bolt
+            if (/*lvl >= 75 && */baseId == FROSTFIRE_BOLT_1)
+                crit_chance += 2.f;
+        }
+
+        void ApplyClassDamageMultiplierSpell(int32& damage, SpellNonMeleeDamage& damageinfo, SpellInfo const* spellInfo, WeaponAttackType /*attackType*/, bool iscrit) const override
+        {
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+            uint8 lvl = me->GetLevel();
+            float fdamage = float(damage);
+
+            //apply bonus damage mods
+            float pctbonus = 0.0f;
+            if (iscrit)
+            {
+                //!!!spell damage is not yet critical and will be multiplied by 1.5
+                //so we should put here bonus damage mult /1.5
+                //Burnout: 50% additional critical strike damage bonus for all spells.
+                // Spell damage is still pre-crit here; 0.334f becomes the full +50% crit bonus after the normal 1.5x crit multiplier.
+                if ((GetSpec() == BOT_SPEC_MAGE_FIRE) && lvl >= 50)
+                    pctbonus += 0.334f;
+                //Ice Shards: 50% additional crit damage bonus for Frost spells
+                if (lvl >= 15 && (SPELL_SCHOOL_MASK_FROST & spellInfo->GetSchoolMask()))
+                    pctbonus += 0.334f;
+                //Spell Power: 50% additional crit damage bonus for All spells
+                if ((GetSpec() == BOT_SPEC_MAGE_ARCANE) && lvl >= 55)
+                    pctbonus += 0.334f;
+                //Custom Combustion: +15% critical strike damage for fire spells.
+                if ((SPELL_SCHOOL_MASK_FIRE & spellInfo->GetSchoolMask()) && HasCombustionActive())
+                    pctbonus += me->HasAura(OutlandGlyphs::TEMPERED_COMBUSTION) ? 0.12f : 0.15f;
+            }
+
+            //Spell Impact: 6% bonus damage for Arcne Explosion, Arcane Blast, Scorch, Fireball, Ice Lance and Cone of Cold
+            if (lvl >= 20 &&
+                (/*baseId == ARCANE_EXPLOSION_1 || */baseId == SCORCH_1 ||
+                    baseId == ARCANE_BLAST_1 || baseId == FIREBALL_1 ||
+                    baseId == ICE_LANCE_1 || baseId == CONE_OF_COLD_1))
+                pctbonus += 0.06f;
+            //Piercing Ice: 6% bonus damage for Frost spells
+            if (lvl >= 20 && (SPELL_SCHOOL_MASK_FROST & spellInfo->GetSchoolMask()))
+                pctbonus += 0.06f;
+            //Playing with Fire part 1: 3% bonus damage for all spells
+            if ((GetSpec() == BOT_SPEC_MAGE_FIRE) && lvl >= 30)
+                pctbonus += 0.03f;
+            //Improved Cone of Cold: 35% bonus damage for Cone of Cold
+            if ((GetSpec() == BOT_SPEC_MAGE_FROST) && lvl >= 30 && baseId == CONE_OF_COLD_1)
+                pctbonus += 0.35f;
+            //Arcane Instability part 1: 3% bonus damage for all spells
+            if ((GetSpec() == BOT_SPEC_MAGE_ARCANE) && lvl >= 35)
+                pctbonus += 0.03f;
+            //Fire Power: 10% bonus damage for Fire spells
+            if ((GetSpec() == BOT_SPEC_MAGE_FIRE) && lvl >= 35 && (SPELL_SCHOOL_MASK_FIRE & spellInfo->GetSchoolMask()))
+                pctbonus += 0.1f;
+            //Arcane Empowerment part 1,2: 45% / 9% bonus damage (from spellpower) for Arcane Missiles / Arcane Blast
+            if (GetSpec() == BOT_SPEC_MAGE_ARCANE && lvl >= 40)
+            {
+                if (baseId == ARCANE_MISSILES_DAMAGE_1)
+                    fdamage += me->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_MAGIC) * 0.45f * me->CalculateDefaultCoefficient(spellInfo, SPELL_DIRECT_DAMAGE) * me->CalculateLevelPenalty(spellInfo);
+                else if (baseId == ARCANE_BLAST_1)
+                    fdamage += me->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_MAGIC) * 0.09f * me->CalculateDefaultCoefficient(spellInfo, SPELL_DIRECT_DAMAGE) * me->CalculateLevelPenalty(spellInfo);
+            }
+            //Arcane Power: +20% bonus damage
+            if (AuraEffect const* pow = me->GetAuraEffect(SPELL_AURA_ADD_PCT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x80000, 0x0))
+                if (pow->IsAffectedOnSpell(spellInfo))
+                    pctbonus += 0.2f;
+            //Molten Fury: 12% bonus damage for All spells against target with less than 35% hp
+            if ((GetSpec() == BOT_SPEC_MAGE_FIRE) &&
+                lvl >= 40 && damageinfo.target->HasAuraState(AURA_STATE_HEALTHLESS_35_PERCENT))
+                pctbonus += 0.12f;
+            //Arctic Winds part 1: 5% bonus damage for Frost spells
+            if ((GetSpec() == BOT_SPEC_MAGE_FROST) && lvl >= 40 && (SPELL_SCHOOL_MASK_FROST & spellInfo->GetSchoolMask()))
+                pctbonus += 0.05f;
+            //Empowered Fire part 1: 15% bonus damage (from spellpower) for Fireball, Frostfire Bolt and Pyroblast
+            if ((GetSpec() == BOT_SPEC_MAGE_FIRE) &&
+                lvl >= 45 && (baseId == FIREBALL_1 || baseId == FROSTFIRE_BOLT_1 || baseId == PYROBLAST_1))
+                fdamage += me->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_MAGIC) * 0.15f * me->CalculateDefaultCoefficient(spellInfo, SPELL_DIRECT_DAMAGE) * me->CalculateLevelPenalty(spellInfo);
+            //Empowered Frostbolt part 1: 10% of spellpower to Frostbolt damage
+            if ((GetSpec() == BOT_SPEC_MAGE_FROST) && lvl >= 45 && baseId == FROSTBOLT_1)
+                fdamage += me->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_MAGIC) * 0.1f * me->CalculateDefaultCoefficient(spellInfo, SPELL_DIRECT_DAMAGE) * me->CalculateLevelPenalty(spellInfo);
+            //Chilled to the Bone part 1: 5% bonus damage for Frostbolt, Frostfire Bolt and Ice Lance
+            if ((GetSpec() == BOT_SPEC_MAGE_FROST) &&
+                lvl >= 55 && (baseId == FROSTBOLT_1 || baseId == FROSTFIRE_BOLT_1 || baseId == ICE_LANCE_1))
+                pctbonus += 0.05f;
+
+            //Glyph of Frostfire Bolt part 1: 2% bonus damage for Frostfire Bolt
+            if (/*lvl >= 75 && */baseId == FROSTFIRE_BOLT_1)
+                pctbonus += 0.02f;
+
+            damage = int32(fdamage * (1.0f + pctbonus));
+        }
+
+        void ApplyClassSpellCostMods(SpellInfo const* spellInfo, int32& cost) const override
+        {
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+            //SpellSchool school = GetFirstSchoolInMask(spellInfo->GetSchoolMask());
+            uint8 lvl = me->GetLevel();
+            float fcost = float(cost);
+            int32 flatbonus = 0;
+            float pctbonus = 0.0f;
+
+            //100% mods
+            //Firestarter part 2: -100% mana cost for Flamestrike
+            if (baseId == FLAMESTRIKE_1)
+                if (me->HasAura(FIRESTARTER_BUFF))
+                    pctbonus += 1.0f;
+            //Brain Freeze buff: -100% mana cost for Fireball and Frostfire Bolt while active
+            //we can check spellFamilyFlags or just use ids, going easy way here
+            if (baseId == FROSTFIRE_BOLT_1 || baseId == FIREBALL_1)
+                if (me->HasAura(BRAIN_FREEZE_BUFF))
+                    pctbonus += 1.0f;
+            //Clearcasting: -100% mana cost for damaging spells
+            if (AuraEffect const* eff = me->GetAuraEffect(ARCANE_CONCENTRATION_BUFF, 0, me->GetGUID()))
+                if (eff->IsAffectedOnSpell(spellInfo))
+                    pctbonus += 1.0f;
+            //Missile Barrage: -100% mana cost for Arcane Missiles
+            if (baseId == ARCANEMISSILES_1)
+                if (me->GetAuraEffect(SPELL_AURA_ADD_FLAT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x2, 0x0))
+                    pctbonus += 1.0f;
+
+            //pct mods
+            //Precision part 1: -3% mana cost for All spells
+            if (lvl >= 15)
+                pctbonus += 0.03f;
+            //Frost Channeling: -10% mana cost for all spells
+            if (lvl >= 25)
+                pctbonus += 0.1f;
+            //Improved Blink part 1: -50% mana cost for Blink
+            if ((GetSpec() == BOT_SPEC_MAGE_ARCANE) && lvl >= 30 && baseId == BLINK_1)
+                pctbonus += 0.5f;
+
+            //Arcane Blast: +175% mana cost for Arcane Blast (per stack)
+            if (baseId == ARCANE_BLAST_1)
+                if (AuraEffect const* bla = me->GetAuraEffect(SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, SPELLFAMILY_MAGE, 0x0, 0x0, 0xC))
+                    pctbonus += -1.75f * bla->GetBase()->GetStackAmount();
+            //Arcane Power: +20% mana cost
+            if (AuraEffect const* pow = me->GetAuraEffect(SPELL_AURA_ADD_PCT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x80000, 0x0))
+                if (pow->IsAffectedOnSpell(spellInfo))
+                    pctbonus += -0.2f;
+
+            //Glyph of Arcane Intellect: -50% mana cost for Arcane Intellect/Brilliance
+            if (lvl >= 15 && baseId == ARCANEINTELLECT_1)
+                pctbonus += 0.5f;
+            //Glyph of Blast Wave part 1: -15% mana cost for Blast Wave
+            if (lvl >= 70 && baseId == BLAST_WAVE_1)
+                pctbonus += 0.15f;
+
+            //cost can be < 0
+            cost = int32(fcost * (1.0f - pctbonus)) - flatbonus;
+        }
+
+        void ApplyClassSpellCastTimeMods(SpellInfo const* spellInfo, int32& casttime) const override
+        {
+            //casttime is in milliseconds
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+            //SpellSchool school = GetFirstSchoolInMask(spellInfo->GetSchoolMask());
+            uint8 lvl = me->GetLevel();
+            int32 timebonus = 0;
+            //float pctbonus = 0.0f;
+
+            //100% mods
+            //Firestarter part 1: -100% cast time for Flamestrike
+            if (baseId == FLAMESTRIKE_1)
+                if (me->HasAura(FIRESTARTER_BUFF))
+                    timebonus += casttime;
+            //Brain Freeze: -100% cast time for Fireball and Frostfire Bolt
+            //we can check spellFamilyFlags or just use ids, going easy way here
+            if (baseId == FROSTFIRE_BOLT_1 || baseId == FIREBALL_1)
+                if (me->HasAura(BRAIN_FREEZE_BUFF))
+                    timebonus += casttime;
+            //Hot Streak: -100% cast time for Pyroblast
+            if (baseId == PYROBLAST_1)
+                if (me->HasAura(HOT_STREAK_BUFF))
+                    timebonus += casttime;
+            //Presence of Mind: -100% cast time
+            if (AuraEffect const* eff = me->GetAuraEffect(SPELL_AURA_ADD_PCT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x20, 0x0))
+                if (eff->IsAffectedOnSpell(spellInfo))
+                    timebonus += casttime;
+
+            //flat mods
+            //Improved Fireball: -0.5 sec cast time for Fireball (Frostfire too for bot)
+            if (lvl >= 10 && (baseId == FIREBALL_1 || baseId == FROSTFIRE_BOLT_1))
+                timebonus += 500;
+            //Improved Frostbolt: -0.5 sec cast time for Frostbolt
+            if (lvl >= 10 && baseId == FROSTBOLT_1)
+                timebonus += 500;
+            //Empowered Frostbolt part 2: -0.2 sec cast time for Frostbolt
+            if (lvl >= 45 && baseId == FROSTBOLT_1)
+                timebonus += 200;
+
+            //Missile Barrage: -2.5 sec channeling time, -0.5 sec for every tick
+            if (baseId == ARCANEMISSILES_1 && me->GetAuraEffect(SPELL_AURA_ADD_FLAT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x2, 0x0))
+                timebonus += casttime / 2;
+
+            casttime = std::max<int32>(casttime - timebonus, 0);
+        }
+
+        void ApplyClassSpellNotLoseCastTimeMods(SpellInfo const* spellInfo, int32& delayReduce) const override
+        {
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+            SpellSchoolMask schools = spellInfo->GetSchoolMask();
+            uint8 lvl = me->GetLevel();
+            int32 reduceBonus = 0;
+
+            if (AuraEffect const* vei = me->GetAuraEffect(SPELL_AURA_MOD_CASTING_SPEED_NOT_STACK, SPELLFAMILY_MAGE, 0x0, 0x4000, 0x0))
+                if (vei->IsAffectedOnSpell(spellInfo))
+                    reduceBonus += 100;
+
+            if (lvl >= 20 && (schools & SPELL_SCHOOL_MASK_FIRE))
+                reduceBonus += 70;
+
+            if (GetSpec() == BOT_SPEC_MAGE_ARCANE && lvl >= 10 && (baseId == ARCANEMISSILES_1 || baseId == ARCANE_BLAST_1))
+                reduceBonus += 100;
+
+            delayReduce += reduceBonus;
+        }
+
+        void ApplyClassSpellCooldownMods(SpellInfo const* spellInfo, uint32& cooldown) const override
+        {
+            //cooldown is in milliseconds
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+            uint8 lvl = me->GetLevel();
+            int32 timebonus = 0;
+            float pctbonus = 0.0f;
+
+            //pct mods
+            //Ice Floes: -20% cooldown for Frost Nova, Cone of Cold, Ice Block and Icy Veins
+            if (lvl >= 10 &&
+                (baseId == FROST_NOVA_1 || baseId == CONE_OF_COLD_1 || baseId == ICE_BLOCK_1 || baseId == ICY_VEINS_1))
+                pctbonus += 0.2f;
+            //Cold as Ice: -20% cooldown for Ice Barrier, Cold Snap and Summon Water Elemental
+            if ((GetSpec() == BOT_SPEC_MAGE_FROST) && lvl >= 35 &&
+                (baseId == ICE_BARRIER_1 || baseId == COLD_SNAP_1 || baseId == SUMMON_WATER_ELEMENTAL_1))
+                pctbonus += 0.2f;
+
+            //flat mods
+            //Improved Fire Blast: -2 sec cooldown for Fire Blast
+            if (lvl >= 10 && baseId == FIRE_BLAST_1)
+                timebonus += 2000;
+            //Arcane Flows part 2: -2 min cooldown for Evocation
+            if ((GetSpec() == BOT_SPEC_MAGE_ARCANE) && lvl >= 45 && baseId == EVOCATION_1)
+                timebonus += 120000;
+            //Glyph of Water Elemental: -30 sec cooldown for Summon Water Elemental
+            if (lvl >= 50 && baseId == SUMMON_WATER_ELEMENTAL_1)
+                timebonus += 30000;
+
+            ////Pyroblast (special): ensure no double pyroblast casts
+            //if (baseId == PYROBLAST_1)
+            //    timebonus -= 3000;
+
+            cooldown = std::max<int32>((float(cooldown) * (1.0f - pctbonus)) - timebonus, 0);
+        }
+
+        void ApplyClassSpellRadiusMods(SpellInfo const* spellInfo, float& radius) const override
+        {
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+            //SpellSchool school = GetFirstSchoolInMask(spellInfo->GetSchoolMask());
+            uint8 lvl = me->GetLevel();
+            float flatbonus = 0.0f;
+            float pctbonus = 0.0f;
+
+            //pct mods
+            //Increased Area (AhnQ set bonus?) 23549
+            if (lvl >= 60 && (spellInfo->SpellFamilyFlags[0] & 0x1084))
+                pctbonus += 0.25f;
+            //Arctic Reach
+            if (lvl >= 25 && (spellInfo->SpellFamilyFlags[0] & 0x240))
+                pctbonus += 0.2f;
+
+            //flat mods
+            //Glyph of Blink
+            if (lvl >= 20 && baseId == BLINK_1)
+                flatbonus += 5.f;
+
+            radius = radius * (1.0f + pctbonus) + flatbonus;
+        }
+
+        void ApplyClassSpellRangeMods(SpellInfo const* spellInfo, float& maxrange) const override
+        {
+            //uint32 spellId = spellInfo->Id;
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+            //SpellSchool school = GetFirstSchoolInMask(spellInfo->GetSchoolMask());
+            uint8 lvl = me->GetLevel();
+            float flatbonus = 0.0f;
+            float pctbonus = 0.0f;
+
+            //pct mods
+            //Arctic Reach: +20% range for Frost Spells
+            if (lvl >= 25 && ((spellInfo->SpellFamilyFlags[0] & 0x200A0) || (spellInfo->SpellFamilyFlags[1] & 0x100000)))
+                pctbonus += 0.2f;
+
+            //flat mods
+            //Magic Attunement: +6 yd range for Arcane Spells
+            if (lvl >= 20 && ((spellInfo->SpellFamilyFlags[0] & 0xA1006C00) || (spellInfo->SpellFamilyFlags[1] & 0x8010)))
+                flatbonus += 6.f;
+            //Flame Throwing: +6 yd range for Fire Spells
+            if (lvl >= 20 && ((spellInfo->SpellFamilyFlags[0] & 0x400017) || (spellInfo->SpellFamilyFlags[1] & 0x20000)))
+                flatbonus += 6.f;
+
+            //Glyph of Deep Freeze
+            if (lvl >= 60 && baseId == DEEP_FREEZE_1)
+                flatbonus += 10.f;
+
+            //Mage Fire Blast Range Bonus (33066): +6 yd range for Fire Blast
+            if (lvl >= 60 && baseId == FIRE_BLAST_1)
+                flatbonus += 6.f;
+
+            maxrange = maxrange * (1.0f + pctbonus) + flatbonus;
+        }
+
+        void OnClassSpellGo(SpellInfo const* spellInfo) override
+        {
+            uint32 baseId = spellInfo->GetFirstRankSpell()->Id;
+
+            //DEBUG
+            //if (!IAmFree())
+            //{
+            //    std::ostringstream msg;
+            //    msg << "OnClassSpellGo: " << spellInfo->SpellName[0] << " (" << spellId << ")!";
+            //    BotWhisper(msg.view());
+            //}
+
+            if (baseId == SUMMON_WATER_ELEMENTAL_1)
+                SummonBotPet();
+
+            //Mana gem conjure and use
+            if (baseId == CONJURE_MANA_GEM_1)
+            {
+                //ItemTemplate const* gem = sObjectMgr->GetItemTemplate(spellInfo->Effects[0].ItemType);
+                //ASSERT(gem);
+                //manaGemCharges = uint8(abs(gem->Spells[1].SpellCharges)); //at index 1
+
+                //Do not bother with this crap
+                manaGemCharges = 3;
+            }
+            if (baseId == MANA_GEM_1)
+            {
+                //spell cd is 1 min, item cd is 2 min, correct here
+                SetSpellCooldown(MANA_GEM_1, 120000);
+                manaGemCharges -= 1;
+            }
+
+            //special cases
+            //Pyroblast has no real cooldown when Hot Streak is active. Only non-Hot-Streak
+            //Pyros keep the small anti-doublecast guard. If a hard-cast Pyroblast crits and
+            //creates Hot Streak, do not immediately eat the fresh proc or throttle it.
+            bool const hotStreakPyroblast = baseId == PYROBLAST_1 && hotStreakPyroQueued;
+            if (baseId == PYROBLAST_1)
+            {
+                if (hotStreakPyroblast || me->HasAura(HOT_STREAK_BUFF))
+                    ResetSpellCooldown(PYROBLAST_1);
+                else
+                    SetSpellCooldown(PYROBLAST_1, 3000);
+            }
+
+            if (baseId == ICE_BLOCK_1)
+            {
+                //Glyph of Ice Block: reset Frost Nova cd
+                ResetSpellCooldown(FROST_NOVA_1);
+                iceblockCheckTimer = 4000;
+            }
+
+            //check for minor rotation thingy (skip common triggered on-hit spells
+            /*if (spellId != FROSTBITE_TRIGGERED && spellId != WINTERS_CHILL_TRIGGERED && spellId != IGNITE_TRIGGERED &&
+                spellId != ARCANE_CONCENTRATION_BUFF && spellId != ARCANE_POTENCY_BUFF1 && spellId != ARCANE_POTENCY_BUFF2 &&
+                spellId != FIRESTARTER_BUFF && spellId != BRAIN_FREEZE_BUFF && spellId != HOT_STREAK_BUFF)*/
+            fbCasted = (baseId == SCORCH_1 || baseId == FROSTBOLT_1 || baseId == FIREBALL_1 || baseId == FROSTFIRE_BOLT_1);
+
+            //Handle clearcasting
+            if (AuraEffect const* eff = me->GetAuraEffect(ARCANE_CONCENTRATION_BUFF, 0, me->GetGUID()))
+            {
+                if (eff->IsAffectedOnSpell(spellInfo))
+                {
+                    //if (int32 cost = spellInfo->CalcPowerCost(me, spellInfo->GetSchoolMask()))
+                    {
+                        //me->ModifyPower(POWER_MANA, cost > 0 ? cost : 0);
+                        me->RemoveAurasDueToSpell(ARCANE_CONCENTRATION_BUFF);
+                    }
+                    //arcane potency has the same affection (damaging spells only)
+                    me->RemoveAurasDueToSpell(ARCANE_POTENCY_BUFF1);
+                    me->RemoveAurasDueToSpell(ARCANE_POTENCY_BUFF2);
+                }
+            }
+            //Handle Presence of Mind
+            bool consumed_Pom = false;
+            if (AuraEffect const* eff = me->GetAuraEffect(SPELL_AURA_ADD_PCT_MODIFIER, SPELLFAMILY_MAGE, 0x0, 0x20, 0x0))
+            {
+                if (eff->IsAffectedOnSpell(spellInfo))
+                {
+                    me->RemoveAurasDueToSpell(PRESENCE_OF_MIND_1);
+                    consumed_Pom = true;
+                }
+            }
+            if (!consumed_Pom)
+            {
+                //Firestarter
+                if (baseId == FLAMESTRIKE_1)
+                    me->RemoveAurasDueToSpell(FIRESTARTER_BUFF);
+                //Brain Freeze (Fireball!)
+                if (baseId == FROSTFIRE_BOLT_1 || baseId == FIREBALL_1)
+                    me->RemoveAurasDueToSpell(BRAIN_FREEZE_BUFF);
+            }
+            //Hot Streak should only be consumed by a Pyroblast that was actually cast to spend it.
+            //Do not eat a fresh Hot Streak generated by a hard-cast Pyroblast crit.
+            if (hotStreakPyroblast)
+                me->RemoveAurasDueToSpell(HOT_STREAK_BUFF);
+            if (baseId == PYROBLAST_1)
+                hotStreakPyroQueued = false;
+            //Handle Cold Snap
+            if (baseId == COLD_SNAP_1)
+            {
+                for (auto& [rank1_id, spell] : GetSpellMap())
+                {
+                    if (rank1_id == baseId)
+                        continue;
+                    if (spell.spellId != 0 && spell.cooldown > 0)
+                    {
+                        SpellInfo const* cdInfo = sSpellMgr->GetSpellInfo(rank1_id);
+                        if (cdInfo && cdInfo->SpellFamilyName == SPELLFAMILY_MAGE && cdInfo->GetRecoveryTime() > 0 &&
+                            (cdInfo->GetSchoolMask() & SPELL_SCHOOL_MASK_FROST))
+                            spell.cooldown = 0;
+                    }
+                }
+            }
+
+            //Missile Barrage
+            if (baseId == ARCANEMISSILES_1)
+                me->RemoveAurasDueToSpell(MISSILE_BARRAGE_BUFF);
+        }
+
+        void SpellHitTarget(Unit* wtarget, SpellInfo const* spell) override
+        {
+            Unit* target = wtarget->ToUnit();
+            if (!target)
+                return;
+
+            if (aftercastTargetGuid != ObjectGuid::Empty)
+            {
+                //only players for now
+                if (!aftercastTargetGuid.IsPlayer())
+                {
+                    aftercastTargetGuid = ObjectGuid::Empty;
+                    return;
+                }
+
+                Player* pTarget = ObjectAccessor::GetPlayer(*me, aftercastTargetGuid);
+                aftercastTargetGuid = ObjectGuid::Empty;
+
+                if (!pTarget/* || me->GetDistance(pTarget) > 15*/)
+                    return;
+
+                //handle effects
+                for (auto i : NPCBots::index_array<uint8, MAX_SPELL_EFFECTS>)
+                {
+                    switch (spell->Effects[i].Effect)
+                    {
+                    case SPELL_EFFECT_CREATE_ITEM:
+                    case SPELL_EFFECT_CREATE_ITEM_2:
+                    {
+                        uint32 newitemid = spell->Effects[i].ItemType;
+                        if (newitemid)
+                        {
+                            ItemPosCountVec dest;
+                            ItemTemplate const* pProto = sObjectMgr->GetItemTemplate(newitemid);
+                            if (!pProto)
+                                return;
+                            uint32 count = pProto->GetMaxStackSize();
+                            uint32 no_space = 0;
+                            InventoryResult msg = pTarget->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, newitemid, count, &no_space);
+                            if (msg != EQUIP_ERR_OK)
+                            {
+                                if (msg == EQUIP_ERR_INVENTORY_FULL || msg == EQUIP_ERR_CANT_CARRY_MORE_OF_THIS)
+                                    count -= no_space;
+                                else
+                                {
+                                    // if not created by another reason from full inventory or unique items amount limitation
+                                    pTarget->SendEquipError(msg, nullptr, nullptr, newitemid);
+                                    continue;
+                                }
+                            }
+                            if (count)
+                            {
+                                Item* pItem = pTarget->StoreNewItem(dest, newitemid, true, 0);
+                                if (!pItem)
+                                {
+                                    pTarget->SendEquipError(EQUIP_ERR_ITEM_NOT_FOUND, nullptr, nullptr);
+                                    continue;
+                                }
+
+                                pTarget->SendNewItem(pItem, count, true, false, true);
+                            }
+                        }
+                        break;
+                    }
+                    default:
+                        break;
+                    }
+                }
+
+                return;
+            }
+
+            uint32 spellId = spell->Id;
+            uint32 baseId = spell->GetFirstRankSpell()->Id;
+            uint8 lvl = me->GetLevel();
+
+            if (baseId == ARCANEINTELLECT_1)
+            {
+                if (Aura* arc = target->GetAura(spellId, me->GetGUID()))
+                {
+                    uint32 dur = HOUR * IN_MILLISECONDS;
+                    arc->SetDuration(dur);
+                    arc->SetMaxDuration(dur);
+                }
+            }
+
+            //Spells with chill effect
+            //chill amount by spell family mask
+            //00100000 00000000 00000000 chilled (blizzard)
+            //00000200 00000000 00000000 conecold
+            //00000020 00000000 00000000 frbolt
+            //00000000 00001000 00000008 ffbolt
+            //00100220 00001000 00000000 permafrst
+            //00100220 00001000 00000000 cttbn
+            if (spell->SpellFamilyName == SPELLFAMILY_MAGE &&
+                ((spell->SpellFamilyFlags[0] & 0x100220) || (spell->SpellFamilyFlags[1] & 0x1000)))
+            {
+                //frostbolt, cone of cold, blizzard chill, frostfire bolt
+                Aura* chill = target->GetAura(spellId, me->GetGUID());
+                if (chill)
+                {
+                    //Permafrost: chill effects duration + 3 sec
+                    if (lvl >= 15)
+                    {
+                        uint32 dur = chill->GetDuration() + 3000;
+                        chill->SetDuration(dur);
+                        chill->SetMaxDuration(dur);
+                    }
+                    //chill effect is at index 0
+                    AuraEffect* chillEff = chill->GetEffect(0);
+                    if (chillEff)
+                    {
+                        int32 amount = chillEff->GetAmount();
+                        if (lvl >= 15)
+                            amount -= 10; //permafrost
+                        if ((GetSpec() == BOT_SPEC_MAGE_FROST) && lvl >= 55)
+                            amount -= 10; //chilled to the bone
+                        chillEff->ChangeAmount(amount);
+                    }
+                }
+            }
+
+            //Glyph of Ice Barrier: 30% increased effect
+            if (baseId == ICE_BARRIER_1)
+            {
+                shielded = true;
+                if (lvl >= 46)
+                {
+                    AuraEffect* barr = me->GetAuraEffect(spellId, 0);
+                    if (barr)
+                        barr->ChangeAmount(barr->GetAmount() * 1.3f);
+                }
+            }
+
+            //Custom things
+            if (baseId == POLYMORPH_1)
+            {
+                poly = true;
+                polyCheckTimer = 2000;
+            }
+
+            //Winter Veil addition
+            if (sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL))
+            {
+                if (SPELL_SCHOOL_MASK_FROST & spell->GetSchoolMask())
+                    me->AddAura(44755, target); //snowflakes
+
+                //if (baseId == FROSTBOLT_1 && urand(1,100) <= 10)
+                //    me->CastSpell(target, 25686, true); //10% super snowball
+            }
+
+            OnSpellHitTarget(target, spell);
+        }
+
+        void SpellHit(Unit* wcaster, SpellInfo const* spell) override
+        {
+            Unit* caster = wcaster->ToUnit();
+            if (!caster)
+                return;
+
+            uint32 baseId = spell->GetFirstRankSpell()->Id;
+
+            if (baseId == ARCANE_BLAST_DEBUFF)
+                if (Aura* blas = me->GetAura(spell->Id))
+                    arcaneBlastStack = blas->GetStackAmount();
+
+            //Ward helper
+            if (spell->HasEffect(SPELL_EFFECT_SCHOOL_DAMAGE) || spell->HasAura(SPELL_AURA_PERIODIC_DAMAGE))
+            {
+                if (!canFrostWard && (spell->GetSchoolMask() & SPELL_SCHOOL_MASK_FROST))
+                    canFrostWard = true;
+                if (!canFireWard && (spell->GetSchoolMask() & SPELL_SCHOOL_MASK_FIRE))
+                    canFireWard = true;
+            }
+
+            OnSpellHit(caster, spell);
+        }
+
+        void DamageDealt(Unit* victim, uint32& damage, DamageEffectType damageType, SpellSchoolMask damageSchoolMask) override
+        {
+            bot_ai::DamageDealt(victim, damage, damageType, damageSchoolMask);
+        }
+
+        void DamageTaken(Unit* u, uint32& /*damage*/, DamageEffectType /*damageType*/, SpellSchoolMask /*schoolMask*/) override
+        {
+            if (!u)
+                return;
+            if (!u->IsInCombat() && !me->IsInCombat())
+                return;
+            OnOwnerDamagedBy(u);
+        }
+
+        void OwnerAttackedBy(Unit* u) override
+        {
+            if (!u)
+                return;
+            OnOwnerDamagedBy(u);
+        }
+
+        void SummonBotPet()
+        {
+            if (botPet)
+                UnsummonAll(false);
+
+            uint32 entry = BOT_PET_WATER_ELEMENTAL;
+
+            Position pos;
+
+            //glyphed: permanent
+            Creature* myPet = me->SummonCreature(entry, *me, TEMPSUMMON_CORPSE_TIMED_DESPAWN, 3000);
+            me->GetNearPoint(myPet, pos.m_positionX, pos.m_positionY, pos.m_positionZ, 0.f, 2, me->GetOrientation());
+            myPet->GetMotionMaster()->MovePoint(me->GetMapId(), pos);
+            myPet->SetCreator(master);
+            myPet->SetOwnerGUID(me->GetGUID());
+            myPet->SetFaction(master->GetFaction());
+            myPet->SetControlledByPlayer(!IAmFree());
+            myPet->SetPvP(me->IsPvP());
+            myPet->SetByteValue(UNIT_FIELD_BYTES_2, 1, master->GetByteValue(UNIT_FIELD_BYTES_2, 1));
+            myPet->SetUInt32Value(UNIT_CREATED_BY_SPELL, SUMMON_WATER_ELEMENTAL_1);
+
+            botPet = myPet;
+        }
+
+        void UnsummonAll(bool savePets = true) override
+        {
+            UnsummonPet(savePets);
+        }
+
+        void SummonedCreatureDies(Creature* /*summon*/, Unit* /*killer*/) override
+        {
+        }
+
+        void SummonedCreatureDespawn(Creature* summon) override
+        {
+            //BOT_LOG_ERROR("entities.unit", "SummonedCreatureDespawn: %s's %s", me->GetName().c_str(), summon->GetName().c_str());
+            if (summon == botPet)
+                botPet = nullptr;
+        }
+
+        uint32 GetAIMiscValue(uint32 data) const override
+        {
+            switch (data)
+            {
+            case BOTAI_MISC_PET_TYPE:
+                return BOT_PET_WATER_ELEMENTAL;
+            default:
+                return 0;
+            }
+        }
+
+        float GetSpellAttackRange(bool longRange) const override
+        {
+            return longRange ? CalcSpellMaxRange(FROSTBOLT_1) : 20.f;
+        }
+
+        void Reset() override
+        {
+            UnsummonAll(false);
+
+            events.Reset();
+            events.ScheduleEvent(EVENT_TIME_WARP_CHECK, 5s);
+
+            polyCheckTimer = 0;
+            fmCheckTimer = 0;
+            iceblockCheckTimer = 0;
+            shieldCheckTimer = 0;
+            arcaneBlastStack = 0;
+            manaGemCharges = 0;
+
+            poly = false;
+            shielded = false;
+            fbCasted = false;
+            hotStreakPyroQueued = false;
+
+            DefaultInit();
+        }
+
+        void ReduceCD(uint32 diff) override
+        {
+            if (polyCheckTimer > diff)              polyCheckTimer -= diff;
+            if (fmCheckTimer > diff)                fmCheckTimer -= diff;
+            if (iceblockCheckTimer > diff)          iceblockCheckTimer -= diff;
+            if (shieldCheckTimer > diff)            shieldCheckTimer -= diff;
+        }
+
+        void InitPowers() override
+        {
+            me->SetPowerType(POWER_MANA);
+        }
+
+        void InitSpells() override
+        {
+            uint8 lvl = me->GetLevel();
+            bool isArca = GetSpec() == BOT_SPEC_MAGE_ARCANE;
+            bool isFire = GetSpec() == BOT_SPEC_MAGE_FIRE;
+            bool isFros = GetSpec() == BOT_SPEC_MAGE_FROST;
+
+            InitSpellMap(DAMPENMAGIC_1);
+            InitSpellMap(AMPLIFYMAGIC_1);
+            InitSpellMap(ARCANEINTELLECT_1);
+            InitSpellMap(ARCANEMISSILES_1);
+            InitSpellMap(ARCANE_BLAST_1);
+            InitSpellMap(ARCANE_BARRAGE_1);
+            InitSpellMap(SLOW_1);
+            InitSpellMap(POLYMORPH_1);
+            InitSpellMap(COUNTERSPELL_1);
+            InitSpellMap(SPELLSTEAL_1);
+            InitSpellMap(EVOCATION_1);
+            InitSpellMap(BLINK_1);
+            InitSpellMap(REMOVE_CURSE_1);
+            InitSpellMap(INVISIBILITY_1);
+            InitSpellMap(SCORCH_1);
+            InitSpellMap(FIRE_BLAST_1);
+            InitSpellMap(FLAMESTRIKE_1);
+            InitSpellMap(DAMPENMAGIC_1);
+            InitSpellMap(FROSTBOLT_1);
+            InitSpellMap(FROST_NOVA_1);
+            InitSpellMap(CONE_OF_COLD_1);
+            InitSpellMap(BLIZZARD_1);
+            InitSpellMap(FROST_ARMOR_1);
+            InitSpellMap(MAGE_ARMOR_1);
+            InitSpellMap(ICE_ARMOR_1);
+            InitSpellMap(MOLTEN_ARMOR_1);
+            InitSpellMap(ICE_BLOCK_1);
+            /*Special*/InitSpellMap(BLIZZARD_DAMAGE_1); //important
+            /*Special*/InitSpellMap(LIVING_BOMB_DAMAGE_1); //important
+            InitSpellMap(SLOW_FALL_1);
+            InitSpellMap(ICE_LANCE_1);
+            InitSpellMap(FROST_WARD_1);
+            InitSpellMap(FIRE_WARD_1);
+            InitSpellMap(MIRROR_IMAGE_1);
+            lvl >= 40 ? InitSpellMap(TIME_WARP_1) : RemoveSpell(TIME_WARP_1);
+
+            /*Special*/InitSpellMap(CONJURE_MANA_GEM_1);
+            /*Special*/InitSpellMap(MANA_GEM_1);
+
+            InitSpellMap(RITUAL_OF_REFRESHMENT_1); //not casted
+
+            /*Talent*/lvl >= 20 ? InitSpellMap(FOCUS_MAGIC_1) : RemoveSpell(FOCUS_MAGIC_1);
+            /*Talent*/lvl >= 30 && (isArca || isFire) ? InitSpellMap(PRESENCE_OF_MIND_1) : RemoveSpell(PRESENCE_OF_MIND_1);
+            /*Talent*/lvl >= 40 && isArca ? InitSpellMap(ARCANE_POWER_1) : RemoveSpell(ARCANE_POWER_1);
+            /*Talent*/lvl >= 50 && isArca ? InitSpellMap(SLOW_1) : RemoveSpell(SLOW_1);
+            /*Talent*/lvl >= 60 && isArca ? InitSpellMap(ARCANE_BARRAGE_1) : RemoveSpell(ARCANE_BARRAGE_1);
+
+            /*Talent*/lvl >= 20 ? InitSpellMap(PYROBLAST_1) : RemoveSpell(PYROBLAST_1);
+            /*Talent*/lvl >= 30 && isFire ? InitSpellMap(BLAST_WAVE_1) : RemoveSpell(BLAST_WAVE_1);
+            /*Talent*/lvl >= 40 && isFire ? InitSpellMap(DRAGON_BREATH_1) : RemoveSpell(DRAGON_BREATH_1);
+            /*Talent*/lvl >= 50 && isFire ? InitSpellMap(COMBUSTION_1) : RemoveSpell(COMBUSTION_1);
+            /*Talent*/lvl >= 60 && isFire ? InitSpellMap(LIVING_BOMB_1) : RemoveSpell(LIVING_BOMB_1);
+
+            /*Talent*/lvl >= 20 ? InitSpellMap(ICY_VEINS_1) : RemoveSpell(ICY_VEINS_1);
+            /*Talent*/lvl >= 30 && isFros ? InitSpellMap(COLD_SNAP_1) : RemoveSpell(COLD_SNAP_1);
+            /*Talent*/lvl >= 40 && isFros ? InitSpellMap(ICE_BARRIER_1) : RemoveSpell(ICE_BARRIER_1);
+            /*Talent*/lvl >= 50 && isFros ? InitSpellMap(SUMMON_WATER_ELEMENTAL_1) : RemoveSpell(SUMMON_WATER_ELEMENTAL_1);
+            /*Talent*/lvl >= 60 && isFros ? InitSpellMap(DEEP_FREEZE_1) : RemoveSpell(DEEP_FREEZE_1);
+
+            InitSpellMap(FROSTFIRE_BOLT_1);
+            InitSpellMap(FIREBALL_1);
+            FROSTFIREBOLT = GetSpell(FROSTFIRE_BOLT_1) ? FROSTFIRE_BOLT_1 : FIREBALL_1;
+        }
+
+        void ApplyClassPassives() const override
+        {
+            uint8 level = master->GetLevel();
+            bool isArca = GetSpec() == BOT_SPEC_MAGE_ARCANE;
+            bool isFire = GetSpec() == BOT_SPEC_MAGE_FIRE;
+            bool isFros = GetSpec() == BOT_SPEC_MAGE_FROST;
+
+            RefreshAura(ARCANE_CONCENTRATION, level >= 15 ? 1 : 0);
+            RefreshAura(ARCANE_MEDITATION, level >= 25 ? 1 : 0); //mana regen 1
+            RefreshAura(TORMENT_THE_WEAK, level >= 25 ? 1 : 0);
+            RefreshAura(IMPROVED_COUNTERSPELL2, isArca && level >= 26 ? 1 : 0);
+            RefreshAura(IMPROVED_COUNTERSPELL1, isArca && level >= 25 && level < 26 ? 1 : 0);
+            RefreshAura(ARCANE_POTENCY2, isArca && level >= 36 ? 1 : 0);
+            RefreshAura(ARCANE_POTENCY1, isArca && level >= 35 && level < 36 ? 1 : 0);
+            RefreshAura(ARCANE_EMPOWERMENT, isArca && level >= 40 ? 1 : 0);
+            RefreshAura(INCANTERS_ABSORPTION3, isArca && level >= 42 ? 1 : 0);
+            RefreshAura(INCANTERS_ABSORPTION2, isArca && level >= 41 && level < 42 ? 1 : 0);
+            RefreshAura(INCANTERS_ABSORPTION1, isArca && level >= 40 && level < 41 ? 1 : 0);
+            RefreshAura(MISSILE_BARRAGE, isArca && level >= 45 ? 1 : 0);
+
+            RefreshAura(IGNITE, level >= 15 ? 1 : 0);
+            RefreshAura(BURNING_DETERMINATION, level >= 15 ? 1 : 0);
+            RefreshAura(IMPACT, level >= 20 ? 1 : 0);
+            RefreshAura(IMPROVED_SCORCH, level >= 25 ? 1 : 0);
+            RefreshAura(MOLTEN_SHIELDS, level >= 25 ? 1 : 0);
+            RefreshAura(MASTER_OF_ELEMENTS, level >= 25 ? 1 : 0);
+            RefreshAura(FIRE_BLAST_CRIT_AURA, level >= 25 ? 1 : 0);//Fire Blast guaranteed crit / cast while casting
+            RefreshAura(BLAZING_SPEED, isFire && level >= 35 ? 1 : 0);
+            RefreshAura(PYROMANIAC, isFire && level >= 40 ? 1 : 0); //mana regen 2
+            RefreshAura(FIRESTARTER2, isFire && level >= 51 ? 1 : 0);
+            RefreshAura(FIRESTARTER1, isFire && level >= 50 && level < 51 ? 1 : 0);
+            RefreshAura(HOT_STREAK, isFire && level >= 50 ? 1 : 0);
+
+            RefreshAura(FROSTBITE3, level >= 12 ? 1 : 0);
+            RefreshAura(FROSTBITE2, level >= 11 && level < 12 ? 1 : 0);
+            RefreshAura(FROSTBITE1, level >= 10 && level < 11 ? 1 : 0);
+            RefreshAura(FROST_WARDING, level >= 15 ? 1 : 0);
+            RefreshAura(IMPROVED_BLIZZARD, level >= 20 ? 1 : 0);
+            RefreshAura(SHATTER3, level >= 27 ? 1 : 0);
+            RefreshAura(SHATTER2, level >= 26 && level < 27 ? 1 : 0);
+            RefreshAura(SHATTER1, level >= 25 && level < 26 ? 1 : 0);
+            RefreshAura(WINTERS_CHILL3, isFros && level >= 37 ? 1 : 0);
+            RefreshAura(WINTERS_CHILL2, isFros && level >= 36 && level < 37 ? 1 : 0);
+            RefreshAura(WINTERS_CHILL1, isFros && level >= 35 && level < 36 ? 1 : 0);
+            RefreshAura(SHATTERED_BARRIER, isFros && level >= 45 ? 1 : 0);
+            //RefreshAura(ARCTIC_WINDS, isFros && level >= 45 ? 1 : 0); //only miss chance
+            RefreshAura(FINGERS_OF_FROST, isFros && level >= 45 ? 1 : 0);
+            RefreshAura(DEEP_FREEZE_IMMUNITY_STATE, isFros && level >= 60 ? 1 : 0);
+            RefreshAura(BRAIN_FREEZE3, isFros && level >= 53 ? 1 : 0);
+            RefreshAura(BRAIN_FREEZE2, isFros && level >= 51 && level < 52 ? 1 : 0);
+            RefreshAura(BRAIN_FREEZE1, isFros && level >= 50 && level < 51 ? 1 : 0);
+
+            RefreshAura(GLYPH_POLYMORPH, level >= 15 ? 1 : 0);
+            RefreshAura(GLYPG_REMOVE_CURSE, level >= 18 ? 1 : 0);
+            RefreshAura(GLYPH_ICY_VEINS, level >= 20 ? 1 : 0);
+            RefreshAura(GLYPH_LIVING_BOMB, level >= 60 ? 1 : 0);
+            RefreshAura(GLYPH_ICE_LANCE, level >= 60 ? 1 : 0);
+            RefreshAura(OutlandGlyphs::TEMPERED_COMBUSTION,
+                GetSpec() == BOT_SPEC_MAGE_FIRE && level >= 60 ? 1 : 0);
+            RefreshAura(OutlandGlyphs::GLACIAL_SPLITTING,
+                GetSpec() == BOT_SPEC_MAGE_FROST && level >= 60 ? 1 : 0);
+        }
+
+        bool CanUseManually(uint32 basespell) const override
+        {
+            switch (basespell)
+            {
+            case DAMPENMAGIC_1:
+            case AMPLIFYMAGIC_1:
+            case ARCANEINTELLECT_1:
+            case EVOCATION_1:
+            case REMOVE_CURSE_1:
+            case FOCUS_MAGIC_1:
+            case PRESENCE_OF_MIND_1:
+            case ARCANE_POWER_1:
+            case ARCANE_BARRAGE_1:
+            case SLOW_1:
+            case MAGE_ARMOR_1:
+            case ICE_ARMOR_1:
+            case MOLTEN_ARMOR_1:
+            case ICE_BARRIER_1:
+            case COMBUSTION_1:
+            case ICY_VEINS_1:
+            case BLAST_WAVE_1:
+            case FLAMESTRIKE_1:
+            case FROST_NOVA_1:
+            case BLIZZARD_1:
+            case ICE_BLOCK_1:
+            case COLD_SNAP_1:
+            case INVISIBILITY_1:
+            case SLOW_FALL_1:
+            case CONJURE_MANA_GEM_1:
+            case SUMMON_WATER_ELEMENTAL_1:
+            case MIRROR_IMAGE_1:
+            case TIME_WARP_1:
+                return true;
+            case FROST_ARMOR_1:
+                return !GetSpell(ICE_ARMOR_1);
+                //case MANA_GEM_1:
+                //    return manaGemCharges > 0;
+            default:
+                return false;
+            }
+        }
+
+        std::vector<uint32> const* GetDamagingSpellsList() const override
+        {
+            return &Mage_spells_damage;
+        }
+        std::vector<uint32> const* GetCCSpellsList() const override
+        {
+            return &Mage_spells_cc;
+        }
+        //std::vector<uint32> const* GetHealingSpellsList() const override
+        //{
+        //    return &Mage_spells_heal;
+        //}
+        std::vector<uint32> const* GetSupportSpellsList() const override
+        {
+            return &Mage_spells_support;
+        }
+
+    private:
+        //Spells
+        /*frst*/uint32 FROSTFIREBOLT;
+        //Timers
+        /*exc.*/uint32 polyCheckTimer, fmCheckTimer, iceblockCheckTimer, shieldCheckTimer;
+        //Counters
+        /*exc.*/uint8 arcaneBlastStack;
+        /*exc.*/uint8 manaGemCharges;
+        //Check
+        /*exc.*/bool poly, shielded, fbCasted;
+        /*exc.*/bool canFrostWard, canFireWard;
+        /*exc.*/bool hotStreakPyroQueued;
+    };
+};
+
+void AddSC_mage_bot()
+{
+    new mage_bot();
+}

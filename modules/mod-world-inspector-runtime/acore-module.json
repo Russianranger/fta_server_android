@@ -1,0 +1,7 @@
+{
+  "name": "mod-world-inspector-runtime",
+  "version": "1.0.0",
+  "description": "Bounded, read-only native world inspection and path diagnostics.",
+  "author": "Dinklepack",
+  "license": "GPL-2.0-or-later"
+}

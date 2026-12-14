@@ -1,0 +1,13 @@
+[worldserver]
+
+# QuestParty.Enable
+# Each eligible player can loot their own copy of common-quality quest drops.
+# Normal equipment, uncommon/rare quest drops, gold and drop chances are unchanged.
+# Existing generated loot keeps its sharing state across a config reload.
+# Default: true
+QuestParty.Enable = true
+
+# QuestParty.Message
+# Announce the module at login. Requires the supplied module_string SQL update.
+# Default: true
+QuestParty.Message = true

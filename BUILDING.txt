@@ -1,0 +1,61 @@
+FROM THE ASHES - LINUX CORE SOURCE
+
+This is the complete customized AzerothCore source, including the populated NPCBot
+and custom module sources. Git metadata and local build/staging files are omitted.
+No submodule checkout is required. All SQL, including module and Individual
+Progression SQL, is intentionally omitted for a separate database release.
+
+Example build prerequisites on Ubuntu 24.04:
+  sudo apt-get install build-essential cmake ninja-build git libboost-all-dev \
+      libssl-dev libmysqlclient-dev mysql-client zlib1g-dev libbz2-dev \
+      libreadline-dev libncurses-dev
+
+Use a C++20 compiler (GCC 13 or newer is a suitable baseline), CMake 3.22 or newer,
+MySQL 8.x development files and command-line client, OpenSSL development files,
+and Boost 1.74 or newer. MariaDB is not the documented dependency baseline.
+
+From this folder:
+  chmod +x build-linux.sh
+  BUILD_JOBS=2 ./build-linux.sh
+
+Or run CMake directly:
+  cmake -S . -B ../build-acore-linux -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release -DWITHOUT_GIT=ON \
+      -DSCRIPTS=static -DMODULES=static -DTOOLS_BUILD=none -DBUILD_TESTING=OFF \
+      -DCMAKE_INSTALL_PREFIX="$PWD/../server-linux"
+  cmake --build ../build-acore-linux --target worldserver authserver --parallel 2
+
+These commands compile only. They do not start a server, import SQL, or contact a
+database. Build outputs are outside this source folder. Installing is a separate
+explicit command after you have chosen an installation directory.
+
+Shipping builds use Release only. The helper and direct command select Release;
+CMake also defaults to Release. Do not distribute Debug or RelWithDebInfo binaries.
+
+configs/ contains portable current Dinklepack configuration copies. The matching
+source .conf.dist templates contain the same settings. Database credentials are
+CHANGE_ME placeholders, paths are relative, and the inspector queue path is
+./Data/world-inspector-runtime. Configure these for your own installation.
+
+Compilation is independent of database SQL. Before first startup, supply the
+separate matching database and extracted client game data; configure credentials
+and paths, and review database-updater options. Do not run with placeholder
+credentials or point an unconfigured build at an existing database.
+
+Linux build status: pending. This package received source completeness, filename
+case, platform-guard and POSIX line-ending checks on Windows. A Linux compiler
+was not available, so a successful native Linux build is not claimed.
+
+The source is based on core commit 7086d18344ae00b39c2809e4f80411b804675cbe.
+Shipping-only portability fix: bot_shaman_ai.cpp includes bot_GridNotifiers.h with
+the filename's exact case. Current runtime config defaults are supplied separately
+from the upstream defaults. The original working checkout was left unchanged.
+
+Automatic SQL updating stays enabled, matching Dinklepack: authserver uses
+Updates.EnableDatabases=1, worldserver uses 7, and Updates.AutoSetup=1 in both.
+For a fresh install, import the matching Database seed, then copy the contents
+of Database/RuntimeSQL into the server runtime directory. SourceDirectory="Data"
+must point to the matching Data/data/sql tree. Set the mysql CLI path for your
+OS. The code tree itself still excludes SQL. Read Database/README.txt.
+Back up configs before updates; use Notepad++ Compare/ComparePlus to compare
+old and new settings and manually restore your local preferences.

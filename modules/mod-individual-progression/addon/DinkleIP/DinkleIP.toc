@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: |cff33ccffIndividual Progression|r
+## Notes: Individual Progression selector for the Dinklepack progression module.
+## Author: Dinkledork
+## Version: 0.3.0
+## SavedVariables: DinkleIPDB
+## OptionalDeps: Titan
+## X-WarcraftXL-Required: 1
+
+DinkleIP.lua

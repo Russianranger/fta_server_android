@@ -1,0 +1,70 @@
+###################################################################################################
+# Dynamic Loot Browser
+#
+# Server companion for the AtlasLoot_DynamicMobLoot addon.
+# The addon queries this module on demand instead of relying on AtlasLoot static loot tables.
+###################################################################################################
+
+# Enable the dynamic loot browser module.
+# Default: 1
+DynamicLoot.Enable = 1
+
+# Require GM mode to use the addon bridge.
+# Default: 0
+DynamicLoot.RequireGM = 0
+
+# Maximum search/reverse-search rows returned per request.
+# Default: 100
+DynamicLoot.MaxResults = 100
+
+# Maximum expanded loot rows returned for one creature.
+# Default: 200
+DynamicLoot.MaxItemsPerCreature = 200
+
+# Include rows from reference_loot_template when a creature_loot_template row points to a reference.
+# Default: 1
+DynamicLoot.IncludeReferenceLoot = 1
+
+# Resolve nested reference loot recursively.
+# Default: 1
+DynamicLoot.ResolveReferenceLootRecursive = 1
+
+# Maximum reference recursion depth.
+# Default: 10
+DynamicLoot.MaxReferenceDepth = 10
+
+# Hide rows with chance 0 at the server layer.
+# Default: 1
+DynamicLoot.HideZeroChance = 1
+
+# Default client-side quest-item filter sent to the addon.
+# This does not prevent players from toggling quest items in the UI.
+# Default: 0
+DynamicLoot.HideQuestRequiredByDefault = 0
+
+# Default client-side poor-quality filter sent to the addon.
+# This does not prevent players from toggling poor quality in the UI.
+# Default: 1
+DynamicLoot.HidePoorQualityByDefault = 1
+
+# Enable reverse item search.
+# Default: 1
+DynamicLoot.EnableReverseItemSearch = 1
+
+# Minimum milliseconds between addon requests per player.
+# Default: 500
+DynamicLoot.ThrottleMs = 500
+
+# Debug logging for addon requests and resolver behavior.
+# Default: 0
+DynamicLoot.Debug = 0
+
+# Creature entries excluded from search/loot lookup.
+# Format: comma-separated entries, for example "70001,70002,90000".
+# Default: ""
+DynamicLoot.ExcludedCreatureEntries = 
+
+# Creature entry ranges excluded from search/loot lookup.
+# Format: comma-separated inclusive ranges, for example "70001-73586,90000-90100".
+# Default: "70001-73586"
+DynamicLoot.ExcludedCreatureEntryRanges = 70001-73586

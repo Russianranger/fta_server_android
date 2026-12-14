@@ -1,0 +1,235 @@
+mmapsConfig:
+  skipLiquid: false
+  skipContinents: false
+  # Map 169 (Emerald Dream) is intentionally included even when junk test maps are skipped.
+  skipJunkMaps: true
+  skipBattlegrounds: false
+
+  # Path to the directory containing navigation data files.
+  # This directory should contain the "maps" and "vmaps" folders,
+  # and is also where the "mmaps" folder will be created or located.
+  dataDir: "./"
+
+  # Off-mesh connections define manual navigation links that are not part of the generated navmesh.
+  # They are used to connect two arbitrary points in the world where normal pathfinding cannot reach,
+  # such as jumps, ropes, ladders, teleports, elevators, or special scripted movement paths.
+  #
+  # Format:
+  #   mapID tileX,tileY (start_x start_y start_z) (end_x end_y end_z) size
+  #
+  # Fields:
+  #   mapID      - Map identifier where this connection exists.
+  #   tileX,tileY- Navmesh tile coordinates the connection belongs to.
+  #   start      - World position where the connection begins.
+  #   end        - World position where the connection ends.
+  #   size       - Effective radius of the connection (agent clearance / usability width).
+  offmeshConnections:
+    # Make Blades Edge Arena Ropes wider
+    - "562 31,20 (6234.474121 256.563721 11.063726) (6230.162598 251.681976 11.199670) 2.1"
+    - "562 31,20 (6242.273926 266.697540 11.090456) (6246.688965 272.064819 11.235604) 2.1"
+
+  meshSettings:
+    # Here we have global config for recast navigation.
+    # It's possible to override these data on map or tile level (see mapsOverrides).
+
+    # Maximum slope angle (in degrees) NPCs can walk on.
+    # Surfaces steeper than this will be considered unwalkable.
+    #
+    # CMaNGOS default is 60. Keeping this global value conservative avoids
+    # making cliffs and steep terrain look walkable everywhere.
+    # Use per-map/per-tile overrides for known problem areas.
+    walkableSlopeAngle: 60
+
+    # --- Cell Size Calculation ---
+    # Many parameters below are defined in "cell units".
+    # In RecastDemo, you often work with world units instead of cell units.
+    # By default, these cell units are converted to world units using the formula:
+    #
+    #     cellSize = MMAP::GRID_SIZE / verticesPerMapEdge
+    #
+    # Where:
+    #     MMAP::GRID_SIZE = 533.3333f (the size of one map tile in world units)
+    #     verticesPerMapEdge = number of vertices along one edge of the full map grid
+    #
+    # Example:
+    #     If verticesPerMapEdge = 3040, then:
+    #         cellSize ≈ 533.3333 / 3040 ≈ 0.1754 world units per cell
+    #
+    # To convert a value from cell units to world units (e.g., walkableClimb),
+    # multiply by cellSize. For example, a walkableClimb of 6 corresponds to:
+    #     6 * 0.1754 ≈ 1.0526 world units
+
+    # Minimum ceiling height (in cell units) NPCs need to pass under an obstacle.
+    # Controls how much vertical clearance is required.
+    #
+    # At verticesPerMapEdge 3040, height 9 is roughly equivalent in world-space
+    # to height 6 at verticesPerMapEdge 2000.
+    walkableHeight: 9
+
+    # Maximum height difference (in cell units) NPCs can step up or down.
+    # Higher values allow walking over fences, ledges, or steps.
+    #
+    # Vanilla WotLK used 6 at the older/larger cell scale, which allowed creatures
+    # to "jump" over fences. Classic-style behavior tends lower. Because this file
+    # uses verticesPerMapEdge 3040, climb 6 is roughly equivalent to old climb 4.
+    walkableClimb: 6
+
+    # Minimum distance (in cell units) around walkable surfaces.
+    # Helps prevent NPCs from clipping into walls and narrow gaps.
+    #
+    # At verticesPerMapEdge 3040, radius 3 is roughly equivalent in world-space
+    # to radius 2 at verticesPerMapEdge 2000.
+    walkableRadius: 3
+
+    # Number of vertices along one edge of the entire map's navmesh grid.
+    # Higher values increase mesh resolution but also CPU/memory usage.
+    verticesPerMapEdge: 3040
+
+    # Number of vertices along one edge of each tile chunk.
+    # Must divide verticesPerMapEdge exactly so every map tile is covered without gaps.
+    # A higher vertex count per tile means fewer total tiles,
+    # reducing runtime work to load, unload, and manage tiles.
+    verticesPerTileEdge: 80
+
+    # Tolerance for how much a polygon can deviate from the original geometry when simplified.
+    # Higher values produce simpler/faster meshes but can reduce accuracy.
+    #
+    # Since verticesPerMapEdge is already increased to 3040, 1.0 is a safer global
+    # first pass than 0.8. Use lower values on cursed tiles if needed.
+    maxSimplificationError: 1.0
+
+    # You can override any global parameter for a specific map by specifying its map ID.
+    # Inside each map override, you can also override parameters per individual tile,
+    # identified by a string "tileX,tileY" (coordinates).
+    # Use the user-facing X,Y order shown by `.mmap loc` and the `.mmtile` filename.
+    #
+    # Overrides cascade: global settings → map overrides → tile overrides.
+    # Map overrides support slope, radius, height, climb, simplification error,
+    # vertex counts, and horizontal/vertical cell sizes. An explicit horizontal
+    # cell size must match GRID_SIZE / verticesPerMapEdge to preserve full coverage.
+    # Tile overrides support slope, radius, height, climb, and simplification error.
+    mapsOverrides:
+      "0": # Eastern Kingdoms
+        tilesOverrides:
+          "30,48": # Dense Stormwind geometry exceeds Detour's 16-bit vertex limit at 1.0
+            maxSimplificationError: 1.5
+
+      "48": # Blackfathom Deeps
+        # At verticesPerMapEdge 3040, default ch is about 0.1754.
+        # 0.3508772 is roughly ch*2. This reduces the chance of merging underground levels.
+        cellSizeVertical: 0.3508772
+
+      "509": # Ruins of Ahn'Qiraj
+        tilesOverrides:
+          "29,49": # Dense instance geometry exceeds Detour's 16-bit vertex limit at 1.0
+            maxSimplificationError: 1.5
+
+      "529": # Arathi Basin
+        tilesOverrides:
+          "30,29": # Lumber Mill
+            # Make sure Fear/pathing does not treat the cliff as normally walkable.
+            # https://github.com/azerothcore/azerothcore-wotlk/pull/22462#issuecomment-3067024680
+            walkableSlopeAngle: 45
+
+      "530": # Outland
+        tilesOverrides:
+          "19,26":
+            maxSimplificationError: 1.5
+
+          "19,29":
+            maxSimplificationError: 1.5
+
+          "20,29":
+            maxSimplificationError: 1.5
+
+          "32,30": # Dark Portal
+            # https://github.com/chromiecraft/chromiecraft/issues/8404#issuecomment-3476012660
+            walkableSlopeAngle: 45
+
+          "43,20": # CMaNGOS Outland creature/pathing exception
+            # Preserve the CMaNGOS-style climb while keeping climb no greater than agent height.
+            walkableClimb: 9
+            walkableHeight: 9
+
+      "532": # Karazhan
+        tilesOverrides:
+          "35,52":
+            # 1.5 keeps this dense tile below Detour's 16-bit vertex limit.
+            # CMaNGOS used height 5 and climb 4 at its lower horizontal resolution.
+            maxSimplificationError: 1.5
+            walkableHeight: 8
+            walkableClimb: 6
+
+      "540": # The Shattered Halls
+        # CMaNGOS used slope 70 here.
+        walkableSlopeAngle: 70
+
+      "542": # The Blood Furnace
+        # CMaNGOS used slope 50 and climb 5.
+        # Climb scaled for verticesPerMapEdge 3040.
+        walkableSlopeAngle: 50
+        walkableClimb: 8
+
+      "545": # The Steamvault
+        # CMaNGOS note: walkableHeight >= 5 or some creatures cannot chase from water to land.
+        # Old height 5 / climb 4.5 / radius 1 scaled for verticesPerMapEdge 3040.
+        walkableHeight: 8
+        walkableClimb: 7
+        walkableRadius: 2
+        walkableSlopeAngle: 70
+        maxSimplificationError: 2.1
+
+      "554": # The Mechanar
+        # CMaNGOS used height 5, climb 4.5, slope 60, radius 1.
+        # Scaled for verticesPerMapEdge 3040.
+        walkableHeight: 8
+        walkableClimb: 7
+        walkableSlopeAngle: 60
+        walkableRadius: 2
+
+      "562": # Blade's Edge Arena
+        # CMaNGOS used roughly radius 1 at the old cell size.
+        # With verticesPerMapEdge 3040, radius 2 would be the scaled equivalent,
+        # but radius 1 may still be needed for the pillar ropes.
+        walkableRadius: 1
+
+      "571": # Northrend
+        tilesOverrides:
+          "34,14":
+            maxSimplificationError: 1.5
+          "34,16":
+            maxSimplificationError: 1.5
+          "35,16":
+            maxSimplificationError: 1.5
+          "30,21":
+            maxSimplificationError: 1.5
+
+      "723": # Stormwind
+        # Map 723 reuses the same dense Stormwind geometry as map 0.
+        tilesOverrides:
+          "30,48":
+            maxSimplificationError: 1.5
+
+  # debugOutput generates debug files in the `meshes` directory for use with RecastDemo.
+  # This is useful for inspecting and debugging mmap generation visually.
+  #
+  # Workflow:
+  # 1. Install RecastDemo. One usable fork: https://github.com/jackpoz/recastnavigation
+  # 2. In-game, move your character to the area you want to debug.
+  # 3. Type `.mmap loc` in chat. This outputs:
+  #    - The current tile file name (e.g., `04832.mmtile`)
+  #    - The Recast config values used to generate that tile
+  # 4. Enable `debugOutput` and regenerate mmaps, preferably just the tile from step 3.
+  #    - To regenerate only one tile, delete it from the `mmaps` folder.
+  # 5. After generation, debug files appear in the `meshes` folder, including OBJ files.
+  # 6. Copy these debug files to the `Meshes` folder used by RecastDemo.
+  #    - RecastDemo expects this folder to be in the same directory as its executable.
+  # 7. In RecastDemo:
+  #    - Click "Input Mesh" and select the `.obj` file.
+  #    - Choose "Solo Mesh" in the Sample selector.
+  # 8. Optionally reuse the Recast config values from `.mmap loc`:
+  #    - `cellSizeHorizontal` → "Cell Size"
+  #    - `walkableSlopeAngle` → "Max Slope"
+  #    - `walkableClimb` → "Max Climb"
+  # 9. Scroll to the bottom of the RecastDemo UI and press "Build".
+  debugOutput: false

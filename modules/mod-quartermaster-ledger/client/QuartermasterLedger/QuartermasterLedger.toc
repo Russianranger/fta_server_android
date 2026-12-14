@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: Quartermaster Ledger
+## Notes: Live reputation rewards, quartermasters, purchases, costs and requirements.
+## Author: Dinklepack
+## Version: 1.3.5
+## SavedVariables: QuartermasterLedgerDB
+Skin.lua
+Dock.lua
+QuartermasterLedger.lua

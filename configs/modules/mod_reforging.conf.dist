@@ -1,0 +1,32 @@
+#
+# mod-reforging configuration
+#
+
+# Enable/disable the reforging backend.
+Reforging.Enable = 1
+
+# Percentage of the selected source stat that is moved to the selected target stat.
+# Default Cataclysm-style value is 40.
+Reforging.Percentage = 40.0
+
+# Item stat IDs that may be reforged from/to.
+# Defaults from the original module:
+#   6  = Stamina
+#   13 = Dodge Rating
+#   14 = Parry Rating
+#   31 = Hit Rating
+#   32 = Crit Rating
+#   36 = Haste Rating
+#   37 = Expertise
+#
+# You may add more item mod IDs if your realm wants broader reforging.
+Reforging.ReforgeableStats = "6,13,14,31,32,36,37"
+
+# Allows the ReforgeUI addon to use hidden player commands:
+#   .reforgeui list
+#   .reforgeui apply <slot> <fromStat> <toStat>
+#   .reforgeui remove <slot>
+#
+# Keep this enabled if you want players to use the addon UI without an NPC.
+# The server still validates every request.
+Reforging.UICommand.Enable = 1

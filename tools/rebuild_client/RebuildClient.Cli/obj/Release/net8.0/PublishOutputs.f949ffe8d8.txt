@@ -1,0 +1,7 @@
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\publish\RebuildClient.exe
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\publish\RebuildClient.dll
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\publish\RebuildClient.deps.json
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\publish\RebuildClient.runtimeconfig.json
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\publish\RebuildClient.pdb
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\publish\RebuildClient.Core.dll
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\publish\RebuildClient.Core.pdb

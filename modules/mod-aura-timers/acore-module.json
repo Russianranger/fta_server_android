@@ -1,0 +1,7 @@
+{
+  "name": "mod-aura-timers",
+  "version": "1.0.0",
+  "description": "Configurable server-to-client aura timer manifest for the AuraTimers addon.",
+  "author": "Dinklepack + GPT-5",
+  "license": "GPL-2.0-or-later"
+}

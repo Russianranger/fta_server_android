@@ -1,0 +1,69 @@
+diff --git a/src/server/game/Scripting/ScriptDefines/GlobalScript.h b/src/server/game/Scripting/ScriptDefines/GlobalScript.h
+index 0000000000..0000000000 100644
+--- a/src/server/game/Scripting/ScriptDefines/GlobalScript.h
++++ b/src/server/game/Scripting/ScriptDefines/GlobalScript.h
+@@ -21,6 +21,9 @@
+ #include <map>
+ #include <vector>
+ 
++class Unit;
++class WorldSession;
++
+ enum GlobalHook
+ {
+     GLOBALHOOK_ON_ITEM_DEL_FROM_DB,
+     GLOBALHOOK_ON_MIRRORIMAGE_DISPLAY_ITEM,
++    GLOBALHOOK_ON_BEFORE_MIRRORIMAGE_DATA_REQUEST,
+     GLOBALHOOK_ON_AFTER_REF_COUNT,
+     GLOBALHOOK_ON_AFTER_CALCULATE_LOOT_GROUP_AMOUNT,
+     GLOBALHOOK_ON_BEFORE_DROP_ADD_ITEM,
+@@ -54,6 +57,7 @@ public:
+     // items
+     virtual void OnItemDelFromDB(CharacterDatabaseTransaction /*trans*/, ObjectGuid::LowType /*itemGuid*/) { }
+     virtual void OnMirrorImageDisplayItem(Item const* /*item*/, uint32& /*display*/) { }
++    virtual bool OnBeforeMirrorImageDataRequest(WorldSession* /*session*/, Unit* /*unit*/, ObjectGuid const& /*guid*/) { return false; }
+ 
+     // loot
+     virtual void OnAfterRefCount(Player const* /*player*/, LootStoreItem* /*LootStoreItem*/, Loot& /*loot*/, bool /*canRate*/, uint16 /*lootMode*/, uint32& /*maxcount*/, LootStore const& /*store*/) { }
+diff --git a/src/server/game/Scripting/ScriptDefines/GlobalScript.cpp b/src/server/game/Scripting/ScriptDefines/GlobalScript.cpp
+index 0000000000..0000000000 100644
+--- a/src/server/game/Scripting/ScriptDefines/GlobalScript.cpp
++++ b/src/server/game/Scripting/ScriptDefines/GlobalScript.cpp
+@@ -31,6 +31,11 @@ void ScriptMgr::OnGlobalMirrorImageDisplayItem(Item const* item, uint32& display)
+     CALL_ENABLED_HOOKS(GlobalScript, GLOBALHOOK_ON_MIRRORIMAGE_DISPLAY_ITEM, script->OnMirrorImageDisplayItem(item, display));
+ }
+ 
++bool ScriptMgr::OnBeforeMirrorImageDataRequest(WorldSession* session, Unit* unit, ObjectGuid const& guid)
++{
++    CALL_ENABLED_BOOLEAN_HOOKS_WITH_DEFAULT_FALSE(GlobalScript, GLOBALHOOK_ON_BEFORE_MIRRORIMAGE_DATA_REQUEST, script->OnBeforeMirrorImageDataRequest(session, unit, guid));
++}
++
+ void ScriptMgr::OnAfterRefCount(Player const* player, Loot& loot, bool canRate, uint16 lootMode, LootStoreItem* LootStoreItem, uint32& maxcount, LootStore const& store)
+ {
+     CALL_ENABLED_HOOKS(GlobalScript, GLOBALHOOK_ON_AFTER_REF_COUNT, script->OnAfterRefCount(player, LootStoreItem, loot, canRate, lootMode, maxcount, store));
+diff --git a/src/server/game/Scripting/ScriptMgr.h b/src/server/game/Scripting/ScriptMgr.h
+index 0000000000..0000000000 100644
+--- a/src/server/game/Scripting/ScriptMgr.h
++++ b/src/server/game/Scripting/ScriptMgr.h
+@@ -700,6 +700,7 @@ public: /* GlobalScript */
+     // items
+     void OnGlobalItemDelFromDB(CharacterDatabaseTransaction trans, ObjectGuid::LowType itemGuid);
+     void OnGlobalMirrorImageDisplayItem(Item const* item, uint32& display);
++    bool OnBeforeMirrorImageDataRequest(WorldSession* session, Unit* unit, ObjectGuid const& guid);
+ 
+     // loot
+     void OnAfterRefCount(Player const* player, Loot& loot, bool canRate, uint16 lootMode, LootStoreItem* LootStoreItem, uint32& maxcount, LootStore const& store);
+diff --git a/src/server/game/Handlers/SpellHandler.cpp b/src/server/game/Handlers/SpellHandler.cpp
+index 0000000000..0000000000 100644
+--- a/src/server/game/Handlers/SpellHandler.cpp
++++ b/src/server/game/Handlers/SpellHandler.cpp
+@@ -734,6 +734,9 @@ void WorldSession::HandleMirrorImageDataRequest(WorldPacket& recvData)
+     if (!unit)
+         return;
+ 
++    if (sScriptMgr->OnBeforeMirrorImageDataRequest(this, unit, guid))
++        return;
++
+     if (!unit->HasCloneCasterAura())
+         return;
+ 

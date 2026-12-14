@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: |cff33ccff[Required]|r Reagent Bank UI |cffff0000DO NOT DISABLE|r
+## Notes: Standalone searchable UI for the AzerothCore Reagent Bank Account module. No banker NPC required.
+## Author: Dinkledork
+## Version: 2.3.0-modern-scroll-snapshots
+## SavedVariables: ReagentBankUIDB
+
+ReagentBankUI.xml
+ReagentBankUI.lua
+ReagentBankUI_Share.lua

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Dinklepack.RebuildClient.Tests</RootNamespace>
+    <AssemblyName>RebuildClient.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RebuildClient.Core\RebuildClient.Core.csproj" />
+  </ItemGroup>
+</Project>

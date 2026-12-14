@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: |cff33ccff[Highly Suggested]|r Ashen Bot Upgrade
+## Notes: Shows NPCBot item-level upgrade suggestions and Shift+LeftClick bag equip menu.
+## Author: Krowten
+## Version: 1.3.4
+## SavedVariables: AshenBotUpgradeDB
+
+AshenBotUpgrade.lua

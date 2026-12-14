@@ -1,0 +1,210 @@
+/*
+ * This file is part of the AzerothCore Project. See AUTHORS file for Copyright information
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU Affero General Public License as published by the
+ * Free Software Foundation; either version 3 of the License, or (at your
+ * option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for
+ * more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include "CreatureScript.h"
+#include "ScriptedCreature.h"
+#include "naxxramas.h"
+#include "Config.h"
+
+enum Yells
+{
+    SAY_AGGRO                       = 0,
+    SAY_SLAY                        = 1,
+    SAY_DEATH                       = 2,
+    EMOTE_BERSERK                   = 3,
+    EMOTE_ENRAGE                    = 4
+};
+
+enum Spells
+{
+    SPELL_HATEFUL_STRIKE_10         = 41926,
+    SPELL_HATEFUL_STRIKE_25         = 59192,
+    SPELL_FRENZY                    = 28131,
+    SPELL_BERSERK                   = 26662,
+    SPELL_SLIME_BOLT                = 32309
+};
+
+enum Events
+{
+    EVENT_HEALTH_CHECK              = 1,
+    EVENT_HATEFUL_STRIKE            = 2,
+    EVENT_SLIME_BOLT                = 3,
+    EVENT_BERSERK                   = 4
+};
+
+enum Misc
+{
+    ACHIEV_TIMED_START_EVENT        = 10286
+};
+
+class boss_patchwerk_40 : public CreatureScript
+{
+public:
+    boss_patchwerk_40() : CreatureScript("boss_patchwerk_40") { }
+
+    CreatureAI* GetAI(Creature* pCreature) const override
+    {
+        return GetNaxxramasAI<boss_patchwerk_40AI>(pCreature);
+    }
+
+    struct boss_patchwerk_40AI : public BossAI
+    {
+        explicit boss_patchwerk_40AI(Creature* c) : BossAI(c, BOSS_PATCHWERK)
+        {}
+
+        EventMap events;
+
+        void Reset() override
+        {
+            BossAI::Reset();
+            events.Reset();
+        }
+
+        void KilledUnit(Unit* who) override
+        {
+            if (!who->IsPlayer())
+                return;
+
+            if (!urand(0, 3))
+                Talk(SAY_SLAY);
+
+            instance->StorePersistentData(PERSISTENT_DATA_IMMORTAL_FAIL, 1);
+        }
+
+        void JustDied(Unit*  killer) override
+        {
+            BossAI::JustDied(killer);
+            Talk(SAY_DEATH);
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            BossAI::JustEngagedWith(who);
+            Talk(SAY_AGGRO);
+            me->SetInCombatWithZone();
+            events.ScheduleEvent(EVENT_HATEFUL_STRIKE, 1200ms);
+            events.ScheduleEvent(EVENT_BERSERK, 7min); // 7 minutes enrange
+            events.ScheduleEvent(EVENT_HEALTH_CHECK, 1s);
+            // instance->DoStartTimedAchievement(ACHIEVEMENT_TIMED_TYPE_EVENT, ACHIEV_TIMED_START_EVENT);
+        }
+
+        void UpdateAI(uint32 diff) override
+        {
+            if (!UpdateVictim())
+                return;
+
+            events.Update(diff);
+            if (me->HasUnitState(UNIT_STATE_CASTING))
+                return;
+
+            switch (events.ExecuteEvent())
+            {
+            case EVENT_HATEFUL_STRIKE:
+            {
+                // Gather potential melee targets
+                std::list<Unit*> meleeRangeTargets;
+                Unit* finalTarget = nullptr;
+                uint8 counter = 0;
+
+                for (ThreatReference const* threatRef : me->GetThreatMgr().GetUnsortedThreatList())
+                {
+                    if (!threatRef || threatRef->IsOffline())
+                        continue;
+
+                    Unit* target = threatRef->GetVictim();
+                    if (!target || !me->IsWithinMeleeRange(target))
+                        continue;
+
+                    meleeRangeTargets.push_back(target);
+
+                    // Slight extra threat to encourage tank swapping behavior
+                    if (counter < 3)
+                        me->AddThreat(target, 500.0f);
+                    ++counter;
+                }
+
+                    // Pick the highest-HP target within melee range (not the main tank)
+                    counter = 0;
+                    for (Unit* target : meleeRangeTargets)
+                    {
+                        if (meleeRangeTargets.size() == 1)
+                        {
+                            finalTarget = target;
+                            break;
+                        }
+
+                        if (counter > 0 && (!finalTarget || target->GetHealth() > finalTarget->GetHealth()))
+                            finalTarget = target;
+
+                        if (++counter >= 2)
+                            break;
+                    }
+
+                    if (finalTarget)
+                    {
+                        // === Configurable damage ===
+                        // Use AzerothCore ConfigMgr templated API:
+                        // GetOption<T>("Key", default)
+                        float  mult = sConfigMgr->GetOption<float>("Patchwerk.HatefulStrikeMultiplier", 1.0f);
+                        int32  minD = sConfigMgr->GetOption<int32>("Patchwerk.HatefulStrikeMinDamage", 22100);
+                        int32  maxD = sConfigMgr->GetOption<int32>("Patchwerk.HatefulStrikeMaxDamage", 22850);
+
+                        if (minD > maxD)
+                            std::swap(minD, maxD);
+
+                        int32 dmg = irand(minD, maxD);
+                        dmg = static_cast<int32>(std::lround(dmg * mult));
+
+                        // If you want 25-man to use 59192, swap the spell via RAID_MODE
+                        me->CastCustomSpell(finalTarget, SPELL_HATEFUL_STRIKE_10, &dmg, nullptr, nullptr, false);
+                    }
+
+                    events.Repeat(1200ms);
+                    break;
+                }
+                case EVENT_BERSERK:
+                    Talk(EMOTE_BERSERK);
+                    me->CastSpell(me, SPELL_BERSERK, true);
+                    events.ScheduleEvent(EVENT_SLIME_BOLT, 3s);
+                    break;
+                case EVENT_SLIME_BOLT:
+                    me->CastSpell(me, SPELL_SLIME_BOLT, false);
+                    events.Repeat(3s);
+                    break;
+                case EVENT_HEALTH_CHECK:
+                    if (me->GetHealthPct() <= 5)
+                    {
+                        Talk(EMOTE_ENRAGE);
+                        me->CastSpell(me, SPELL_FRENZY, true);
+                        break;
+                    }
+                    events.Repeat(1s);
+                    break;
+            }
+            DoMeleeAttackIfReady();
+        }
+    };
+};
+
+void AddSC_boss_patchwerk_40()
+{
+    new boss_patchwerk_40();
+    float mult = sConfigMgr->GetOption<float>("Patchwerk.HatefulStrikeMultiplier", 1.0f);
+    int32 minD = sConfigMgr->GetOption<int32>("Patchwerk.HatefulStrikeMinDamage", 22100);
+    int32 maxD = sConfigMgr->GetOption<int32>("Patchwerk.HatefulStrikeMaxDamage", 22850);
+    LOG_INFO("scripts", "boss_patchwerk_40: HatefulStrikeMultiplier={:.2f} MinDamage={} MaxDamage={}", mult, minD, maxD);
+}

@@ -1,0 +1,7 @@
+{
+  "name": "mod-pocket-pals",
+  "version": "2.1.0",
+  "description": "Server-authoritative level-80 companion battles for the PocketPals WotLK addon.",
+  "author": "Dinklepack + OpenAI",
+  "license": "GPL-2.0-or-later"
+}

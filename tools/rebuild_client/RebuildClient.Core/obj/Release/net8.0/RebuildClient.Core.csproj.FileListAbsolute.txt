@@ -1,0 +1,12 @@
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\RebuildClient.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\RebuildClient.Core.AssemblyInfoInputs.cache
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\RebuildClient.Core.AssemblyInfo.cs
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\RebuildClient.Core.csproj.CoreCompileInputs.cache
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\RebuildClient.Core.sourcelink.json
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\bin\Release\net8.0\RebuildClient.Core.deps.json
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\bin\Release\net8.0\RebuildClient.Core.dll
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\bin\Release\net8.0\RebuildClient.Core.pdb
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\RebuildClient.Core.dll
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\refint\RebuildClient.Core.dll
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\RebuildClient.Core.pdb
+C:\AzerothCore\Burning_ Legacy_Server\AzerothCore-wotlk-with-NPCBots\tools\rebuild_client\RebuildClient.Core\obj\Release\net8.0\ref\RebuildClient.Core.dll

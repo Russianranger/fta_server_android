@@ -1,0 +1,11 @@
+## Interface: 30300
+## Title: AtlasLoot Dynamic Mob Loot
+## Notes: Dynamic AzerothCore creature loot browser.
+## Author: Dinkledork
+## Version: 1.0.0
+## OptionalDeps: AtlasLoot
+## SavedVariables: AtlasLoot_DynamicMobLootDB
+
+dragon_skin.lua
+creature_popup.lua
+AtlasLoot_DynamicMobLoot.lua

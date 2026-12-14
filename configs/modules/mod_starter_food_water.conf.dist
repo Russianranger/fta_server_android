@@ -1,0 +1,41 @@
+[worldserver]
+
+###################################################################################################
+# STARTER FOOD AND WATER
+#
+#    StarterFoodWater.Enable
+#        Description: Enables class-specific starter food and water replacement.
+#        Default:     1 - Enabled
+#                     0 - Disabled
+#
+#    StarterFoodWater.Items.<Class>
+#        Description: Replaces the selected class's normal CharStartOutfit food and water on the
+#                     character's first login. An empty value leaves that class unchanged.
+#
+#                     Each entry must use this exact format:
+#                         <itemid>;<number>
+#
+#                     Separate multiple entries with commas. A class can have at most four distinct
+#                     item entries. Configured replacements may use any existing item template.
+#                     Counts must be positive. Normal maximum-count, item-limit-category, and
+#                     inventory-storage rules still apply. The complete configured batch is checked
+#                     before storage. Unexpected failures trigger targeted rollback and are logged if
+#                     the original starter food/water cannot be fully restored.
+#
+#        Example:     StarterFoodWater.Items.Mage = "117;4,159;2,118;5"
+#        Default:     "" - Class is not selected; original starter food/water is unchanged
+#
+###################################################################################################
+
+StarterFoodWater.Enable = 1
+
+StarterFoodWater.Items.Warrior = "117;20,118;5"
+StarterFoodWater.Items.Paladin = "159;10,117;20,118;5"
+StarterFoodWater.Items.Hunter = "159;10,117;20,118;5"
+StarterFoodWater.Items.Rogue = "117;20,118;5"
+StarterFoodWater.Items.Priest = "159;10,117;20,118;5"
+StarterFoodWater.Items.DeathKnight = "117;20,118;5"
+StarterFoodWater.Items.Shaman = "159;10,117;20,118;5"
+StarterFoodWater.Items.Mage = "159;10,117;20,118;5"
+StarterFoodWater.Items.Warlock = "159;10,117;20,118;5"
+StarterFoodWater.Items.Druid = "159;10,117;20,118;5"

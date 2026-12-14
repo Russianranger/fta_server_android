@@ -1,0 +1,13 @@
+## Interface: 30300
+## Title: WarcraftXL Control
+## Notes: Live WarcraftXL renderer, facing-marker, and GM GameObject controls.
+## Author: WarcraftXL
+## Version: 2.1.0
+## OptionalDeps: ElvUI, ACP
+## SavedVariables: WarcraftXLControlDB
+
+Core.lua
+Widgets.lua
+ObjectEditor.lua
+Panel.lua
+GameMenu.lua

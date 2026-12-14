@@ -1,0 +1,7 @@
+WorldInspectorRuntime.Enable = 1
+WorldInspectorRuntime.QueueDir = "./Data/world-inspector-runtime"
+WorldInspectorRuntime.ServerId = "dinklepack-local"
+WorldInspectorRuntime.IntervalMs = 100
+WorldInspectorRuntime.PointsPerTick = 8
+WorldInspectorRuntime.PathsPerTick = 1
+WorldInspectorRuntime.TickBudgetMs = 5
