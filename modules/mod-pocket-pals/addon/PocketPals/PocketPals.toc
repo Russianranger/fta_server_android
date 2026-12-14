@@ -1,0 +1,17 @@
+## Interface: 30300
+## Title: PocketPals
+## Notes: Persistent Pal HP/MP and revive timers, exact potions, innkeeper recovery, five-Pal teams, 78 collectible pals, evolutions, VFX, and practice mode
+## Author: Dinkle's AzerothCore / OpenAI
+## Version: 4.8.5
+## SavedVariables: PocketPalsSettings
+## X-Category: Interface Enhancements
+
+Assets.lua
+Backgrounds.lua
+Creatures.lua
+EasternKingdoms.lua
+Systems.lua
+Protocol.lua
+Battle.lua
+UI.lua
+Core.lua
