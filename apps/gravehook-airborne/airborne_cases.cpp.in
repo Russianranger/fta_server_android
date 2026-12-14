@@ -1,0 +1,59 @@
+    // The throw and impact helper must both accept jumping/falling. Grasp stays unchanged.
+    motion.active.reset();
+    caster = Unit{};
+    target = Unit{};
+    target.pos.x = 15;
+    hook.caster = arc.caster = &caster;
+    hook.target = arc.target = &target;
+    Grasp groundedGrasp{&caster, &target};
+    for (uint32 state : {0u, UNIT_STATE_JUMPING})
+    {
+        for (uint32 movement : {0u, MOVEMENTFLAG_FALLING})
+        {
+            caster.state = state;
+            caster.movement = movement;
+            caster.pos.z = movement ? 1.8f : 0;
+            assert(hook.CheckCast() == SPELL_CAST_OK);
+            assert(arc.CheckCast() == SPELL_CAST_OK);
+            assert(groundedGrasp.CheckCast() == ((state || movement) ? SPELL_FAILED_MOVING : SPELL_CAST_OK));
+            casts.clear();
+            hook.PullOnHit(0);
+            assert(casts.size() == 1 && casts.front().spell == SPELL_DK_GRAVEHOOK_PULL);
+            arc.m_preGeneratedPath = std::make_unique<PathGenerator>();
+            arc.m_preGeneratedPath->path = {{0, 0, caster.pos.z}, {5, 1, 0}, {12, 0, 0}};
+            arc.LaunchArc(0);
+            assert(motion.active && motion.active->spline.height == 1.5f);
+            assert(motion.active->spline.points.front().z == caster.pos.z);
+            assert(motion.active->spline.points.back().x == 12);
+            assert(casts.size() == 2 && casts.back().spell == SPELL_DK_GRAVEHOOK_STUN);
+            motion.active.reset();
+        }
+    }
+    caster.state = UNIT_STATE_JUMPING;
+    caster.movement = MOVEMENTFLAG_FALLING;
+    for (bool Unit::* flag : {&Unit::inFlight, &Unit::mounted, &Unit::vehicle, &Unit::vehicleKit})
+    {
+        caster.*flag = true;
+        assert(hook.CheckCast() != SPELL_CAST_OK && arc.CheckCast() != SPELL_CAST_OK);
+        caster.*flag = false;
+    }
+    caster.cls = 1;
+    assert(hook.CheckCast() == SPELL_FAILED_BAD_TARGETS && arc.CheckCast() == SPELL_FAILED_BAD_TARGETS);
+    caster.cls = CLASS_DEATH_KNIGHT;
+    caster.blocked.insert(&target);
+    assert(hook.CheckCast() == SPELL_FAILED_LINE_OF_SIGHT);
+    caster.blocked.clear();
+    target.alive = false;
+    assert(hook.CheckCast() == SPELL_FAILED_BAD_TARGETS);
+    target.alive = true;
+    target.enemy = false;
+    assert(hook.CheckCast() == SPELL_FAILED_BAD_TARGETS);
+    target.enemy = true;
+    caster.flags = UNIT_FLAG_DISABLE_MOVE;
+    casts.clear();
+    arc.LaunchArc(0);
+    assert(!motion.active && casts.empty());
+    caster.flags = 0;
+    caster.state = UNIT_STATE_NOT_MOVE;
+    arc.LaunchArc(0);
+    assert(!motion.active && casts.empty());

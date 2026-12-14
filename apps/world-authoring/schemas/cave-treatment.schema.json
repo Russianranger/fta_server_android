@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Isolated cave treatment",
+  "description": "Editable design with source evidence. Appearance never establishes runtime geometry.",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "kind", "cave_source", "placements", "protected_spaces",
+    "terrain_generation", "adt_export", "publication_allowed", "active_world"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,100}$"},
+    "kind": {"const": "isolated-cave-treatment"},
+    "revision_number": {"type": "integer", "minimum": 1},
+    "coordinate_frame": {"const": "server_axes_yards"},
+    "terrain_generation": {"const": false},
+    "adt_export": {"const": false},
+    "publication_allowed": {"const": false},
+    "active_world": {"const": false},
+    "cave_source": {
+      "type": "object",
+      "required": ["id", "asset_path", "source_sha256", "unchanged"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "asset_path": {"type": "string", "minLength": 1},
+        "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "unchanged": {"const": true}
+      }
+    },
+    "placements": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "asset_path", "purpose", "cluster_id", "evidence_ids", "position", "scale"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"const": "M2"},
+          "asset_path": {"type": "string", "minLength": 1},
+          "purpose": {"type": "string", "minLength": 1},
+          "cluster_id": {"type": "string", "minLength": 1},
+          "evidence_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "scale": {"type": "number", "exclusiveMinimum": 0},
+          "position": {
+            "type": "object",
+            "required": ["server"],
+            "properties": {"server": {"$ref": "#/$defs/vector3"}}
+          }
+        }
+      }
+    },
+    "protected_spaces": {
+      "type": "object",
+      "required": ["navigation", "combat_void"]
+    },
+    "wmo_material_overrides": {
+      "description": "Selected cave native MOMT IDs only; global cave tint must remain neutral.",
+      "oneOf": [
+        {
+          "type": "object",
+          "maxProperties": 64,
+          "patternProperties": {
+            "^(0|[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-4])$": {"$ref": "#/$defs/wmoMaterialOverride"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "allOf": [{"$ref": "#/$defs/wmoMaterialOverride"}, {"required": ["material_id"]}]
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "uvPair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number", "minimum": -64, "maximum": 64}
+    },
+    "uvTransform": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scale": {
+          "allOf": [{"$ref": "#/$defs/uvPair"}, {"items": {"not": {"enum": [0]}}}]
+        },
+        "offset": {"$ref": "#/$defs/uvPair"},
+        "pivot": {"$ref": "#/$defs/uvPair"},
+        "rotation_degrees": {"type": "number", "minimum": -3600, "maximum": 3600}
+      }
+    },
+    "wmoMaterialOverride": {
+      "type": "object",
+      "required": ["texture_local_path", "sha256"],
+      "properties": {
+        "material_id": {"type": "integer", "minimum": 0, "maximum": 254},
+        "texture_local_path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "source_diffuse_member": {"type": "string", "minLength": 1},
+        "source_diffuse_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "recipe_id": {"type": "string", "minLength": 1},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "uv_transform": {"$ref": "#/$defs/uvTransform"}
+      }
+    }
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "targets": [
+    {
+      "trainer": 1,
+      "spell": 25286,
+      "before": 61,
+      "after": 60,
+      "name": "Heroic Strike",
+      "rank": "Rank 9",
+      "class_id": 1
+    },
+    {
+      "trainer": 1,
+      "spell": 25288,
+      "before": 61,
+      "after": 60,
+      "name": "Revenge",
+      "rank": "Rank 6",
+      "class_id": 1
+    },
+    {
+      "trainer": 1,
+      "spell": 25289,
+      "before": 61,
+      "after": 60,
+      "name": "Battle Shout",
+      "rank": "Rank 7",
+      "class_id": 1
+    },
+    {
+      "trainer": 3,
+      "spell": 25290,
+      "before": 61,
+      "after": 60,
+      "name": "Blessing of Wisdom",
+      "rank": "Rank 6",
+      "class_id": 2
+    },
+    {
+      "trainer": 3,
+      "spell": 25291,
+      "before": 61,
+      "after": 60,
+      "name": "Blessing of Might",
+      "rank": "Rank 7",
+      "class_id": 2
+    },
+    {
+      "trainer": 3,
+      "spell": 25292,
+      "before": 61,
+      "after": 60,
+      "name": "Holy Light",
+      "rank": "Rank 9",
+      "class_id": 2
+    },
+    {
+      "trainer": 4,
+      "spell": 25290,
+      "before": 61,
+      "after": 60,
+      "name": "Blessing of Wisdom",
+      "rank": "Rank 6",
+      "class_id": 2
+    },
+    {
+      "trainer": 4,
+      "spell": 25291,
+      "before": 61,
+      "after": 60,
+      "name": "Blessing of Might",
+      "rank": "Rank 7",
+      "class_id": 2
+    },
+    {
+      "trainer": 4,
+      "spell": 25292,
+      "before": 61,
+      "after": 60,
+      "name": "Holy Light",
+      "rank": "Rank 9",
+      "class_id": 2
+    },
+    {
+      "trainer": 7,
+      "spell": 1494,
+      "before": 2,
+      "after": 1,
+      "name": "Track Beasts",
+      "rank": "",
+      "class_id": 3
+    },
+    {
+      "trainer": 7,
+      "spell": 5118,
+      "before": 20,
+      "after": 16,
+      "name": "Aspect of the Cheetah",
+      "rank": "",
+      "class_id": 3
+    },
+    {
+      "trainer": 7,
+      "spell": 19801,
+      "before": 61,
+      "after": 60,
+      "name": "Tranquilizing Shot",
+      "rank": "",
+      "class_id": 3
+    },
+    {
+      "trainer": 7,
+      "spell": 25294,
+      "before": 61,
+      "after": 60,
+      "name": "Multi-Shot",
+      "rank": "Rank 5",
+      "class_id": 3
+    },
+    {
+      "trainer": 7,
+      "spell": 25295,
+      "before": 61,
+      "after": 60,
+      "name": "Serpent Sting",
+      "rank": "Rank 9",
+      "class_id": 3
+    },
+    {
+      "trainer": 7,
+      "spell": 25296,
+      "before": 61,
+      "after": 60,
+      "name": "Aspect of the Hawk",
+      "rank": "Rank 7",
+      "class_id": 3
+    },
+    {
+      "trainer": 8,
+      "spell": 1494,
+      "before": 2,
+      "after": 1,
+      "name": "Track Beasts",
+      "rank": "",
+      "class_id": 3
+    },
+    {
+      "trainer": 9,
+      "spell": 25300,
+      "before": 61,
+      "after": 60,
+      "name": "Backstab",
+      "rank": "Rank 9",
+      "class_id": 4
+    },
+    {
+      "trainer": 9,
+      "spell": 25302,
+      "before": 61,
+      "after": 60,
+      "name": "Feint",
+      "rank": "Rank 5",
+      "class_id": 4
+    },
+    {
+      "trainer": 9,
+      "spell": 31016,
+      "before": 61,
+      "after": 60,
+      "name": "Eviscerate",
+      "rank": "Rank 9",
+      "class_id": 4
+    },
+    {
+      "trainer": 11,
+      "spell": 21562,
+      "before": 61,
+      "after": 48,
+      "name": "Prayer of Fortitude",
+      "rank": "Rank 1",
+      "class_id": 5
+    },
+    {
+      "trainer": 11,
+      "spell": 21564,
+      "before": 61,
+      "after": 60,
+      "name": "Prayer of Fortitude",
+      "rank": "Rank 2",
+      "class_id": 5
+    },
+    {
+      "trainer": 11,
+      "spell": 25314,
+      "before": 61,
+      "after": 60,
+      "name": "Greater Heal",
+      "rank": "Rank 5",
+      "class_id": 5
+    },
+    {
+      "trainer": 11,
+      "spell": 25315,
+      "before": 61,
+      "after": 60,
+      "name": "Renew",
+      "rank": "Rank 10",
+      "class_id": 5
+    },
+    {
+      "trainer": 11,
+      "spell": 25316,
+      "before": 61,
+      "after": 60,
+      "name": "Prayer of Healing",
+      "rank": "Rank 5",
+      "class_id": 5
+    },
+    {
+      "trainer": 11,
+      "spell": 25392,
+      "before": 71,
+      "after": 70,
+      "name": "Prayer of Fortitude",
+      "rank": "Rank 3",
+      "class_id": 5
+    },
+    {
+      "trainer": 11,
+      "spell": 27683,
+      "before": 61,
+      "after": 56,
+      "name": "Prayer of Shadow Protection",
+      "rank": "Rank 1",
+      "class_id": 5
+    },
+    {
+      "trainer": 11,
+      "spell": 39374,
+      "before": 71,
+      "after": 70,
+      "name": "Prayer of Shadow Protection",
+      "rank": "Rank 2",
+      "class_id": 5
+    },
+    {
+      "trainer": 14,
+      "spell": 2645,
+      "before": 20,
+      "after": 16,
+      "name": "Ghost Wolf",
+      "rank": "",
+      "class_id": 7
+    },
+    {
+      "trainer": 14,
+      "spell": 25357,
+      "before": 61,
+      "after": 60,
+      "name": "Healing Wave",
+      "rank": "Rank 10",
+      "class_id": 7
+    },
+    {
+      "trainer": 14,
+      "spell": 25361,
+      "before": 61,
+      "after": 60,
+      "name": "Strength of Earth Totem",
+      "rank": "Rank 5",
+      "class_id": 7
+    },
+    {
+      "trainer": 14,
+      "spell": 29228,
+      "before": 61,
+      "after": 60,
+      "name": "Flame Shock",
+      "rank": "Rank 6",
+      "class_id": 7
+    },
+    {
+      "trainer": 16,
+      "spell": 10140,
+      "before": 61,
+      "after": 60,
+      "name": "Conjure Water",
+      "rank": "Rank 7",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 23028,
+      "before": 61,
+      "after": 56,
+      "name": "Arcane Brilliance",
+      "rank": "Rank 1",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 25304,
+      "before": 61,
+      "after": 60,
+      "name": "Frostbolt",
+      "rank": "Rank 11",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 25306,
+      "before": 62,
+      "after": 60,
+      "name": "Fireball",
+      "rank": "Rank 12",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 25345,
+      "before": 61,
+      "after": 60,
+      "name": "Arcane Missiles",
+      "rank": "Rank 8",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 27090,
+      "before": 71,
+      "after": 70,
+      "name": "Conjure Water",
+      "rank": "Rank 9",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 27127,
+      "before": 71,
+      "after": 70,
+      "name": "Arcane Brilliance",
+      "rank": "Rank 2",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 28609,
+      "before": 61,
+      "after": 60,
+      "name": "Frost Ward",
+      "rank": "Rank 5",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 28612,
+      "before": 61,
+      "after": 60,
+      "name": "Conjure Food",
+      "rank": "Rank 7",
+      "class_id": 8
+    },
+    {
+      "trainer": 16,
+      "spell": 33717,
+      "before": 71,
+      "after": 70,
+      "name": "Conjure Food",
+      "rank": "Rank 8",
+      "class_id": 8
+    },
+    {
+      "trainer": 31,
+      "spell": 348,
+      "before": 3,
+      "after": 1,
+      "name": "Immolate",
+      "rank": "Rank 1",
+      "class_id": 9
+    },
+    {
+      "trainer": 31,
+      "spell": 25307,
+      "before": 62,
+      "after": 60,
+      "name": "Shadow Bolt",
+      "rank": "Rank 10",
+      "class_id": 9
+    },
+    {
+      "trainer": 31,
+      "spell": 25309,
+      "before": 61,
+      "after": 60,
+      "name": "Immolate",
+      "rank": "Rank 8",
+      "class_id": 9
+    },
+    {
+      "trainer": 31,
+      "spell": 25311,
+      "before": 61,
+      "after": 60,
+      "name": "Corruption",
+      "rank": "Rank 7",
+      "class_id": 9
+    },
+    {
+      "trainer": 31,
+      "spell": 28610,
+      "before": 61,
+      "after": 60,
+      "name": "Shadow Ward",
+      "rank": "Rank 4",
+      "class_id": 9
+    },
+    {
+      "trainer": 32,
+      "spell": 348,
+      "before": 3,
+      "after": 1,
+      "name": "Immolate",
+      "rank": "Rank 1",
+      "class_id": 9
+    },
+    {
+      "trainer": 33,
+      "spell": 783,
+      "before": 30,
+      "after": 16,
+      "name": "Travel Form",
+      "rank": "Shapeshift",
+      "class_id": 11
+    },
+    {
+      "trainer": 33,
+      "spell": 21849,
+      "before": 61,
+      "after": 50,
+      "name": "Gift of the Wild",
+      "rank": "Rank 1",
+      "class_id": 11
+    },
+    {
+      "trainer": 33,
+      "spell": 21850,
+      "before": 61,
+      "after": 60,
+      "name": "Gift of the Wild",
+      "rank": "Rank 2",
+      "class_id": 11
+    },
+    {
+      "trainer": 33,
+      "spell": 25297,
+      "before": 61,
+      "after": 60,
+      "name": "Healing Touch",
+      "rank": "Rank 11",
+      "class_id": 11
+    },
+    {
+      "trainer": 33,
+      "spell": 25298,
+      "before": 61,
+      "after": 60,
+      "name": "Starfire",
+      "rank": "Rank 7",
+      "class_id": 11
+    },
+    {
+      "trainer": 33,
+      "spell": 25299,
+      "before": 61,
+      "after": 60,
+      "name": "Rejuvenation",
+      "rank": "Rank 11",
+      "class_id": 11
+    },
+    {
+      "trainer": 33,
+      "spell": 26991,
+      "before": 71,
+      "after": 70,
+      "name": "Gift of the Wild",
+      "rank": "Rank 3",
+      "class_id": 11
+    },
+    {
+      "trainer": 33,
+      "spell": 31018,
+      "before": 61,
+      "after": 60,
+      "name": "Ferocious Bite",
+      "rank": "Rank 5",
+      "class_id": 11
+    },
+    {
+      "trainer": 33,
+      "spell": 31709,
+      "before": 61,
+      "after": 60,
+      "name": "Cower",
+      "rank": "Rank 4",
+      "class_id": 11
+    }
+  ],
+  "remove_compiled_filters": {
+    "TBC_CLASS_SPELLS": [
+      10140,
+      19801,
+      21562,
+      21564,
+      21849,
+      21850,
+      23028,
+      25286,
+      25288,
+      25289,
+      25290,
+      25291,
+      25292,
+      25294,
+      25295,
+      25296,
+      25297,
+      25298,
+      25299,
+      25300,
+      25302,
+      25304,
+      25309,
+      25311,
+      25314,
+      25315,
+      25316,
+      25345,
+      25357,
+      25361,
+      27683,
+      28609,
+      28610,
+      28612,
+      29228,
+      31016,
+      31018,
+      31709
+    ],
+    "WOTLK_CLASS_SPELLS": [
+      25392,
+      26991,
+      27090,
+      27127,
+      33717,
+      39374
+    ]
+  }
+}

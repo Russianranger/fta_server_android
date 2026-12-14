@@ -1,0 +1,169 @@
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <list>
+#include <set>
+#include <vector>
+using uint32=uint32_t;
+enum SpellCastResult { SPELL_CAST_OK, SPELL_FAILED_BAD_TARGETS, SPELL_FAILED_NOT_ON_TAXI,
+    SPELL_FAILED_NOT_ON_MOUNTED, SPELL_FAILED_MOVING, SPELL_FAILED_LINE_OF_SIGHT };
+constexpr uint32 CLASS_DEATH_KNIGHT=6, UNIT_STATE_JUMPING=1, UNIT_STATE_STUNNED=2, MOVEMENTFLAG_FALLING=1;
+constexpr uint32 SPELL_DK_DEATH_GRIP=49576, SPELL_DK_DEATH_GRIP_PULL=49560,
+    SPELL_DK_GRASP_PULL=979611, SPELL_DK_GRASP_TENDRIL=979612, SPELL_DK_GRAVEHOOK_STUN=979614;
+constexpr float GRASP_RADIUS=20.0f, PLAYER_GRIP_MINIMUM=8.0f, GRAVEHOOK_STOP_DISTANCE=3.0f;
+constexpr int EFFECT_0=0,TRIGGERED_FULL_MASK=0x7ffff;
+using SpellEffIndex=int;
+struct SpellInfo { uint32 Id; };
+struct Manager
+{
+    SpellInfo grip{49576},pull{49560},custom{979611};
+    SpellInfo const* GetSpellInfo(uint32 id) { return id==49576?&grip:id==49560?&pull:&custom; }
+} manager;
+Manager* sSpellMgr=&manager;
+struct Creature;
+struct Position { float x=0,y=0,z=0; };
+struct SpellCastTargets;
+struct Unit
+{
+    Position pos;
+    uint32 cls=6,state=0,movement=0;
+    bool alive=true,player=false,inFlight=false,mounted=false,vehicle=false,vehicleKit=false;
+    bool sameMap=true,samePhase=true,enemy=true,visible=true,deterrence=false,immuneEffect=false;
+    std::set<uint32> immunities;
+    std::set<Unit const*> blocked;
+    Creature* creature=nullptr;
+    uint32 getClass() const { return cls; }
+    bool IsAlive() const { return alive; }
+    bool IsPlayer() const { return player; }
+    bool IsInFlight() const { return inFlight; }
+    bool IsMounted() const { return mounted; }
+    bool GetVehicle() const { return vehicle; }
+    bool GetVehicleKit() const { return vehicleKit; }
+    bool HasUnitState(uint32 flag) const { return state&flag; }
+    bool HasUnitMovementFlag(uint32 flag) const { return movement&flag; }
+    bool IsInMap(Unit const* other) const { return other->sameMap; }
+    bool InSamePhase(Unit const* other) const { return other->samePhase; }
+    bool IsValidAttackTarget(Unit const* other) const { return other->enemy; }
+    bool IsValidAssistTarget(Unit const* other) const { return !other->enemy; }
+    bool CanSeeOrDetect(Unit const* other) const { return other->visible; }
+    bool HasDetectSpellsAura() const { return deterrence; }
+    bool IsWithinLOSInMap(Unit const* other) const { return !blocked.contains(other); }
+    bool IsImmunedToSpell(SpellInfo const* spell,Unit const*) const { return immunities.contains(spell->Id); }
+    bool IsImmunedToSpellEffect(SpellInfo const*,int) const { return immuneEffect; }
+    Creature const* ToCreature() const { return creature; }
+    float GetExactDist(Unit const* other) const
+    {
+        return std::sqrt(std::pow(pos.x-other->pos.x,2)+std::pow(pos.y-other->pos.y,2)+std::pow(pos.z-other->pos.z,2));
+    }
+    Position GetPosition() const { return pos; }
+    void CastSpell(SpellCastTargets const&,SpellInfo const*,void*,int);
+    void CastSpell(Unit*,uint32,bool);
+};
+struct Creature : Unit
+{
+    bool boss=false;uint32 entry=1;
+    Creature() { creature=this; }
+    bool isWorldBoss() const { return boss; }
+    bool IsDungeonBoss() const { return boss; }
+    uint32 GetEntry() const { return entry; }
+};
+struct SpellCastTargets
+{
+    Unit* target=nullptr;Position destination;
+    void SetUnitTarget(Unit* p) { target=p; }
+    void SetDst(Position p) { destination=p; }
+};
+struct PullRecord { Unit* caster;Unit* target;Position destination; };
+std::vector<PullRecord> pulls;
+std::vector<std::pair<Unit*,Unit*>> tendrils;
+std::vector<std::pair<Unit*,Unit*>> stuns;
+void Unit::CastSpell(SpellCastTargets const& t,SpellInfo const* info,void*,int flags)
+{
+    assert(info->Id==SPELL_DK_GRASP_PULL&&flags==TRIGGERED_FULL_MASK);pulls.push_back({this,t.target,t.destination});
+}
+void Unit::CastSpell(Unit* target,uint32 id,bool triggered)
+{
+    assert(triggered);
+    if(id==SPELL_DK_GRAVEHOOK_STUN)stuns.emplace_back(this,target);
+    else { assert(id==SPELL_DK_GRASP_TENDRIL);tendrils.emplace_back(this,target); }
+}
+std::list<Unit*> grid;
+Unit* searchedCenter=nullptr;
+namespace Acore
+{
+    struct AnyUnitInObjectRangeCheck { AnyUnitInObjectRangeCheck(Unit*,float r) { assert(r==20); } };
+    template<class T> struct UnitListSearcher
+    {
+        std::list<Unit*>& targets;
+        UnitListSearcher(Unit* c,std::list<Unit*>& list,T&) : targets(list) { searchedCenter=c; }
+    };
+}
+namespace Cell
+{
+    template<class T> void VisitObjects(Unit* c,T& search,float radius)
+    { assert(c==searchedCenter&&radius==20); search.targets=grid; }
+}
+namespace DeathGrip { @BOSS@ }
+@FUNCTIONS@
+struct Grasp
+{
+    Unit* caster;Unit* anchor;SpellInfo info{979610};
+    Unit* GetCaster() { return caster; }
+    Unit* GetHitUnit() { return anchor; }
+    Unit* GetExplTargetUnit() { return anchor; }
+    SpellInfo const* GetSpellInfo() { return &info; }
+    @GRASP@
+};
+struct Hook
+{
+    Unit* caster;Unit* target;float stop=0;
+    Unit* GetCaster() { return caster; }
+    Unit* GetHitUnit() { return target; }
+    Unit* GetExplTargetUnit() { return target; }
+    Hook* GetSpell() { return this; }
+    void SetChargeStopDistance(float value) { stop=value; }
+    @HOOK@
+};
+int main()
+{
+    Unit caster,anchor,target;SpellInfo grasp{979610};
+    anchor.pos.x=30;target.pos.x=49;
+    assert(CanGrasp(&caster,&anchor,&target,&grasp));
+    target.pos.x=50;assert(CanGrasp(&caster,&anchor,&target,&grasp));
+    target.pos.x=50.01f;assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.pos.x=40;
+    for (bool Unit::* flag : {&Unit::alive,&Unit::sameMap,&Unit::samePhase,&Unit::enemy,&Unit::visible})
+    { target.*flag=false;assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.*flag=true; }
+    assert(!CanGrasp(&caster,&anchor,&caster,&grasp)&&!CanGrasp(&caster,&anchor,&anchor,&grasp));
+    caster.blocked.insert(&target);assert(!CanGrasp(&caster,&anchor,&target,&grasp));caster.blocked.clear();
+    anchor.blocked.insert(&target);assert(!CanGrasp(&caster,&anchor,&target,&grasp));anchor.blocked.clear();
+    target.immunities.insert(49576);assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.immunities.clear();
+    target.immunities.insert(979610);assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.immunities.clear();
+    target.immuneEffect=true;assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.immuneEffect=false;
+    target.deterrence=true;assert(!CanGrasp(&caster,&anchor,&target,&grasp));
+    target.state=UNIT_STATE_STUNNED;assert(CanGrasp(&caster,&anchor,&target,&grasp));target.state=0;target.deterrence=false;
+    target.player=true;target.pos.x=37.99f;assert(!CanGrasp(&caster,&anchor,&target,&grasp));
+    target.pos.x=38;assert(CanGrasp(&caster,&anchor,&target,&grasp));target.player=false;
+    Creature boss;boss.boss=true;assert(DeathGrip::IsBossImmune(&boss));boss.entry=34455;assert(!DeathGrip::IsBossImmune(&boss));
+    for (uint32 entry : {34461u,34460u,34469u,34467u,34468u,34465u,34471u,34466u,34473u,34472u,34470u,34463u,34474u,34475u,
+        34458u,34451u,34459u,34448u,34449u,34445u,34456u,34447u,34441u,34454u,34444u,34455u,34450u,34453u})
+    { boss.entry=entry;assert(!DeathGrip::IsBossImmune(&boss)); }
+    assert(CheckControlCaster(&caster)==SPELL_CAST_OK);
+    caster.state=UNIT_STATE_JUMPING;assert(CheckControlCaster(&caster)==SPELL_FAILED_MOVING);caster.state=0;
+    caster.movement=MOVEMENTFLAG_FALLING;assert(CheckControlCaster(&caster)==SPELL_FAILED_MOVING);caster.movement=0;
+    caster.vehicle=true;assert(CheckControlCaster(&caster)==SPELL_FAILED_NOT_ON_MOUNTED);caster.vehicle=false;
+    caster.inFlight=true;assert(CheckControlCaster(&caster)==SPELL_FAILED_NOT_ON_TAXI);caster.inFlight=false;
+    Grasp script{&caster,&anchor};grid={&caster,&anchor,&target};script.Pull(EFFECT_0);
+    assert(searchedCenter==&anchor&&pulls.size()==1&&pulls[0].caster==&caster&&pulls[0].target==&target);
+    assert(pulls[0].destination.x==30&&tendrils[0].first==&target&&tendrils[0].second==&anchor);
+    anchor.enemy=false;assert(script.CheckCast()==SPELL_CAST_OK);anchor.enemy=true;assert(script.CheckCast()==SPELL_CAST_OK);
+    script.anchor=&caster;assert(script.CheckCast()==SPELL_CAST_OK);
+    Hook hook{&caster,&target};assert(hook.CheckCast()==SPELL_CAST_OK&&hook.stop==3.0f);
+    caster.blocked.insert(&target);assert(hook.CheckCast()==SPELL_FAILED_LINE_OF_SIGHT);caster.blocked.clear();
+    hook.StunOnHit(EFFECT_0);assert(stuns.size()==1&&stuns[0].first==&caster&&stuns[0].second==&target);
+    target.alive=false;hook.StunOnHit(EFFECT_0);target.alive=true;
+    target.enemy=false;hook.StunOnHit(EFFECT_0);target.enemy=true;
+    hook.target=nullptr;hook.StunOnHit(EFFECT_0);assert(stuns.size()==1);
+    std::cout<<"Production grasp callbacks: target-centered radius, friendly/hostile/self anchors, destination, LoS, immunity, PvP, boss exceptions and airborne checks passed\n";
+    std::cout<<"Gravehook requests 3-unit stop radius and only applies its separate stun to a living hostile hit target\n";
+}

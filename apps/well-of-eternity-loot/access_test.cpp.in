@@ -1,0 +1,64 @@
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+using uint32 = std::uint32_t;
+enum ProgressionState { PROGRESSION_TBC_TIER_2 = 10 };
+struct Player
+{
+    bool world = true, gm = false, normal = true;
+    uint32 stage = 0, map = 939, teleports = 0;
+    bool IsInWorld() const { return world; }
+    bool IsGameMaster() const { return gm; }
+    uint32 GetMapId() const { return map; }
+    void* GetSession() { return nullptr; }
+    void TeleportTo(uint32 to, float x, float y, float z, float o)
+    {
+        assert(to == 1 && x == -8173.0f && y == -4746.0f && z == 33.7f && o == 4.9f);
+        ++teleports; map = to;
+    }
+};
+uint32 messages = 0;
+struct ChatHandler
+{
+    explicit ChatHandler(void*) { }
+    void SendSysMessage(char const*) { ++messages; }
+};
+struct IndividualProgression
+{
+    bool enabled = true;
+    uint32 progressionLimit = 0;
+    bool isNormalAccount(Player* p) const { return p->normal; }
+    uint32 GetPlayerProgressionFromQuests(Player* p) const { return p->stage; }
+    bool hasPassedProgression(Player*, ProgressionState) const;
+};
+IndividualProgression progression;
+IndividualProgression* sIndividualProgression = &progression;
+@PASSED@
+@HELPERS@
+int main()
+{
+    uint32 cases = 0;
+    for (uint32 stage = 0; stage <= 16; ++stage)
+        for (bool enabled : {false, true})
+            for (bool gm : {false, true})
+                for (bool normal : {false, true})
+                    for (uint32 map : {1u, 564u, 939u})
+                    {
+                        Player p; p.stage = stage; p.gm = gm; p.normal = normal; p.map = map;
+                        progression.enabled = enabled; messages = 0;
+                        bool locked = enabled && !gm && normal && stage < 10;
+                        assert(IsWellOfEternityLocked(&p) == locked);
+                        CheckWellOfEternityAccess(&p);
+                        assert(p.teleports == uint32(locked && map == 939));
+                        assert(messages == p.teleports);
+                        CheckWellOfEternityAccess(&p);
+                        assert(p.teleports <= 1); // Recovery must not loop on the safe destination.
+                        ++cases;
+                    }
+    assert(!IsWellOfEternityLocked(nullptr)); CheckWellOfEternityAccess(nullptr);
+    Player offline; offline.world = false; CheckWellOfEternityAccess(&offline);
+    assert(!offline.teleports);
+    progression.enabled = true; progression.progressionLimit = 9;
+    Player capped; capped.stage = 10; assert(IsWellOfEternityLocked(&capped));
+    std::cout << cases << " progression/access combinations and recovery edge cases passed\n";
+}

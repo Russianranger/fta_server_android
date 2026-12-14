@@ -1,0 +1,1453 @@
+{
+  "models": [
+    {
+      "id": "helm_armor_beerfest_b_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_armor_beerfest_b_01_gnf.m2",
+      "source_sha256": "d1a624749dd2ad9e957882b6b2664d5c128cab273d0b26c09fee33e30da77370",
+      "sha256": "e4006c916653a7180b6e8838919c0f1a7671b3ec6114dd8eecc9d41c26928f55",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_armor_beerfest_b_01_2_2932274.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_armor_beerfest_b_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_armor_beerfest_b_01_gnm.m2",
+      "source_sha256": "3a00046db17dd0410551de5c8afc52102977adccf3fb44c6b8af236924fa2457",
+      "sha256": "43357e63ee926b3b112047daababbe3b8c177f1750b9167d06740994cc3681d9",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_armor_beerfest_b_01_2_2932274.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_challengepriest_d_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_challengepriest_d_01_gnf.m2",
+      "source_sha256": "d38c619a33cd502f118110827014f722cd2d8007d33ba3a4580af82c192602d3",
+      "sha256": "550be2e0af881f4da039d33b7aecb6890802d6dad6a450ac3f92a4ffdd511d69",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_challengepriest_d_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_cloth_challengepriest_d_01_gnm.m2",
+      "source_sha256": "5dd1700687edf1041df87359e57e564ea35ce2c928426532c7e973c611b00070",
+      "sha256": "034beb2d828c3f08167a3a925f5d7bab961856edd0602b237f31945534ad28d5",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_challengewarlock_d_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_challengewarlock_d_01_gnf.m2",
+      "source_sha256": "98929a84f45964762aa136516b5b9ef26ba6ca66b75ad57bb79a0e09995134eb",
+      "sha256": "0138dbdce1abc263e0a2b2468cf0e3a4e4821d480cbf26883565f27dd8834f4b",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_challengewarlock_d_01wing.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_challengewarlock_d_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_cloth_challengewarlock_d_01_gnm.m2",
+      "source_sha256": "f03c2ad2822eb6bf7fe1f82c32ab1877f7349de55a6561ba0b4621e29c381581",
+      "sha256": "b727360b9c3768808b1feead6c83f2910be8a89cb56720d38f7885d2946591e7",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_challengewarlock_d_01wing.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_pvpmage_c_02|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_pvpmage_c_02_gnf.m2",
+      "source_sha256": "ae919d01e67ec8216e0409d0d00e0f60d0a166cf0a2f7b3cd08c0348b391e2b3",
+      "sha256": "e15915d1781044c9e8e7aee025269389ec6e610d6b4d68927aff54c770f27cce",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_pvpmage_c_02|7|0",
+      "member": "item\\objectcomponents\\head\\helm_cloth_pvpmage_c_02_gnm.m2",
+      "source_sha256": "35867b889b92bd0813157ed9a2a62fc8d4c4521901b28d0947c223f7d7436445",
+      "sha256": "fc5be780fe626cb99c08fcd8e57fefaed9870a17350ac050862feb4464f46501",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_pvpmage_g_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_pvpmage_g_01_gnf.m2",
+      "source_sha256": "a239205f8f83b2e7987d47db3b9057148df8b494113380ffa972f117914c7921",
+      "sha256": "0c5c83ab24fc43edc6eaa0abd26f0cd1ad5264452724ace0824bc97b0b1c62ce",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_pvpmage_g_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_cloth_pvpmage_g_01_gnm.m2",
+      "source_sha256": "fe2c344f1d61bd0b238151253c6eb04bae947ff89a1f553bde95c8fd661d9744",
+      "sha256": "071530dcd089de27f9b7091f9547d7c287aa636716b0aa62543b7e37899da0af",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_pvpwarlock_g_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_pvpwarlock_g_01_gnf.m2",
+      "source_sha256": "720bd2122c402d6af3672bf3ad58c1e7bbac352c196b0613195caaf136bf8195",
+      "sha256": "c5fc654956d71b7d38699d6f60dcb0064d8cf71ccdf613dd4590dc6fe9a50304",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_pvpwarlockgladiator_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_pvpwarlockgladiator_o_01_gnf.m2",
+      "source_sha256": "4f8369ec8ac23476ff6ae36f77a7c91d451e798fa5900faf989957c43b07e0d5",
+      "sha256": "f5bf4ef2ebbfa7b4efc15d83a8dcf37ac4be5cd7bab8356407c074101b2f14da",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\nex_envmap03.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_pvpwarlockgladiator_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_cloth_pvpwarlockgladiator_o_01_gnm.m2",
+      "source_sha256": "63b17fb3be45fb3538c5bc7675f2f2efc50628a5039da85fdbc8a42905a018a5",
+      "sha256": "8be496228a736e2c88a0037da081fad9bdd0efee913c4596411104a82902109a",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\nex_envmap03.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_raidmagemythic_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_raidmagemythic_o_01_gnf.m2",
+      "source_sha256": "fe3f0a1954b7604cf1cc8d1971571353b29a4bbf8a75a6a7dec7b98dce769704",
+      "sha256": "07a6f3196b11ed19f983aac6ee4ee8e759c399313e63e9fe6ad48347d04589b4",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_raidmagemythic_o_01.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 6,
+          "filename": "item\\objectcomponents\\head\\genericglow_alpha_128.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_raidmagemythic_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_cloth_raidmagemythic_o_01_gnm.m2",
+      "source_sha256": "460772cfe12a97890c80a6a334e89ce571c0be349e126c31c3ca4205d2eb6768",
+      "sha256": "ac42b63be819734372afd37420d16232bebdad1a87fa6ee11dafd0730883d626",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_raidmagemythic_o_01.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 6,
+          "filename": "item\\objectcomponents\\head\\genericglow_alpha_128.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_raidpriest_m_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_raidpriest_m_01_gnf.m2",
+      "source_sha256": "eb67326a0fc9bc1f6493596cc0258d34d5f5fea20570c529fb4b7e50e4436e06",
+      "sha256": "e3d3543367c391af7a62c6114307dcb20bb610d7ed4f2d807f4ee0e2f15b80e4",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_raidwarlock_n_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_raidwarlock_n_01_gnf.m2",
+      "source_sha256": "b47e28f0efc979ebbd4746c219ef7a73c1535a4d38ba4c65a67fb1e7d64d96c9",
+      "sha256": "b3d50a8d0cafac7c176317a65b9f9c31d95eff7a17814b2276ce7dbc2a5388af",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\orbreflectbright.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_raidwarlock_n_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_cloth_raidwarlock_n_01_gnm.m2",
+      "source_sha256": "ccb0f11b45284abea9e205fa02713bad8f4e83c512d987b3d2797c2144f86d28",
+      "sha256": "4d7fca6d7dd8338eafd6144610c9ca93a84cde69a22468da95be296e855c9275",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\orbreflectbright.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_raidwarlockmythic_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_cloth_raidwarlockmythic_o_01_gnf.m2",
+      "source_sha256": "3138286485350afe96996a1ff9baa205023b5b75d14526c1d65533ccf1252135",
+      "sha256": "9cdc30f80923d9e3cb493b71164fe6504e6c63150cbd76f076441d93d39a3060",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_raidwarlockmythic_o_01.blp"
+        },
+        {
+          "index": 6,
+          "filename": "item\\objectcomponents\\head\\nex_envmap03.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_cloth_raidwarlockmythic_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_cloth_raidwarlockmythic_o_01_gnm.m2",
+      "source_sha256": "a945569ec5fe493629902e7a38d74f4943b8c5000cc102fcf908250afa9822b4",
+      "sha256": "79dedf016b434a04d88eeaf781ebe22f445021d3e4499fbadc6c65cfdf611a81",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_raidwarlockmythic_o_01.blp"
+        },
+        {
+          "index": 6,
+          "filename": "item\\objectcomponents\\head\\nex_envmap03.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_nzothraidmythic_d_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_nzothraidmythic_d_01_gnf.m2",
+      "source_sha256": "768bad0644dbbc171e427336e14ccac4cd65c5a0a3fd66acefbf856e4570b150",
+      "sha256": "e62d88de6578c31d6aa402eefb99cf6393a218028f5cf40e0840ed2dd61e0322",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_nzothraidmythic_effect_2917461.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\helm\\helm_plate_nzothraidmythic_d_01.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_pvpdruid_f_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_pvpdruid_f_01_gnf.m2",
+      "source_sha256": "6df08b0958b4b0dd63fefb3ac806ba6a94559359272250f0acdfe59dece99175",
+      "sha256": "2c574bb44988c9d8456585b2d7df4614ea66349cc5060bb32c9eb604c39b3463",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_pvpdruid_f_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_pvpdruid_f_01_gnm.m2",
+      "source_sha256": "3063720d143c9e957a0fe184190b6af7141a8bef9cda155a51e3a11f08e2346d",
+      "sha256": "ec6ba54a1438f3397a68cbcbbe08768e83fb5f58057123e670d7e500875897aa",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_pvpmonk_g_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_pvpmonk_g_01_gnf.m2",
+      "source_sha256": "675519aaf0797828c336737f32873d8bb7022b740a3324e36d17f7362802fd57",
+      "sha256": "4dec0945a7f356d78821833017eb6b589f44ca4f0bee9e48245ab6069e3d3ec9",
+      "bindings": [
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\ghostscroll.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_pvpmonk_g_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_pvpmonk_g_01_gnm.m2",
+      "source_sha256": "aa66f73780da6887f4b949ec5cc65b1ef5d82f7bec0964b81c5af5fffc348318",
+      "sha256": "a6bec927ca358ae1e9062b001d61771bc6798b4f3fa8708e819601d71647bd87",
+      "bindings": [
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\ghostscroll.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raiddruid_i_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_raiddruid_i_01_gnf.m2",
+      "source_sha256": "e8c79352e2b432d814f5fb708283427c2cebdb582e1d977ba5e24e36052691af",
+      "sha256": "e62bbcbeb9dd379cbc70ab04f2379788d5ac1ff9ed3b9c756115366012ee670c",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\lightning.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect5.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raiddruid_i_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_raiddruid_i_01_gnm.m2",
+      "source_sha256": "3d0cd00f77578a27eadf06b639c44842cbab1b673936469cf2dfef6f325857c1",
+      "sha256": "5042366fecdd199fbd3048133b608b7150a30fba93a81e76b33555d44f4b8022",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\lightning.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect5.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raiddruid_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_raiddruid_o_01_gnf.m2",
+      "source_sha256": "e8fd35b288554cf8dd8bfcc1bcf8269905ba427f1634c1161dadf57a5d6adcc1",
+      "sha256": "929ed0c383cc7a6c22a12d66730964eabd33249d51137aa3ae3dc4b327b4692d",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raiddruid_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_raiddruid_o_01_gnm.m2",
+      "source_sha256": "eaf5ba086b05223dffc497d6417d73ed5b4106042ccd033f599d2d55ee95b766",
+      "sha256": "99b6d254863693ee02196cc6ecaf46028acc54f8591a79c4e4cec1ee6cf6634c",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raiddruid_s_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_raiddruid_s_01_gnf.m2",
+      "source_sha256": "29cf365159eeaeca5bcdd2052730a7253d88f013a8f2dea39c62b0e9f791bae3",
+      "sha256": "f115c1ed35f001130da09075f0b46438ce436ecebb6469cd4a1416938844bd9c",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raiddruid_s_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_raiddruid_s_01_gnm.m2",
+      "source_sha256": "acd83475d142c38fb1f117ed8a72156b8efa87878886c9d02d84b6f6f1c8dbfa",
+      "sha256": "453208c6246574a4c564ddc0fda3a7e41edcdaab2f895b4a4ee58af23736639a",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raiddruidmythic_s_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_raiddruidmythic_s_01_gnf.m2",
+      "source_sha256": "ab9b3923075a48c67150b601b7536f92d554f1da8682923e2f79f086154e9706",
+      "sha256": "04617144756a7ef347e950d77e9e3f32172fcc174a06b973c4e2835af5612007",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raiddruidmythic_s_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_raiddruidmythic_s_01_gnm.m2",
+      "source_sha256": "8e79ec267fb2a67d79886a1141c0423a5f07ed21a7b383638cfdfe3b8d3adbf5",
+      "sha256": "d3a49e44b08d83dc3cfcfc143326c34be888d2f51c6ba51f29a80a7d8e5fe0de",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raidmonk_m_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_raidmonk_m_01_gnf.m2",
+      "source_sha256": "9231926412b6bf907ba612d6fc98a984ab268bfd06a18bdfac032117a1c2cf92",
+      "sha256": "b80930193b95c4c8284ef012de614a505edd08eee9a4a964cbe0e32aed01ef83",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raidmonk_m_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_raidmonk_m_01_gnm.m2",
+      "source_sha256": "03373903351200c8a98af89caba42b90f33c68244691ccba77b677d7fa6d4145",
+      "sha256": "46f676a235e3bfe79cf245c45d2860119dee31a2626bda845219ebb3a7c58365",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raidrogue_l_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_raidrogue_l_01_gnm.m2",
+      "source_sha256": "6d10cb97b76fc52c5ef162a8d8ce56a20e18c8237442e5c93f9533f7a951098d",
+      "sha256": "2b687e5c27942fe9f6130ede1afe61db244fc28e1c89b5664a7a186444b91f2a",
+      "bindings": [
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raidrogue_m_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_raidrogue_m_01_gnf.m2",
+      "source_sha256": "d6d968a9ce69ad73d22e7672ad107a76a4a5543ee249bf4cabac867819f46696",
+      "sha256": "d2b0dc30a98d88a5ef23f4ce5419ae9da535c7593a9c95944960bb5c52632ef6",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raidrogue_m_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_raidrogue_m_01_gnm.m2",
+      "source_sha256": "56b4c796963835174b00c7816132bfe1e2f4026d83036d42c030c2a46ced4f0a",
+      "sha256": "f748e093859f3b455fa7d0cafd4e12fe0fb432575abc68ad148887a981f18a56",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raidrogue_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_leather_raidrogue_o_01_gnf.m2",
+      "source_sha256": "8b168ac563fd3d7191ce71b2f1af01689e016297d840ec5a0b34762ad7b26447",
+      "sha256": "dde5ce504e77b91d87b22fb8a5ac28a20f1d9d1c17b51f6ef6f1274537348d8d",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\pa_incensesmoke_01g.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_raidrogue_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_raidrogue_o_01_gnm.m2",
+      "source_sha256": "28ecbeb3aed39733b38f4946bf27a9590f43fe1bb97cad3b9019b5d9cd990e65",
+      "sha256": "0e51e11c8b307a945363ed1fcac15e9465367ffb411c99145999602515c42be4",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\pa_incensesmoke_01g.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_zuldazarraid_d_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_zuldazarraid_d_01_gnm.m2",
+      "source_sha256": "a9e02d4a81e307bbeb3a5d3fc952db8d9c67e83a1cc6dd051f8d370b1616cab4",
+      "sha256": "3a0f1b2d11759e8d29e0e86ab0e7316decf1dc5df1162dd479ea653b2f85d77a",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_leather_zuldazarraidmythic_d_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_leather_zuldazarraidmythic_d_01_gnm.m2",
+      "source_sha256": "f9175de8fb358e6869083586db6f00f64e54da0bf688f6c74f59493a0791a2f9",
+      "sha256": "e06ec3d19dbdd4bfaa7d2c571d571f1263199428016a109fc8fc438d54175ed6",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_challengehunter_d_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_mail_challengehunter_d_01_gnf.m2",
+      "source_sha256": "a9c96f63c9bd09933acdfd6a713bea251d082c4aedb1fd18b509be4e9c27b7d5",
+      "sha256": "d2e8cf5113ab42fb3768fcd155b7ddd889a805704fbfd737093c6976745d836f",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_challengehunter_d_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_mail_challengehunter_d_01_gnm.m2",
+      "source_sha256": "607bf6bee5b534a500ec98fb6dffe5f531ff83308abf5345ea433bae8cadfa90",
+      "sha256": "2f1268e982f87bc95305347c8f6fe6cbd28c5cd364a5fe0514a99f00b26ee725",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_nazmirraidmythic_d_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_mail_nazmirraidmythic_d_01_gnf.m2",
+      "source_sha256": "ef6690f243a499d0d91fac0143e044909f9118715bebfcc6318161d5be5fe8fe",
+      "sha256": "ec6285ffb8fac763174e032d274aa4f09f566b3f34fd72a9d0fce5cc52ed14aa",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\glow128dark.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\oldglassglossy.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\caustic_medfreq_yellow2.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_pvphuntergladiator_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_mail_pvphuntergladiator_o_01_gnm.m2",
+      "source_sha256": "9f52926a906f7384e9245b844f8ce4d0198437b919f83e49d750e2534498f8eb",
+      "sha256": "54e3803688141ed47a6f68f4f4ce724f7a69dc83d4c64efda27c3b4b5072e460",
+      "bindings": [
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\armorreflect_hard.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_pvpshaman_e_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_mail_pvpshaman_e_01_gnf.m2",
+      "source_sha256": "8dc585ac59ede05538330717cbb970f47880bbd86abaf8daabcaf6acd79a9f4c",
+      "sha256": "e33cd95de05d0398b9b4c3ce15100c4b7fac9de2eb13ddbdb273172592034646",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\helmshadowmod.blp"
+        },
+        {
+          "index": 4,
+          "filename": "item\\objectcomponents\\head\\orbreflectbright.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_pvpshaman_g_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_mail_pvpshaman_g_01_gnf.m2",
+      "source_sha256": "0caece05f328a9c74d7b4ef8497c72855ce2b9bf90be860332904b2c2ef91665",
+      "sha256": "51599d4b98d6a6e7e85921dcd8817d64c8e9d776f8452d987171c7e218c2d0da",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\orbreflectbright_blue.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_raidhunter_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_mail_raidhunter_o_01_gnf.m2",
+      "source_sha256": "b678d75c584874179d3dcae2ea11755e79dc76a2a6465f77bf31eb604a4c12be",
+      "sha256": "3bd280c035a1d1eb156529d406b538310ffca381370e9c975f60fa0a58f8f94e",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\breath24.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\t_vfx_border.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_raidhunter_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_mail_raidhunter_o_01_gnm.m2",
+      "source_sha256": "2f06cf2ac45927dfd43c88e5b24092f666aba1c480c5735db73439b491d6c5c2",
+      "sha256": "edc169be18ab2077f2863b2d03141577f4e4c3dc2b87ceeefc8bafc77b435437",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\breath24.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\t_vfx_border.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_raidhunter_p_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_mail_raidhunter_p_01_gnm.m2",
+      "source_sha256": "d92e8e363b22a0396cb9c89599a8a091e245fa3c24cefd82feae828e033ab6b0",
+      "sha256": "3940ce9566f967ea90a2055cbdcd7758152cb54f266bd7d95fbd421de6731f32",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_raidhuntermythic_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_mail_raidhuntermythic_o_01_gnf.m2",
+      "source_sha256": "3d184f1d4b3bf2e3998edf97dc2bade9d83c35b7cad93ae5f575c70fd3adfdf9",
+      "sha256": "8ff18305c358c02aae44394db4043d2c25c3b913dff99a46c6eee6a050322f96",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\shoulder_mail_raidhuntermythic_o_01.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\caustic_medfreq.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\smoothreflect.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_raidhuntermythic_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_mail_raidhuntermythic_o_01_gnm.m2",
+      "source_sha256": "a30aec3819d39c9cc82c94202dc8cb410d6de7075d4cb88f1f826372667e5c7f",
+      "sha256": "0d4f3b68ab1f813515e3d54d7d9d122d88658f47f489869f1682419ce0a36cff",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\shoulder_mail_raidhuntermythic_o_01.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\caustic_medfreq.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\smoothreflect.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_raidhuntermythic_p_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_mail_raidhuntermythic_p_01_gnm.m2",
+      "source_sha256": "0b1b90de91b645b5e0bf14126a9ca440ac190288e90ca2b3328214fa67d35292",
+      "sha256": "8f768d69c44fb04982b2e21c3ded8f4d90a85f58383fc6526b25cbc9c81f098d",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_raidshamanmythic_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_mail_raidshamanmythic_o_01_gnf.m2",
+      "source_sha256": "2faf9a8ae36f8a8a0cd27c632cb0fbade321eb0a860e630b32d8ef9ca01adf96",
+      "sha256": "a88324aa80155c89b973f396d1aded196638f36d10f668a09644e06e348c32ad",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_mail_raidshamanmythic_o_01.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_raidshamanmythic_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_mail_raidshamanmythic_o_01_gnm.m2",
+      "source_sha256": "ae26be098c558021a94bbdf9f78387b37fd91938f799d0dd0d4d4e1effac7f96",
+      "sha256": "9ef682573a4dd0995fc059a9490a165184244b3f32950153338212c2ec565b25",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_mail_raidshamanmythic_o_01.blp"
+        },
+        {
+          "index": 1,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_mail_shamanclass_d_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_mail_shamanclass_d_01_gnm.m2",
+      "source_sha256": "169c817a22f092fb1d115d1ee26916eaa433a6307a4d1fbd5e19380781a64187",
+      "sha256": "79906da8ff8dd0fa75842e8aafa124bcf55f4a185c206c1a017edc5fd3efbfa0",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_challengedeathknight_d_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_challengedeathknight_d_01_gnf.m2",
+      "source_sha256": "4816c2225c417ba4af9d445995ca04c25b43226bd77cc52a9c24b79d04bb9748",
+      "sha256": "b9e333d344ee85f1aa9607360d9aa9270731702b677bbdec408f85d2b487659d",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\orbreflectbright.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_challengedeathknight_d_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_challengedeathknight_d_01_gnm.m2",
+      "source_sha256": "ea6d323d8c4c52f93fbab04c99bd3191ab050870953109c8e147b908bb37aedd",
+      "sha256": "67e2ad11b66b0cf9f3a7879bb117f9ef0bdc78557c7523aec7b3cbb98f0afed7",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\orbreflectbright.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_draenordungeon_c_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_draenordungeon_c_01_gnf.m2",
+      "source_sha256": "3a78e1b7a41b33768e8af93dc08b0fa3165b89410d5723fd17c73461481f8d25",
+      "sha256": "5a1c6377956e9540665cfdf59ff12645f66ce00be15eef495a2874307adfe9b7",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_draenordungeon_c_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_draenordungeon_c_01_gnm.m2",
+      "source_sha256": "72b90bde857aefa70fee851cc548aaca25943623390d769a63c9561a58ebfbcd",
+      "sha256": "c8d4a74a3c7865c3e5666d350ec89ee0efcf24eafa8b4815877b97127d9cdf75",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_legionquest100_b_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_legionquest100_b_01_gnf.m2",
+      "source_sha256": "2493dc2e3d2c8f1adb5ed0293215b2ac612aff7d5739b46c42896aad66b936c3",
+      "sha256": "c9b1afba874b9345b0846e8877a71eed4e2b7b83df99ab11073cd078e0861f4c",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect_rainbow.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_legionquest100_b_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_legionquest100_b_01_gnm.m2",
+      "source_sha256": "bf4696c38fea262574869cbd9eec06911394af2a7def0117774ed11873916e5e",
+      "sha256": "b2998587febf1ecc89208d891de6f27f5d896ef39db741dcaa4418d091716d62",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect_rainbow.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_pvpwarrior_g_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_pvpwarrior_g_01_gnf.m2",
+      "source_sha256": "567b98b87d09553b0d60ff12a1aa8d4e3d8557c58cc8fe961a8b19cff3fb7f70",
+      "sha256": "d4afda9ff748ef76f25a01c051d18e715fb6175f7a88ebf2449a52139d538283",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_pvpwarrior_g_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_pvpwarrior_g_01_gnm.m2",
+      "source_sha256": "948b5961b8da18efde9317afe0ffc4d6b04b10ed703441c55aa121bb6856d539",
+      "sha256": "d4effebba92ab1bbda32ecc9feca606b5b922e81ba07f7dfafa1dfb88f7b6eba",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknight_i_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknight_i_01_gnf.m2",
+      "source_sha256": "64678cdf2d1aed92ce176a2da9d43967c2b3944af41f509e65741e221481e511",
+      "sha256": "78142e07cc8b7595e9b3c631c5a7422a7f091441b37b0aa7676075a704661a24",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknight_l_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknight_l_01_gnf.m2",
+      "source_sha256": "9328cdc300b7c2b604f9954cc3c8fecad4d40e9534c77e967d8ba98d7f6617d0",
+      "sha256": "5712192d815aaf3a586d915a4b1cb7a32619db7ec0cd3038b848ee6d502e3933",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknight_l_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknight_l_01_gnm.m2",
+      "source_sha256": "2a474e65c464bc56f09a8ba5d450b0e086c93f34a0dc073e097a33f7dfdb41f6",
+      "sha256": "723049fa0b16fab5e5af6fc1674c17a59f5a6d7d88f635dcc7d41d6e2f8fb643",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknight_m_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknight_m_01_gnf.m2",
+      "source_sha256": "863df1c65e4128b9af1044150bf21a741687d51ede9998b6709c3c9bd9b62237",
+      "sha256": "d8edcd9d35cb5a5622ab9e46c37acd8bb742ee8f84094537f02a6b6627194cf2",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect_rainbow.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknight_m_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknight_m_01_gnm.m2",
+      "source_sha256": "463ac4eba9e76a7c7acac4fa9884e6e4f977a30370d75462e84f98bd4e91e8a2",
+      "sha256": "02ae87608e0417cfc83bab88cbdf89054547659ce1562a45db3082ef188287c0",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect_rainbow.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknight_p_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknight_p_01_gnf.m2",
+      "source_sha256": "8531e3e4d8181ce4fa9ccf8125861549e0e7f3371711ce98887a9eeae9a02942",
+      "sha256": "abbf50b24de586eeab7df82271034b370bdc745cd72dea30a895a576bece5961",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknight_p_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknight_p_01_gnm.m2",
+      "source_sha256": "4edbfb8170d189ce860dade917d4c0dbcc332e9f9b7b41133092ff2f9e62d641",
+      "sha256": "5049d01424f727c0501478c27bb0ac097814eb0d748c54e6354a05576498260f",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknight_s_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknight_s_01_gnf.m2",
+      "source_sha256": "d7403d7ca3c7b42f3236bc95ce861b7b879cae013e589567c32cb2cc28c9a09d",
+      "sha256": "6a1dfa9dc74a9446edbcf12a83da4f97b4f5a4fb9e8bc46b0dfe7a4d81e0dde1",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_plate_raiddeathknightmythic_s_01_blue.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raiddeathknightmythic_s_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raiddeathknightmythic_s_01_gnf.m2",
+      "source_sha256": "dc4f53163e88ea6c0b5494235d24631b0474c0db49f11e00856d05b25eb16c55",
+      "sha256": "85ff3c2852bb4c76f32ce840b30c81b8d7af400007afb2e3382111f1508cb3e8",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_plate_raiddeathknightmythic_s_01_blue.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\leather_raiddemonhuntermythic_r_01_scroll.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladin_j_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladin_j_01_gnf.m2",
+      "source_sha256": "52a31a99918be270951613b9aa4fa867878c2c62a91ee42af9b4e91bfc4fe314",
+      "sha256": "6da24bd4254205120c82a1deca3de4714cf314e6764abedc8e6cb3ec30dafe64",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladin_j_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladin_j_01_gnm.m2",
+      "source_sha256": "b10ae244783b5f99240bf701bf26bd92f206f1568a9fd8b0434392287988d8b1",
+      "sha256": "8251c0ed2e65d6efbedde00d8d6887594c9557af9339e46f25a9831eb917a4b9",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladin_l_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladin_l_01_gnf.m2",
+      "source_sha256": "9fd489ffec2ce4ec94f7ddf9781336c09373662c72ec77d14d12fd9daf6d4c3a",
+      "sha256": "4237e0e68cee60d350ef87a99dff4dae3e65fe6d52017ccbfa144e16698c0c5b",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_plate_raidpaladin_l_01white.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladin_l_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladin_l_01_gnm.m2",
+      "source_sha256": "5a6cb909e54aeb88837a5344818532a0858153a838cd13ce4bc158f50a6ba773",
+      "sha256": "7605df83ad48d91f7b3828f319d7122a5ae4a8098d386e492d4636b10068b387",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_plate_raidpaladin_l_01white.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladin_m_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladin_m_01_gnf.m2",
+      "source_sha256": "472e2fb462afec9a138de3d107f7b10aad277458f9dd3f72d0eaed983567e36d",
+      "sha256": "cd67c179ce7a1ea4b4022539b759d26e80f5c9ba965776a1a4e6775404ce3f85",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\lightning.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladin_m_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladin_m_01_gnm.m2",
+      "source_sha256": "6983729c0093d824410bb113620e033e4fe044b1751bd6bf1f1291f403d61658",
+      "sha256": "6bbc6c588748f56d6c1be262a214b0ad23368bd1eaa7492f44f43674da58006c",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\lightning.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladinmythic_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladinmythic_o_01_gnf.m2",
+      "source_sha256": "843e0ddb7c34c09ab1ae9361afb8ed2c080f3dd52321f5848796a4aa883446fa",
+      "sha256": "8a949da146cbc27e38d486c511399f8242b86eadfcba68257fb37c194c7d6ec1",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect3.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladinmythic_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladinmythic_o_01_gnm.m2",
+      "source_sha256": "335eb00c5ecfdfa461ebd83b28c4c0ea4b5a1e8d051f2d7025f95f6109e71c92",
+      "sha256": "ed5fc45ab416ad51c8154aa70d0d3bbf0f00f95b6b0511d3ec2fb141b92b1634",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect3.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladinmythic_q_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladinmythic_q_01_gnf.m2",
+      "source_sha256": "d81b24457a263070c045f3cea268cac0a45f2f165c9a93a7586d5bfc76240d0a",
+      "sha256": "927b75cb5f70aeb354f0cd4b6e8059b9aaa7feaa0d7d9db9aecc3b7b147acd46",
+      "bindings": [
+        {
+          "index": 7,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidpaladinmythic_q_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidpaladinmythic_q_01_gnm.m2",
+      "source_sha256": "7d82d1382c2c05f048653f9050a81e464dda526ddda2be10192aec39245582e1",
+      "sha256": "e63629e718501ce27727537daf6def536dc5c3b92900637005c729d8d1da2d0b",
+      "bindings": [
+        {
+          "index": 7,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_o_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidwarriormythic_o_01_gnf.m2",
+      "source_sha256": "e17528c1aeedadc4ea709115320b5f00697d216cf33b90fd74233c254002a935",
+      "sha256": "a4341f33107cdb1906d5513b7f377476cb6e29af7c4fc1ca994a9a9efb009f38",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect3.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_o_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_plate_raidwarriormythic_o_01_gnm.m2",
+      "source_sha256": "3e84ecfd5f47ab2e42a36315b3d8c53b4e75a3a90155e1323621cb900571ae94",
+      "sha256": "26662cd55408c0194e01da64ee4cb81edf9e281aefde541b90b48dcb8861b4d4",
+      "bindings": [
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\armorreflect3.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_zuldazarraid_d_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_zuldazarraid_d_01_gnf.m2",
+      "source_sha256": "1a84be233f4365ec1070ed235ed6af5435f2b45e806b0256feaf15f1d2867163",
+      "sha256": "ce65ab1ad3dae062d2c73a9b9000760ad89cd8bfc229788d9cae1fb9eabea398",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect_rainbow.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_plate_zuldazarraidmythic_d_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_plate_zuldazarraidmythic_d_01_gnf.m2",
+      "source_sha256": "35359d4e66d3d3ee0dfc1ebc9c75a70c2fe9b3887aad4d08a73e93a720319704",
+      "sha256": "309003d19a331e3c8250abf695bb82bfb1abe4afa6934f76103ec12eca6d9d55",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helmetvisorgradient.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect_rainbow.blp"
+        },
+        {
+          "index": 3,
+          "filename": "item\\objectcomponents\\head\\helm.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_robe_dungeonrobe_c_05|7|1",
+      "member": "item\\objectcomponents\\head\\helm_robe_dungeonrobe_c_05_gnf.m2",
+      "source_sha256": "c41a1a8b1e82ce8c2b6ae6b8512ecd87f901cc1a7d9a3cddd5778f7dec2560aa",
+      "sha256": "cc1209f7ef0204db3ee970c4ad41b08c8afc9aebb02cb367af1981b2d745398e",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_robe_raidpriest_h_01.blp"
+        },
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect3.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_robe_pvpwarlock_d_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_robe_pvpwarlock_d_01_gnm.m2",
+      "source_sha256": "99b4c87ff5d5f2df37c5cce281077d2f9e8eb92cfe75b323d0dbe74118c161e3",
+      "sha256": "204a79363affe2411d215b0b5961c0e92fb849576bca18154f1bee2f948bb3ae",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect5.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_robe_raidpriest_k_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_robe_raidpriest_k_01_gnf.m2",
+      "source_sha256": "69618d7b2de18eb5c7f49c1517d21554b8150af61bc54e499a50f632fe10ea7b",
+      "sha256": "36c8c72244897889733278bad2aa381affdb14b24d08c0555cf73b643b661277",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_robe_raidpriest_k_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_robe_raidpriest_k_01_gnm.m2",
+      "source_sha256": "0a791d4d12a23fefda0f89f1c2887631d6a31d8e7b839bf7b940cf175ca24acc",
+      "sha256": "6ee8de8c7940be6e2884cc4ed844b46444108fe95b69126b83b19e53a7e59a0b",
+      "bindings": [
+        {
+          "index": 2,
+          "filename": "item\\objectcomponents\\head\\armorreflect4.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_spectacleshat_a_01|7|1",
+      "member": "item\\objectcomponents\\head\\helm_spectacleshat_a_01_gnf.m2",
+      "source_sha256": "ca97fdda7dd787f11c557b06a7d30082c38ff5794f35733ee5b187a09b991421",
+      "sha256": "a2451b276b9ce3a2e52fe18fd226b54bdb2b119449f952ce402e7e6f29e8da71",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_gilneashat_a_01noblea.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_spectacleshat_a_01|7|0",
+      "member": "item\\objectcomponents\\head\\helm_spectacleshat_a_01_gnm.m2",
+      "source_sha256": "8f0784a584db84903e33d3bf607a2b00063e138a7d63a863ce2bf791a505bdeb",
+      "sha256": "fd32b8f554906cf1baca6c15da826bfa1a8dc7496dc11df184a8999bad84bf12",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_gilneashat_a_01noblea.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_spectacleshat_a_01green|7|1",
+      "member": "item\\objectcomponents\\head\\helm_spectacleshat_a_01green_gnf.m2",
+      "source_sha256": "c8640b07ecba0119534942f1dcf3295cea316181429faa213e037a97491fbea9",
+      "sha256": "f0531a3b53057848bd4c6eab10f5e6891091ad92448e4086ce7896b66ca17979",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_gilneashat_a_01nobled.blp"
+        }
+      ]
+    },
+    {
+      "id": "helm_spectacleshat_a_01green|7|0",
+      "member": "item\\objectcomponents\\head\\helm_spectacleshat_a_01green_gnm.m2",
+      "source_sha256": "949b21d3ec20e0c6678d82c31f26e67cd7712fe35d0dd8d9f9d8915aa6e0c57d",
+      "sha256": "a5e4a16a1d6535394e97448ff3bb4706135a9f9230f904b3274a6cc7cb9ff3d2",
+      "bindings": [
+        {
+          "index": 0,
+          "filename": "item\\objectcomponents\\head\\helm_cloth_gilneashat_a_01nobled.blp"
+        }
+      ]
+    }
+  ],
+  "in_game_verified": false
+}

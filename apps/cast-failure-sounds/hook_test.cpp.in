@@ -1,0 +1,88 @@
+// Exercise the actual production detour with a controlled native sound player.
+#include <cstdint>
+#include <cstring>
+#include <iostream>
+#include <stdexcept>
+#include <unordered_set>
+
+namespace
+{
+bool g_enabled = false;
+unsigned g_reads = 0;
+unsigned g_calls = 0;
+int* g_group = nullptr;
+
+void Require(bool value, char const* message)
+{
+    if (!value)
+        throw std::runtime_error(message);
+}
+
+int __cdecl Original(int, int p2, int p3, int* p4, int p5, uint32_t* p6, uint32_t p7, int p8)
+{
+    ++g_calls;
+    Require(p2 == 17 && p3 == 23 && p4 == g_group && p5 == 31 && p7 == 37 && p8 == 41,
+        "native sound arguments changed");
+    if (p6)
+        *p6 = 0x12345678;
+    return 77;
+}
+
+auto g_origPlaySoundKit = &Original;
+}
+
+namespace wxl::config
+{
+bool Env(char const* key, bool fallback)
+{
+    ++g_reads;
+    Require(std::strcmp(key, "WXL_MUTE_CAST_FAILURE_SOUNDS") == 0 && !fallback,
+        "wrong setting or non-opt-in default");
+    return g_enabled;
+}
+}
+
+#define WLOG_INFO(...) ((void)0)
+@HOOK@
+#undef WLOG_INFO
+
+int main(int argc, char** argv)
+{
+    try
+    {
+        g_enabled = argc > 1 && std::strcmp(argv[1], "on") == 0;
+        int group = 999;
+        g_group = &group;
+        // Fizzle boundaries, ordinary interface kits, speech and invalid/custom IDs.
+        int const kits[] = { 0, 88, 682, 847, 850, 882, 1423, 1424, 1425, 1426, 1427, 1428,
+            1429, 10846, 19382, 19423, 992111, 992222, -1, 0x7FFFFFFF };
+        unsigned checks = 0;
+        for (int kit : kits)
+        {
+            for (bool withHandle : { false, true })
+            {
+                uint32_t handle = 0xDEADBEEF;
+                g_calls = 0;
+                int const result = hkPlaySoundKit(kit, 17, 23, &group, 31,
+                    withHandle ? &handle : nullptr, 37, 41);
+                bool const muted = g_enabled && (kit == 1424 || kit == 1425 || kit == 1426 ||
+                    kit == 1427 || kit == 1428);
+                Require(result == (muted ? 0 : 77), "incorrect native result");
+                Require(g_calls == (muted ? 0u : 1u), "wrong sound suppressed or fizzle played");
+                Require(group == 999, "input sound-group descriptor was overwritten");
+                if (withHandle)
+                    Require(handle == (muted ? 0u : 0x12345678u), "invalid returned sound handle");
+                ++checks;
+            }
+        }
+        Require(g_reads == 1, "setting read repeatedly on the sound playback hot path");
+        std::cout << "PASS: " << checks << " production hook cases with mute "
+            << (g_enabled ? "on" : "off") << '\n';
+        return 0;
+    }
+    catch (std::exception const& error)
+    {
+        std::cerr << "FAIL: " << error.what() << '\n';
+        return 1;
+    }
+}

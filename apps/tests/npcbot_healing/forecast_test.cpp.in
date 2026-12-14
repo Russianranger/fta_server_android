@@ -1,0 +1,108 @@
+#include "Unit.h"
+#include "botdpstracker.h"
+#include "bothealingforecast.h"
+#include <cassert>
+#include <iostream>
+
+struct BotMgr
+{
+    Player* _owner;
+    DPSTracker* _dpstracker;
+    std::map<ObjectGuid, Creature*> _bots;
+    bool HaveBot() const { return true; }
+    auto const* GetBotMap() const { return &_bots; }
+    uint32 GetDPSTaken(Unit const*) const;
+    int32 GetHPSTaken(Unit const*) const;
+    uint32 GetIncomingHealing(Unit const*, uint32) const;
+};
+
+// PRODUCTION_FUNCTIONS
+
+int main()
+{
+    using namespace NPCBots::Forecast;
+    assert(PendingHeal(1000, 1000, 999) == 0);
+    assert(PendingHeal(1000, 1000, 1000) == 1000);
+    assert(PendingHeal(1000, 1000, 4000) == 1000);
+    assert(PeriodicTicks(2000, 1000, 500, -1) == 2);
+    assert(PeriodicTicks(2000, 1000, 500, 400) == 0);
+    assert(PeriodicTicks(2000, 1000, 500, 500) == 1);
+    assert(PeriodicTicks(2000, 0, 500, 5000) == 0);
+    assert(PeriodicTicks(0, 1000, 0, -1) == 0);
+    assert(Health(1000, 1000, 200, 2000) == 1600);
+    assert(Health(1000, 1000, 200, 4000) == 1200);
+    assert(Percent(-100, 1000) == -10);
+
+    Map map, elsewhere;
+    Group group, outsiders;
+    Player owner, support;
+    owner.guid = {1}; owner.map = &map; owner.player = &owner; owner.group = &group;
+    support.guid = {2}; support.map = &map; support.player = &support; support.group = &group;
+    DPSTracker damage, supportDamage;
+    BotMgr ownerMgr{&owner, &damage}, supportMgr{&support, &supportDamage};
+    owner.manager = &ownerMgr; support.manager = &supportMgr;
+    GroupReference second{&support}, first{&owner, &second}; group.first = &first;
+    Creature tank, healer;
+    tank.guid = {3}; tank.map = &map; tank.creature = &tank; tank.owner = &owner;
+    healer.guid = {4}; healer.map = &map; healer.creature = &healer; healer.owner = &support;
+    supportMgr._bots.emplace(healer.guid, &healer);
+    damage.TrackDamage(&tank, 1000); damage.Update(500);
+    assert(supportMgr.GetDPSTaken(&tank) == 1000);
+    support.group = &outsiders; assert(supportMgr.GetDPSTaken(&tank) == 0);
+    support.group = &group; support.map = &elsewhere; assert(supportMgr.GetDPSTaken(&tank) == 0);
+    support.map = &map;
+
+    Spell cast{{tank.guid}, &healer};
+    cast.info.Effects[0].amount = 17;
+    cast.info.Effects[1].Effect = SPELL_EFFECT_HEAL;
+    cast.info.Effects[1].amount = 1000;
+    cast.info.Effects[1].TargetA.reference = TARGET_REFERENCE_TYPE_TARGET;
+    healer.spell = &cast;
+    cast.remaining = -1;
+    assert(supportMgr.GetIncomingHealing(&tank, 4000) == 0);
+    cast.remaining = 1000;
+    assert(supportMgr.GetIncomingHealing(&tank, 999) == 0);
+    assert(supportMgr.GetIncomingHealing(&tank, 1000) == 1000);
+    assert(healer.lastHealingIndex == 1);
+    assert(supportMgr.GetIncomingHealing(&tank, 4000) == 1000);
+    assert(supportMgr.GetHPSTaken(&tank) == 0);
+    assert(supportMgr.GetIncomingHealing(&owner, 4000) == 0);
+    cast.selected.push_back({tank.guid, 1u << 1});
+    assert(supportMgr.GetIncomingHealing(&tank, 1000) == 1000);
+    cast.selected.front().effectMask = 1; assert(supportMgr.GetIncomingHealing(&tank, 1000) == 0);
+    cast.selected.front().effectMask = 2; cast.selected.front().processed = true;
+    assert(supportMgr.GetIncomingHealing(&tank, 1000) == 0);
+    cast.selected.front().processed = false; cast.selected.front().missCondition = 1;
+    assert(supportMgr.GetIncomingHealing(&tank, 1000) == 0);
+    cast.selected.clear();
+    cast.info.Effects[1].TargetA.category = TARGET_SELECT_CATEGORY_AREA;
+    assert(supportMgr.GetIncomingHealing(&tank, 1000) == 0);
+    cast.info.Effects[1].TargetA.category = TARGET_SELECT_CATEGORY_DEFAULT;
+    cast.info.Effects[1].TargetA.reference = TARGET_REFERENCE_TYPE_CASTER;
+    assert(supportMgr.GetIncomingHealing(&tank, 1000) == 0);
+    assert(supportMgr.GetIncomingHealing(&healer, 1000) == 1000);
+    healer.spell = nullptr;
+
+    AuraEffect hot{&healer}; tank.auras.push_back(&hot);
+    assert(supportMgr.GetHPSTaken(&tank) == 200);
+    assert(supportMgr.GetIncomingHealing(&tank, 2000) == 400);
+    hot.base.duration = 400;
+    assert(supportMgr.GetIncomingHealing(&tank, 2000) == 0);
+    hot.base.duration = 500;
+    assert(supportMgr.GetIncomingHealing(&tank, 2000) == 200);
+    hot.period = 0; assert(supportMgr.GetIncomingHealing(&tank, 2000) == 0);
+
+    damage.Update(3500);
+    assert(damage.GetDPSTaken(tank.guid) == 250);
+    damage.TrackDamage(&owner, 500);
+    damage.Update(1000);
+    assert(damage.GetDPSTaken(tank.guid) == 0);
+    assert(damage.GetDPSTaken(owner.guid) == 100);
+    damage.Update(std::numeric_limits<uint32>::max());
+    assert(damage.GetDPSTaken(owner.guid) == 0);
+    damage.TrackDamage(&tank, std::numeric_limits<uint32>::max());
+    damage.TrackDamage(&tank, std::numeric_limits<uint32>::max());
+    damage.Update(500);
+    assert(damage.GetDPSTaken(tank.guid) == std::numeric_limits<uint32>::max());
+    std::cout << "PASS: forecast horizon, real target/effect, finite direct healing, HoT expiry, cross-owner history, hitches\n";
+}

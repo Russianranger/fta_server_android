@@ -1,0 +1,248 @@
+// Production manager and startup functions are inserted by maintenance.py.
+#include "LevelingChallengeRules.h"
+#include "gtest/gtest.h"
+#include <atomic>
+#include <memory>
+#include <mutex>
+#include <unordered_map>
+
+using namespace LevelingChallenges;
+
+#define LOG_INFO(...) do {} while (false)
+#define LOG_WARN(...) do {} while (false)
+#define LOG_ERROR(...) do {} while (false)
+
+struct Session
+{
+    uint32 account = 1;
+    uint32 GetAccountId() const { return account; }
+};
+
+struct Player
+{
+    State state;
+    Session session;
+    State const& GetLevelingChallengeState() const { return state; }
+    Session const* GetSession() const { return &session; }
+};
+
+class LevelingChallengeMgr
+{
+public:
+    std::atomic<bool> _accountWideRewards = false;
+    mutable std::mutex _accountRewardsMutex;
+    std::unordered_map<uint32, Rewards> _accountRewards;
+    Rewards GetRewards(Player const* player) const;
+    Bonuses GetBonuses(Player const* player) const;
+    MoneyAward PrepareMoney(Player const* player, uint32 amount, bool earned) const;
+    std::string Serialize(State const& state) const { return SerializeState(state); }
+};
+
+@GET_REWARDS@
+@GET_BONUSES@
+@PREPARE_MONEY@
+
+TEST(AccountChallengeManager, DisabledUsesOnlyPersonalRewards)
+{
+    LevelingChallengeMgr manager;
+    Player player;
+    player.state.campaigns[0].completed = Bit(Id::Unfallen);
+    manager._accountRewards[1].completed[0] = AllMask;
+    manager._accountRewards[1].stackTiers[0] = 4;
+    EXPECT_EQ(manager.GetBonuses(&player).health, 1u);
+    EXPECT_EQ(manager.GetBonuses(&player).gold, 0u);
+    EXPECT_EQ(manager.GetRewards(&player).stackTiers[0], 0u);
+}
+
+TEST(AccountChallengeManager, SharesOnlyWithinAccountAndHonorsToggle)
+{
+    LevelingChallengeMgr manager;
+    Player alt;
+    alt.state.loaded = true;
+    std::string const original = SerializeState(alt.state);
+    manager._accountWideRewards = true;
+    manager._accountRewards[1].completed[0] = Bit(Id::Unfallen) | Bit(Id::Privation);
+    manager._accountRewards[1].stackTiers[0] = 1;
+    EXPECT_EQ(manager.GetBonuses(&alt).health, 1u);
+    EXPECT_EQ(manager.GetBonuses(&alt).gold, 2u);
+    EXPECT_EQ(manager.PrepareMoney(&alt, 100, true).gross, 102u);
+    EXPECT_EQ(manager.PrepareMoney(&alt, 100, false).gross, 100u);
+    EXPECT_EQ(SerializeState(alt.state), original);
+    EXPECT_EQ(alt.state.active, 0u);
+    alt.session.account = 2;
+    EXPECT_EQ(manager.GetBonuses(&alt).health, 0u);
+    EXPECT_EQ(manager.PrepareMoney(&alt, 100, true).gross, 100u);
+    alt.session.account = 1;
+    manager._accountWideRewards = false;
+    EXPECT_EQ(manager.GetBonuses(&alt).gold, 0u);
+    manager._accountWideRewards = true;
+    EXPECT_EQ(manager.GetBonuses(&alt).gold, 2u);
+    EXPECT_EQ(SerializeState(alt.state), original);
+}
+
+TEST(AccountChallengeManager, CorruptPersonalStateCannotUseSharedBonuses)
+{
+    LevelingChallengeMgr manager;
+    manager._accountWideRewards = true;
+    manager._accountRewards[1].completed[0] = AllMask;
+    Player player;
+    player.state.corrupt = true;
+    EXPECT_EQ(manager.GetRewards(&player), Rewards{});
+    EXPECT_FALSE(manager.PrepareMoney(&player, 100, true).valid);
+    EXPECT_EQ(manager.GetRewards(nullptr), Rewards{});
+}
+
+enum StatementId { CHAR_SEL_REAGENT_BANK_TOTALS, CHAR_DEL_ALL_REAGENT_BANK_ITEMS };
+struct Statement { StatementId id; };
+struct Field
+{
+    uint64 value;
+    template<class T> T Get() const { return T(value); }
+};
+struct Result
+{
+    Field fields[2];
+    Field* Fetch() { return fields; }
+};
+using PreparedQueryResult = std::shared_ptr<Result>;
+struct Transaction
+{
+    bool clear = false;
+    void Append(Statement* statement)
+    {
+        EXPECT_EQ(statement->id, CHAR_DEL_ALL_REAGENT_BANK_ITEMS);
+        clear = true;
+    }
+};
+struct Database
+{
+    uint64 rows = 3;
+    uint64 items = 33;
+    uint32 queries = 0;
+    uint32 commits = 0;
+    uint32 failQuery = 0;
+    bool failDelete = false;
+    Statement count{CHAR_SEL_REAGENT_BANK_TOTALS};
+    Statement clear{CHAR_DEL_ALL_REAGENT_BANK_ITEMS};
+    Statement* GetPreparedStatement(StatementId id) { return id == CHAR_SEL_REAGENT_BANK_TOTALS ? &count : &clear; }
+    PreparedQueryResult Query(Statement* statement)
+    {
+        EXPECT_EQ(statement->id, CHAR_SEL_REAGENT_BANK_TOTALS);
+        if (++queries == failQuery)
+            return nullptr;
+        return std::make_shared<Result>(Result{{{rows}, {items}}});
+    }
+    std::shared_ptr<Transaction> BeginTransaction() { return std::make_shared<Transaction>(); }
+    void DirectCommitTransaction(std::shared_ptr<Transaction> trans)
+    {
+        ++commits;
+        if (trans->clear && !failDelete)
+            rows = items = 0;
+    }
+} CharacterDatabase;
+
+static bool g_reagentBankEmptyOnStartup = false;
+static bool g_reagentBankEnabled = true;
+static bool g_accountWideReagentBank = false;
+static bool g_reagentBankAutoMigrate = true;
+static bool g_reagentBankStorageReady = false;
+static uint32 g_reagentBankMaxItemsPerPage = 12;
+static std::unordered_map<uint64, uint32> g_storageRevisionByOwner;
+static uint32 g_storageRevisionSequence = 0;
+static std::mutex g_reagentBankMutex;
+
+struct WorldScript
+{
+    explicit WorldScript(char const*) { }
+    virtual ~WorldScript() = default;
+    virtual void OnAfterConfigLoad(bool) { }
+    virtual void OnStartup() { }
+};
+
+namespace ReagentBank
+{
+    void LoadConfig() { }
+    bool EnsureStorageModeMatchesConfig() { return true; }
+    bool RepairStoredItemMetadata() { return true; }
+    bool LoadDepositExclusions() { return true; }
+    bool LoadShareMembers() { return true; }
+@EMPTY_BANKS@
+}
+@BANK_WORLD@
+
+class ReagentBankStartup : public testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        CharacterDatabase = {};
+        g_reagentBankEmptyOnStartup = false;
+        g_reagentBankStorageReady = false;
+        g_reagentBankEnabled = true;
+        g_storageRevisionByOwner = {{1, 4}};
+        g_storageRevisionSequence = 4;
+    }
+};
+
+TEST_F(ReagentBankStartup, DisabledStartupPreservesEveryItem)
+{
+    mod_reagent_bank_account_worldscript script;
+    script.OnStartup();
+    EXPECT_TRUE(g_reagentBankStorageReady);
+    EXPECT_EQ(CharacterDatabase.rows, 3u);
+    EXPECT_EQ(CharacterDatabase.items, 33u);
+    EXPECT_EQ(CharacterDatabase.queries, 0u);
+    EXPECT_EQ(CharacterDatabase.commits, 0u);
+}
+
+TEST_F(ReagentBankStartup, EnabledStartupClearsAndResetsCachedRevisions)
+{
+    mod_reagent_bank_account_worldscript script;
+    g_reagentBankEmptyOnStartup = true;
+    g_reagentBankEnabled = false;
+    script.OnStartup();
+    EXPECT_TRUE(g_reagentBankStorageReady);
+    EXPECT_EQ(CharacterDatabase.rows, 0u);
+    EXPECT_EQ(CharacterDatabase.items, 0u);
+    EXPECT_EQ(CharacterDatabase.commits, 1u);
+    EXPECT_TRUE(g_storageRevisionByOwner.empty());
+    EXPECT_EQ(g_storageRevisionSequence, 0u);
+}
+
+TEST_F(ReagentBankStartup, ReloadNeverClearsEvenWhenEnabled)
+{
+    mod_reagent_bank_account_worldscript script;
+    g_reagentBankEmptyOnStartup = true;
+    script.OnAfterConfigLoad(false);
+    script.OnAfterConfigLoad(true);
+    EXPECT_EQ(CharacterDatabase.rows, 3u);
+    EXPECT_EQ(CharacterDatabase.queries, 0u);
+    EXPECT_EQ(CharacterDatabase.commits, 0u);
+}
+
+TEST_F(ReagentBankStartup, ReadFailureDoesNotDeleteAndFailsClosed)
+{
+    mod_reagent_bank_account_worldscript script;
+    g_reagentBankEmptyOnStartup = true;
+    CharacterDatabase.failQuery = 1;
+    script.OnStartup();
+    EXPECT_FALSE(g_reagentBankStorageReady);
+    EXPECT_EQ(CharacterDatabase.rows, 3u);
+    EXPECT_EQ(CharacterDatabase.commits, 0u);
+}
+
+TEST_F(ReagentBankStartup, DeleteOrReadbackFailureFailsClosed)
+{
+    mod_reagent_bank_account_worldscript script;
+    g_reagentBankEmptyOnStartup = true;
+    CharacterDatabase.failDelete = true;
+    script.OnStartup();
+    EXPECT_FALSE(g_reagentBankStorageReady);
+    EXPECT_EQ(CharacterDatabase.rows, 3u);
+    EXPECT_FALSE(g_storageRevisionByOwner.empty());
+    CharacterDatabase = {};
+    CharacterDatabase.failQuery = 2;
+    script.OnStartup();
+    EXPECT_FALSE(g_reagentBankStorageReady);
+    EXPECT_FALSE(g_storageRevisionByOwner.empty());
+}

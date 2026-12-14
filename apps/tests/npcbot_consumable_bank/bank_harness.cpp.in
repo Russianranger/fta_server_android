@@ -1,0 +1,178 @@
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <functional>
+#include <future>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <thread>
+#include <unordered_set>
+#include <variant>
+#include <vector>
+using uint8 = uint8_t;
+using uint16 = uint16_t;
+using uint32 = uint32_t;
+using uint64 = uint64_t;
+constexpr uint8 INVENTORY_SLOT_BAG_0 = 255, NULL_BAG = 0, NULL_SLOT = 0;
+constexpr int ITEM_CHANGED = 1, ITEM_FIELD_DURATION = 0, UNIT_STATE_CASTING = 1;
+constexpr int BIND_WHEN_PICKED_UP = 1, BIND_QUEST_ITEM = 4;
+constexpr int MAX_ENCHANTMENT_SLOT = 3, MAX_ITEM_PROTO_SPELLS = 3;
+constexpr int ITEM_SPELLTRIGGER_ON_USE = 0, TRIGGERED_FULL_MASK = 1, TRIGGERED_NONE = 0;
+constexpr int ACHIEVEMENT_CRITERIA_TYPE_OWN_ITEM = 1;
+using EnchantmentSlot = int;
+enum SpellCastResult { SPELL_CAST_OK, SPELL_FAILED_ERROR };
+enum InventoryResult { EQUIP_ERR_OK, EQUIP_ERR_FULL };
+enum Statement { CHAR_SEL_BOT_CONSUMABLE_TOKEN, CHAR_REP_BOT_CONSUMABLE_RECEIPT,
+    CHAR_SEL_BOT_CONSUMABLE_RECEIPT, CHAR_REP_INVENTORY_ITEM, CHAR_DEL_BOT_CONSUMABLE,
+    CHAR_UPD_BOT_CONSUMABLE, CHAR_INS_BOT_CONSUMABLE };
+struct Guid { uint64 value; uint32 GetCounter() const { return uint32(value); }
+    uint64 GetRawValue() const { return value; } };
+struct Field { std::variant<std::string, bool> v; template<class T> T Get() const { return std::get<T>(v); } };
+struct Result { Field f; Field* Fetch() { return &f; } };
+struct Prepared { Statement id; std::vector<std::variant<uint64, std::string>> p;
+    template<class T> void SetData(int i, T value) { if (p.size() <= size_t(i)) p.resize(i+1);
+        if constexpr (std::is_convertible_v<T, std::string>) p[i] = std::string(value); else p[i] = uint64(value); }
+    uint64 n(int i) const { return std::get<uint64>(p[i]); }
+    std::string s(int i) const { return std::get<std::string>(p[i]); }
+};
+struct Durable { std::map<uint32, uint32> inventory; uint32 bank = 0; std::string receipt; } durable;
+struct Transaction { std::vector<std::function<void(Durable&)>> writes; void Append(Prepared* raw) {
+    auto stmt = std::shared_ptr<Prepared>(raw);
+    writes.push_back([stmt](Durable& d) { switch(stmt->id) {
+        case CHAR_INS_BOT_CONSUMABLE: d.bank += uint32(stmt->n(3)); break;
+        case CHAR_DEL_BOT_CONSUMABLE: d.bank = 0; break;
+        case CHAR_UPD_BOT_CONSUMABLE: if (d.bank > 1) --d.bank; break;
+        case CHAR_REP_BOT_CONSUMABLE_RECEIPT: d.receipt = stmt->s(1); break;
+        default: break;
+    }});
+} };
+using CharacterDatabaseTransaction = std::shared_ptr<Transaction>;
+struct DB { bool fail = false, lostAck = false; int serial = 0; std::function<void()> duringCommit;
+    uint8 GetAsyncThreadCount() const { return 1; }
+    Prepared* GetPreparedStatement(Statement id) { return new Prepared{id}; }
+    std::shared_ptr<Result> Query(Prepared* raw) { std::unique_ptr<Prepared> s(raw);
+        if (s->id == CHAR_SEL_BOT_CONSUMABLE_TOKEN) return std::make_shared<Result>(Result{{std::to_string(++serial)}});
+        return std::make_shared<Result>(Result{{durable.receipt == s->s(1)}}); }
+    CharacterDatabaseTransaction BeginTransaction() { return std::make_shared<Transaction>(); }
+    struct Callback { std::future<bool> m_future; };
+    Callback AsyncCommitTransaction(CharacterDatabaseTransaction t) {
+        std::promise<bool> p; auto future = p.get_future();
+        if (duringCommit) duringCommit();
+        if (!fail) { auto next = durable; for (auto& w : t->writes) w(next); durable = next; }
+        p.set_value(!fail && !lostAck); return {std::move(future)};
+    }
+} CharacterDatabase;
+#define ASSERT(condition, ...) assert(condition)
+namespace Acore { template<class... T> std::string StringFormat(char const* msg, T...) { return msg; } }
+struct _Spell { int SpellId = 0, SpellTrigger = 0; };
+struct ItemTemplate { int Bonding = 0; _Spell Spells[3]{{1,0},{0,0},{0,0}}; } itemTemplate;
+struct Player;
+struct Item { uint32 id, entry, count; uint16 pos; bool changed = false;
+    inline static uint32 nextGuid = 100;
+    Guid GetGUID() const { return {id}; } uint16 GetPos() const { return pos; }
+    uint32 GetEntry() const { return entry; } uint32 GetCount() const { return count; }
+    bool IsInTrade() const { return false; } bool IsBag() const { return false; }
+    bool IsNotEmptyBag() const { return false; } bool IsWrapped() const { return false; }
+    int GetItemRandomPropertyId() const { return 0; } uint32 GetUInt32Value(int) const { return 0; }
+    int GetEnchantmentId(int) const { return 0; }
+    ItemTemplate const* GetTemplate() const { return &itemTemplate; }
+    void SetBinding(bool) {} void SetCount(uint32 n) { count=n; }
+    void SetState(int, Player*) { changed=true; } void SendUpdateToPlayer(Player*) {}
+    void DeleteFromInventoryDB(CharacterDatabaseTransaction) const {}
+    void DeleteFromDB(CharacterDatabaseTransaction t) const {
+        auto guid=id; t->writes.push_back([guid](Durable& d) {d.inventory.erase(guid);}); }
+    void SaveToDBSnapshot(CharacterDatabaseTransaction t, uint32 n) const {
+        auto guid=id; t->writes.push_back([guid,n](Durable& d){d.inventory[guid]=n;}); }
+    static Item* CreateItem(uint32 entry, uint32 count, Player*) {return new Item{++nextGuid,entry,count,0};}
+};
+using Bag = Item;
+struct ItemPosCount { uint16 pos; uint32 count; };
+using ItemPosCountVec = std::vector<ItemPosCount>;
+struct Player { std::map<uint16,std::unique_ptr<Item>> items; bool full = false; uint32 announced = 0;
+    Guid GetGUID() const {return {1};} Bag const* GetBagByPos(uint8) const {return nullptr;}
+    Item* GetItemByPos(uint16 pos) {auto i=items.find(pos); return i==items.end()?nullptr:i->second.get();}
+    void DestroyItem(uint8 bag,uint8 slot,bool) {items.erase(uint16(bag)<<8|slot);}
+    void ItemRemovedQuestCheck(uint32,uint32) {} void ItemAddedQuestCheck(uint32,uint32) {}
+    void UpdateAchievementCriteria(int,uint32,uint32) {}
+    void SendEquipError(InventoryResult,void*,void*,uint32) {}
+    InventoryResult CanStoreNewItem(uint8,uint8,ItemPosCountVec& dest,uint32,uint32 n) {
+        if(full) return EQUIP_ERR_FULL;
+        auto pos=uint16(0xff01); dest.push_back({pos,n}); return EQUIP_ERR_OK; }
+    Item* StoreItem(ItemPosCountVec const& dest,Item* raw,bool) {
+        auto pos=dest[0].pos; if (auto* existing=GetItemByPos(pos)) {existing->count+=raw->count;delete raw;return existing;}
+        raw->pos=pos;items[pos].reset(raw);return raw; }
+    void SendNewItem(Item*,uint32 n,bool,bool) {announced+=n;}
+};
+struct Creature { bool casting=false, eligible=true; bool HasUnitState(int) const {return casting;} };
+struct bot_ai {static bool CanUseConsumable(ItemTemplate const*,Creature const* b){return b->eligible;}};
+struct ObjectMgr {ItemTemplate const* GetItemTemplate(uint32){return &itemTemplate;}} objectMgr;
+auto* sObjectMgr=&objectMgr;
+struct ScriptMgr {void OnPlayerStoreNewItem(Player*,Item*,uint32){}} scriptMgr;
+auto* sScriptMgr=&scriptMgr;
+struct SpellInfo {} spellInfo;
+struct SpellMgr {SpellInfo const* GetSpellInfo(int){return &spellInfo;}} spellMgr;
+auto* sSpellMgr=&spellMgr;
+struct SpellCastTargets {void SetUnitTarget(Creature*){}};
+struct Spell {inline static bool rejected=false; inline static int started=0;
+    Spell(Creature*,SpellInfo const*,int){}
+    SpellCastResult prepare(SpellCastTargets*,void*,std::function<SpellCastResult()> const& gate) {
+        auto result = rejected ? SPELL_FAILED_ERROR : gate();
+        if(result==SPELL_CAST_OK) ++started; delete this; return result;
+    }
+};
+struct StoredConsumableRow { uint64 id=1; uint32 ownerGuid=1,ownerAccount=1,itemEntry=100,itemCount=0; };
+bool IsBotBuffConsumable(ItemTemplate const* p) {return p!=nullptr;}
+uint32 GetOwnerGuidLow(Player*) {return 1;} uint32 GetOwnerAccountId(Player*) {return 1;}
+Item* FindPlayerItemByLuaBagSlot(Player* p,uint32,uint32 slot){return p->GetItemByPos(uint16(0xff00|slot));}
+bool ResolveClientBagSlot(Player*,uint32,uint32 slot,uint8& bag,uint8& out){bag=255;out=uint8(slot);return true;}
+bool LoadStoredConsumableRow(uint32 owner,uint64 id,StoredConsumableRow& row){
+    if(owner!=1||id!=1||!durable.bank)return false;row.itemCount=durable.bank;return true;}
+
+// PRODUCTION_FUNCTIONS
+
+void reset() {durable={};CharacterDatabase.fail=false;CharacterDatabase.lostAck=false;
+    CharacterDatabase.duringCommit={};Spell::rejected=false;Spell::started=0;itemTemplate.Spells[1]={0,0};}
+void add(Player& p,uint32 guid,uint8 slot,uint32 count) {
+    p.items[uint16(0xff00|slot)]=std::make_unique<Item>(Item{guid,100,count,uint16(0xff00|slot)});
+    durable.inventory[guid]=count;
+}
+int main() {
+    std::string error; uint32 count=0, entry=0;
+    reset(); Player p; add(p,1,1,10); add(p,2,2,20);
+    CharacterDatabase.duringCommit=[&]{
+        assert(p.GetItemByPos(0xff02)->count==20 && durable.bank==0);
+        std::thread duplicate([]{ConsumableReservation r(1);assert(!r);}); duplicate.join();
+    };
+    assert(DepositConsumable(&p,0,2,3,count,error));
+    assert(count==3&&durable.bank==3&&durable.inventory[1]==10&&durable.inventory[2]==17);
+    assert(p.GetItemByPos(0xff01)->count==10&&p.GetItemByPos(0xff02)->count==17);
+    CharacterDatabase.duringCommit={};CharacterDatabase.fail=true;
+    assert(!DepositConsumable(&p,0,2,2,count,error));
+    assert(durable.bank==3&&p.GetItemByPos(0xff02)->count==17);CharacterDatabase.fail=false;
+    // Full bags and failed withdrawal preserve both sides and send no success notification.
+    p.full=true;assert(!WithdrawStoredConsumableAll(&p,1,1,entry,count,error));assert(durable.bank==3&&p.announced==0);
+    p.full=false;CharacterDatabase.fail=true;
+    assert(!WithdrawStoredConsumableAll(&p,1,1,entry,count,error));assert(durable.bank==3&&p.GetItemByPos(0xff01)->count==10);
+    CharacterDatabase.fail=false;CharacterDatabase.lostAck=true;
+    assert(WithdrawStoredConsumableAll(&p,1,1,entry,count,error));
+    assert(durable.bank==0&&durable.inventory[1]==13&&p.GetItemByPos(0xff01)->count==13);
+    assert(!WithdrawStoredConsumableAll(&p,1,1,entry,count,error)); // duplicate last-row withdrawal
+    reset(); Player empty;durable.bank=1;
+    assert(WithdrawStoredConsumableAll(&empty,1,1,entry,count,error));
+    auto* created=empty.GetItemByPos(0xff01);assert(created&&durable.inventory[created->id]==1&&durable.bank==0);
+    // Logout/reload after an acknowledged transfer sees the same count and exact persisted GUID.
+    auto id=created->id;empty.items.clear();assert(durable.inventory[id]==1);
+    reset(); Player all;add(all,10,1,1);assert(DepositConsumable(&all,0,1,0,count,error));
+    assert(all.items.empty()&&durable.inventory.empty()&&durable.bank==1);
+    Creature bot;StoredConsumableRow row;row.itemCount=1;error.clear();Spell::rejected=true;
+    assert(!CastBotStoredConsumable(&bot,row,error));assert(durable.bank==1&&Spell::started==0);
+    Spell::rejected=false;CharacterDatabase.fail=true;
+    assert(!CastBotStoredConsumable(&bot,row,error));assert(durable.bank==1&&Spell::started==0);
+    CharacterDatabase.fail=false;CharacterDatabase.lostAck=true;error.clear();
+    itemTemplate.Spells[1]={2,0};assert(CastBotStoredConsumable(&bot,row,error));
+    assert(durable.bank==0&&Spell::started==2); // multiple item spells pay once, even after lost acknowledgement
+    std::cout<<"PASS: production bank functions, delayed commit/reservation, partial/full deposit, rollback, bags, logout, duplicate, rejected cast, receipt, multi-spell use\n";
+}

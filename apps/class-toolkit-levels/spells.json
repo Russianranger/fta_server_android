@@ -1,0 +1,314 @@
+[
+  {
+    "id": 3411,
+    "name": "Intervene",
+    "class_name": "Warrior",
+    "level": 60
+  },
+  {
+    "id": 23920,
+    "name": "Spell Reflection",
+    "class_name": "Warrior",
+    "level": 60
+  },
+  {
+    "id": 55694,
+    "name": "Enraged Regeneration",
+    "class_name": "Warrior",
+    "level": 60
+  },
+  {
+    "id": 57755,
+    "name": "Heroic Throw",
+    "class_name": "Warrior",
+    "level": 60
+  },
+  {
+    "id": 64382,
+    "name": "Shattering Throw",
+    "class_name": "Warrior",
+    "level": 60
+  },
+  {
+    "id": 31801,
+    "name": "Seal of Vengeance",
+    "class_name": "Paladin",
+    "level": 60
+  },
+  {
+    "id": 32223,
+    "name": "Crusader Aura",
+    "class_name": "Paladin",
+    "level": 60
+  },
+  {
+    "id": 53736,
+    "name": "Seal of Corruption",
+    "class_name": "Paladin",
+    "level": 60
+  },
+  {
+    "id": 34026,
+    "name": "Kill Command",
+    "class_name": "Hunter",
+    "level": 60
+  },
+  {
+    "id": 34477,
+    "name": "Misdirection",
+    "class_name": "Hunter",
+    "level": 60
+  },
+  {
+    "id": 34600,
+    "name": "Snake Trap",
+    "class_name": "Hunter",
+    "level": 60
+  },
+  {
+    "id": 53271,
+    "name": "Master's Call",
+    "class_name": "Hunter",
+    "level": 60
+  },
+  {
+    "id": 53351,
+    "name": "Kill Shot",
+    "class_name": "Hunter",
+    "level": 60
+  },
+  {
+    "id": 60192,
+    "name": "Freezing Arrow",
+    "class_name": "Hunter",
+    "level": 60
+  },
+  {
+    "id": 61846,
+    "name": "Aspect of the Dragonhawk",
+    "class_name": "Hunter",
+    "level": 60
+  },
+  {
+    "id": 62757,
+    "name": "Call Stabled Pet",
+    "class_name": "Hunter",
+    "level": 60
+  },
+  {
+    "id": 5938,
+    "name": "Shiv",
+    "class_name": "Rogue",
+    "level": 60
+  },
+  {
+    "id": 26679,
+    "name": "Deadly Throw",
+    "class_name": "Rogue",
+    "level": 60
+  },
+  {
+    "id": 31224,
+    "name": "Cloak of Shadows",
+    "class_name": "Rogue",
+    "level": 60
+  },
+  {
+    "id": 32645,
+    "name": "Envenom",
+    "class_name": "Rogue",
+    "level": 60
+  },
+  {
+    "id": 51723,
+    "name": "Fan of Knives",
+    "class_name": "Rogue",
+    "level": 60
+  },
+  {
+    "id": 57934,
+    "name": "Tricks of the Trade",
+    "class_name": "Rogue",
+    "level": 60
+  },
+  {
+    "id": 32375,
+    "name": "Mass Dispel",
+    "class_name": "Priest",
+    "level": 60
+  },
+  {
+    "id": 32546,
+    "name": "Binding Heal",
+    "class_name": "Priest",
+    "level": 60
+  },
+  {
+    "id": 34433,
+    "name": "Shadowfiend",
+    "class_name": "Priest",
+    "level": 60
+  },
+  {
+    "id": 3714,
+    "name": "Path of Frost",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 42650,
+    "name": "Army of the Dead",
+    "class_name": "Death knight",
+    "level": 70
+  },
+  {
+    "id": 45529,
+    "name": "Blood Tap",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 48265,
+    "name": "Unholy Presence",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 48707,
+    "name": "Anti-Magic Shell",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 48743,
+    "name": "Death Pact",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 48792,
+    "name": "Icebound Fortitude",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 49020,
+    "name": "Obliterate",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 56222,
+    "name": "Dark Command",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 56815,
+    "name": "Rune Strike",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 61999,
+    "name": "Raise Ally",
+    "class_name": "Death knight",
+    "level": 60
+  },
+  {
+    "id": 2062,
+    "name": "Earth Elemental Totem",
+    "class_name": "Shaman",
+    "level": 60
+  },
+  {
+    "id": 2894,
+    "name": "Fire Elemental Totem",
+    "class_name": "Shaman",
+    "level": 60
+  },
+  {
+    "id": 3738,
+    "name": "Wrath of Air Totem",
+    "class_name": "Shaman",
+    "level": 60
+  },
+  {
+    "id": 51514,
+    "name": "Hex",
+    "class_name": "Shaman",
+    "level": 60
+  },
+  {
+    "id": 30449,
+    "name": "Spellsteal",
+    "class_name": "Mage",
+    "level": 60
+  },
+  {
+    "id": 42955,
+    "name": "Conjure Refreshment",
+    "class_name": "Mage",
+    "level": 60
+  },
+  {
+    "id": 43987,
+    "name": "Ritual of Refreshment",
+    "class_name": "Mage",
+    "level": 60
+  },
+  {
+    "id": 55342,
+    "name": "Mirror Image",
+    "class_name": "Mage",
+    "level": 60
+  },
+  {
+    "id": 28176,
+    "name": "Fel Armor",
+    "class_name": "Warlock",
+    "level": 60
+  },
+  {
+    "id": 29858,
+    "name": "Soulshatter",
+    "class_name": "Warlock",
+    "level": 60
+  },
+  {
+    "id": 29893,
+    "name": "Ritual of Souls",
+    "class_name": "Warlock",
+    "level": 60
+  },
+  {
+    "id": 48018,
+    "name": "Demonic Circle: Summon",
+    "class_name": "Warlock",
+    "level": 60
+  },
+  {
+    "id": 48020,
+    "name": "Demonic Circle: Teleport",
+    "class_name": "Warlock",
+    "level": 60
+  },
+  {
+    "id": 22570,
+    "name": "Maim",
+    "class_name": "Druid",
+    "level": 60
+  },
+  {
+    "id": 33786,
+    "name": "Cyclone",
+    "class_name": "Druid",
+    "level": 60
+  },
+  {
+    "id": 52610,
+    "name": "Savage Roar",
+    "class_name": "Druid",
+    "level": 60
+  }
+]

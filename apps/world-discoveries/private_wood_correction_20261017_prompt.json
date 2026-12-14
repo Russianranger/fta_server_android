@@ -1,0 +1,66 @@
+{
+  "tool": "built-in image_gen",
+  "prompt_join": "Join each prompt array with one space.",
+  "generated_directory": "C:/Users/Randall/.codex/generated_images/01a148d0-e8cd-7e40-aa56-70f3ea6bdcfb",
+  "bridge_posts_color": {
+    "generated_file": "exec-82a3ce5d-186c-408c-9fba-fa8437082540.png",
+    "prompt": [
+      "Color-only correction of image 1, the existing modern WoW bridge-post diffuse texture. KEEP its",
+      "chunky broad sculpted grain, every knot position and outline, soft bevel paintwork and exact",
+      "full-bleed tall layout. Remove the strong yellow/ochre/golden hue that makes it turn olive-green in",
+      "Duskwood. Use a restrained neutral walnut/cocoa brown with subtle red-brown undertones and",
+      "gray-brown weathering, distinctly less yellow and less saturated. Approximate midtone RGB 110,70,57",
+      "(#6e4639); muted highlight RGB 150,112,94; dark recess RGB 58,39,34. These are natural brown wood",
+      "colors, not red paint or burgundy. Preserve moderate readability and the current overall darkness.",
+      "Image 2 is the in-game environment showing the UNWANTED olive cast on the current bridge; use it",
+      "only to understand the cool blue-green ambient lighting and subdued landscape. Output ONLY the",
+      "corrected opaque wood atlas, no scene, no added detail, no new grain, no extra cracks, no lighting",
+      "gradient, no text or border. Retain the 1:4 portrait aspect ratio for 256x1024 texture use."
+    ]
+  },
+  "bridge_posts_final": {
+    "generated_file": "exec-73ba76da-1e0c-42cc-ad0f-58d048acaf2a.png",
+    "prompt": [
+      "Remove the solid black side margins from this wood texture image. Extend the SAME existing neutral",
+      "walnut/cocoa brown wood artwork seamlessly to fill the ENTIRE image from left edge to right edge and",
+      "top to bottom. Preserve its exact brown palette, chunky broad grain style, soft highlights and large",
+      "knots. This must be a full-bleed OPAQUE game diffuse texture with wood covering every pixel. No",
+      "black or empty border, no framing, no vignette, no margins, no outline, no extra shadows, no",
+      "background. Do not make the wood yellower, more golden, greener or brighter. Output only the",
+      "continuous full-canvas portrait wood texture; its dimensions will be normalized for the game",
+      "afterward."
+    ]
+  },
+  "bridge_planks": {
+    "generated_file": "exec-011a2171-403e-45d3-9511-bd1a48dad3c4.png",
+    "prompt": [
+      "Color-only correction of image 1, the 2:1 modern WoW bridge plank/rail diffuse atlas. Keep its exact",
+      "chunky hand-painted grain, broad brush shapes, all plank seams, fastener count and centers, vertical",
+      "side strips, bevels and existing UV layout. Match ALL the wood to the restrained NEUTRAL",
+      "WALNUT/COCOA BROWN palette of image 2. Remove the current ochre/golden/yellow bias that turns olive",
+      "under Duskwood lighting. Use subtle red-brown undertones and gray-brown weathering: midtone around",
+      "RGB 110,70,57 (#6e4639), subdued highlight around 150,112,94, recess around 58,39,34. Natural",
+      "desaturated weathered brown wood, no red paint, burgundy or orange varnish. Keep the rivets dull",
+      "dark gray iron. Preserve current overall darkness and readable forms; recolor only, no changes to",
+      "grain structure, hardware or geometry. Output only an opaque full-bleed rectangular 2:1 texture",
+      "atlas, no border, no margins, no vignette, no added lighting, text or environment."
+    ]
+  },
+  "wetlands_fences": {
+    "generated_file": "exec-c0a6e3d6-ad18-4ebd-aa1c-1e6c30f07eb8.png",
+    "prompt": [
+      "Edit image 1, a square game diffuse UV atlas. Change ONLY the wooden log region in its lower middle",
+      "(approximately x=25% to 62.5%, y=50% to 100%), including its pale cut-end band at the top of that",
+      "wood region. Retexture that yellow/blond log wood into DARK neutral weathered walnut/cocoa brown,",
+      "matching the restrained brown of image 2. Use broader clean hand-painted modern Warcraft grain, a",
+      "few confident chunky grain shapes, subtle dark knots and modest soft bevel highlights. The end grain",
+      "should be slightly lighter BROWN than the post sides, never pale cream or white. Preserve the exact",
+      "atlas layout, every island boundary and orientation; retain the original vertical grain direction",
+      "and cut-end position. Extend the dark wood color about 8 pixels past the wood island edges as",
+      "sampling bleed; this is a private copy used only for the wooden fence models. Keep the stone, carved",
+      "panels and other atlas regions as they are. No new plank seams, straps, hardware, moss, lighting",
+      "gradients, scenery, text or borders. Full-bleed opaque square texture, 1024x1024. The wood must be",
+      "much darker and less yellow than the current image, with an earthy desaturated brown palette."
+    ]
+  }
+}

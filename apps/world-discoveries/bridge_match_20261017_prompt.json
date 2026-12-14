@@ -1,0 +1,91 @@
+{
+  "tool": "built-in image_gen",
+  "prompt_join": "Join each prompt array with one space.",
+  "generated_directory": "C:\\Users\\Randall\\.codex\\generated_images\\01a148d0-e8cd-7e40-aa56-70f3ea6bdcfb",
+  "planks": {
+    "generated_file": "exec-18b5cc2d-7fa1-4843-80df-f30fb1afa1a6.png",
+    "prompt": [
+      "Edit target: the first image is a square 1024x1024 game diffuse texture atlas for a World of",
+      "Warcraft wooden bridge, currently too pale. Recolor this atlas into medium-dark weathered brown wood",
+      "that matches the brown shared fence-post material in image 2 and the existing Elwynn fence wood in",
+      "image 3. Image 2 is the primary color reference: subdued warm walnut/aged oak with earthy brown",
+      "shadows and restrained ochre-brown grain, rather than ivory, gray-white, bright yellow, orange or",
+      "black. The wood should be about half the perceptual brightness of the pale edit target. The two",
+      "vertical metal bands and screw heads must become dull dark iron, without bright silver highlights,",
+      "in harmony with the brown wood. Strictly preserve the exact original layout, geometry, plank count",
+      "and seams, horizontal wood-grain flow, every screw location, vertical metal band width and position,",
+      "scratches, texture scale, edge alignment and seamless tiling. This is a diffuse atlas recolor, not a",
+      "scene or bridge illustration. Keep all geometry features at identical pixel locations; retain the",
+      "existing hand-painted game texture detail. No borders, text, new objects, perspective, cast shadows,",
+      "or lighting gradients. Output the same square full-bleed atlas, opaque."
+    ]
+  },
+  "posts": {
+    "generated_file": "exec-aa470d2b-3d9b-48ca-951e-7b6dd9c563e8.png",
+    "prompt": [
+      "Edit target: image 1 is a 512x1024 vertical wood diffuse atlas used by separate fence posts and",
+      "wooden bridge posts in World of Warcraft. Color-match this existing post wood to the installed",
+      "Elwynn fence wood in image 2, especially the broad horizontal rail wood in the lower left rectangle",
+      "and the long wooden post rectangle in the upper middle. Its current olive-gray brown is mismatched",
+      "beside that fence. Shift the post wood to the same subdued warm aged-oak brown as those reference",
+      "fence rails: earthy warm brown, restrained ochre highlights, deep brown cracks. Match the average",
+      "wood hue, brightness, and saturation of image 2 rather than inventing a new palette. Image 3 is the",
+      "darker bridge deck it also sits beside; the posts should sit naturally with that deck. Do not",
+      "lighten to cream, pale gray, blonde wood or white. Do not make it orange, glossy or intensely",
+      "saturated. Strict invariants: recolor only; preserve the exact original vertical grain, knots,",
+      "cracks, chiselled top edge, every shape and boundary, and UV layout at identical positions. Do not",
+      "add any new shapes, planks, grain or borders. Maintain the original portrait 1:2 aspect ratio and",
+      "full-bleed opaque diffuse atlas. No lighting gradients, cast shadows, environment, text,",
+      "perspective, frame or actual 3D post illustration."
+    ]
+  },
+  "fence_atlas": {
+    "generated_file": "exec-95a0f479-74de-4563-935a-ea1d4e37d760.png",
+    "prompt": [
+      "Edit target: image 1 is the complete 512x512 UV diffuse atlas for Elwynn wooden fences in World of",
+      "Warcraft. Recolor ALL its wooden rails, embedded posts, post caps, end-grain pieces and small wood",
+      "sections into one consistent medium-dark weathered aged-oak brown. Match the brown timber palette",
+      "and restrained saturation of image 2 (shared fence-post wood) and image 3 (the finished matching",
+      "bridge deck). Remove the current bright golden-orange/yellow wood appearance; use subdued earthy",
+      "warm brown midtones, dark brown recesses, and modest warm-brown grain highlights. The fence and",
+      "bridge must read as one matching wood set, with no white or pale posts, no orange varnish and no",
+      "green-gray wood. Strict recolor-only edit: lock every UV island in image 1 at its exact current",
+      "location, size, shape and orientation. Preserve each rail edge, grain line, knot, cut-face rings,",
+      "cap, seam, gap/background and all atlas boundaries. Keep the same native Warcraft hand-painted",
+      "texture style. Flat diffuse atlas only, no added directional light, shadows, new cracks, objects,",
+      "text or borders. Output a square full-bleed opaque atlas, identical composition."
+    ]
+  },
+  "simple_posts": {
+    "generated_file": "exec-6cbba477-d4c6-4c1a-9b95-1a60def3c422.png",
+    "prompt": [
+      "Recolor ONLY image 1, the 256x512 UV diffuse atlas for a simple Elwynn wooden fence post in World of",
+      "Warcraft. Match its timber to the subdued medium-dark aged-oak brown in image 2, which is the",
+      "finished shared wooden bridge/fence post material. This must look like the same wood set in-game.",
+      "Replace its strongly orange-yellow midtones and extremely pale cream pointed top/cut end with",
+      "restrained weathered warm brown; keep the top end grain just slightly lighter brown than the post",
+      "sides, never ivory or white. Image 3 is the matching bridge deck palette. Keep the exact existing",
+      "composition and 1:2 aspect ratio, the pointed end-grain silhouette at top, the horizontal transition",
+      "at the same vertical position, the black rail-socket opening at exactly its location and shape, all",
+      "grain, cracks, holes, and edge tiling. Color adjustment only, no newly drawn features or",
+      "rearrangement. Keep a flat native Warcraft hand-painted diffuse texture, opaque and full bleed. No",
+      "environment, text, borders, gradients or extra lighting."
+    ]
+  },
+  "simple_rails": {
+    "generated_file": "exec-9991c689-d1db-44cf-8b4b-1f773a144b39.png",
+    "prompt": [
+      "Edit target: image 1 is the square diffuse UV texture for the rails of a simple Elwynn wooden fence",
+      "in World of Warcraft. Recolor the entire current orange-gold wood into the same subdued medium-dark",
+      "weathered aged-oak brown as image 2 (the finished shared fence/bridge post) and image 3 (finished",
+      "bridge deck). Treat these as a matching wood set. Preserve image 1 exactly in layout, including the",
+      "two narrow horizontal rail/trim bands at the top, the vertical grain field underneath, every broad",
+      "swirling grain stroke, knots, cracks, edges and native tiling. Keep the warm earthy brown midtones",
+      "and modest ochre-brown grain highlights of image 2; avoid yellow-orange varnish, ivory-white grain,",
+      "gray-green wood, near-black wood, or glossy shine. Color adjustment only, no new grain, seams,",
+      "geometry, objects, changed composition or atlas scale. Flat diffuse hand-painted Warcraft game",
+      "texture, opaque, square and full bleed, with no new directional light, shadows, gradient lighting,",
+      "text or borders."
+    ]
+  }
+}

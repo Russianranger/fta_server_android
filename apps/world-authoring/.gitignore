@@ -1,0 +1,8 @@
+__pycache__/
+local-store/
+metrics-cache/
+cave-lab/
+dungeon-lab/
+research/
+verification/
+*.blend1

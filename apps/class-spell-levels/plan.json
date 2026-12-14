@@ -1,0 +1,12 @@
+{
+  "spell_levels": {"779": 16, "780": 24, "769": 34},
+  "trainer_levels": [
+    {"trainer": 33, "spell": 779, "before": 40, "after": 16, "name": "Swipe (Bear) Rank 1"},
+    {"trainer": 33, "spell": 780, "before": 40, "after": 24, "name": "Swipe (Bear) Rank 2"},
+    {"trainer": 33, "spell": 769, "before": 40, "after": 34, "name": "Swipe (Bear) Rank 3"},
+    {"trainer": 16, "spell": 30482, "before": 62, "after": 45, "name": "Molten Armor Rank 1"},
+    {"trainer": 16, "spell": 66, "before": 68, "after": 60, "name": "Invisibility"},
+    {"trainer": 14, "spell": 2825, "before": 70, "after": 60, "name": "Bloodlust"},
+    {"trainer": 14, "spell": 32182, "before": 70, "after": 60, "name": "Heroism"}
+  ]
+}

@@ -1,0 +1,490 @@
+[
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_440223_Hand_M.blp",
+    "sha256": "28c053dcb5416a7bb9abd94192a312270ba70c08edd9b769eee8849aeea0ad22"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_440223_Hand_F.blp",
+    "sha256": "28c053dcb5416a7bb9abd94192a312270ba70c08edd9b769eee8849aeea0ad22"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_440823_Hand_M.blp",
+    "sha256": "70e33927874aa77c98a496e78346f3597d66d9415f9e74b72f751a69ca4a422d"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_440823_Hand_F.blp",
+    "sha256": "70e33927874aa77c98a496e78346f3597d66d9415f9e74b72f751a69ca4a422d"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_441023_Hand_M.blp",
+    "sha256": "75f57828f826ec43e58ae72a1d7996c70fba7af03116c4f30ae53f9da92fa886"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_441023_Hand_F.blp",
+    "sha256": "75f57828f826ec43e58ae72a1d7996c70fba7af03116c4f30ae53f9da92fa886"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_441223_Hand_M.blp",
+    "sha256": "875df1518215b850a1fb12345923aefde562c60fb6f4885a1d7f673a7322903b"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_441223_Hand_F.blp",
+    "sha256": "875df1518215b850a1fb12345923aefde562c60fb6f4885a1d7f673a7322903b"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_480503_Hand_M.blp",
+    "sha256": "bb1dcb5db9b7ef6da0ca8d100f3fa8905ea7373a8249e269f7fea364b9f35346"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_480503_Hand_F.blp",
+    "sha256": "bb1dcb5db9b7ef6da0ca8d100f3fa8905ea7373a8249e269f7fea364b9f35346"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_480823_Hand_M.blp",
+    "sha256": "9d0da6dcf3df16d4292ccb1f2b38afdd22461a527a2a531a806996e575061de9"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_480823_Hand_F.blp",
+    "sha256": "9d0da6dcf3df16d4292ccb1f2b38afdd22461a527a2a531a806996e575061de9"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_480643_Hand_M.blp",
+    "sha256": "76101fd7555dacf6644fcb35b246618c048aafbbf206b6fb5e785971750a0d82"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_480643_Hand_F.blp",
+    "sha256": "76101fd7555dacf6644fcb35b246618c048aafbbf206b6fb5e785971750a0d82"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484200_ArmUpper_M.blp",
+    "sha256": "0324ffaa6238d7d82055d4ba39e68942100ce729de23156307be40f1b84f1b08"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484200_ArmUpper_F.blp",
+    "sha256": "0324ffaa6238d7d82055d4ba39e68942100ce729de23156307be40f1b84f1b08"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484200_TorsoUpper_M.blp",
+    "sha256": "911800c30da3e6838dbd922d14fa4869b620289c559530ccd485df1ad77c1412"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484200_TorsoUpper_F.blp",
+    "sha256": "911800c30da3e6838dbd922d14fa4869b620289c559530ccd485df1ad77c1412"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484200_TorsoLower_M.blp",
+    "sha256": "aaf7ccb4686757645d420e68b07c52ed177a1ab1eca7bb1e41b20bb705227ae8"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484200_TorsoLower_F.blp",
+    "sha256": "aaf7ccb4686757645d420e68b07c52ed177a1ab1eca7bb1e41b20bb705227ae8"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484201_LegUpper_M.blp",
+    "sha256": "c1982d2d4d43061760f4b46093b6acd4194ada3d76d30717582cd040d2524775"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484201_LegUpper_F.blp",
+    "sha256": "c1982d2d4d43061760f4b46093b6acd4194ada3d76d30717582cd040d2524775"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484201_LegLower_M.blp",
+    "sha256": "dcecfc0bd97e42070d9446db36922c843a1c00b1480c21a2af3d71c327754f9e"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484201_LegLower_F.blp",
+    "sha256": "dcecfc0bd97e42070d9446db36922c843a1c00b1480c21a2af3d71c327754f9e"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484202_ArmLower_M.blp",
+    "sha256": "893eab80ab2e3825765198175bd0d3e1fcb9d802ff6707835df2da7f3ea82536"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484202_ArmLower_F.blp",
+    "sha256": "893eab80ab2e3825765198175bd0d3e1fcb9d802ff6707835df2da7f3ea82536"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484203_ArmLower_M.blp",
+    "sha256": "405790e7a823f064e1ea64bc8c3a49f8297a04450aee732f1e9696c3b8e336c9"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484203_ArmLower_F.blp",
+    "sha256": "405790e7a823f064e1ea64bc8c3a49f8297a04450aee732f1e9696c3b8e336c9"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484203_Hand_M.blp",
+    "sha256": "da9493f1728ffe816cdb3089258e5d05360ca3dcb9e0b8739823f09eae146c90"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484203_Hand_F.blp",
+    "sha256": "da9493f1728ffe816cdb3089258e5d05360ca3dcb9e0b8739823f09eae146c90"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484204_LegLower_M.blp",
+    "sha256": "dcecfc0bd97e42070d9446db36922c843a1c00b1480c21a2af3d71c327754f9e"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484204_LegLower_F.blp",
+    "sha256": "dcecfc0bd97e42070d9446db36922c843a1c00b1480c21a2af3d71c327754f9e"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484204_Foot_M.blp",
+    "sha256": "399fff4d0a50fe57939fe587bc69f7972fc03c7c99edb5b6d86a08d9b3364527"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484204_Foot_F.blp",
+    "sha256": "399fff4d0a50fe57939fe587bc69f7972fc03c7c99edb5b6d86a08d9b3364527"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484205_LegUpper_M.blp",
+    "sha256": "7086ae243758a85ba0c2c42e13966e5992aef2725ebf5def0e2205b93bd8c6c3"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484205_LegUpper_F.blp",
+    "sha256": "7086ae243758a85ba0c2c42e13966e5992aef2725ebf5def0e2205b93bd8c6c3"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484220_ArmUpper_M.blp",
+    "sha256": "0324ffaa6238d7d82055d4ba39e68942100ce729de23156307be40f1b84f1b08"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484220_ArmUpper_F.blp",
+    "sha256": "0324ffaa6238d7d82055d4ba39e68942100ce729de23156307be40f1b84f1b08"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484220_TorsoUpper_M.blp",
+    "sha256": "911800c30da3e6838dbd922d14fa4869b620289c559530ccd485df1ad77c1412"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484220_TorsoUpper_F.blp",
+    "sha256": "911800c30da3e6838dbd922d14fa4869b620289c559530ccd485df1ad77c1412"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484220_TorsoLower_M.blp",
+    "sha256": "aaf7ccb4686757645d420e68b07c52ed177a1ab1eca7bb1e41b20bb705227ae8"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484220_TorsoLower_F.blp",
+    "sha256": "aaf7ccb4686757645d420e68b07c52ed177a1ab1eca7bb1e41b20bb705227ae8"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484221_LegUpper_M.blp",
+    "sha256": "c1982d2d4d43061760f4b46093b6acd4194ada3d76d30717582cd040d2524775"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484221_LegUpper_F.blp",
+    "sha256": "c1982d2d4d43061760f4b46093b6acd4194ada3d76d30717582cd040d2524775"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484221_LegLower_M.blp",
+    "sha256": "dcecfc0bd97e42070d9446db36922c843a1c00b1480c21a2af3d71c327754f9e"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484221_LegLower_F.blp",
+    "sha256": "dcecfc0bd97e42070d9446db36922c843a1c00b1480c21a2af3d71c327754f9e"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484222_ArmLower_M.blp",
+    "sha256": "893eab80ab2e3825765198175bd0d3e1fcb9d802ff6707835df2da7f3ea82536"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484222_ArmLower_F.blp",
+    "sha256": "893eab80ab2e3825765198175bd0d3e1fcb9d802ff6707835df2da7f3ea82536"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484223_ArmLower_M.blp",
+    "sha256": "405790e7a823f064e1ea64bc8c3a49f8297a04450aee732f1e9696c3b8e336c9"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484223_ArmLower_F.blp",
+    "sha256": "405790e7a823f064e1ea64bc8c3a49f8297a04450aee732f1e9696c3b8e336c9"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484223_Hand_M.blp",
+    "sha256": "da9493f1728ffe816cdb3089258e5d05360ca3dcb9e0b8739823f09eae146c90"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484223_Hand_F.blp",
+    "sha256": "da9493f1728ffe816cdb3089258e5d05360ca3dcb9e0b8739823f09eae146c90"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484224_LegLower_M.blp",
+    "sha256": "dcecfc0bd97e42070d9446db36922c843a1c00b1480c21a2af3d71c327754f9e"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484224_LegLower_F.blp",
+    "sha256": "dcecfc0bd97e42070d9446db36922c843a1c00b1480c21a2af3d71c327754f9e"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484224_Foot_M.blp",
+    "sha256": "399fff4d0a50fe57939fe587bc69f7972fc03c7c99edb5b6d86a08d9b3364527"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484224_Foot_F.blp",
+    "sha256": "399fff4d0a50fe57939fe587bc69f7972fc03c7c99edb5b6d86a08d9b3364527"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484225_LegUpper_M.blp",
+    "sha256": "7086ae243758a85ba0c2c42e13966e5992aef2725ebf5def0e2205b93bd8c6c3"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484225_LegUpper_F.blp",
+    "sha256": "7086ae243758a85ba0c2c42e13966e5992aef2725ebf5def0e2205b93bd8c6c3"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484320_ArmUpper_M.blp",
+    "sha256": "91f52a24a2481862ed5ca3f97dca0ad103564b25d08d1f20fffa79a5bac046fc"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484320_ArmUpper_F.blp",
+    "sha256": "91f52a24a2481862ed5ca3f97dca0ad103564b25d08d1f20fffa79a5bac046fc"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484320_TorsoUpper_M.blp",
+    "sha256": "5f188e4054d864be4303e31c1b4f0a4edd0229c0202684e660c901fac1242471"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484320_TorsoUpper_F.blp",
+    "sha256": "5f188e4054d864be4303e31c1b4f0a4edd0229c0202684e660c901fac1242471"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484320_TorsoLower_M.blp",
+    "sha256": "f823cc7bc9e08d0e0ae5249a44e10b8e62bb13e3a58256c7cc45e96aaef9c7be"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484320_TorsoLower_F.blp",
+    "sha256": "f823cc7bc9e08d0e0ae5249a44e10b8e62bb13e3a58256c7cc45e96aaef9c7be"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484321_LegUpper_M.blp",
+    "sha256": "f238df519297a9b84efdaeb42cdac0e1f166de4484a07ec3dea99ee60979634e"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484321_LegUpper_F.blp",
+    "sha256": "f238df519297a9b84efdaeb42cdac0e1f166de4484a07ec3dea99ee60979634e"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484321_LegLower_M.blp",
+    "sha256": "35b7ae35abd414d6c4f1fc680fc12a5377d912172a5fca85180fd475a2841333"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484321_LegLower_F.blp",
+    "sha256": "35b7ae35abd414d6c4f1fc680fc12a5377d912172a5fca85180fd475a2841333"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484322_ArmLower_M.blp",
+    "sha256": "9d7abf572f4f26d25d80d508eaf216fc804f182b312ed0e9201cc5524585cc77"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484322_ArmLower_F.blp",
+    "sha256": "9d7abf572f4f26d25d80d508eaf216fc804f182b312ed0e9201cc5524585cc77"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484323_ArmLower_M.blp",
+    "sha256": "af158e540a8f61349980bf1111d19bb9c48848495c6ccf5ec6756a05df6d6c28"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484323_ArmLower_F.blp",
+    "sha256": "af158e540a8f61349980bf1111d19bb9c48848495c6ccf5ec6756a05df6d6c28"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484323_Hand_M.blp",
+    "sha256": "939e2dbf6c5ea736496065598ed4070e303215e18e624a381989cbaaa15f71f0"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484323_Hand_F.blp",
+    "sha256": "939e2dbf6c5ea736496065598ed4070e303215e18e624a381989cbaaa15f71f0"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484324_LegLower_M.blp",
+    "sha256": "5bd1b8a864d500748d3957dadd53d1752258b1ee4f26eb293c8c64caadc82b63"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484324_LegLower_F.blp",
+    "sha256": "5bd1b8a864d500748d3957dadd53d1752258b1ee4f26eb293c8c64caadc82b63"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484324_Foot_M.blp",
+    "sha256": "f5fa36f08ccb7eacf547ec35cfd026ca40180926aad792196e9bed4d3d79df10"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484324_Foot_F.blp",
+    "sha256": "f5fa36f08ccb7eacf547ec35cfd026ca40180926aad792196e9bed4d3d79df10"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484325_LegUpper_M.blp",
+    "sha256": "9aca6c23f6da1ebd2847e0531aec84b8b1325c3ec6e88ea781b6c1d6073fd5bb"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484325_LegUpper_F.blp",
+    "sha256": "9aca6c23f6da1ebd2847e0531aec84b8b1325c3ec6e88ea781b6c1d6073fd5bb"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484340_ArmUpper_M.blp",
+    "sha256": "9790fa3562f5178a4cc8b726a15b13c237d6281059a57536f87ae6a348874043"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484340_ArmUpper_F.blp",
+    "sha256": "9790fa3562f5178a4cc8b726a15b13c237d6281059a57536f87ae6a348874043"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484340_TorsoUpper_M.blp",
+    "sha256": "f8f07a9b2de9cf5d5541851225760b860a8e6bd41f597a6019792e837260cf28"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484340_TorsoUpper_F.blp",
+    "sha256": "f8f07a9b2de9cf5d5541851225760b860a8e6bd41f597a6019792e837260cf28"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484340_TorsoLower_M.blp",
+    "sha256": "f823cc7bc9e08d0e0ae5249a44e10b8e62bb13e3a58256c7cc45e96aaef9c7be"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484340_TorsoLower_F.blp",
+    "sha256": "f823cc7bc9e08d0e0ae5249a44e10b8e62bb13e3a58256c7cc45e96aaef9c7be"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484341_LegUpper_M.blp",
+    "sha256": "93e1d354521d9096202f6dd27e7431417acfa2883ea94990375bccc0d8f87cfb"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484341_LegUpper_F.blp",
+    "sha256": "93e1d354521d9096202f6dd27e7431417acfa2883ea94990375bccc0d8f87cfb"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484342_ArmLower_M.blp",
+    "sha256": "7f08753dbdc3490422ad626fcd84908ce1e40802b284e4378abc57c7bb238476"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484342_ArmLower_F.blp",
+    "sha256": "7f08753dbdc3490422ad626fcd84908ce1e40802b284e4378abc57c7bb238476"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484343_ArmLower_M.blp",
+    "sha256": "c26fbc4b1d7f74b45e039e22c84d519d82ec54e06abd3277e095d8dc9d793acb"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484343_ArmLower_F.blp",
+    "sha256": "c26fbc4b1d7f74b45e039e22c84d519d82ec54e06abd3277e095d8dc9d793acb"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484343_Hand_M.blp",
+    "sha256": "fe7ff7964611f87681b6f3dd1ce6d6854ee27dfb074562dc2ea3437ee0932554"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484343_Hand_F.blp",
+    "sha256": "fe7ff7964611f87681b6f3dd1ce6d6854ee27dfb074562dc2ea3437ee0932554"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484344_LegLower_M.blp",
+    "sha256": "1aa855addfcda9549045fa7b1382a7ce47f74f45ab0b124d21fa00c76af4219a"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484344_LegLower_F.blp",
+    "sha256": "1aa855addfcda9549045fa7b1382a7ce47f74f45ab0b124d21fa00c76af4219a"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484344_Foot_M.blp",
+    "sha256": "f5fa36f08ccb7eacf547ec35cfd026ca40180926aad792196e9bed4d3d79df10"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484344_Foot_F.blp",
+    "sha256": "f5fa36f08ccb7eacf547ec35cfd026ca40180926aad792196e9bed4d3d79df10"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484345_LegUpper_M.blp",
+    "sha256": "b19d8863fd99202805b0cbf957e939a2bd7335434142f5930b1d9a02d94b7894"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484345_LegUpper_F.blp",
+    "sha256": "b19d8863fd99202805b0cbf957e939a2bd7335434142f5930b1d9a02d94b7894"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484440_ArmUpper_M.blp",
+    "sha256": "9d60cd507a54f689c168fd331793a4bd7217bb621f8440de94cf5970c23146c8"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmUpperTexture\\FTA_ST26_484440_ArmUpper_F.blp",
+    "sha256": "9d60cd507a54f689c168fd331793a4bd7217bb621f8440de94cf5970c23146c8"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484440_TorsoUpper_M.blp",
+    "sha256": "9bc6976f1afa9d0273f87047ecac07a183f3d5f1bb44b6bfda384e393595f05b"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoUpperTexture\\FTA_ST26_484440_TorsoUpper_F.blp",
+    "sha256": "9bc6976f1afa9d0273f87047ecac07a183f3d5f1bb44b6bfda384e393595f05b"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484440_TorsoLower_M.blp",
+    "sha256": "d052abc590c51fb946781928b7739afd8d8352cce74ad62218a7bb1fc18ad2b7"
+  },
+  {
+    "member": "Item\\TextureComponents\\TorsoLowerTexture\\FTA_ST26_484440_TorsoLower_F.blp",
+    "sha256": "d052abc590c51fb946781928b7739afd8d8352cce74ad62218a7bb1fc18ad2b7"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484441_LegUpper_M.blp",
+    "sha256": "ba4c6ce8f629747f237c10305defb23dc7a38f55a860b674cef0ec68dea84673"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484441_LegUpper_F.blp",
+    "sha256": "ba4c6ce8f629747f237c10305defb23dc7a38f55a860b674cef0ec68dea84673"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484441_LegLower_M.blp",
+    "sha256": "3e5e73b2349268491eb892f953aa525a2fb38c1d3366113448ac6504922e4101"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484441_LegLower_F.blp",
+    "sha256": "3e5e73b2349268491eb892f953aa525a2fb38c1d3366113448ac6504922e4101"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484442_ArmLower_M.blp",
+    "sha256": "e84a68cf3ffe144772ce2ef2d72b1c277903950c58606b6344d21f7d1b47b702"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484442_ArmLower_F.blp",
+    "sha256": "e84a68cf3ffe144772ce2ef2d72b1c277903950c58606b6344d21f7d1b47b702"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484443_ArmLower_M.blp",
+    "sha256": "224de4303e4fbbc8a9bdb903386cbd66909b0f463fd71852b4e5ce39dda9a02f"
+  },
+  {
+    "member": "Item\\TextureComponents\\ArmLowerTexture\\FTA_ST26_484443_ArmLower_F.blp",
+    "sha256": "224de4303e4fbbc8a9bdb903386cbd66909b0f463fd71852b4e5ce39dda9a02f"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484443_Hand_M.blp",
+    "sha256": "3e3efa2a94a569b7ea2659105acd128c0b6e72f61b4f19f3b46fecd48289963b"
+  },
+  {
+    "member": "Item\\TextureComponents\\HandTexture\\FTA_ST26_484443_Hand_F.blp",
+    "sha256": "3e3efa2a94a569b7ea2659105acd128c0b6e72f61b4f19f3b46fecd48289963b"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484444_LegLower_M.blp",
+    "sha256": "fb49fde5afa5e72c3e8122c0f190d6f9ebcb06491def17e424f0f33301b4aeb2"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegLowerTexture\\FTA_ST26_484444_LegLower_F.blp",
+    "sha256": "fb49fde5afa5e72c3e8122c0f190d6f9ebcb06491def17e424f0f33301b4aeb2"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484444_Foot_M.blp",
+    "sha256": "9d2d3c37fed139ec20e1d54e10fe522b2a391b8e54993ecdca41de02f442c22d"
+  },
+  {
+    "member": "Item\\TextureComponents\\FootTexture\\FTA_ST26_484444_Foot_F.blp",
+    "sha256": "9d2d3c37fed139ec20e1d54e10fe522b2a391b8e54993ecdca41de02f442c22d"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484445_LegUpper_M.blp",
+    "sha256": "423ea43af828422b81b225fa0566c4f58fc0bc2558b11f1b5ca45285b9db5009"
+  },
+  {
+    "member": "Item\\TextureComponents\\LegUpperTexture\\FTA_ST26_484445_LegUpper_F.blp",
+    "sha256": "423ea43af828422b81b225fa0566c4f58fc0bc2558b11f1b5ca45285b9db5009"
+  }
+]

@@ -1,0 +1,327 @@
+{
+  "scope": "20 explicit private helm models only; no shared character attachment, runtime converter, DBC, SKIN or BLP edits.",
+  "models": [
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901120_tam.m2",
+      "source_sha256": "e1f142ae4be47d9bc44e967f4f3cda8cb0219d11970d5a76228e4c5c2a4c5983",
+      "sha256": "b401c857dc2bac760999fb74373406676fd3ee1638794dca1e9b2bcfc7465a78",
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "translation": [
+        -0.035,
+        0,
+        0
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901120_taf.m2",
+      "source_sha256": "b3dc0e107f68df0e09431ad394da4168a7dd54579f09d69d48ad75d9e2762c4e",
+      "sha256": "fca62d5f3d140228817e60a47299eecd54753a891bc41b3d4e80adc02812282b",
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "translation": [
+        -0.075,
+        0,
+        -0.015
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901120_wom.m2",
+      "source_sha256": "45598562bf8acd86bd793733b49c751cdc4085d828358077b1edad9310feeeb4",
+      "sha256": "97ef7ab1f286c1c47aab09a81064a2f590ce8991daf2cbcd0a33a4e74d8c77d9",
+      "scale": [
+        0.94,
+        1.02,
+        0.94
+      ],
+      "translation": [
+        -0.035,
+        0,
+        -0.05
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901120_wof.m2",
+      "source_sha256": "c7feca47f9499aae99136ebc0f54e5039fd5aab17368694408ab300dc1ee18fd",
+      "sha256": "414a937f45608fd1fdbdcbb7a94ac2c966f420ab1a6f75de87e980073be09b1c",
+      "scale": [
+        1,
+        1.04,
+        0.95
+      ],
+      "translation": [
+        -0.025,
+        0,
+        -0.22
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901127_tam.m2",
+      "source_sha256": "771e4b8cbdf83ce78f13ca0f2f7620ec2d6ba321604497d6287bcecca70f8390",
+      "sha256": "2d9fbf1752ea0aca3a1312e63c324689ea7e8ffaa3fb1883229386244c7ae64c",
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "translation": [
+        -0.025,
+        0,
+        -0.025
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901127_taf.m2",
+      "source_sha256": "eb70457f98020220c6cdd13c83dd5e0857d7d5b8b9cacb470e83c8309f60069f",
+      "sha256": "ff1852aa418db5c50688cae58a4d91a0a6dee945470ccf343bb0aa450c10d637",
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "translation": [
+        -0.06,
+        0,
+        -0.01
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901127_wom.m2",
+      "source_sha256": "4c3e733c00cfcfefbae50bf42572b104195b3422d1357a30c5d47d9d1dd4598e",
+      "sha256": "16cc93dea0ded928d5c39d3a2302c3cc544b34a3c950a2afed6906411c4c1162",
+      "scale": [
+        0.92,
+        0.96,
+        0.98
+      ],
+      "translation": [
+        -0.05,
+        0,
+        -0.08
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901127_wof.m2",
+      "source_sha256": "334d07d2d3c6e0b2f4e72a5540ed02a46bc80f6849c0d38098520149c936f2b6",
+      "sha256": "7a2f60d6ef0e31eb5b29b90441f6a05087ccaa71db8d7d2334a28b4ebf7011bc",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.085,
+        0,
+        -0.15
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901134_tam.m2",
+      "source_sha256": "370f901533b7dcbbd04d14bfe36fce5092978d9130263abdcf2a48a847154157",
+      "sha256": "ec6286663a7288c1fe8ca25d4215f5925fd3800151110bdb5c5048d06b2753dd",
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ],
+      "translation": [
+        -0.025,
+        0,
+        0
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901134_taf.m2",
+      "source_sha256": "010e79193f6f0f60573403ffc8587d01cfab81975028f8349efc44d8be3edde6",
+      "sha256": "45433bdf75825c832f3221a4b8a80f9cda4360dab00a39fb06b9bc9c04502db7",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.05,
+        0,
+        0
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901134_wom.m2",
+      "source_sha256": "0b4cd2c54cb630550e0470b906112d443ad41de4ed30a03d4ddb373017e5bb3f",
+      "sha256": "4e77b71f0a8fc9743369446338d319805bad762c6c7f9d00b4ffcc4e4e0618fd",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.065,
+        0,
+        -0.095
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901134_wof.m2",
+      "source_sha256": "880b2a72ccc3cc171b36578b15cf83f35cc700ac94b33a66ce1ac41eca7db0ae",
+      "sha256": "3b78576971f68bb83faf27de6b3002da2b6707667dfbd6d782c1e78b779ca20a",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.1,
+        0,
+        -0.2
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901141_tam.m2",
+      "source_sha256": "0e6d2d4af600522602f648caccd7c1d51ae89f0385aebbc4d3fec991e458705e",
+      "sha256": "e5c983dfff858e8a8a3c36dfe3ba8f27b082d00d3d8ac8285190038efdfa1d83",
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "translation": [
+        -0.02,
+        0,
+        -0.015
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901141_taf.m2",
+      "source_sha256": "5f3937341c0dc40ac1eafa495838ee63b5dda90d7776fbc599eb7af911aa86a3",
+      "sha256": "b9741c46ee6e6a0236116f320972f37298b892404065331438c3bbb03495d454",
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "translation": [
+        -0.07,
+        0,
+        -0.015
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901141_wom.m2",
+      "source_sha256": "37dbf41b0f12a0ec9a45cd26d853704bd9baae32409abbbd9a5a77b718c74e08",
+      "sha256": "559ae90f879c527b33ddcda48252b4df179b72822ad0dcee5291e2907332b676",
+      "scale": [
+        0.88,
+        0.96,
+        0.95
+      ],
+      "translation": [
+        -0.055,
+        0,
+        -0.085
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "item\\objectcomponents\\head\\dp_siege_901141_wof.m2",
+      "source_sha256": "c351e503842e70fed95318e69a8148e76a60eea487a56d57e151bf59e5d8755a",
+      "sha256": "6c9343640f490814b4ac08db3840078cbabc6d9de8599637fdc6f0680a8a41d5",
+      "scale": [
+        1,
+        1,
+        0.96
+      ],
+      "translation": [
+        -0.08,
+        0,
+        -0.17
+      ],
+      "reason": "Reviewed Dark Portal race fit; female Worgen crown lowered after user review."
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\DKT4_Blood_Helm_WoF.m2",
+      "source_sha256": "852517834a2df29ba00052325c27ae9d2cdadb88dc6fdb71af1aa1f3792d1427",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.085,
+        0,
+        -0.24
+      ],
+      "reason": "Female Worgen face mask was above the eyes; recent private DK Tier 4 recheck.",
+      "sha256": "b9821a8c8948027b36bb8a3bf2aa3f6365fb871862ac06cd76bdcae85eda7400"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\DKT4_Frost_Helm_WoF.m2",
+      "source_sha256": "a0db4fe793c9f256e6c02e690358a9ca464a544c1ba781a2a5539eb5cde12300",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.085,
+        0,
+        -0.24
+      ],
+      "reason": "Female Worgen face mask was above the eyes; recent private DK Tier 4 recheck.",
+      "sha256": "89dccc9b1b367b34ed8ba554065ec81f9aea33b552e98fe61c331d4a52c84b4e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\DKT4_Unholy_Helm_WoF.m2",
+      "source_sha256": "ce123d01d86d54544a95903105ea9c5e55bcd0938db571606b8c7edd061f801b",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.085,
+        0,
+        -0.24
+      ],
+      "reason": "Female Worgen face mask was above the eyes; recent private DK Tier 4 recheck.",
+      "sha256": "b1de871f7aae81d891e085e7ae153d8b27e61e2628b5fd3a690c5b7b6766f95b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\HE26_Duskhaven_TopHat_BrF.m2",
+      "source_sha256": "b4679e7e140f6216448403209544cf01a404e8c293980dfbe0df763e6b7e24e1",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0,
+        0,
+        0.08
+      ],
+      "reason": "Female Broken scalp visibly penetrates the recent top-hat band; raise only this private model.",
+      "sha256": "a431a8dfec2cd97e027772c5c741f60c0b7d4dfbb08616fddaf6498406013bab"
+    }
+  ],
+  "reviewed_native_fit": true,
+  "in_game_verified": false
+}

@@ -1,0 +1,129 @@
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include "@CHARGE_HEADER@"
+using uint32 = uint32_t;
+constexpr uint32 SPELL_DK_WRAITH_WALK = 979600;
+constexpr int CLASS_DEATH_KNIGHT = 6, MECHANIC_ROOT = 7, SPELL_AURA_MOD_ROOT = 26;
+constexpr int CURRENT_AUTOREPEAT_SPELL = 2, CURRENT_GENERIC_SPELL = 0, CURRENT_CHANNELED_SPELL = 1;
+constexpr int SPELL_STATE_FINISHED = 3, AURA_REMOVE_BY_DEFAULT = 0, AURA_REMOVE_BY_EXPIRE = 1;
+enum SpellCastResult { SPELL_CAST_OK, SPELL_FAILED_BAD_TARGETS, SPELL_FAILED_SPELL_IN_PROGRESS,
+    SPELL_FAILED_NOT_ON_TAXI, SPELL_FAILED_NOT_ON_MOUNTED };
+struct AuraEffect {};
+using AuraEffectHandleModes = int;
+struct SpellInfo { uint32 Id = 1; };
+struct Spell
+{
+    SpellInfo info;
+    bool triggered = false;
+    int state = 1;
+    SpellInfo const* GetSpellInfo() const { return &info; }
+    bool IsTriggered() const { return triggered; }
+    int getState() const { return state; }
+};
+struct Player
+{
+    bool player = true, aura = false, known = false, flight = false, mounted = false, vehicle = false;
+    int klass = CLASS_DEATH_KNIGHT, learned = 0, interrupts = 0, removed = 0, stops = 0, typedRoots = 0;
+    uint64_t removedMechanics = 0;
+    uint32 except = 0;
+    Player* victim = nullptr;
+    Spell* current[3] = {};
+    Player* ToPlayer() { return player ? this : nullptr; }
+    int getClass() const { return klass; }
+    bool HasAura(uint32 id) const { assert(id == SPELL_DK_WRAITH_WALK); return aura; }
+    bool HasSpell(uint32 id) const { assert(id == SPELL_DK_WRAITH_WALK); return known; }
+    bool IsInFlight() const { return flight; }
+    bool IsMounted() const { return mounted; }
+    bool GetVehicle() const { return vehicle; }
+    bool GetVehicleKit() const { return false; }
+    void AttackStop() { victim = nullptr; ++stops; }
+    void InterruptSpell(int kind, bool = true) { ++interrupts; if (current[kind]) current[kind]->state = 3; }
+    void RemoveAurasWithMechanic(uint64_t mask, int, uint32 keep) { removedMechanics |= mask; except = keep; }
+    void RemoveAurasByType(int type) { assert(type == SPELL_AURA_MOD_ROOT); ++typedRoots; }
+    Spell* GetCurrentSpell(int kind) { return current[kind]; }
+    Player* GetVictim() const { return victim; }
+    void learnSpell(uint32 id) { assert(id == SPELL_DK_WRAITH_WALK); known = true; ++learned; }
+    void RemoveAurasDueToSpell(uint32 id) { assert(id == SPELL_DK_WRAITH_WALK); aura = false; ++removed; }
+};
+using Unit = Player;
+struct Application { int mode = 0; int GetRemoveMode() const { return mode; } };
+struct Fixture
+{
+    Player unit;
+    Application application;
+    int removed = 0;
+    Player* GetCaster() { return &unit; }
+    Player* GetTarget() { return &unit; }
+    Application* GetTargetApplication() { return &application; }
+    uint32 GetId() const { return SPELL_DK_WRAITH_WALK; }
+    void Remove() { ++removed; }
+    @CALLBACKS@
+};
+struct ChargeInfo
+{
+    bool passive = false, channel = false, mobile = false, event = false;
+    uint32 category = 0, CategoryRecoveryTime = 0, SpellFamilyName = 15;
+    bool IsPassive() const { return passive; }
+    bool IsChanneled() const { return channel; }
+    bool IsActionAllowedChannel() const { return channel && mobile; }
+    bool IsCooldownStartedOnEvent() const { return event; }
+    uint32 GetCategory() const { return category; }
+};
+bool RejectCharge(ChargeInfo const* info, bool shared = false)
+{
+    constexpr uint32 DAY = 86400, IN_MILLISECONDS = 1000, recovery = 60000, category = 1;
+    struct { uint32 RecoveryTime = 60000; } definition;
+    ChargeInfo baseline;
+    auto const* base = &baseline;
+    return @CHARGE_REJECTION@;
+}
+int main()
+{
+    ChargeInfo info;
+    assert(!RejectCharge(&info));
+    info.channel = true; assert(RejectCharge(&info));
+    info.mobile = true; assert(!RejectCharge(&info));
+    info.passive = true; assert(RejectCharge(&info)); info.passive = false;
+    info.event = true; assert(RejectCharge(&info)); info.event = false;
+    info.CategoryRecoveryTime = 60000; assert(RejectCharge(&info));
+    assert(RejectCharge(&info, true)); info.category = 1; assert(!RejectCharge(&info, true));
+    info.SpellFamilyName = 3; assert(RejectCharge(&info, true));
+    Fixture f;
+    assert(f.CheckCast() == SPELL_CAST_OK);
+    f.unit.klass = 1; assert(f.CheckCast() == SPELL_FAILED_BAD_TARGETS); f.unit.klass = 6;
+    f.unit.aura = true; assert(f.CheckCast() == SPELL_FAILED_SPELL_IN_PROGRESS); f.unit.aura = false;
+    f.unit.flight = true; assert(f.CheckCast() == SPELL_FAILED_NOT_ON_TAXI); f.unit.flight = false;
+    f.unit.vehicle = true; assert(f.CheckCast() == SPELL_FAILED_NOT_ON_MOUNTED); f.unit.vehicle = false;
+    f.unit.victim = &f.unit; f.Start(); assert(!f.unit.victim && f.unit.stops == 1);
+    f.Apply(nullptr, 0); assert(f.unit.removedMechanics == (1ULL << MECHANIC_ROOT));
+    assert(f.unit.except == SPELL_DK_WRAITH_WALK && f.unit.typedRoots == 1);
+    f.CheckAction(nullptr); assert(f.removed == 0);
+    f.unit.victim = &f.unit; f.CheckAction(nullptr); assert(f.removed == 1); f.unit.victim = nullptr;
+    Spell cast; f.unit.current[0] = &cast; f.CheckAction(nullptr); assert(f.removed == 2);
+    cast.triggered = true; f.CheckAction(nullptr); assert(f.removed == 2);
+    cast.triggered = false; cast.state = 3; f.CheckAction(nullptr); assert(f.removed == 2);
+    Spell channel; channel.info.Id = SPELL_DK_WRAITH_WALK; f.unit.current[1] = &channel;
+    f.application.mode = AURA_REMOVE_BY_EXPIRE; f.Finish(nullptr, 0); assert(channel.state == 1);
+    f.application.mode = 0; int before = f.unit.interrupts; f.Finish(nullptr, 0);
+    assert(channel.state == 3 && f.unit.interrupts == before + 1);
+    f.Finish(nullptr, 0); assert(f.unit.interrupts == before + 1);
+    channel.state = 1; channel.info.Id = 42; f.Finish(nullptr, 0); assert(channel.state == 1);
+    f.OnPlayerLogin(&f.unit); f.OnPlayerLogin(&f.unit); assert(f.unit.learned == 1);
+    f.unit.known = false; f.unit.klass = 1; f.OnPlayerLogin(&f.unit); assert(f.unit.learned == 1);
+    cast.triggered = true; f.OnPlayerSpellCast(&f.unit, &cast, true); assert(f.unit.removed == 0);
+    cast.triggered = false; cast.info.Id = SPELL_DK_WRAITH_WALK;
+    f.OnPlayerSpellCast(&f.unit, &cast, false); assert(f.unit.removed == 0);
+    cast.info.Id = 49998; f.OnPlayerSpellCast(&f.unit, &cast, false); assert(f.unit.removed == 1);
+    SpellChargeState charges(2);
+    assert(charges.Available(0) == 2 && charges.Consume(0, 60000));
+    assert(charges.Available(4000) == 1 && charges.Consume(4000, 60000));
+    assert(!charges.Consume(8000, 60000) && charges.Cooldown(8000) == 52000);
+    assert(charges.Available(60000) == 1 && charges.Available(64000) == 2);
+    assert(charges.Consume(60000, 60000) && charges.Available(64000) == 1);
+    assert(charges.Recoveries()[0].End == 64000 && charges.Recoveries()[1].End == 120000);
+    SpellChargeState restored(2);
+    for (auto recovery : charges.Recoveries()) assert(restored.Restore(recovery.End, recovery.Duration));
+    assert(restored.Available(64000) == 1 && restored.Available(120000) == 2);
+    std::cout << "Wraith Walk callbacks and independent 60-second charge checks passed\n";
+}

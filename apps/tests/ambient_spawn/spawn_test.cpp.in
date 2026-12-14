@@ -1,0 +1,134 @@
+#include <atomic>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+using uint32 = std::uint32_t;
+#define ASSERT assert
+struct CreatureData { uint32 ScriptId = 0, id = 0; };
+struct CreatureTemplate { uint32 ScriptID = 0; };
+struct ObjectManager
+{
+    std::map<uint32, CreatureTemplate> templates;
+    CreatureTemplate const* GetCreatureTemplate(uint32 entry) const { return &templates.at(entry); }
+} objects;
+auto* sObjectMgr = &objects;
+struct Creature
+{
+    uint32 entry = 10;
+    CreatureData const* spawn = nullptr;
+    bool visible = true, removed = false;
+    uint32 addedToWorld = 0, respawned = 0;
+    uint32 GetEntry() const { return entry; }
+    CreatureData const* GetCreatureData() const { return spawn; }
+    uint32 GetScriptId() const;
+    void SetVisible(bool value) { visible = value; }
+    void AddObjectToRemoveList() { removed = true; }
+    bool TestCreationGate();
+    void TestRespawnGate(bool force);
+};
+struct CreatureScript
+{
+    // PRODUCTION_DEFAULT_POLICY
+    virtual void OnUpdate(Creature*, uint32) {}
+};
+namespace FakePlayerAmbience
+{
+    struct { std::atomic<bool> enable = true; } gSettings;
+}
+struct AmbientScript : CreatureScript
+{
+    // PRODUCTION_AMBIENT_POLICY
+    // PRODUCTION_AMBIENT_UPDATE
+};
+template<class T> struct ScriptRegistry
+{
+    static inline std::map<uint32, T*> scripts;
+    static T* GetScriptById(uint32 id)
+    {
+        auto it = scripts.find(id);
+        return it == scripts.end() ? nullptr : it->second;
+    }
+};
+struct ScriptMgr { bool CanCreatureSpawn(Creature const*); } scripts;
+auto* sScriptMgr = &scripts;
+
+// PRODUCTION_DISPATCH
+// PRODUCTION_SCRIPT_ID
+
+bool Creature::TestCreationGate()
+{
+    // PRODUCTION_CREATE_GATE
+    ++addedToWorld;
+    return true;
+}
+void Creature::TestRespawnGate(bool force)
+{
+    // PRODUCTION_RESPAWN_GATE
+    (void)force;
+    ++respawned;
+}
+
+struct Config
+{
+    std::map<std::string, bool> values;
+    std::vector<std::string> reads;
+    template<class T> T GetOption(char const* key, T fallback)
+    {
+        reads.push_back(key);
+        auto it = values.find(key);
+        return it == values.end() ? fallback : T(it->second);
+    }
+} config;
+auto* sConfigMgr = &config;
+namespace DressNPC
+{
+    struct DressNPCMgr
+    {
+        bool _replaceCreatureModels = true, _debug = false;
+        void LoadConfig();
+    };
+    // PRODUCTION_DRESS_CONFIG
+}
+
+int main()
+{
+    AmbientScript ambient;
+    CreatureScript normal;
+    ScriptRegistry<CreatureScript>::scripts = {{1, &ambient}, {2, &normal}};
+    objects.templates = {{10, {1}}, {20, {2}}, {30, {0}}};
+    Creature a, b, c;
+    b.entry = 20; c.entry = 30;
+    assert(a.TestCreationGate());
+    FakePlayerAmbience::gSettings.enable = false;
+    assert(!a.TestCreationGate() && a.addedToWorld == 1);
+    assert(b.TestCreationGate() && c.TestCreationGate());
+    a.TestRespawnGate(false); assert(a.removed && a.respawned == 0);
+    a.removed = false;
+    a.TestRespawnGate(true); assert(a.removed && a.respawned == 0);
+    b.TestRespawnGate(true); assert(b.respawned == 1 && !b.removed);
+
+    CreatureData overrideSpawn{1, 20}; b.spawn = &overrideSpawn;
+    assert(!b.TestCreationGate()); // Per-spawn script overrides also reach the gate.
+    CreatureData staleOverride{1, 99}; c.spawn = &staleOverride;
+    assert(c.TestCreationGate()); // An override for another entry must not leak.
+
+    Creature loaded;
+    ambient.OnUpdate(&loaded, 1);
+    assert(!loaded.visible && loaded.removed);
+    FakePlayerAmbience::gSettings.enable = true;
+    Creature restored;
+    assert(restored.TestCreationGate());
+    ambient.OnUpdate(&restored, 1);
+    assert(restored.visible && !restored.removed);
+
+    config.values = {{"DressNPC.Enable", false}, {"DressNPC.ReplaceCreatureModels", false},
+                     {"DressNPC.Debug", true}};
+    DressNPC::DressNPCMgr dress;
+    dress.LoadConfig();
+    assert(!dress._replaceCreatureModels && dress._debug);
+    assert((config.reads == std::vector<std::string>{"DressNPC.ReplaceCreatureModels", "DressNPC.Debug"}));
+    std::cout << "PASS: disabled creation and forced/natural respawn, script overrides, reload removal, re-enable, dress config\n";
+}

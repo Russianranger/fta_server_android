@@ -1,0 +1,2665 @@
+{
+  "build": "7.3.5.26972",
+  "model_source": 1582829,
+  "effects": [
+    {
+      "ID": "131",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "1",
+      "MinAllowedScale": "0.5",
+      "MaxAllowedScale": "1.5",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "166335",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_131.m2"
+    },
+    {
+      "ID": "13186",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "1",
+      "MinAllowedScale": "0.01",
+      "MaxAllowedScale": "100",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "629489",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_13186.m2"
+    },
+    {
+      "ID": "18654",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "0.5",
+      "MinAllowedScale": "0.1",
+      "MaxAllowedScale": "10",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "916367",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_18654.m2"
+    },
+    {
+      "ID": "29474",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "1",
+      "MinAllowedScale": "0.5",
+      "MaxAllowedScale": "1.5",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "1261308",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_29474.m2"
+    },
+    {
+      "ID": "30784",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "1",
+      "MinAllowedScale": "0.5",
+      "MaxAllowedScale": "1.5",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "1685920",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_30784.m2"
+    },
+    {
+      "ID": "31271",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "1",
+      "MinAllowedScale": "0.5",
+      "MaxAllowedScale": "1.5",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "1711072",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_31271.m2"
+    },
+    {
+      "ID": "31272",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "1",
+      "MinAllowedScale": "0.5",
+      "MaxAllowedScale": "1.5",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "1711081",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_31272.m2"
+    },
+    {
+      "ID": "31273",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "1",
+      "MinAllowedScale": "0.5",
+      "MaxAllowedScale": "1.5",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "1711098",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_31273.m2"
+    },
+    {
+      "ID": "30344",
+      "EffectRadius": "0",
+      "BaseMissileSpeed": "0",
+      "Scale": "1",
+      "MinAllowedScale": "0.5",
+      "MaxAllowedScale": "1.5",
+      "Alpha": "1",
+      "Flags": "0",
+      "GenericID": "0",
+      "TextureFileDataID": "0",
+      "Type": "0",
+      "ModelFileDataID": "1630836",
+      "RibbonQualityID": "0",
+      "DissolveEffectID": "0",
+      "member": "Spells\\Custom\\LightforgedWarframe\\Effect_30344.m2"
+    }
+  ],
+  "sound_kits": [
+    {
+      "ID": "702",
+      "VolumeFloat": "0.6",
+      "MinDistance": "10",
+      "DistanceCutoff": "45",
+      "Flags": "512",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "2",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0.09999999",
+      "PitchVariationPlus": "0.09999999",
+      "PitchVariationMinus": "0.09999999",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "1484",
+      "VolumeFloat": "0.8",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "2",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0.09999999",
+      "PitchVariationMinus": "0.09999999",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "31823",
+      "VolumeFloat": "0.3",
+      "MinDistance": "3",
+      "DistanceCutoff": "30",
+      "Flags": "1024",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "3",
+      "DialogType": "0",
+      "EAXDef": "2",
+      "VolumeVariationPlus": "0.25",
+      "VolumeVariationMinus": "0.25",
+      "PitchVariationPlus": "0.15",
+      "PitchVariationMinus": "0.05",
+      "PitchAdjust": "0.25",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "39507",
+      "VolumeFloat": "0.66",
+      "MinDistance": "15",
+      "DistanceCutoff": "65",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "3",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0.05",
+      "VolumeVariationMinus": "0.07",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0.07",
+      "PitchAdjust": "-0.14",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "50754",
+      "VolumeFloat": "0.8",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "10",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "50755",
+      "VolumeFloat": "0.8",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "10",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "50756",
+      "VolumeFloat": "0.8",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "10",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "50757",
+      "VolumeFloat": "0.8",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "10",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "71068",
+      "VolumeFloat": "0.53",
+      "MinDistance": "5",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "-11208",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0.12",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0.15",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "81775",
+      "VolumeFloat": "0.8",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "-18550",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "84766",
+      "VolumeFloat": "0.45",
+      "MinDistance": "8",
+      "DistanceCutoff": "35",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0.15",
+      "PitchVariationPlus": "0.25",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85614",
+      "VolumeFloat": "0.8",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "-15445",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "2"
+    },
+    {
+      "ID": "85615",
+      "VolumeFloat": "0.15",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "-15453",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0.02",
+      "VolumeVariationMinus": "0.06",
+      "PitchVariationPlus": "0.05",
+      "PitchVariationMinus": "0.08",
+      "PitchAdjust": "0.15",
+      "BusOverwriteID": "0",
+      "MaxInstances": "2"
+    },
+    {
+      "ID": "85616",
+      "VolumeFloat": "0.65",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "512",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0.09999999",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85617",
+      "VolumeFloat": "0.38",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "512",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "-0.05",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85620",
+      "VolumeFloat": "0.25",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85621",
+      "VolumeFloat": "0.25",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "-15451",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85625",
+      "VolumeFloat": "0.15",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "-15448",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0.02",
+      "VolumeVariationMinus": "0.06",
+      "PitchVariationPlus": "0.05",
+      "PitchVariationMinus": "0.08",
+      "PitchAdjust": "0.15",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85626",
+      "VolumeFloat": "0.25",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85627",
+      "VolumeFloat": "0.38",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "512",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "25",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "-0.05",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85628",
+      "VolumeFloat": "0.15",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "0",
+      "SoundType": "53",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85629",
+      "VolumeFloat": "0.09",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "512",
+      "SoundKitAdvancedID": "-15447",
+      "SoundType": "27",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0.09999999",
+      "PitchAdjust": "0.15",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "85632",
+      "VolumeFloat": "0.8",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "0",
+      "SoundKitAdvancedID": "-15443",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "88271",
+      "VolumeFloat": "1",
+      "MinDistance": "10",
+      "DistanceCutoff": "50",
+      "Flags": "512",
+      "SoundKitAdvancedID": "-12947",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "89015",
+      "VolumeFloat": "0.45",
+      "MinDistance": "60",
+      "DistanceCutoff": "100",
+      "Flags": "512",
+      "SoundKitAdvancedID": "-12288",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "2",
+      "VolumeVariationPlus": "0.09999999",
+      "VolumeVariationMinus": "0.09999999",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    },
+    {
+      "ID": "89016",
+      "VolumeFloat": "0.3",
+      "MinDistance": "25",
+      "DistanceCutoff": "60",
+      "Flags": "0",
+      "SoundKitAdvancedID": "-12287",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0.15",
+      "PitchVariationPlus": "0.25",
+      "PitchVariationMinus": "0",
+      "PitchAdjust": "0",
+      "BusOverwriteID": "0",
+      "MaxInstances": "2"
+    },
+    {
+      "ID": "89017",
+      "VolumeFloat": "0.7",
+      "MinDistance": "8",
+      "DistanceCutoff": "45",
+      "Flags": "512",
+      "SoundKitAdvancedID": "-12286",
+      "SoundType": "1",
+      "DialogType": "0",
+      "EAXDef": "0",
+      "VolumeVariationPlus": "0",
+      "VolumeVariationMinus": "0",
+      "PitchVariationPlus": "0",
+      "PitchVariationMinus": "0.09999999",
+      "PitchAdjust": "0.15",
+      "BusOverwriteID": "0",
+      "MaxInstances": "0"
+    }
+  ],
+  "sound_entries": [
+    {
+      "ID": "739",
+      "SoundKitID": "702",
+      "FileDataID": "569045",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "702"
+    },
+    {
+      "ID": "2184",
+      "SoundKitID": "1484",
+      "FileDataID": "568585",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "1484"
+    },
+    {
+      "ID": "2185",
+      "SoundKitID": "1484",
+      "FileDataID": "569248",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "1484"
+    },
+    {
+      "ID": "2186",
+      "SoundKitID": "1484",
+      "FileDataID": "569392",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "1484"
+    },
+    {
+      "ID": "2187",
+      "SoundKitID": "1484",
+      "FileDataID": "569741",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "1484"
+    },
+    {
+      "ID": "2188",
+      "SoundKitID": "1484",
+      "FileDataID": "568906",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "1484"
+    },
+    {
+      "ID": "2189",
+      "SoundKitID": "1484",
+      "FileDataID": "568967",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "1484"
+    },
+    {
+      "ID": "61759",
+      "SoundKitID": "31823",
+      "FileDataID": "540184",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "31823"
+    },
+    {
+      "ID": "61760",
+      "SoundKitID": "31823",
+      "FileDataID": "540103",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "31823"
+    },
+    {
+      "ID": "61761",
+      "SoundKitID": "31823",
+      "FileDataID": "540165",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "31823"
+    },
+    {
+      "ID": "61762",
+      "SoundKitID": "31823",
+      "FileDataID": "540098",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "31823"
+    },
+    {
+      "ID": "82716",
+      "SoundKitID": "39507",
+      "FileDataID": "893949",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "39507"
+    },
+    {
+      "ID": "82717",
+      "SoundKitID": "39507",
+      "FileDataID": "893947",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "39507"
+    },
+    {
+      "ID": "82718",
+      "SoundKitID": "39507",
+      "FileDataID": "893945",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "39507"
+    },
+    {
+      "ID": "82719",
+      "SoundKitID": "39507",
+      "FileDataID": "893943",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "39507"
+    },
+    {
+      "ID": "82720",
+      "SoundKitID": "39507",
+      "FileDataID": "893941",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "39507"
+    },
+    {
+      "ID": "82721",
+      "SoundKitID": "39507",
+      "FileDataID": "893939",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "39507"
+    },
+    {
+      "ID": "82722",
+      "SoundKitID": "39507",
+      "FileDataID": "893937",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "39507"
+    },
+    {
+      "ID": "82723",
+      "SoundKitID": "39507",
+      "FileDataID": "893935",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "39507"
+    },
+    {
+      "ID": "121792",
+      "SoundKitID": "50754",
+      "FileDataID": "1122033",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121793",
+      "SoundKitID": "50754",
+      "FileDataID": "1122034",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121794",
+      "SoundKitID": "50754",
+      "FileDataID": "1122035",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121795",
+      "SoundKitID": "50754",
+      "FileDataID": "1122036",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121796",
+      "SoundKitID": "50754",
+      "FileDataID": "1122037",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121797",
+      "SoundKitID": "50754",
+      "FileDataID": "1122038",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121798",
+      "SoundKitID": "50754",
+      "FileDataID": "1122039",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121799",
+      "SoundKitID": "50754",
+      "FileDataID": "1122040",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121800",
+      "SoundKitID": "50754",
+      "FileDataID": "1122041",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121801",
+      "SoundKitID": "50754",
+      "FileDataID": "1122042",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50754"
+    },
+    {
+      "ID": "121802",
+      "SoundKitID": "50755",
+      "FileDataID": "1122065",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50755"
+    },
+    {
+      "ID": "121803",
+      "SoundKitID": "50755",
+      "FileDataID": "1122066",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50755"
+    },
+    {
+      "ID": "121804",
+      "SoundKitID": "50755",
+      "FileDataID": "1122067",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50755"
+    },
+    {
+      "ID": "121805",
+      "SoundKitID": "50755",
+      "FileDataID": "1122068",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50755"
+    },
+    {
+      "ID": "121806",
+      "SoundKitID": "50755",
+      "FileDataID": "1122069",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50755"
+    },
+    {
+      "ID": "121807",
+      "SoundKitID": "50755",
+      "FileDataID": "1122070",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50755"
+    },
+    {
+      "ID": "121808",
+      "SoundKitID": "50756",
+      "FileDataID": "1122071",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50756"
+    },
+    {
+      "ID": "121809",
+      "SoundKitID": "50756",
+      "FileDataID": "1122072",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50756"
+    },
+    {
+      "ID": "121810",
+      "SoundKitID": "50756",
+      "FileDataID": "1122073",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50756"
+    },
+    {
+      "ID": "121811",
+      "SoundKitID": "50756",
+      "FileDataID": "1122074",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50756"
+    },
+    {
+      "ID": "121812",
+      "SoundKitID": "50756",
+      "FileDataID": "1122075",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50756"
+    },
+    {
+      "ID": "121813",
+      "SoundKitID": "50757",
+      "FileDataID": "1122047",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50757"
+    },
+    {
+      "ID": "121814",
+      "SoundKitID": "50757",
+      "FileDataID": "1122048",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50757"
+    },
+    {
+      "ID": "121815",
+      "SoundKitID": "50757",
+      "FileDataID": "1122049",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50757"
+    },
+    {
+      "ID": "121816",
+      "SoundKitID": "50757",
+      "FileDataID": "1122050",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50757"
+    },
+    {
+      "ID": "121817",
+      "SoundKitID": "50757",
+      "FileDataID": "1122051",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "50757"
+    },
+    {
+      "ID": "165138",
+      "SoundKitID": "71068",
+      "FileDataID": "622518",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "71068"
+    },
+    {
+      "ID": "165139",
+      "SoundKitID": "71068",
+      "FileDataID": "622516",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "71068"
+    },
+    {
+      "ID": "165140",
+      "SoundKitID": "71068",
+      "FileDataID": "622514",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "71068"
+    },
+    {
+      "ID": "165141",
+      "SoundKitID": "71068",
+      "FileDataID": "622512",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "71068"
+    },
+    {
+      "ID": "165142",
+      "SoundKitID": "71068",
+      "FileDataID": "622510",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "71068"
+    },
+    {
+      "ID": "206992",
+      "SoundKitID": "81775",
+      "FileDataID": "1589487",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "81775"
+    },
+    {
+      "ID": "206993",
+      "SoundKitID": "81775",
+      "FileDataID": "1589488",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "81775"
+    },
+    {
+      "ID": "206994",
+      "SoundKitID": "81775",
+      "FileDataID": "1589489",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "81775"
+    },
+    {
+      "ID": "215916",
+      "SoundKitID": "84766",
+      "FileDataID": "567966",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "84766"
+    },
+    {
+      "ID": "219556",
+      "SoundKitID": "85614",
+      "FileDataID": "559353",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85614"
+    },
+    {
+      "ID": "219557",
+      "SoundKitID": "85615",
+      "FileDataID": "1122056",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85615"
+    },
+    {
+      "ID": "219558",
+      "SoundKitID": "85615",
+      "FileDataID": "1122057",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85615"
+    },
+    {
+      "ID": "219559",
+      "SoundKitID": "85615",
+      "FileDataID": "1122058",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85615"
+    },
+    {
+      "ID": "219560",
+      "SoundKitID": "85615",
+      "FileDataID": "1122059",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85615"
+    },
+    {
+      "ID": "219561",
+      "SoundKitID": "85616",
+      "FileDataID": "898326",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85616"
+    },
+    {
+      "ID": "219562",
+      "SoundKitID": "85617",
+      "FileDataID": "898326",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85617"
+    },
+    {
+      "ID": "219568",
+      "SoundKitID": "85620",
+      "FileDataID": "1122053",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85620"
+    },
+    {
+      "ID": "219569",
+      "SoundKitID": "85621",
+      "FileDataID": "598625",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85621"
+    },
+    {
+      "ID": "219573",
+      "SoundKitID": "85625",
+      "FileDataID": "1122056",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85625"
+    },
+    {
+      "ID": "219574",
+      "SoundKitID": "85625",
+      "FileDataID": "1122057",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85625"
+    },
+    {
+      "ID": "219575",
+      "SoundKitID": "85625",
+      "FileDataID": "1122058",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85625"
+    },
+    {
+      "ID": "219576",
+      "SoundKitID": "85625",
+      "FileDataID": "1122059",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85625"
+    },
+    {
+      "ID": "219577",
+      "SoundKitID": "85626",
+      "FileDataID": "559355",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85626"
+    },
+    {
+      "ID": "219578",
+      "SoundKitID": "85627",
+      "FileDataID": "898326",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85627"
+    },
+    {
+      "ID": "219579",
+      "SoundKitID": "85628",
+      "FileDataID": "899129",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85628"
+    },
+    {
+      "ID": "219580",
+      "SoundKitID": "85628",
+      "FileDataID": "899131",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85628"
+    },
+    {
+      "ID": "219581",
+      "SoundKitID": "85628",
+      "FileDataID": "899133",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85628"
+    },
+    {
+      "ID": "219582",
+      "SoundKitID": "85628",
+      "FileDataID": "899135",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85628"
+    },
+    {
+      "ID": "219583",
+      "SoundKitID": "85628",
+      "FileDataID": "899137",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85628"
+    },
+    {
+      "ID": "219584",
+      "SoundKitID": "85629",
+      "FileDataID": "1414930",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85629"
+    },
+    {
+      "ID": "219673",
+      "SoundKitID": "85632",
+      "FileDataID": "1660822",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "85632"
+    },
+    {
+      "ID": "228053",
+      "SoundKitID": "89015",
+      "FileDataID": "1377123",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "89015"
+    },
+    {
+      "ID": "228054",
+      "SoundKitID": "89015",
+      "FileDataID": "1377124",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "89015"
+    },
+    {
+      "ID": "228055",
+      "SoundKitID": "89015",
+      "FileDataID": "1377125",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "89015"
+    },
+    {
+      "ID": "228056",
+      "SoundKitID": "89015",
+      "FileDataID": "1377126",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "89015"
+    },
+    {
+      "ID": "228057",
+      "SoundKitID": "89016",
+      "FileDataID": "567966",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "89016"
+    },
+    {
+      "ID": "240870",
+      "SoundKitID": "88271",
+      "FileDataID": "1509804",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "88271"
+    },
+    {
+      "ID": "240871",
+      "SoundKitID": "88271",
+      "FileDataID": "1509803",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "88271"
+    },
+    {
+      "ID": "240872",
+      "SoundKitID": "88271",
+      "FileDataID": "1509802",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "88271"
+    },
+    {
+      "ID": "228058",
+      "SoundKitID": "89017",
+      "FileDataID": "1414930",
+      "Frequency": "1",
+      "Volume": "1",
+      "RelationshipData": "89017"
+    }
+  ],
+  "model_data": {
+    "ID": "10003",
+    "ModelScale": "1",
+    "FootprintTextureLength": "36",
+    "FootprintTextureWidth": "24",
+    "FootprintParticleScale": "1",
+    "CollisionWidth": "0.6111111",
+    "CollisionHeight": "2.031278",
+    "MountHeight": "3.11397",
+    "GeoBox_1": "-1.738917",
+    "GeoBox_2": "-3.00642",
+    "GeoBox_3": "-0.0001900009",
+    "GeoBox_4": "2.141049",
+    "GeoBox_5": "3.349728",
+    "GeoBox_6": "5.98204",
+    "WorldEffectScale": "1",
+    "AttachedEffectScale": "1",
+    "MissileCollisionRadius": "0",
+    "MissileCollisionPush": "0",
+    "MissileCollisionRaise": "0",
+    "OverrideLootEffectScale": "0",
+    "OverrideNameScale": "0",
+    "OverrideSelectionRadius": "0",
+    "TamedPetBaseScale": "1",
+    "HoverHeight": "0",
+    "Flags": "0",
+    "FileDataID": "1582829",
+    "SizeClass": "0",
+    "BloodID": "19",
+    "FootprintTextureID": "6",
+    "FoleyMaterialID": "0",
+    "FootstepCameraEffectID": "0",
+    "DeathThudCameraEffectID": "0",
+    "SoundID": "5735",
+    "CreatureGeosetDataID": "0"
+  },
+  "creature_sound": {
+    "ID": "5735",
+    "FidgetDelaySecondsMin": "0",
+    "FidgetDelaySecondsMax": "0",
+    "CreatureImpactType": "0",
+    "SoundExertionID": "50754",
+    "SoundExertionCriticalID": "0",
+    "SoundInjuryID": "50755",
+    "SoundInjuryCriticalID": "50756",
+    "SoundInjuryCrushingBlowID": "0",
+    "SoundDeathID": "50757",
+    "SoundStunID": "0",
+    "SoundStandID": "0",
+    "SoundFootstepID": "302",
+    "SoundAggroID": "0",
+    "SoundWingFlapID": "0",
+    "SoundWingGlideID": "0",
+    "SoundAlertID": "0",
+    "NPCSoundID": "0",
+    "LoopSoundID": "85629",
+    "SoundJumpStartID": "0",
+    "SoundJumpEndID": "85628",
+    "SoundPetAttackID": "0",
+    "SoundPetOrderID": "0",
+    "SoundPetDismissID": "0",
+    "BirthSoundID": "0",
+    "SpellCastDirectedSoundID": "0",
+    "SubmergeSoundID": "0",
+    "SubmergedSoundID": "0",
+    "CreatureSoundDataIDPet": "0",
+    "WindupSoundID": "0",
+    "WindupCriticalSoundID": "0",
+    "ChargeSoundID": "0",
+    "ChargeCriticalSoundID": "0",
+    "BattleShoutSoundID": "0",
+    "BattleShoutCriticalSoundID": "0",
+    "TauntSoundID": "0",
+    "SoundFidget_1": "0",
+    "SoundFidget_2": "0",
+    "SoundFidget_3": "0",
+    "SoundFidget_4": "0",
+    "SoundFidget_5": "0",
+    "CustomAttack_1": "0",
+    "CustomAttack_2": "0",
+    "CustomAttack_3": "0",
+    "CustomAttack_4": "0"
+  },
+  "footsteps": [
+    {
+      "ID": "767",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "1",
+      "SoundID": "39507",
+      "SoundIDSplash": "1054"
+    },
+    {
+      "ID": "768",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "2",
+      "SoundID": "39507",
+      "SoundIDSplash": "1055"
+    },
+    {
+      "ID": "769",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "3",
+      "SoundID": "39507",
+      "SoundIDSplash": "1056"
+    },
+    {
+      "ID": "770",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "4",
+      "SoundID": "39507",
+      "SoundIDSplash": "1057"
+    },
+    {
+      "ID": "771",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "5",
+      "SoundID": "39507",
+      "SoundIDSplash": "1058"
+    },
+    {
+      "ID": "772",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "6",
+      "SoundID": "39507",
+      "SoundIDSplash": "1059"
+    },
+    {
+      "ID": "773",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "7",
+      "SoundID": "39507",
+      "SoundIDSplash": "1060"
+    },
+    {
+      "ID": "774",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "8",
+      "SoundID": "39507",
+      "SoundIDSplash": "1061"
+    },
+    {
+      "ID": "775",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "9",
+      "SoundID": "39507",
+      "SoundIDSplash": "1062"
+    },
+    {
+      "ID": "776",
+      "CreatureFootstepID": "302",
+      "TerrainSoundID": "10",
+      "SoundID": "31823",
+      "SoundIDSplash": "0"
+    }
+  ],
+  "object_effects": [
+    {
+      "ID": "2289",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1675",
+      "TriggerType": "1",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85614",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2290",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1675",
+      "TriggerType": "1",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85615",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2291",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1676",
+      "TriggerType": "2",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85616",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2292",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1677",
+      "TriggerType": "2",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85617",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2299",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1681",
+      "TriggerType": "1",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85620",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2300",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1681",
+      "TriggerType": "1",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85621",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2304",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1683",
+      "TriggerType": "3",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85625",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2305",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1684",
+      "TriggerType": "3",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85626",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2306",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1685",
+      "TriggerType": "2",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85627",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2307",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1686",
+      "TriggerType": "1",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85632",
+      "ObjectEffectModifierID": "0"
+    },
+    {
+      "ID": "2311",
+      "Offset_1": "0",
+      "Offset_2": "0",
+      "Offset_3": "0",
+      "ObjectEffectGroupID": "1690",
+      "TriggerType": "1",
+      "EventType": "0",
+      "EffectRecType": "1",
+      "Attachment": "0",
+      "EffectRecID": "85617",
+      "ObjectEffectModifierID": "0"
+    }
+  ],
+  "object_packages": [
+    {
+      "ID": "3049",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1675",
+      "StateType": "87"
+    },
+    {
+      "ID": "3050",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1684",
+      "StateType": "87"
+    },
+    {
+      "ID": "3051",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1677",
+      "StateType": "84"
+    },
+    {
+      "ID": "3052",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1677",
+      "StateType": "89"
+    },
+    {
+      "ID": "3053",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1677",
+      "StateType": "85"
+    },
+    {
+      "ID": "3054",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1683",
+      "StateType": "82"
+    },
+    {
+      "ID": "3056",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1685",
+      "StateType": "96"
+    },
+    {
+      "ID": "3057",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1681",
+      "StateType": "90"
+    },
+    {
+      "ID": "3058",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1677",
+      "StateType": "82"
+    },
+    {
+      "ID": "3059",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1676",
+      "StateType": "87"
+    },
+    {
+      "ID": "3060",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1676",
+      "StateType": "84"
+    },
+    {
+      "ID": "3061",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1676",
+      "StateType": "85"
+    },
+    {
+      "ID": "3063",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1676",
+      "StateType": "89"
+    },
+    {
+      "ID": "3064",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1676",
+      "StateType": "83"
+    },
+    {
+      "ID": "3065",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1686",
+      "StateType": "175"
+    },
+    {
+      "ID": "3070",
+      "ObjectEffectPackageID": "1030",
+      "ObjectEffectGroupID": "1690",
+      "StateType": "90"
+    }
+  ],
+  "icons": [
+    {
+      "name": "Summon",
+      "fdid": 1717021,
+      "member": "Interface\\Icons\\Custom\\LightforgedWarframe\\Summon.blp",
+      "proof": {
+        "generated_lower_mips": true,
+        "original_top_mip_exact": true,
+        "after": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT5 / interpolated alpha",
+          "header": [
+            2,
+            8,
+            7,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 148,
+              "bytes": 4096,
+              "payload_sha256": "0ac5507a0880b3886684a677eecccac829e57b200badeeabb671f4e5c4eaccb4",
+              "rgba_sha256": "b254fa9e1ba7daa73fdae83123cc59c3694eb5684a15de49109c0b47fad645fd",
+              "alpha_sha256": "049ccdfddb0ba2e3852bd3743219e2f696cd47cc380354812397b29145a59cff"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 4244,
+              "bytes": 1024,
+              "payload_sha256": "dd7abf862a8a1bfe889ab5ab03a937ce426f8d6f47b50d6258997e7ebf9cb918",
+              "rgba_sha256": "503171bbf08dabbd4a1d7d84288358434ade9df3516e1b712a1f21528faac9f7",
+              "alpha_sha256": "fa432027f33cb98bff134086a36785068f562e51a72153e0966352052a73f5da"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 5268,
+              "bytes": 256,
+              "payload_sha256": "b18ceef7fac4f5171120f988abd5aff8c5d537537969b316dc5ebc5092613604",
+              "rgba_sha256": "c0bc41668cb47ecdd6cc7a67113d24d3b79cf8d9e68edd89e9ec34995270e97e",
+              "alpha_sha256": "062b09b7cfe9cc717d199a6a3ab4827c27577ce9ff4c8b66d03a09ed8329d607"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 5524,
+              "bytes": 64,
+              "payload_sha256": "32366af54dda45091c018b38b74610b7d47d396d86890ae763b0e5d99ddc0d3e",
+              "rgba_sha256": "bf9e78bc67671c3699fdedea36a4521557b4b8bd0c51aaa15ddac48525106bc6",
+              "alpha_sha256": "e76674d88eea18f3aeb36b0819560ed934ff2a983dbaaf91664c660d589e71f0"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 5588,
+              "bytes": 16,
+              "payload_sha256": "a8d2172c0c3c20cb82c01d12ff331a599246034d16615440b0e489cf7944f550",
+              "rgba_sha256": "41f0caa8bad8015ed394a27f28310bf2764d6adb6a9d107f3cc5f477fadce33c",
+              "alpha_sha256": "1117f536007da70db3a838bc8ca8494416c241f5e2b00e219b4bd160836632ba"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 5604,
+              "bytes": 16,
+              "payload_sha256": "5ed3e282e4ca95dc0780205df39aa5b273d1bf8c7b27a7f537e6f5e6c6ca52c2",
+              "rgba_sha256": "7b3b72f208909166abfc285b2efbd9d43a3a608510a65b19d806ead28e22c274",
+              "alpha_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 5620,
+              "bytes": 16,
+              "payload_sha256": "0959bad2b3b5e970440c0857e80fc5372f03188abee2f97ab0116165f755c0fb",
+              "rgba_sha256": "accfd98428e55f527459faa46051c611c978183021aea0be08d6f4dcc8122974",
+              "alpha_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "JudgmentBlast",
+      "fdid": 135972,
+      "member": "Interface\\Icons\\Custom\\LightforgedWarframe\\JudgmentBlast.blp",
+      "proof": {
+        "before": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT3 / explicit alpha",
+          "header": [
+            2,
+            8,
+            1,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 1172,
+              "bytes": 4096,
+              "payload_sha256": "54b375e4d50fa63fa4bc1532709ae21df5ca79df0ed729425bde53ab121be99f",
+              "rgba_sha256": "9a94f2507ed7e0fb120e008026248f2981cb7f6da0af094c0326ca3f79b7d194",
+              "alpha_sha256": "d97a4200933419d8c58787c053922bc0352fec06cf7761f9b0e7cb15c994c14a"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 5268,
+              "bytes": 1024,
+              "payload_sha256": "fb071d0990c04245654594a642e81acb2aa5207f9febf52383846495f37ee04b",
+              "rgba_sha256": "82a350f5c3f7d11ec5a7fadb5893becbb611bdb39a590cd45575d2d3185aebc1",
+              "alpha_sha256": "4668b0067bd9518b973d0ab063454f60c43d08c88c1def7f72dc675af744fd9e"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 6292,
+              "bytes": 256,
+              "payload_sha256": "f0a183892310d5260f87aac9df69fbfaf814c00604976998866a7cfcb9d9ca5c",
+              "rgba_sha256": "903366d30ff3ae7f93c637a0d72722e1eb56f50b0266facb68916b95378d8d83",
+              "alpha_sha256": "0af83a5a566c890b6668147ae3aa377ccfb7c807af7fecbd33cef63feb97aec8"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 6548,
+              "bytes": 64,
+              "payload_sha256": "43483146d166646da57e489c6defdf6f8b2e6c267e3fb9e17a00bad6468859a4",
+              "rgba_sha256": "e2143d7410294eaafda78bbe8b78455134a5c40307447ab640a14b739582d4e6",
+              "alpha_sha256": "81fda0b3774b70ae6ff3695759235720e0cc3ecd90c522ff7a7e45a21ebf7b3d"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 6612,
+              "bytes": 16,
+              "payload_sha256": "13228cb0a194a803a67dfd98f219c4fbc0c4a48d7d04026207c4d58a43e53598",
+              "rgba_sha256": "f6b6539626ea11a2bc16be7da2f0a2b04e4dfdea25f849c9430bb4f3dcda5d8b",
+              "alpha_sha256": "93f40b00ad6d9b2c73f10ecc341df883755f58e5057f8ba84da0a2ec0d9d4e72"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 6628,
+              "bytes": 16,
+              "payload_sha256": "94bd4500b8755216fcb3965236b73cf808cfbcd1c93acf77e764072373d2d173",
+              "rgba_sha256": "3e9e5d9f9ae7de0ee714df3c6b67e37d28db81ab2592233b936399199025ff29",
+              "alpha_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 6644,
+              "bytes": 16,
+              "payload_sha256": "cdb39bb7e7019f36e5c1d980da5d0ef3b54ed09dd23be2f65fecdfb632957898",
+              "rgba_sha256": "00c6c283d93c3e08ff22ae1988440e995fa3d6680b4b107e9482b77b405eceb0",
+              "alpha_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+            }
+          ]
+        },
+        "after": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT3 / explicit alpha",
+          "header": [
+            2,
+            8,
+            1,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 1172,
+              "bytes": 4096,
+              "payload_sha256": "54b375e4d50fa63fa4bc1532709ae21df5ca79df0ed729425bde53ab121be99f",
+              "rgba_sha256": "9a94f2507ed7e0fb120e008026248f2981cb7f6da0af094c0326ca3f79b7d194",
+              "alpha_sha256": "d97a4200933419d8c58787c053922bc0352fec06cf7761f9b0e7cb15c994c14a"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 5268,
+              "bytes": 1024,
+              "payload_sha256": "fb071d0990c04245654594a642e81acb2aa5207f9febf52383846495f37ee04b",
+              "rgba_sha256": "82a350f5c3f7d11ec5a7fadb5893becbb611bdb39a590cd45575d2d3185aebc1",
+              "alpha_sha256": "4668b0067bd9518b973d0ab063454f60c43d08c88c1def7f72dc675af744fd9e"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 6292,
+              "bytes": 256,
+              "payload_sha256": "f0a183892310d5260f87aac9df69fbfaf814c00604976998866a7cfcb9d9ca5c",
+              "rgba_sha256": "903366d30ff3ae7f93c637a0d72722e1eb56f50b0266facb68916b95378d8d83",
+              "alpha_sha256": "0af83a5a566c890b6668147ae3aa377ccfb7c807af7fecbd33cef63feb97aec8"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 6548,
+              "bytes": 64,
+              "payload_sha256": "43483146d166646da57e489c6defdf6f8b2e6c267e3fb9e17a00bad6468859a4",
+              "rgba_sha256": "e2143d7410294eaafda78bbe8b78455134a5c40307447ab640a14b739582d4e6",
+              "alpha_sha256": "81fda0b3774b70ae6ff3695759235720e0cc3ecd90c522ff7a7e45a21ebf7b3d"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 6612,
+              "bytes": 16,
+              "payload_sha256": "13228cb0a194a803a67dfd98f219c4fbc0c4a48d7d04026207c4d58a43e53598",
+              "rgba_sha256": "f6b6539626ea11a2bc16be7da2f0a2b04e4dfdea25f849c9430bb4f3dcda5d8b",
+              "alpha_sha256": "93f40b00ad6d9b2c73f10ecc341df883755f58e5057f8ba84da0a2ec0d9d4e72"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 6628,
+              "bytes": 16,
+              "payload_sha256": "94bd4500b8755216fcb3965236b73cf808cfbcd1c93acf77e764072373d2d173",
+              "rgba_sha256": "3e9e5d9f9ae7de0ee714df3c6b67e37d28db81ab2592233b936399199025ff29",
+              "alpha_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 6644,
+              "bytes": 16,
+              "payload_sha256": "cdb39bb7e7019f36e5c1d980da5d0ef3b54ed09dd23be2f65fecdfb632957898",
+              "rgba_sha256": "00c6c283d93c3e08ff22ae1988440e995fa3d6680b4b107e9482b77b405eceb0",
+              "alpha_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+            }
+          ]
+        },
+        "selected_source_mip": 0,
+        "retained_mip_payload_and_alpha_exact": true
+      }
+    },
+    {
+      "name": "PurifyingFlame",
+      "fdid": 461859,
+      "member": "Interface\\Icons\\Custom\\LightforgedWarframe\\PurifyingFlame.blp",
+      "proof": {
+        "before": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT5 / interpolated alpha",
+          "header": [
+            2,
+            8,
+            7,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 1172,
+              "bytes": 4096,
+              "payload_sha256": "e233ef43a2107aeb92ea6e563eb3b61da8d32aa2212db1f56d00a8bfdf9af65c",
+              "rgba_sha256": "ec69f811e62e6951a8511017c459e3df003446f47c36d82f5dfc150119c9eaa8",
+              "alpha_sha256": "8c652bfc9a7f6b17e1b87ca5d993f0d6f91a65e4583f7ca8ea2331b9c83feb1c"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 5268,
+              "bytes": 1024,
+              "payload_sha256": "45be5cb6c90a96c79da98cd96af6845a5f3f0338dd42af594df18d537d6137a9",
+              "rgba_sha256": "d8747e9f96cb9dba05b5179fd70ee7d372a6c49bea59556bd43cddd63e0c17c7",
+              "alpha_sha256": "fb2e118d67fc3806f3567cb1f060c260f295e8a631efeeb5e306755e94207459"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 6292,
+              "bytes": 256,
+              "payload_sha256": "b29b39456f552e75cfe012b4bb342217784954f779aa16f82887ee0adca9be93",
+              "rgba_sha256": "86bd842ad47d15176b6aed7d6f892b2f5b0fbdbcc1e026c30fc9a6ca4e143900",
+              "alpha_sha256": "751aa8b1723c86a6d97e764d21fb059a4fc399981dc3d60fd62eea0f0fb1eb0c"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 6548,
+              "bytes": 64,
+              "payload_sha256": "f7ec4db9057e1323ae008f3332054dadab10075b891c27d543de10acd9951146",
+              "rgba_sha256": "4713270c7d99793766b09104035a4c162b329ae94795d0678743fc6454bf1c78",
+              "alpha_sha256": "8210ca2020a12c93ab628ec7f7b9e1860bb75e0c5e3c22e6f19ca8ec4d2d4220"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 6612,
+              "bytes": 16,
+              "payload_sha256": "522cb308f750e664bafd21031039828ef3c078b0b2bcb124b4a1840d466356c5",
+              "rgba_sha256": "6f401db9144b70366093c27a2b04b0df3d4cf36d848efd08cdb4875bc9fa6aed",
+              "alpha_sha256": "8d41adea6b2eaaa61b7a9eef3941e35b443477c3a2f4664bec3ab474499b7347"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 6628,
+              "bytes": 16,
+              "payload_sha256": "64bd00c52c088baae8d9fe51b2812d3350871e1d8dd186ed61ea4f777cf84b27",
+              "rgba_sha256": "bdef691d87ab12b44c9d8459ed14c1ff7f9dce7b3e51e58314d9bc1b137dd610",
+              "alpha_sha256": "a01551dfad140eeb21785dbae086791536df6fa77b7afc11b0ff61c6e4ff1cc7"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 6644,
+              "bytes": 16,
+              "payload_sha256": "606841a9159ebbd4114ebd2f3f2eaaa62d35b45dcd6c4558be52fe8936b7c140",
+              "rgba_sha256": "89f5a9815262fb97743069a8b9d45a32e9f555090ebb91b3c36fcf0e040eec5b",
+              "alpha_sha256": "04b8d34e20e604cadb04b9db8f6778c35f45a2d2a3335ea517dafe8c9cd9b06e"
+            }
+          ]
+        },
+        "after": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT5 / interpolated alpha",
+          "header": [
+            2,
+            8,
+            7,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 1172,
+              "bytes": 4096,
+              "payload_sha256": "e233ef43a2107aeb92ea6e563eb3b61da8d32aa2212db1f56d00a8bfdf9af65c",
+              "rgba_sha256": "ec69f811e62e6951a8511017c459e3df003446f47c36d82f5dfc150119c9eaa8",
+              "alpha_sha256": "8c652bfc9a7f6b17e1b87ca5d993f0d6f91a65e4583f7ca8ea2331b9c83feb1c"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 5268,
+              "bytes": 1024,
+              "payload_sha256": "45be5cb6c90a96c79da98cd96af6845a5f3f0338dd42af594df18d537d6137a9",
+              "rgba_sha256": "d8747e9f96cb9dba05b5179fd70ee7d372a6c49bea59556bd43cddd63e0c17c7",
+              "alpha_sha256": "fb2e118d67fc3806f3567cb1f060c260f295e8a631efeeb5e306755e94207459"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 6292,
+              "bytes": 256,
+              "payload_sha256": "b29b39456f552e75cfe012b4bb342217784954f779aa16f82887ee0adca9be93",
+              "rgba_sha256": "86bd842ad47d15176b6aed7d6f892b2f5b0fbdbcc1e026c30fc9a6ca4e143900",
+              "alpha_sha256": "751aa8b1723c86a6d97e764d21fb059a4fc399981dc3d60fd62eea0f0fb1eb0c"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 6548,
+              "bytes": 64,
+              "payload_sha256": "f7ec4db9057e1323ae008f3332054dadab10075b891c27d543de10acd9951146",
+              "rgba_sha256": "4713270c7d99793766b09104035a4c162b329ae94795d0678743fc6454bf1c78",
+              "alpha_sha256": "8210ca2020a12c93ab628ec7f7b9e1860bb75e0c5e3c22e6f19ca8ec4d2d4220"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 6612,
+              "bytes": 16,
+              "payload_sha256": "522cb308f750e664bafd21031039828ef3c078b0b2bcb124b4a1840d466356c5",
+              "rgba_sha256": "6f401db9144b70366093c27a2b04b0df3d4cf36d848efd08cdb4875bc9fa6aed",
+              "alpha_sha256": "8d41adea6b2eaaa61b7a9eef3941e35b443477c3a2f4664bec3ab474499b7347"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 6628,
+              "bytes": 16,
+              "payload_sha256": "64bd00c52c088baae8d9fe51b2812d3350871e1d8dd186ed61ea4f777cf84b27",
+              "rgba_sha256": "bdef691d87ab12b44c9d8459ed14c1ff7f9dce7b3e51e58314d9bc1b137dd610",
+              "alpha_sha256": "a01551dfad140eeb21785dbae086791536df6fa77b7afc11b0ff61c6e4ff1cc7"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 6644,
+              "bytes": 16,
+              "payload_sha256": "606841a9159ebbd4114ebd2f3f2eaaa62d35b45dcd6c4558be52fe8936b7c140",
+              "rgba_sha256": "89f5a9815262fb97743069a8b9d45a32e9f555090ebb91b3c36fcf0e040eec5b",
+              "alpha_sha256": "04b8d34e20e604cadb04b9db8f6778c35f45a2d2a3335ea517dafe8c9cd9b06e"
+            }
+          ]
+        },
+        "selected_source_mip": 0,
+        "retained_mip_payload_and_alpha_exact": true
+      }
+    },
+    {
+      "name": "CrusaderLeap",
+      "fdid": 463836,
+      "member": "Interface\\Icons\\Custom\\LightforgedWarframe\\CrusaderLeap.blp",
+      "proof": {
+        "before": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT5 / interpolated alpha",
+          "header": [
+            2,
+            8,
+            7,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 1172,
+              "bytes": 4096,
+              "payload_sha256": "7af48fb6775f8cc87e93d4f354063f24db0aa7ad35a92d7b40b7045ce36796e4",
+              "rgba_sha256": "e05eea2ffb80114481ed380429aa30be8fce7cb0f817729a9965c1034819df41",
+              "alpha_sha256": "8c652bfc9a7f6b17e1b87ca5d993f0d6f91a65e4583f7ca8ea2331b9c83feb1c"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 5268,
+              "bytes": 1024,
+              "payload_sha256": "8437d0141312a64ccbadaa4ef84e000c060263eb63648fc92085823c87ceb5d5",
+              "rgba_sha256": "11b227b008e34d53d352084cc4574ca83f4113f0ab381d21aa014a8c35adb569",
+              "alpha_sha256": "fb2e118d67fc3806f3567cb1f060c260f295e8a631efeeb5e306755e94207459"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 6292,
+              "bytes": 256,
+              "payload_sha256": "c80b9708b710527ce16bc2b3ad55cbd735f0044454c9c0fdc7a4fb206308107d",
+              "rgba_sha256": "76e491af1e876763240f831ad43be0e344ad69cbc213833a041ff1285780b5d1",
+              "alpha_sha256": "751aa8b1723c86a6d97e764d21fb059a4fc399981dc3d60fd62eea0f0fb1eb0c"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 6548,
+              "bytes": 64,
+              "payload_sha256": "0572366e68dfeeb39c70672b70f993b9a42ed21aba85f351866abf4334638786",
+              "rgba_sha256": "4d782cf8a547d9f0d7d4c47f39f881629032f470db80a5fa2c0ca2f2508553be",
+              "alpha_sha256": "8210ca2020a12c93ab628ec7f7b9e1860bb75e0c5e3c22e6f19ca8ec4d2d4220"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 6612,
+              "bytes": 16,
+              "payload_sha256": "dd1794ad6b3915518009d24438f5db3fbafeb6adb035ec6767669d79093a515a",
+              "rgba_sha256": "5e13e13fd21f7327b87576df1a0eb6f626c613b27431114fb6045b06b9ebf407",
+              "alpha_sha256": "8d41adea6b2eaaa61b7a9eef3941e35b443477c3a2f4664bec3ab474499b7347"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 6628,
+              "bytes": 16,
+              "payload_sha256": "fcbc34dfddce67858d8f4af070e64ae3451aa8559cb062cd53fa3722223009c3",
+              "rgba_sha256": "e1f29bc80733e19ecc04ee74aa2f78dd6d4f89af30fcf0cd37c5a263d6df4895",
+              "alpha_sha256": "a01551dfad140eeb21785dbae086791536df6fa77b7afc11b0ff61c6e4ff1cc7"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 6644,
+              "bytes": 16,
+              "payload_sha256": "ab3a28723580d3eef887f58c8d7431094436de537f5a65524cc987ea20b6eddf",
+              "rgba_sha256": "41b5d80c41d5d6cc1519ec55cfc60d26a6cffb9ce8c6d53f2b177223ed7b0182",
+              "alpha_sha256": "04b8d34e20e604cadb04b9db8f6778c35f45a2d2a3335ea517dafe8c9cd9b06e"
+            }
+          ]
+        },
+        "after": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT5 / interpolated alpha",
+          "header": [
+            2,
+            8,
+            7,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 1172,
+              "bytes": 4096,
+              "payload_sha256": "7af48fb6775f8cc87e93d4f354063f24db0aa7ad35a92d7b40b7045ce36796e4",
+              "rgba_sha256": "e05eea2ffb80114481ed380429aa30be8fce7cb0f817729a9965c1034819df41",
+              "alpha_sha256": "8c652bfc9a7f6b17e1b87ca5d993f0d6f91a65e4583f7ca8ea2331b9c83feb1c"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 5268,
+              "bytes": 1024,
+              "payload_sha256": "8437d0141312a64ccbadaa4ef84e000c060263eb63648fc92085823c87ceb5d5",
+              "rgba_sha256": "11b227b008e34d53d352084cc4574ca83f4113f0ab381d21aa014a8c35adb569",
+              "alpha_sha256": "fb2e118d67fc3806f3567cb1f060c260f295e8a631efeeb5e306755e94207459"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 6292,
+              "bytes": 256,
+              "payload_sha256": "c80b9708b710527ce16bc2b3ad55cbd735f0044454c9c0fdc7a4fb206308107d",
+              "rgba_sha256": "76e491af1e876763240f831ad43be0e344ad69cbc213833a041ff1285780b5d1",
+              "alpha_sha256": "751aa8b1723c86a6d97e764d21fb059a4fc399981dc3d60fd62eea0f0fb1eb0c"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 6548,
+              "bytes": 64,
+              "payload_sha256": "0572366e68dfeeb39c70672b70f993b9a42ed21aba85f351866abf4334638786",
+              "rgba_sha256": "4d782cf8a547d9f0d7d4c47f39f881629032f470db80a5fa2c0ca2f2508553be",
+              "alpha_sha256": "8210ca2020a12c93ab628ec7f7b9e1860bb75e0c5e3c22e6f19ca8ec4d2d4220"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 6612,
+              "bytes": 16,
+              "payload_sha256": "dd1794ad6b3915518009d24438f5db3fbafeb6adb035ec6767669d79093a515a",
+              "rgba_sha256": "5e13e13fd21f7327b87576df1a0eb6f626c613b27431114fb6045b06b9ebf407",
+              "alpha_sha256": "8d41adea6b2eaaa61b7a9eef3941e35b443477c3a2f4664bec3ab474499b7347"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 6628,
+              "bytes": 16,
+              "payload_sha256": "fcbc34dfddce67858d8f4af070e64ae3451aa8559cb062cd53fa3722223009c3",
+              "rgba_sha256": "e1f29bc80733e19ecc04ee74aa2f78dd6d4f89af30fcf0cd37c5a263d6df4895",
+              "alpha_sha256": "a01551dfad140eeb21785dbae086791536df6fa77b7afc11b0ff61c6e4ff1cc7"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 6644,
+              "bytes": 16,
+              "payload_sha256": "ab3a28723580d3eef887f58c8d7431094436de537f5a65524cc987ea20b6eddf",
+              "rgba_sha256": "41b5d80c41d5d6cc1519ec55cfc60d26a6cffb9ce8c6d53f2b177223ed7b0182",
+              "alpha_sha256": "04b8d34e20e604cadb04b9db8f6778c35f45a2d2a3335ea517dafe8c9cd9b06e"
+            }
+          ]
+        },
+        "selected_source_mip": 0,
+        "retained_mip_payload_and_alpha_exact": true
+      }
+    },
+    {
+      "name": "Vindication",
+      "fdid": 253400,
+      "member": "Interface\\Icons\\Custom\\LightforgedWarframe\\Vindication.blp",
+      "proof": {
+        "before": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT1 / opaque",
+          "header": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 1172,
+              "bytes": 2048,
+              "payload_sha256": "0d108ccf26db9da9471e2fb85d0611b5be82e704fa07b381e8b085a6ff2df8bd",
+              "rgba_sha256": "a393abafc80b0ccc691964acfd5f7cc1db8ff33ccbc85d8dbfdf078c1d3a1912",
+              "alpha_sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 3220,
+              "bytes": 512,
+              "payload_sha256": "fbf55a243e76444f5ee3bba81ca6c2da35419d0bb9be84331d36142f95d69a83",
+              "rgba_sha256": "6ddf8df233e9397f6ae2414cf596bc3d5a01955f0baf6bd1a49be0d02d7ed9d9",
+              "alpha_sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 3732,
+              "bytes": 128,
+              "payload_sha256": "66591f632b2a7c38c356e5635257babc051d054464f23c7d539bcd743657f7d8",
+              "rgba_sha256": "31387eba30230a1d11ac84e26ce5f9652c48be1936de7bcc61f67946f6741b35",
+              "alpha_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 3860,
+              "bytes": 32,
+              "payload_sha256": "0c360f3feb09cf816cd918aa3b43a7721c0a68570c48ff413c1b3e76aa8d85e3",
+              "rgba_sha256": "1bca2a83441bb1f9c81be9f70f58dfa29a1badf69246b90e24e45dd346121a5a",
+              "alpha_sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 3892,
+              "bytes": 8,
+              "payload_sha256": "287534f7d294579d816fe340d535b3d3632208b64474beea266f0d0a2f6a9375",
+              "rgba_sha256": "4fc8398c77cbe9a336bd29e2bbe7a3c7423d755014f5a2f94aff2f57c8196fbe",
+              "alpha_sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 3900,
+              "bytes": 8,
+              "payload_sha256": "6bd007662864ce84857ac50e74bf2c72a64bf8bb8fef49d4685d8d0ee7fe6676",
+              "rgba_sha256": "14a373c282748c92f9c6a54d0a9ac73dfc02593c04ef377e714c5f76565612bc",
+              "alpha_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 3908,
+              "bytes": 8,
+              "payload_sha256": "f965427cf17ad409254599836c43f2af62e8cb37f7badc2069617b3c0a7ddb7e",
+              "rgba_sha256": "7a9329138f2330aaa9c373b1053b80ef309fc734797504095155fc03294ee137",
+              "alpha_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+            }
+          ]
+        },
+        "after": {
+          "dimensions": [
+            64,
+            64
+          ],
+          "format": "BLP2 DXT1 / opaque",
+          "header": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "mips": [
+            {
+              "level": 0,
+              "dimensions": [
+                64,
+                64
+              ],
+              "offset": 1172,
+              "bytes": 2048,
+              "payload_sha256": "0d108ccf26db9da9471e2fb85d0611b5be82e704fa07b381e8b085a6ff2df8bd",
+              "rgba_sha256": "a393abafc80b0ccc691964acfd5f7cc1db8ff33ccbc85d8dbfdf078c1d3a1912",
+              "alpha_sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+            },
+            {
+              "level": 1,
+              "dimensions": [
+                32,
+                32
+              ],
+              "offset": 3220,
+              "bytes": 512,
+              "payload_sha256": "fbf55a243e76444f5ee3bba81ca6c2da35419d0bb9be84331d36142f95d69a83",
+              "rgba_sha256": "6ddf8df233e9397f6ae2414cf596bc3d5a01955f0baf6bd1a49be0d02d7ed9d9",
+              "alpha_sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2"
+            },
+            {
+              "level": 2,
+              "dimensions": [
+                16,
+                16
+              ],
+              "offset": 3732,
+              "bytes": 128,
+              "payload_sha256": "66591f632b2a7c38c356e5635257babc051d054464f23c7d539bcd743657f7d8",
+              "rgba_sha256": "31387eba30230a1d11ac84e26ce5f9652c48be1936de7bcc61f67946f6741b35",
+              "alpha_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546"
+            },
+            {
+              "level": 3,
+              "dimensions": [
+                8,
+                8
+              ],
+              "offset": 3860,
+              "bytes": 32,
+              "payload_sha256": "0c360f3feb09cf816cd918aa3b43a7721c0a68570c48ff413c1b3e76aa8d85e3",
+              "rgba_sha256": "1bca2a83441bb1f9c81be9f70f58dfa29a1badf69246b90e24e45dd346121a5a",
+              "alpha_sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7"
+            },
+            {
+              "level": 4,
+              "dimensions": [
+                4,
+                4
+              ],
+              "offset": 3892,
+              "bytes": 8,
+              "payload_sha256": "287534f7d294579d816fe340d535b3d3632208b64474beea266f0d0a2f6a9375",
+              "rgba_sha256": "4fc8398c77cbe9a336bd29e2bbe7a3c7423d755014f5a2f94aff2f57c8196fbe",
+              "alpha_sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            },
+            {
+              "level": 5,
+              "dimensions": [
+                2,
+                2
+              ],
+              "offset": 3900,
+              "bytes": 8,
+              "payload_sha256": "6bd007662864ce84857ac50e74bf2c72a64bf8bb8fef49d4685d8d0ee7fe6676",
+              "rgba_sha256": "14a373c282748c92f9c6a54d0a9ac73dfc02593c04ef377e714c5f76565612bc",
+              "alpha_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+            },
+            {
+              "level": 6,
+              "dimensions": [
+                1,
+                1
+              ],
+              "offset": 3908,
+              "bytes": 8,
+              "payload_sha256": "f965427cf17ad409254599836c43f2af62e8cb37f7badc2069617b3c0a7ddb7e",
+              "rgba_sha256": "7a9329138f2330aaa9c373b1053b80ef309fc734797504095155fc03294ee137",
+              "alpha_sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+            }
+          ]
+        },
+        "selected_source_mip": 0,
+        "retained_mip_payload_and_alpha_exact": true
+      }
+    }
+  ]
+}

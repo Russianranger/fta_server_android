@@ -1,0 +1,136 @@
+// Offline port using the installed WarcraftXL production conversion and material rebuild.
+// No client hooks execute in this process. GPL-3.0-or-later (WarcraftXL conversion sources).
+#include "common/Log.hpp"
+#include "structure/m2/M2Format.hpp"
+#include "wxl-modern-assets/shared/models/m2/Downport.hpp"
+#include "wxl-modern-assets/src/models/m2/Skin.hpp"
+#include "wxl-modern-assets/src/common/OwnedArrays.hpp"
+#include <cassert>
+#include <cstdarg>
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <iterator>
+#include <vector>
+namespace wxl::log
+{
+    bool Enabled(Level) { return true; }
+    void Write(Level, char const* format, ...)
+    {
+        va_list args;
+        va_start(args, format);
+        std::vfprintf(stderr, format, args);
+        std::fputc('\n', stderr);
+        va_end(args);
+    }
+}
+namespace wxl::config { bool Env(char const*, bool fallback) { return fallback; } }
+namespace wxl::modern::assets::m2::earthquake
+{
+    bool ApplyToSkin(char const*, wxl::structure::m2::M2Header const*,
+        wxl::structure::m2::M2Batch*, size_t) noexcept { return false; }
+}
+namespace fmt = wxl::structure::m2;
+namespace asset = wxl::modern::assets;
+using Bytes = std::vector<unsigned char>;
+Bytes Read(char const* path)
+{
+    std::ifstream in(path, std::ios::binary);
+    assert(in);
+    return Bytes(std::istreambuf_iterator<char>(in), {});
+}
+void Write(char const* path, Bytes const& data)
+{
+    std::ofstream out(path, std::ios::binary);
+    out.write(reinterpret_cast<char const*>(data.data()), data.size());
+    assert(out);
+}
+uint32_t Append(Bytes& out, void const* source, size_t size)
+{
+    while (out.size() % 4) out.push_back(0);
+    uint32_t offset = static_cast<uint32_t>(out.size());
+    auto const* bytes = static_cast<unsigned char const*>(source);
+    out.insert(out.end(), bytes, bytes + size);
+    return offset;
+}
+int main(int argc, char** argv)
+{
+    assert(argc == 5 && sizeof(void*) == 4);
+    Bytes model = Read(argv[1]), skin = Read(argv[2]);
+    uint32_t originalSize = static_cast<uint32_t>(model.size());
+    uint32_t workSize = asset::m2::downport::WorkSize(model.data(), originalSize, "Spells/FTAWell/FelPortal.m2");
+    assert(workSize >= originalSize);
+    model.resize(workSize);
+    assert(asset::m2::downport::ProcessInPlace(model.data(), originalSize, workSize, "Spells/FTAWell/FelPortal.m2"));
+    auto* header = reinterpret_cast<fmt::M2Header*>(model.data());
+    assert((header->version & 0xFFFF) == 264);
+    // Convert only the arrays used by the production skin routine to its native pointer layout.
+    auto fix = [&](fmt::M2Array& array)
+    {
+        if (array.count)
+        {
+            assert(array.offset && array.offset < model.size());
+            array.offset += reinterpret_cast<uint32_t>(model.data());
+        }
+    };
+    Bytes original = model;
+    for (unsigned offset : {0x70, 0x78, 0x80, 0x88, 0x90, 0x98, 0x60})
+        fix(*reinterpret_cast<fmt::M2Array*>(model.data() + offset));
+    if (header->globalFlags & 8) fix(header->textureCombinerCombos);
+    assert(skin.size() >= sizeof(wxl::game::m2::M2SkinProfile));
+    auto* profile = reinterpret_cast<wxl::game::m2::M2SkinProfile*>(skin.data());
+    assert(profile->_lead == 0x4E494B53);
+    Bytes originalSkin = skin;
+    for (unsigned offset : {4, 12, 20, 28, 36})
+    {
+        auto* array = reinterpret_cast<fmt::M2Array*>(skin.data() + offset);
+        assert(!array->count || array->offset < skin.size());
+        if (array->count) array->offset += reinterpret_cast<uint32_t>(skin.data());
+    }
+    uint32_t batchCount = profile->batchCount;
+    asset::m2::skin::Rebuild(header, profile, {}, "Spells/FTAWell/FelPortal.m2");
+    assert(profile->batchCount >= batchCount && header->textureUnitLookup.count);
+    // Serialize the rebuilt arrays without copying any process pointers into the native files.
+    Bytes output = original;
+    auto bake = [&](unsigned offset, fmt::M2Array const& array, unsigned stride)
+    {
+        uint32_t start = array.count ? Append(output, reinterpret_cast<void*>(array.offset), array.count * stride) : 0;
+        fmt::M2Array stored{array.count, start};
+        std::memcpy(output.data() + offset, &stored, sizeof(stored));
+    };
+    bake(0x70, header->materials, 4);
+    bake(0x88, header->textureUnitLookup, 2);
+    bake(0x98, header->textureTransformCombos, 2);
+    // Both texture stages use the source fade track; native lookups must have both entries.
+    assert(header->textureWeightCombos.count == 1);
+    int16_t weight = *reinterpret_cast<int16_t const*>(header->textureWeightCombos.offset);
+    int16_t weights[] = {weight, weight};
+    fmt::M2Array weightLookup{2, reinterpret_cast<uint32_t>(weights)};
+    bake(0x90, weightLookup, 2);
+    if (header->globalFlags & 8)
+    {
+        // Source data starts immediately after the short header. Relocate its four global clocks
+        // before adding the native combiner descriptor at +0x130; all clock indices remain unchanged.
+        auto const* previous = reinterpret_cast<fmt::M2Header const*>(original.data());
+        assert(previous->globalLoops.offset == 0x130 && previous->globalLoops.count == 4);
+        fmt::M2Array loops{4, reinterpret_cast<uint32_t>(original.data() + previous->globalLoops.offset)};
+        bake(0x14, loops, 4);
+        bake(0x130, header->textureCombinerCombos, 2);
+    }
+    std::memcpy(output.data() + 16, &header->globalFlags, 4);
+    uint32_t version = 264;
+    std::memcpy(output.data() + 4, &version, 4);
+    // Mark a completed cold conversion so modern-assets cannot rebuild the native shader encoding twice.
+    uint32_t const tag[] = {0x434C5857, 8, 1, 0};
+    Append(output, tag, sizeof(tag));
+    Bytes outputSkin = originalSkin;
+    uint32_t sectionOffset = Append(outputSkin, profile->submeshes, profile->submeshCount * sizeof(fmt::M2SkinSection));
+    uint32_t batchOffset = Append(outputSkin, profile->batches, profile->batchCount * sizeof(fmt::M2Batch));
+    fmt::M2Array sections{profile->submeshCount, sectionOffset}, batches{profile->batchCount, batchOffset};
+    std::memcpy(outputSkin.data() + 28, &sections, 8);
+    std::memcpy(outputSkin.data() + 36, &batches, 8);
+    Write(argv[3], output);
+    Write(argv[4], outputSkin);
+    asset::common::owned::Release(header);
+    std::puts("Production downport and 32-bit material rebuild completed");
+}

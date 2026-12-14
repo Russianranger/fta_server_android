@@ -1,0 +1,356 @@
+{
+  "files": [
+    {
+      "member": "Creature\\Gnoll2\\gnoll2.m2",
+      "baseline_sha256": "885f7aa997d7b3f461449c7233f9f501d53c081508ed0b5fa5a4e7b7218932eb",
+      "payload_sha256": "ab9d65d58f7eb354628dd57b0b053addaffcde90abbdc5b27026d4f3c9873d07",
+      "size": 4459248,
+      "edits": [
+        {
+          "offset": 4418088,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4429280
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418124,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4430464
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418160,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4431648
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418196,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4433312
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418232,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4435040
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418268,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4436704
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418304,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4438368
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418340,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4440112
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418376,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4441184
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4418412,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4442256
+          ],
+          "after": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "member": "Creature\\Gnoll2Caster\\Gnoll2Caster.m2",
+      "baseline_sha256": "380133916b053b43380db6b342157c716a422f0c9fe70298601a74b99613577e",
+      "payload_sha256": "cad4b0bd08614418363f896e763b3de4e7fd1b5590b7a1c3f75dc165a8ce0701",
+      "size": 4150544,
+      "edits": [
+        {
+          "offset": 4107560,
+          "length": 8,
+          "event": "$CAH",
+          "reason": "wound animation must not execute attack callback",
+          "before": [
+            1,
+            4108208
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4107568,
+          "length": 8,
+          "event": "$CAH",
+          "reason": "wound animation must not execute attack callback",
+          "before": [
+            1,
+            4108224
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106584,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4117856
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106620,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4119040
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106656,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4120224
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106692,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4121888
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106728,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4123120
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106764,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4124880
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106800,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4126608
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106836,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4128272
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106872,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4130016
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106908,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4131088
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106944,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4132160
+          ],
+          "after": [
+            0,
+            0
+          ]
+        },
+        {
+          "offset": 4106980,
+          "length": 8,
+          "event": "$AH0",
+          "reason": "disable invalid imported combat event",
+          "before": [
+            74,
+            4133552
+          ],
+          "after": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

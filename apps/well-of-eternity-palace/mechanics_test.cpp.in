@@ -1,0 +1,187 @@
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <list>
+#include <vector>
+#include "@GEOMETRY@"
+#include "@FIRESTORM_HEADER@"
+using namespace FTAWell;
+
+using uint32 = std::uint32_t;
+constexpr uint32 NPC_MANNOROTH = 939003;
+constexpr uint32 DATA_FINALE_ACTIVE = 102;
+constexpr uint32 SpellTeleportVisual = 64446;
+struct Position
+{
+    float x, y, z, o;
+    float GetPositionX() const { return x; }
+    float GetPositionY() const { return y; }
+    float GetPositionZ() const { return z; }
+    float GetOrientation() const { return o; }
+};
+@POSITIONS@
+bool nextChance = true;
+uint32 nextIndex = 0, lastMax = 0, rolls = 0;
+bool roll_chance_i(uint32 n) { assert(n == 25); ++rolls; return nextChance; }
+uint32 urand(uint32 lo, uint32 hi) { assert(lo == 0 && nextIndex <= hi); lastMax = hi; return nextIndex; }
+using WorldLocation = Position;
+struct WorldObject
+{
+    virtual ~WorldObject() = default;
+    Position point{0,0,0,0};
+    float GetExactDist2d(Position const& p) const { return std::hypot(point.x-p.x, point.y-p.y); }
+};
+struct Creature;
+struct Unit : WorldObject
+{
+    bool alive = true;
+    int map = 1, phase = 1;
+    virtual Creature* ToCreature() { return nullptr; }
+    int FindMap() const { return map; }
+};
+struct FakeAI
+{
+    bool active = true;
+    uint32 GetData(uint32 n) const { assert(n == DATA_FINALE_ACTIVE); return active; }
+};
+struct Motion { int cleared = 0; void Clear() { ++cleared; } };
+struct Creature : Unit
+{
+    Position home{3459.46f, -5239.58f, 230.658f, 4.55531f}, position = home;
+    bool IsAIEnabled = true;
+    uint32 entry = NPC_MANNOROTH;
+    int teleports = 0, visuals = 0;
+    FakeAI ai;
+    Motion motion;
+    Creature* ToCreature() override { return this; }
+    bool IsAlive() const { return alive; }
+    uint32 GetEntry() const { return entry; }
+    FakeAI* AI() { return &ai; }
+    bool InSamePhase(Unit* unit) const { return unit->phase == phase; }
+    Position GetHomePosition() const { return home; }
+    float GetExactDist2d(Position const& other) const { return std::hypot(position.x-other.x, position.y-other.y); }
+    void StopMoving() { }
+    Motion* GetMotionMaster() { return &motion; }
+    void NearTeleportTo(float x, float y, float z, float o) { position = {x,y,z,o}; ++teleports; }
+    void CastSpell(Creature* target, uint32 spell, bool triggered)
+    { assert(target == this && spell == SpellTeleportVisual && triggered); ++visuals; }
+};
+struct Queen
+{
+    Creature* me;
+    bool _ray = false;
+    @TELEPORT@
+};
+std::vector<Unit*> roster;
+std::vector<Unit*> GetRaidTargets(Creature*, float range) { assert(range == 125.0f); return roster; }
+constexpr float ArenaRange = 125.0f;
+struct Pulse
+{
+    Unit* caster;
+    WorldLocation origin{0,0,0,0};
+    Unit* GetCaster() { return caster; }
+    WorldLocation const* GetExplTargetDest() { return &origin; }
+    @FILTER@
+    @FIRESTORM_FILTER@
+};
+struct AuraEffect { };
+struct Wound
+{
+    Unit* caster;
+    Unit* target;
+    bool removed = false;
+    Unit* GetCaster() { return caster; }
+    Unit* GetTarget() { return target; }
+    void Remove() { removed = true; }
+    @AURA@
+};
+
+int main()
+{
+    unsigned checks = 0;
+    Creature queen;
+    Queen ai{&queen};
+    auto const homes = std::array{queen.home, TeleportPositions[0], TeleportPositions[1]};
+    for (auto const& current : homes)
+        for (uint32 choice = 0; choice < 2; ++choice)
+        {
+            queen.position = current;
+            nextIndex = choice;
+            nextChance = true;
+            int before = queen.teleports;
+            ai.TryTeleport();
+            assert(queen.teleports == before+1 && queen.visuals == queen.teleports && lastMax == 1);
+            assert(queen.GetExactDist2d(current) > 5.0f);
+            assert(std::any_of(homes.begin(), homes.end(), [&](auto const& p)
+            { return queen.GetExactDist2d(p) < 0.01f && queen.position.z == p.z && queen.position.o == p.o; }));
+            ++checks;
+        }
+    nextChance = false;
+    auto before = queen.teleports;
+    ai.TryTeleport();
+    assert(before == queen.teleports); ++checks;
+    nextChance = true;
+    ai._ray = true;
+    auto beforeRolls = rolls;
+    ai.TryTeleport();
+    assert(before == queen.teleports && beforeRolls == rolls); ++checks;
+    ai._ray = false;
+    queen.position = queen.home;
+    queen.position.x += 4.0f;
+    ai.TryTeleport();
+    assert(lastMax == 1 && queen.GetExactDist2d(queen.home) > 5.0f); ++checks;
+
+    // The real geometry stays five lanes, 100 yards long and five yards wide at every new origin.
+    using namespace FTAWell::AzsharaRay;
+    static_assert(Count == 5 && Length == 100.0f && Width == 5.0f);
+    for (auto const& origin : homes)
+        for (unsigned lane = 0; lane < Count; ++lane)
+        {
+            float heading = origin.o + DirectionOffset(lane, 0.33f);
+            float c = std::cos(heading), s = std::sin(heading);
+            for (float along : {1.0f, 40.0f, 99.0f})
+            {
+                float x = origin.x + along*c - 2.4f*s;
+                float y = origin.y + along*s + 2.4f*c;
+                assert(Contains(x-origin.x, y-origin.y, 0.0f, heading));
+                assert(!Contains(along*c - 2.6f*s, along*s + 2.6f*c, 0.0f, heading));
+                ++checks;
+            }
+        }
+    Creature boss, ally, bot;
+    Unit player, spectator;
+    roster = {&player, &bot};
+    Pulse pulse{&boss};
+    std::list<WorldObject*> targets{&player, &ally, &bot, &spectator};
+    pulse.FilterTargets(targets);
+    assert(targets == (std::list<WorldObject*>{&player,&bot})); ++checks;
+    boss.ai.active = false;
+    pulse.FilterTargets(targets); assert(targets.empty()); ++checks;
+    boss.ai.active = true;
+    player.point.x = 4.99f;
+    bot.point.x = 5.01f;
+    targets = {&player, &bot, &ally};
+    pulse.FilterFirestormTargets(targets);
+    assert(targets == (std::list<WorldObject*>{&player})); ++checks;
+    player.point.x = 5.0f;
+    targets = {&player};
+    pulse.FilterFirestormTargets(targets); assert(targets.size() == 1); ++checks;
+    for (int scenario = 0; scenario < 7; ++scenario)
+    {
+        boss.alive = true; boss.entry = NPC_MANNOROTH; boss.ai.active = true; boss.IsAIEnabled = true;
+        player.map = player.phase = 1;
+        Wound wound{&boss, &player};
+        if (scenario == 1) boss.alive = false;
+        if (scenario == 2) boss.ai.active = false;
+        if (scenario == 3) player.map = 2;
+        if (scenario == 4) player.phase = 2;
+        if (scenario == 5) wound.caster = nullptr;
+        if (scenario == 6) boss.IsAIEnabled = false;
+        wound.CheckEncounter(nullptr);
+        assert(wound.removed == (scenario != 0)); ++checks;
+    }
+    std::cout << checks << " production teleport, ray geometry, raid filter and aura lifecycle checks passed\n";
+}

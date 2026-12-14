@@ -1,0 +1,41 @@
+{
+  "tool": "built-in image_gen",
+  "style": "Chunky modern WoW: broad grain, bold knots, soft bevels, subdued brown.",
+  "prompt_join": "Join each prompt array with one space.",
+  "generated_directory": "C:/Users/Randall/.codex/generated_images/01a148d0-e8cd-7e40-aa56-70f3ea6bdcfb",
+  "posts": {
+    "generated_file": "exec-3f055b82-103f-4bba-8bfd-b5688d8a2f7c.png",
+    "prompt": [
+      "Edit the wood atlas in image 1 into a cleaner CHUNKY MODERN WORLD OF WARCRAFT hand-painted texture.",
+      "This is a bridge-post texture, not an illustration of an object. Replace the thin scratchy realistic",
+      "wood fibers and noisy streaks with broad sculpted vertical grain ribbons, larger simple oval knots,",
+      "confident thick brush shapes, softly painted bevel highlights and readable rounded wood planes.",
+      "Think modern WoW environment art: bold low-frequency forms, tasteful exaggeration, clean shape",
+      "language, warm earthy weathered timber. Keep the medium-dark brown palette close to image 2; do not",
+      "brighten it or turn it orange. Highlights must be subdued warm brown, shadows dark brown. Preserve",
+      "image 1's tall 1:4 UV layout and vertical grain direction, the major knot positions and edge tiling;",
+      "simplify details within that structure. No new horizontal plank seams, cap silhouette, outline,",
+      "metal, foliage, moss, deep gouges, text, border or cast lighting. Do not make it photorealistic,",
+      "gritty or noisy. Output a full-bleed opaque narrow diffuse texture atlas 256x1024, with chunky",
+      "readable paintwork."
+    ]
+  },
+  "planks": {
+    "generated_file": "exec-d9ab207b-1560-4274-bad9-5c56997415f0.png",
+    "prompt": [
+      "Edit ONLY image 1, the rectangular 2:1 UV diffuse atlas for a wooden bridge's deck, rails and side",
+      "beams. Clean up the art style into CHUNKY MODERN WORLD OF WARCRAFT environment art. Replace noisy",
+      "fine wood fibers and scratchy thin streaks with broad sculpted grain shapes, a few large flowing",
+      "wood ribbons, softly beveled plank edges, simple hand-painted wood planes and chunky rounded iron",
+      "nail/rivet heads. Make it polished and readable at game distance, without photorealistic grain or",
+      "gritty noise. Image 2 is the finished post texture: MATCH ITS SUBDUED MEDIUM-DARK WEATHERED BROWN",
+      "PALETTE AND CLEAN BOLD GRAIN STYLE. Keep the whole bridge coherent, earthy and warm; no bright",
+      "yellow-orange varnish or pale gray wood. Preserve image 1's exact UV layout: horizontal center",
+      "boards, vertical side strips, every plank boundary, the same fastener count and centers, seam",
+      "positions, edge alignment and 2:1 aspect. Simplify the grain within those regions without moving",
+      "seams or hardware. Give rivets a clean broad painted dark-iron highlight, never shiny white. No",
+      "additional boards, straps, moss, carvings, outlines, cast lighting, perspective, text or border.",
+      "Output only the full-bleed opaque diffuse atlas, 1024x512."
+    ]
+  }
+}

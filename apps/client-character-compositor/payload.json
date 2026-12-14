@@ -1,0 +1,45 @@
+{
+  "address": 14671872,
+  "exports": {
+    "ComponentDefault": 14671872,
+    "LayoutThunk": 14672096,
+    "Upscale": 14672992
+  },
+  "sha256": "55e23e88bca7dea03846a868ba2651ed721a90119170fd47211610e06c66613f",
+  "source_sha256": "a1a73ba64ad2765049eaadeda4eeeb568706840ed15a13edc3147a9aefd2ba28",
+  "commands": [
+    [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x86\\cl.exe",
+      "/nologo",
+      "/c",
+      "/O2",
+      "/GS-",
+      "/Zl",
+      "/arch:IA32",
+      "/W4",
+      "/WX",
+      "/Brepro",
+      "/FoG:\\Codex_Workspace\\DeploymentArtifacts\\Character_Compositor_1024_20261014\\Build2\\compositor.obj",
+      "C:\\AzerothCore\\Burning_ Legacy_Server\\AzerothCore-wotlk-with-NPCBots\\apps\\client-character-compositor\\compositor.c"
+    ],
+    [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x86\\link.exe",
+      "/nologo",
+      "/DLL",
+      "/NOENTRY",
+      "/NODEFAULTLIB",
+      "/FIXED:NO",
+      "/BASE:0xE00000",
+      "/DYNAMICBASE:NO",
+      "/MACHINE:X86",
+      "/OPT:REF",
+      "/OPT:ICF",
+      "/Brepro",
+      "/MERGE:.rdata=.text",
+      "/SECTION:.text,ER",
+      "/OUT:G:\\Codex_Workspace\\DeploymentArtifacts\\Character_Compositor_1024_20261014\\Build2\\compositor.dll",
+      "G:\\Codex_Workspace\\DeploymentArtifacts\\Character_Compositor_1024_20261014\\Build2\\compositor.obj"
+    ]
+  ],
+  "patched_sha256": "c4ea8503112878fa47d06580de9d936b184f9bb6b452f6931dfe793fe2f0a47e"
+}

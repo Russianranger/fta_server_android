@@ -1,0 +1,181 @@
+#include <cstdint>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+using int32 = std::int32_t;
+using uint32 = std::uint32_t;
+enum WeaponAttackType { BASE_ATTACK, OFF_ATTACK, RANGED_ATTACK };
+enum SpellCastResult { SPELL_CAST_OK, SPELL_FAILED_EQUIPPED_ITEM_CLASS_MAINHAND,
+    SPELL_FAILED_EQUIPPED_ITEM_CLASS_OFFHAND };
+constexpr int ITEM_CLASS_WEAPON = 2, ITEM_CLASS_ARMOR = 4, SKILL_ENCHANTING = 333;
+constexpr int INVTYPE_WEAPON = 13, INVTYPE_WEAPONMAINHAND = 21, INVTYPE_WEAPONOFFHAND = 22;
+@CONSTANTS@
+
+struct SpellInfo
+{
+    int32 EquippedItemClass;
+    uint32 EquippedItemSubClassMask, EquippedItemInventoryTypeMask, AttributesEx3;
+    bool IsAbilityOfSkillType(int) const { return false; }
+    bool HasAttribute(uint32 mask) const { return (AttributesEx3 & mask) != 0; }
+};
+
+struct ItemTemplate
+{
+    uint32 Class, SubClass, InventoryType;
+    bool IsArmorVellum() const { return false; }
+    bool IsWeaponVellum() const { return false; }
+};
+
+struct Item
+{
+    ItemTemplate proto;
+    bool broken = false, equipped = true;
+    int slot = BASE_ATTACK, guid = 1;
+    ItemTemplate const* GetTemplate() const { return &proto; }
+    bool IsBroken() const { return broken; }
+    bool IsEquipped() const { return equipped; }
+    int GetSlot() const { return slot; }
+    bool IsFitToSpellRequirements(SpellInfo const*) const;
+};
+@ITEM_FUNCTION@
+
+struct Player
+{
+    Item* weapons[3] = {};
+    Player* ToPlayer() { return this; }
+    Item* GetWeaponForAttack(WeaponAttackType type, bool = false) { return weapons[type]; }
+    static WeaponAttackType GetAttackBySlot(int slot) { return WeaponAttackType(slot); }
+    Item* GetItemByGuid(int guid)
+    {
+        for (Item* item : weapons)
+            if (item && item->guid == guid)
+                return item;
+        return nullptr;
+    }
+};
+
+struct Spell
+{
+    Player* m_caster;
+    SpellInfo const* m_spellInfo;
+    WeaponAttackType m_attackType;
+    Item* m_weaponItem = nullptr;
+    SpellCastResult CheckItems()
+    {
+@WEAPON_GATE@
+        return SPELL_CAST_OK;
+    }
+};
+
+struct Aura
+{
+    int guid = 1;
+    int GetCastItemGUID() const { return guid; }
+};
+
+struct ProcEventInfo
+{
+    Player* player;
+    uint32 mask;
+    Player* GetActor() { return player; }
+    uint32 GetTypeMask() { return mask; }
+};
+
+struct Windfury
+{
+    Aura aura;
+    Aura* GetAura() { return &aura; }
+@PROC_FUNCTION@
+};
+
+void Require(bool condition, char const* message)
+{
+    if (!condition)
+        throw std::runtime_error(message);
+}
+
+int main()
+{
+    try
+    {
+        @SPELLS@
+        std::vector<ItemTemplate> examples = { @ITEMS@ };
+        Item sword{{2, 7, 13}};
+        Player player{{&sword, nullptr, nullptr}};
+        Spell before{&player, &oldMain, BASE_ATTACK}, after{&player, &newMain, BASE_ATTACK};
+        Require(sword.IsFitToSpellRequirements(&oldEnchants[0]), "Original enchant must accept the sword");
+        Require(before.CheckItems() == SPELL_FAILED_EQUIPPED_ITEM_CLASS_MAINHAND,
+            "Reproduce original enchanted-sword extra-attack rejection");
+        Require(after.CheckItems() == SPELL_CAST_OK, "Fixed main-hand sword must deliver extra attacks");
+        Require(sword.IsFitToSpellRequirements(&oldOff), "One-hand swords already fit original off-hand spell");
+        int meleeExamples = 0;
+        for (ItemTemplate proto : examples)
+        {
+            Item item{proto};
+            bool melee = proto.InventoryType == 13 || proto.InventoryType == 17 ||
+                proto.InventoryType == 21 || proto.InventoryType == 22;
+            for (SpellInfo const& enchant : newEnchants)
+                Require(item.IsFitToSpellRequirements(&enchant) == melee, "All ranks: melee inventory only");
+            if (!melee)
+                continue;
+            ++meleeExamples;
+            if (proto.InventoryType != 22)
+            {
+                player.weapons[BASE_ATTACK] = &item;
+                Require(after.CheckItems() == SPELL_CAST_OK, "Main-hand melee subclass rejected");
+            }
+            if (proto.InventoryType == 13 || proto.InventoryType == 22)
+            {
+                player.weapons[OFF_ATTACK] = &item;
+                Spell off{&player, &newOff, OFF_ATTACK};
+                Require(off.CheckItems() == SPELL_CAST_OK, "Off-hand melee subclass rejected");
+            }
+        }
+        // Exercise future/custom subclasses in valid melee inventory slots, independently of current DB coverage.
+        for (uint32 subclass = 0; subclass <= 20; ++subclass)
+        {
+            Item item{{2, subclass, 13}};
+            Require(item.IsFitToSpellRequirements(&newMain) && item.IsFitToSpellRequirements(&newOff),
+                "No subclass restriction may remain on either extra-attack spell");
+        }
+        player.weapons[BASE_ATTACK] = nullptr;
+        Require(after.CheckItems() == SPELL_FAILED_EQUIPPED_ITEM_CLASS_MAINHAND, "Missing weapon must fail");
+        player.weapons[BASE_ATTACK] = &sword;
+        sword.broken = true;
+        Require(after.CheckItems() == SPELL_FAILED_EQUIPPED_ITEM_CLASS_MAINHAND, "Broken weapon must fail");
+        sword.broken = false;
+        Item armor{{4, 6, 14}};
+        Require(!armor.IsFitToSpellRequirements(&newEnchants[0]), "Armor cannot receive Windfury");
+        Item offOnly{{2, 7, 22}}, mainOnly{{2, 7, 21}};
+        Require(!offOnly.IsFitToSpellRequirements(&newMain), "Retain main-hand inventory requirement");
+        Require(!mainOnly.IsFitToSpellRequirements(&newOff), "Retain off-hand inventory requirement");
+
+        Item offSword{{2, 7, 13}, false, true, OFF_ATTACK, 2};
+        Item bow{{2, 2, 15}, false, true, RANGED_ATTACK, 3};
+        player.weapons[OFF_ATTACK] = &offSword;
+        player.weapons[RANGED_ATTACK] = &bow;
+        Windfury windfury;
+        ProcEventInfo event{&player, PROC_FLAG_DONE_MAINHAND_ATTACK};
+        Require(windfury.CheckProc(event), "Correct main-hand proc rejected");
+        event.mask = PROC_FLAG_DONE_OFFHAND_ATTACK;
+        Require(!windfury.CheckProc(event), "Other hand cannot trigger main-hand enchant");
+        windfury.aura.guid = 2;
+        Require(windfury.CheckProc(event), "Correct off-hand proc rejected");
+        windfury.aura.guid = 3;
+        Require(!windfury.CheckProc(event), "Ranged weapon cannot trigger Windfury");
+        windfury.aura.guid = 1;
+        event.mask = 0;
+        Require(!windfury.CheckProc(event), "Non-melee event cannot trigger Windfury");
+        sword.equipped = false;
+        event.mask = PROC_FLAG_DONE_MAINHAND_ATTACK;
+        Require(!windfury.CheckProc(event), "Unequipped enchant cannot trigger Windfury");
+        std::cout << "PASS: reproduced sword failure; fixed all 8 ranks and both hands; " << meleeExamples
+            << " real melee item examples; ranged, armor, broken, missing and wrong-hand guards preserved\n";
+    }
+    catch (std::exception const& error)
+    {
+        std::cerr << error.what() << '\n';
+        return 1;
+    }
+}

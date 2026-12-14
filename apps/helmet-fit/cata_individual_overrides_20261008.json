@@ -1,0 +1,597 @@
+{
+  "models": {
+    "Helm_Plate_RaidPaladin_B_022|6|0": {
+      "source_sha256": "1f32f62a351c8b7fe612474b8f3f16e6bd03c9452d0a57685c001ffa57c90340",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "Helm_Plate_RaidPaladin_B_022|6|1": {
+      "source_sha256": "e57aa8d959e13ee43a1d367e2564b6ee947920d71b9043914b2ed7afe51b43be",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_armor_kultiras_b_06|22|0": {
+      "source_sha256": "c20b98c0a614d3070ebd2f0d82a99b2850440df0aad1e160afa3cbae73df903a",
+      "scale": [
+        1,
+        1.1,
+        1
+      ],
+      "translation": [
+        -0.11,
+        0,
+        -0.08
+      ],
+      "pitch_degrees": 0,
+      "basis": "user_refinement_20261008",
+      "request": "Keep the original angle; move the male Worgen Kul Tiras B06 hat lower and back a little.",
+      "review_note": "User approved this exact translation-only candidate in codex-clipboard-088be8ca-4b96-43d8-a9ce-ba3c44675b2c.png. Delta (-0.11,0,-0.08) from the hash-bound source, retaining deployed lateral scale 1.10. This is X -0.04 and Z -0.067 from the broad deployed fit. Original rotation retained; no added pitch."
+    },
+    "helm_armor_kultiras_b_06|6|0": {
+      "source_sha256": "0ea57101aab165ea92c14d36ed5442978d25b7c8cf75bb5b0af08914cfc1d6e3",
+      "scale": [
+        1.0,
+        1.1,
+        1.0
+      ],
+      "translation": [
+        -0.05,
+        0,
+        0.024
+      ],
+      "pitch_degrees": 0,
+      "basis": "user_refinement_20261008",
+      "request": "Move all available races for Kul Tiras B06 slightly up and back to help eye clearance.",
+      "review_note": "Additional native X -0.025 and Z +0.012. Existing widening retained."
+    },
+    "helm_armor_kultiras_b_06|6|1": {
+      "source_sha256": "99f141f530e8a49e3e3ba9000235a1774f9b472cc51b69368e1d8db9f3570f93",
+      "scale": [
+        1.0,
+        1.1,
+        1.0
+      ],
+      "translation": [
+        -0.09,
+        0,
+        0.03
+      ],
+      "pitch_degrees": 0,
+      "basis": "user_refinement_20261008",
+      "request": "Move all available races for Kul Tiras B06 slightly up and back to help eye clearance.",
+      "review_note": "Additional native X -0.025 and Z +0.012. Existing widening retained."
+    },
+    "helm_cloth_gilneashat_a_01|22|1": {
+      "source_sha256": "de9507154a0553c3c468c2a453e7cc00ec4cc9e0786cb8b01b98e89fc7cb6ed6",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.16,
+        0,
+        -0.15
+      ],
+      "pitch_degrees": 0,
+      "basis": "user_refinement_20261008",
+      "request": "Move the female Worgen Gilneas hats back some; retain height and tilt.",
+      "review_note": "Additional native X -0.04 from the pictured candidate."
+    },
+    "helm_cloth_gilneashat_a_02|22|1": {
+      "source_sha256": "10ba53b04f11e1f49e75363dad1917df0e79b06964735fbb872329d88fa04887",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.12,
+        0,
+        -0.11
+      ],
+      "pitch_degrees": 0,
+      "basis": "user_refinement_20261008",
+      "request": "Move the female Worgen Gilneas hats back some; retain height and tilt.",
+      "review_note": "Additional native X -0.04 from the pictured candidate."
+    },
+    "helm_cloth_legionquest100_b_01|6|0": {
+      "source_sha256": "1f44968a7a5800e49da4f5c7501db71945889a59ce637bd7a1588dc922db5ac2",
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "translation": [
+        -0.04579081543931812,
+        1.6258354450932044e-08,
+        -0.08300123591334121
+      ],
+      "pitch_degrees": 0,
+      "basis": "user_refinement_20261008",
+      "request": "Tauren discs are too big and too high: reduce scale 15 percent and lower a further 0.06."
+    },
+    "helm_cloth_legionquest100_b_01|6|1": {
+      "source_sha256": "33daf2c0419007b4f34eb8debb0ad6d416dc67cc475c219133d0bb4ecb1ec23b",
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "translation": [
+        -0.11499990209449587,
+        4.3158968959441935e-09,
+        -0.09000139879889837
+      ],
+      "pitch_degrees": 0,
+      "basis": "user_refinement_20261008",
+      "request": "Tauren discs are too big and too high: reduce scale 15 percent and lower a further 0.06."
+    },
+    "helm_cloth_pirate_b_01|22|1": {
+      "source_sha256": "a7f292a04411a901f909d97c61edf8b6741545b87a66b070a064d18ee80ad0a4",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.12071831540222394,
+        3.9057988690527345e-08,
+        -0.20406161755792285
+      ],
+      "pitch_degrees": 3,
+      "basis": "user_refinement_20261008",
+      "request": "Slight forward tilt for female Worgen and Tauren pirate hats; male Worgen fits retained."
+    },
+    "helm_cloth_pirate_b_01|6|0": {
+      "source_sha256": "668d6eb0bd3db164897afc6623ce9cd983f8abe45c360517fe7341574f722aed",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.04579082684801968,
+        1.6283092706809426e-08,
+        -0.0230012295803477
+      ],
+      "pitch_degrees": 3,
+      "basis": "user_refinement_20261008",
+      "request": "Slight forward tilt for female Worgen and Tauren pirate hats; male Worgen fits retained."
+    },
+    "helm_cloth_pirate_b_01|6|1": {
+      "source_sha256": "3533b34ba9a711aca7a0c4b35125b1a69e00909a16828b767b3dbaa79aeff699",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.11499990313757716,
+        4.3158968959441935e-09,
+        -0.030001391910021713
+      ],
+      "pitch_degrees": 3,
+      "basis": "user_refinement_20261008",
+      "request": "Slight forward tilt for female Worgen and Tauren pirate hats; male Worgen fits retained."
+    },
+    "helm_cloth_pirate_b_03|22|1": {
+      "source_sha256": "3a20808daafc004f397c9ba0fb1210a5baa21fd3a36594c623693be1b959e0e0",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.12071831540222394,
+        3.9057988690527345e-08,
+        -0.20406161755792285
+      ],
+      "pitch_degrees": 3,
+      "basis": "user_refinement_20261008",
+      "request": "Slight forward tilt for female Worgen and Tauren pirate hats; male Worgen fits retained."
+    },
+    "helm_cloth_pirate_b_03|6|0": {
+      "source_sha256": "88d5f829d104ddb14fd5ba463ced0dd00aea230946904de794e51023c6546e9a",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.04579082684801968,
+        1.6283092706809426e-08,
+        -0.0230012295803477
+      ],
+      "pitch_degrees": 3,
+      "basis": "user_refinement_20261008",
+      "request": "Slight forward tilt for female Worgen and Tauren pirate hats; male Worgen fits retained."
+    },
+    "helm_cloth_pirate_b_03|6|1": {
+      "source_sha256": "84d7e134d785e227f0b5d66c992ba099da1cbb4035cf03e0f732be963cbb9300",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.11499990313757716,
+        4.3158968959441935e-09,
+        -0.030001391910021713
+      ],
+      "pitch_degrees": 3,
+      "basis": "user_refinement_20261008",
+      "request": "Slight forward tilt for female Worgen and Tauren pirate hats; male Worgen fits retained."
+    },
+    "helm_paladin_seraphim|22|0": {
+      "source_sha256": "1f2e3326c0b10a692b6133b863467f4e7b26d655e012cb3e758610c37c0e74fa",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_paladin_seraphim|22|1": {
+      "source_sha256": "1f2e3326c0b10a692b6133b863467f4e7b26d655e012cb3e758610c37c0e74fa",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_paladin_seraphim|6|0": {
+      "source_sha256": "1f2e3326c0b10a692b6133b863467f4e7b26d655e012cb3e758610c37c0e74fa",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_paladin_seraphim|6|1": {
+      "source_sha256": "1f2e3326c0b10a692b6133b863467f4e7b26d655e012cb3e758610c37c0e74fa",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_paladin_seraphim|14|0": {
+      "source_sha256": "1f2e3326c0b10a692b6133b863467f4e7b26d655e012cb3e758610c37c0e74fa",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_paladin_seraphim|14|1": {
+      "source_sha256": "1f2e3326c0b10a692b6133b863467f4e7b26d655e012cb3e758610c37c0e74fa",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_plate_raidwarrior_r_01|6|1": {
+      "source_sha256": "0caaea3185b04b7c9738e4945164e03cf6e8c371a39ec1c6b69fee0ddb742155",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        -0.018
+      ],
+      "pitch_degrees": 0,
+      "basis": "individual_review",
+      "review_note": "Apply the tiny lowering shared with the already refined related Onslaught variant."
+    },
+    "helm_plate_warfrontshorde_b_01|22|0": {
+      "source_sha256": "e2a13b1101e178f596005f240d36dfab4a3f4065129d70f6c73bfb350b1bb513",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.0463812145553082,
+        -9.735953007201014e-09,
+        0.07902648925909522
+      ],
+      "pitch_degrees": 0,
+      "basis": "modern_import_frame_candidate"
+    },
+    "helm_plate_warfrontshorde_b_01|22|1": {
+      "source_sha256": "d0a31c9c7363bd69cea15f186e82d3473bfc3bc51b2534613953ea40650f2077",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.06199251540222394,
+        3.9057988690527345e-08,
+        -0.01782904755792286
+      ],
+      "pitch_degrees": 0,
+      "basis": "modern_import_frame_candidate"
+    },
+    "helm_plate_warfrontshorde_b_01|6|0": {
+      "source_sha256": "f76316df7aa821476a4562b48bfbcb610bc3ff97153b263eb96ad51260ac52c1",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.04579081543931812,
+        1.6258354450932044e-08,
+        -0.023001235913341217
+      ],
+      "pitch_degrees": 0,
+      "basis": "modern_import_frame_candidate"
+    },
+    "helm_plate_warfrontshorde_b_01|6|1": {
+      "source_sha256": "66e6859747b3d6c8ef2c1350f3cc90e50a9f69ecde4134531e98f92109bc1816",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.11499990209449587,
+        4.3158968959441935e-09,
+        -0.030001398798898377
+      ],
+      "pitch_degrees": 0,
+      "basis": "modern_import_frame_candidate"
+    },
+    "helm_robe_raidmage_f_01electric|22|0": {
+      "source_sha256": "338c3e6b43d9f15c3fd376de17ed6bc9bde52cb21f9dc8b8052d8c2a0491e7f8",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_robe_raidmage_f_01electric|22|1": {
+      "source_sha256": "00a272a006f225aefd157f110758439e01678933ce48f2e87a8b4ebb8e4d8a7a",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_robe_raidmage_f_01electric|6|0": {
+      "source_sha256": "7e9a16e22b58137edecb22f52e7518a8ddcc94a3e8a3d7d643017671c1da6584",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_robe_raidmage_f_01electric|6|1": {
+      "source_sha256": "cd14d81919db1c48cd6a72f8dfec4cec82266f615ecd2903d9ebee0878c19288",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_robe_raidmage_f_01electric|14|0": {
+      "source_sha256": "9a2fd6408abc8901c2866996e28f9a3a68d91349dcec08e864aa84cd0e03ef3b",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_robe_raidmage_f_01electric|14|1": {
+      "source_sha256": "f1eb7a0026ea3d0dfefe96a1ca17b04b797d713306b4e59651ce155bc078a713",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "pitch_degrees": 0,
+      "basis": "intentional_effect_or_legacy_alias_retained",
+      "review_note": "Intentional Seraphim effect, or private derivative of a pre-Cata family; retain existing fit."
+    },
+    "helm_testalign|22|0": {
+      "source_sha256": "96f0cfeb24ecac298ffa5be155c007d480096ae50b448eb10dc7c613d45e0f38",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "basis": "retained_nonwearable_calibration_fixture"
+    },
+    "helm_testalign|22|1": {
+      "source_sha256": "9c9d7fca4f3760b9e00b8888fc4cb3fadd95f4cb4669ce80fdf4a05a0f43b9d8",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "basis": "retained_nonwearable_calibration_fixture"
+    },
+    "helm_testalign|6|0": {
+      "source_sha256": "ba15c3b52b856e19d82ae5476c86a31325b3ecea1606aa69956678970320c3b7",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "basis": "retained_nonwearable_calibration_fixture"
+    },
+    "helm_testalign|6|1": {
+      "source_sha256": "39d90be870b1c2b38b9af7747092e25e90f04bf2a81645e75aee75b233ef9a46",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "basis": "retained_nonwearable_calibration_fixture"
+    },
+    "helm_armor_kultiras_b_06|22|1": {
+      "source_sha256": "15564b24f68d58a5f96cc63fab49ddbbc3a6c2fb6a4e3fbc860b4292ee44ab13",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "translation": [
+        -0.025,
+        0.0,
+        0.012
+      ],
+      "pitch_degrees": 0,
+      "basis": "user_refinement_20261008",
+      "request": "Move all available races for Kul Tiras B06 slightly up and back to help eye clearance.",
+      "review_note": "Additional native X -0.025 and Z +0.012. Existing widening retained.",
+      "overrides_previously_reviewed_fit": true
+    }
+  },
+  "authorized_previous_fit_revision": "helm_armor_kultiras_b_06|22|1",
+  "male_worgen_pirate_hats": "Keep the pictured frame fit; no additional pitch."
+}

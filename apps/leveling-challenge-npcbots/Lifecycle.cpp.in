@@ -1,0 +1,298 @@
+// The verifier inserts unchanged production functions into this isolated native fixture.
+#include "LevelingChallengeRules.h"
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <functional>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <set>
+#include <vector>
+using namespace LevelingChallenges;
+struct ObjectGuid
+{
+    uint32 value;
+    uint32 GetCounter() const { return value; }
+    bool operator==(ObjectGuid const&) const = default;
+};
+@ADD_ENUM@
+constexpr uint8 BOT_REMOVE_UNBIND = 3, BOTAI_RESET_DISMISS = 4;
+enum class BotEquipResult { BOT_EQUIP_RESULT_OK, FAILURE };
+enum NpcBotDataUpdateType { NPCBOT_UPDATE_OWNER, NPCBOT_UPDATE_SHARED_OWNERS };
+struct NpcBotData
+{
+    using SharedOwnersContainer = std::set<uint32>;
+    uint32 owner = 0;
+    std::array<uint32, 3> equips{};
+    SharedOwnersContainer shared_owners;
+};
+struct BotMgr;
+struct Player
+{
+    ObjectGuid guid;
+    uint8 level = 1;
+    State state;
+    BotMgr* mgr = nullptr;
+    int notices = 0;
+    bool inWorld = true;
+    ObjectGuid GetGUID() const { return guid; }
+    uint8 GetLevel() const { return level; }
+    State const& GetLevelingChallengeState() const { return state; }
+    BotMgr* GetBotMgr() { return mgr; }
+    bool HaveBot() const;
+    bool IsInWorld() const { return inWorld; }
+};
+struct bot_ai
+{
+    uint32 entry;
+    Player* master = nullptr;
+    bool failReturn = false;
+    int unequips = 0, resets = 0;
+    bool IAmFree() const { return master == nullptr; }
+    Player* GetBotOwner() { return master; }
+    BotEquipResult UnEquipAll(ObjectGuid receiver, bool bank);
+    void ResetBotAI(uint8 type) { assert(type == BOTAI_RESET_DISMISS); ++resets; }
+};
+struct Creature
+{
+    uint32 entry;
+    bot_ai ai;
+    ObjectGuid GetGUID() const { return {entry}; }
+    uint32 GetEntry() const { return entry; }
+    bot_ai* GetBotAI() { return &ai; }
+};
+struct BotMgr
+{
+    Player* _owner;
+    bool _update_lock = false;
+    std::set<uint32> attached;
+    explicit BotMgr(Player* player) : _owner(player) { player->mgr = this; }
+    bool HaveBot() const { return !attached.empty(); }
+    void RemoveAllBots(uint8 type);
+    void RemoveBot(ObjectGuid guid, uint8 type);
+    bool DismissBotsForChallenge();
+    BotAddResult AddBot(Creature* bot);
+    static void AddDelayedTeleportCallback(std::function<void()>&& callback);
+};
+bool Player::HaveBot() const { return mgr->HaveBot(); }
+std::map<uint32, NpcBotData> _botsData;
+std::map<uint32, std::unique_ptr<Creature>> creatures;
+std::map<uint32, uint32> altCharacters, mail;
+std::set<uint32> pending, activeChallenges;
+std::map<uint32, Player*> players;
+std::vector<std::function<void()>> callbacks;
+struct ObjectAccessor
+{
+    static Player* FindConnectedPlayer(ObjectGuid guid)
+    { auto it = players.find(guid.value); return it == players.end() ? nullptr : it->second; }
+};
+void BotMgr::AddDelayedTeleportCallback(std::function<void()>&& callback)
+{
+    callbacks.push_back(std::move(callback));
+}
+void DrainCallbacks()
+{
+    auto ready = std::move(callbacks);
+    callbacks.clear();
+    for (auto& callback : ready) callback();
+}
+struct BotDataMgr
+{
+    static NpcBotData const* SelectNpcBotData(uint32 entry)
+    { auto it = _botsData.find(entry); return it == _botsData.end() ? nullptr : &it->second; }
+    static Creature const* FindBot(uint32 entry)
+    { auto it = creatures.find(entry); return it == creatures.end() ? nullptr : it->second.get(); }
+    static bool IsAltBotEntry(uint32 entry) { return altCharacters.contains(entry); }
+    static bool IsAltBotPendingDespawn(uint32 entry) { return pending.contains(entry); }
+    static uint32 GetAltBotCharacterGuid(uint32 entry)
+    { auto it = altCharacters.find(entry); return it == altCharacters.end() ? 0 : it->second; }
+    static void DespawnAltBot(uint32 entry) { assert(IsAltBotEntry(entry)); pending.insert(entry); }
+    static void ResetNpcBotTransmogData(uint32, bool) {}
+    static void UpdateNpcBotData(uint32 entry, NpcBotDataUpdateType type, void* data)
+    {
+        if (type == NPCBOT_UPDATE_OWNER) _botsData.at(entry).owner = *static_cast<uint32*>(data);
+        else _botsData.at(entry).shared_owners = *static_cast<NpcBotData::SharedOwnersContainer*>(data);
+    }
+    static std::vector<uint32> GetOwnedBotEntries(ObjectGuid ownerGuid, bool countShared);
+};
+struct LevelingChallengeMgr
+{
+    bool CanRecruitNPCBots(Player const* player) const;
+    bool HasAny(Player const* player) const;
+    void EnforceNPCBotRestriction(Player* player);
+    bool HasAny(uint32 character) const { return activeChallenges.contains(character); }
+    void Notify(Player* player, char const*, bool = false) { ++player->notices; }
+} manager;
+LevelingChallengeMgr* sLevelingChallengeMgr = &manager;
+@HAS_ANY@
+@CAN_RECRUIT@
+@ENFORCE@
+@OWNED_ENTRIES@
+@DISMISS@
+BotAddResult BotMgr::AddBot(Creature* bot)
+{
+@ADD_GUARDS@
+    return BOT_ADD_SUCCESS;
+}
+bool CanActivate(Player* player, uint32 bit)
+{
+    bool enabled = true;
+    auto Notify = [](Player* p, char const* text) { manager.Notify(p, text); };
+@ACTIVATION_GUARD@
+    return true;
+}
+bool CanGainXP(Player* player)
+{
+    auto const& state = player->state;
+    auto Notify = [](Player* p, char const* text, bool throttle) { manager.Notify(p, text, throttle); };
+@XP_GUARD@
+    return true;
+}
+void BotMgr::RemoveBot(ObjectGuid guid, uint8 type)
+{
+    assert(!_update_lock && type == BOT_REMOVE_UNBIND && attached.erase(guid.value));
+    creatures.at(guid.value)->ai.master = nullptr;
+    if (BotDataMgr::IsAltBotEntry(guid.value)) BotDataMgr::DespawnAltBot(guid.value);
+}
+void BotMgr::RemoveAllBots(uint8 type)
+{
+    while (!attached.empty()) RemoveBot({*attached.begin()}, type);
+}
+BotEquipResult bot_ai::UnEquipAll(ObjectGuid receiver, bool bank)
+{
+    assert(IAmFree() && !bank && !BotDataMgr::IsAltBotEntry(entry));
+    ++unequips;
+    if (failReturn) return BotEquipResult::FAILURE;
+    for (uint32& item : _botsData.at(entry).equips)
+        if (item) { ++mail[receiver.value]; item = 0; }
+    return BotEquipResult::BOT_EQUIP_RESULT_OK;
+}
+Creature* Add(uint32 entry, uint32 owner, BotMgr* controller = nullptr, bool gear = true, uint32 alt = 0)
+{
+    auto [it, ok] = creatures.emplace(entry, std::make_unique<Creature>(Creature{entry, {entry}}));
+    assert(ok);
+    _botsData[entry].owner = owner;
+    if (gear) _botsData[entry].equips = {100 + entry, 200 + entry, 300 + entry};
+    if (controller) { controller->attached.insert(entry); it->second->ai.master = controller->_owner; }
+    if (alt) altCharacters[entry] = alt;
+    return it->second.get();
+}
+void Reset()
+{
+    _botsData.clear(); creatures.clear(); altCharacters.clear(); mail.clear(); pending.clear(); activeChallenges.clear();
+}
+int main()
+{
+    unsigned cases = 0;
+    for (uint32 mask = 0; mask <= AllMask; ++mask)
+        for (uint16 level = 1; level <= 255; ++level)
+        {
+            bool expected = false;
+            for (uint8 id : {0, 2, 4}) if (mask & (1u << id)) expected = true;
+            if ((mask & 32u) && level >= 17) expected = true;
+            assert(BlocksNPCBots(mask, uint8(level)) == expected); ++cases;
+        }
+    Player owner{{10}}, other{{20}}; owner.state.loaded = other.state.loaded = true;
+    BotMgr mgr(&owner), otherMgr(&other);
+    owner.state.active = Bit(Id::Unfallen);
+    for (uint8 id = 0; id < uint8(Id::Count); ++id)
+    {
+        owner.state.active = Bit(Id(id));
+        assert(manager.HasAny(&owner));
+        Creature* bot = Add(1, 0, nullptr, false, 99);
+        activeChallenges.insert(99);
+        assert(mgr.AddBot(bot) == BOT_ADD_CHALLENGE_RESTRICTED);
+        assert(mgr.AddBot(bot) & BOT_ADD_FATAL);
+        activeChallenges.clear();
+        assert(mgr.AddBot(bot) == (BlocksNPCBots(owner.state.active, 1)
+            ? BOT_ADD_CHALLENGE_RESTRICTED : BOT_ADD_SUCCESS));
+        Reset(); ++cases;
+    }
+    owner.state.active = Bit(Id::Unfallen);
+    assert(mgr.DismissBotsForChallenge());
+    assert(owner.notices > 0); owner.notices = 0;
+    assert(mgr.DismissBotsForChallenge() && owner.notices == 0);
+    for (bool bound : {false, true})
+    {
+        Creature* bot = Add(1, 10, bound ? &mgr : nullptr);
+        assert(!CanActivate(&owner, Bit(Id::Unfallen)) && !CanGainXP(&owner));
+        assert(CanActivate(&owner, Bit(Id::Hunted)));
+        assert(mgr.DismissBotsForChallenge());
+        assert(_botsData[1].owner == 0 && mail[10] == 3 && bot->ai.unequips == 1);
+        assert(CanActivate(&owner, Bit(Id::Unfallen)) && CanGainXP(&owner));
+        assert(mgr.DismissBotsForChallenge() && mail[10] == 3);
+        Reset(); ++cases;
+    }
+    Add(1, 20, &mgr); _botsData[1].shared_owners = {10, 30};
+    assert(!CanActivate(&owner, Bit(Id::Underdog)));
+    assert(mgr.DismissBotsForChallenge());
+    assert(_botsData[1].owner == 20 && _botsData[1].shared_owners == std::set<uint32>{30});
+    assert(mail.empty() && _botsData[1].equips[0]); Reset(); ++cases;
+    Add(1, 10, &otherMgr); _botsData[1].shared_owners = {20};
+    Add(2, 20, &otherMgr);
+    assert(mgr.DismissBotsForChallenge());
+    assert(mail[10] == 3 && mail[20] == 0 && otherMgr.attached == std::set<uint32>{2});
+    assert(_botsData[1].owner == 0 && _botsData[1].shared_owners.empty());
+    otherMgr.RemoveAllBots(BOT_REMOVE_UNBIND); Reset(); ++cases;
+    for (bool bound : {false, true})
+    {
+        Creature* alt = Add(1, 10, bound ? &mgr : nullptr, true, 99);
+        assert(mgr.DismissBotsForChallenge());
+        assert(pending.contains(1) && mail.empty() && alt->ai.unequips == 0);
+        assert(_botsData[1].equips[0] && BotDataMgr::GetOwnedBotEntries({10}, true).empty());
+        Reset(); ++cases;
+    }
+    Creature* broken = Add(1, 10, &mgr); broken->ai.failReturn = true;
+    assert(!mgr.DismissBotsForChallenge() && !mgr.HaveBot());
+    assert(_botsData[1].owner == 10 && _botsData[1].equips[0] && mail.empty());
+    assert(!CanGainXP(&owner) && mgr.AddBot(broken) == BOT_ADD_CHALLENGE_RESTRICTED);
+    broken->ai.failReturn = false;
+    assert(mgr.DismissBotsForChallenge() && mail[10] == 3 && CanGainXP(&owner)); Reset(); ++cases;
+    _botsData[1].owner = 10; _botsData[1].equips[0] = 123;
+    assert(!mgr.DismissBotsForChallenge() && _botsData[1].owner == 10);
+    _botsData[1].equips[0] = 0;
+    assert(mgr.DismissBotsForChallenge() && _botsData[1].owner == 0); Reset(); ++cases;
+    Add(1, 10, &mgr); mgr._update_lock = true;
+    assert(!mgr.DismissBotsForChallenge() && mgr.HaveBot() && _botsData[1].owner == 10);
+    mgr._update_lock = false;
+    assert(mgr.DismissBotsForChallenge()); Reset(); ++cases;
+    Add(1, 10, &otherMgr); otherMgr._update_lock = true;
+    assert(!mgr.DismissBotsForChallenge() && otherMgr.HaveBot());
+    otherMgr._update_lock = false;
+    assert(mgr.DismissBotsForChallenge() && !otherMgr.HaveBot()); Reset(); ++cases;
+    for (uint32 entry = 1; entry <= 256; ++entry) Add(entry, 10, nullptr, false);
+    assert(BotDataMgr::GetOwnedBotEntries({10}, true).size() == 256);
+    assert(!CanActivate(&owner, Bit(Id::Adversity)) && mgr.DismissBotsForChallenge()); Reset(); ++cases;
+    Creature* free = Add(1, 0, nullptr, false);
+    owner.state.active = Bit(Id::Dungeoneer); owner.level = 16;
+    assert(mgr.AddBot(free) == BOT_ADD_SUCCESS);
+    owner.level = 17; assert(mgr.AddBot(free) == BOT_ADD_CHALLENGE_RESTRICTED);
+    owner.state.active = 0; assert(mgr.AddBot(free) == BOT_ADD_SUCCESS);
+    owner.state.corrupt = true; assert(mgr.AddBot(free) == BOT_ADD_CHALLENGE_RESTRICTED);
+    owner.state.corrupt = false; owner.state.loaded = false;
+    assert(mgr.AddBot(free) == BOT_ADD_CHALLENGE_RESTRICTED); ++cases;
+    Reset(); owner.state.loaded = true; owner.state.active = Bit(Id::Unfallen);
+    players[10] = &owner;
+    Add(1, 10, &otherMgr);
+    manager.EnforceNPCBotRestriction(&owner);
+    assert(otherMgr.HaveBot() && callbacks.size() == 1 && _botsData[1].owner == 10);
+    DrainCallbacks();
+    assert(!otherMgr.HaveBot() && _botsData[1].owner == 0 && mail[10] == 3); Reset(); ++cases;
+    Add(1, 10, &mgr);
+    manager.EnforceNPCBotRestriction(&owner);
+    owner.state.active = 0;
+    DrainCallbacks();
+    assert(mgr.HaveBot() && _botsData[1].owner == 10 && mail.empty());
+    owner.state.active = Bit(Id::Unfallen);
+    manager.EnforceNPCBotRestriction(&owner); players.clear(); DrainCallbacks();
+    assert(mgr.HaveBot() && _botsData[1].owner == 10 && mail.empty());
+    players[10] = &owner;
+    manager.EnforceNPCBotRestriction(&owner); owner.inWorld = false; DrainCallbacks();
+    assert(mgr.HaveBot() && _botsData[1].owner == 10 && mail.empty());
+    owner.inWorld = true;
+    manager.EnforceNPCBotRestriction(&owner); manager.EnforceNPCBotRestriction(&owner);
+    DrainCallbacks();
+    assert(!mgr.HaveBot() && mail[10] == 3); Reset(); cases += 4;
+    std::cout << "PASS " << cases << " native policy and production lifecycle fixture cases\n";
+}

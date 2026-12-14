@@ -1,0 +1,159 @@
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <list>
+#include <map>
+#include <set>
+#include <vector>
+using uint8 = uint8_t;
+using uint32 = uint32_t;
+using int32 = int32_t;
+constexpr uint8 RUNE_BLOOD = 0, RUNE_UNHOLY = 1, RUNE_FROST = 2, RUNE_DEATH = 3;
+constexpr uint8 NUM_RUNE_TYPES = 4, MAX_RUNES = 6;
+constexpr uint32 POWER_RUNE = 5, POWER_RUNIC_POWER = 6, RUNE_BASE_COOLDOWN = 10000, RUNE_MISS_COOLDOWN = 1500;
+constexpr uint32 SCOURGE_STRIKE_1 = 55090, DEATH_AND_DECAY_1 = 43265, HOWLING_BLAST_1 = 49184;
+constexpr uint32 BLOOD_BOIL_1 = 48721, DEATHCHILL_1 = 49796, SUMMON_GARGOYLE_1 = 49206;
+constexpr uint32 DEATH_STRIKE_1 = 49998, BLOOD_STRIKE_1 = 45902, DEATH_COIL_1 = 47541;
+constexpr uint32 BLADE_BARRIER_BUFF = 1, ITEM_DEATH_KNIGHT_T10_MELEE_4P_BUFF = 2;
+constexpr uint32 BOT_SPEC_DK_FROST = 1, BOT_SPEC_DK_UNHOLY = 2, DEATH_KNIGHT_UNHOLY_PRESENCE = 3;
+constexpr uint32 SPELL_CAST_OK = 0;
+namespace NPCBots
+{
+template<class T, size_t N> constexpr auto index_array = []
+{
+    std::array<T, N> values{};
+    for (size_t i = 0; i < N; ++i) values[i] = static_cast<T>(i);
+    return values;
+}();
+}
+struct SpellInfo
+{
+    uint32 Id, PowerType, RuneCostID;
+    SpellInfo const* GetFirstRankSpell() const { return this; }
+};
+struct SpellRuneCostEntry
+{
+    std::array<uint32, 3> RuneCost;
+    uint32 runePowerGain;
+    bool NoRuneCost() const { return !RuneCost[0] && !RuneCost[1] && !RuneCost[2]; }
+    bool NoRunicPowerGain() const { return !runePowerGain; }
+};
+struct CostStore
+{
+    std::map<uint32, SpellRuneCostEntry> entries;
+    SpellRuneCostEntry const* LookupEntry(uint32 id) const { return &entries.at(id); }
+} sSpellRuneCostStore;
+struct SpellStore
+{
+    std::map<uint32, SpellInfo> entries;
+    SpellInfo const* GetSpellInfo(uint32 id) const { return &entries.at(id); }
+} spellStore;
+auto* sSpellMgr = &spellStore;
+struct Map { bool IsDungeon() const { return true; } };
+struct Unit
+{
+    int32 power = 0;
+    Map map;
+    void ModifyPower(uint32 kind, int32 gain) { assert(kind == POWER_RUNIC_POWER); power += gain; }
+    void CastSpell(Unit*, uint32, bool) { }
+    uint32 GetLevel() const { return 80; }
+    Map* GetMap() { return &map; }
+};
+struct AuraEffect { };
+struct bot_ai
+{
+    std::vector<uint32> casts;
+    bool doCast(Unit*, uint32 id) { casts.push_back(id); return true; }
+};
+struct Fixture : bot_ai
+{
+    struct Rune
+    {
+        uint8 CurrentRune = 0, BaseRune = 0;
+        uint32 Cooldown = 10000;
+        bool operator==(Rune const&) const = default;
+    };
+    std::array<Rune, 6> _runes{{{0,0,10000},{1,1,10000},{2,2,10000},
+                               {0,0,10000},{1,1,10000},{2,2,10000}}};
+    int32 runeCost[NUM_RUNE_TYPES]{};
+    float runicpowerIncomeMult = 1.0f;
+    uint32 _presence = 0;
+    int32 runicpower = 0;
+    Unit player, target;
+    Unit* me = &player;
+    std::set<uint32> ready;
+    bool aoeTarget = true;
+    bool HasRimeProc() const { return false; }
+    bool IsTank() const { return false; }
+    bool IAmFree() const { return false; }
+    bool IsDurableDKTarget(Unit*) const { return true; }
+    uint32 GetSpec() const { return BOT_SPEC_DK_UNHOLY; }
+    uint32 GetHealthPCT(Unit*) const { return 100; }
+    uint32 CheckBotCast(Unit*, uint32) const { return SPELL_CAST_OK; }
+    uint32 GetSpell(uint32 id) const { return id; }
+    bool IsSpellReady(uint32 id, uint32, bool = true) const { return ready.contains(id); }
+    bool ShouldUseDkAoE(Unit*, float, uint32) const { return true; }
+    Unit* FindAOETarget(uint32) { return aoeTarget ? &target : nullptr; }
+    float CalcSpellMaxRange(uint32) const { return 30.0f; }
+    template<class T> void GetNearbyTargetsList(T&, float, uint32) { }
+    int32 rcost(uint32 id) const { return id == DEATH_COIL_1 ? 400 : 600; }
+    @FUNCTIONS@
+};
+int main() try
+{
+    @DATA@
+    spellStore.entries[DEATH_COIL_1] = {DEATH_COIL_1, POWER_RUNIC_POWER, 0};
+    for (uint32 id : {43265u, 49936u, 49937u, 49938u})
+    {
+        Fixture bot;
+        auto before = bot._runes;
+        auto const* spell = sSpellMgr->GetSpellInfo(id);
+        assert(bot.HaveRunes(spell)); // All six runes are unavailable.
+        bot.SpendRunes(spell, true);
+        assert(bot._runes == before && bot.player.power == 150);
+    }
+    for (uint32 id : {55090u, 55265u, 55270u, 55271u})
+    {
+        Fixture bot;
+        auto const* spell = sSpellMgr->GetSpellInfo(id);
+        assert(!bot.HaveRunes(spell));
+        bot._runes[1].Cooldown = 0; bot._runes[2].Cooldown = 0;
+        assert(bot.HaveRunes(spell));
+        bot.SpendRunes(spell, true);
+        assert(bot.player.power == 200 && bot._runes[1].Cooldown == 10000 && bot._runes[2].Cooldown == 10000);
+        assert(!bot.HaveRunes(spell));
+    }
+    Fixture aoe;
+    aoe.ready = {DEATH_AND_DECAY_1};
+    assert(aoe.DoDKAoE(&aoe.target, 1, 5.0f, true, false));
+    assert(aoe.casts.back() == DEATH_AND_DECAY_1);
+    aoe.aoeTarget = false; aoe.casts.clear();
+    assert(!aoe.DoDKAoE(&aoe.target, 1, 5.0f, true, false) && aoe.casts.empty());
+    aoe.aoeTarget = true;
+    assert(!aoe.DoDKAoE(&aoe.target, 1, 5.0f, false, false)); // Shadow immunity remains respected.
+    Fixture unholy;
+    AuraEffect disease;
+    unholy.ready = {SCOURGE_STRIKE_1, BLOOD_STRIKE_1, DEATH_COIL_1};
+    unholy._runes[1].Cooldown = 0; unholy._runes[2].Cooldown = 0;
+    unholy._runes[4].Cooldown = 0; unholy._runes[5].Cooldown = 0;
+    for (int strike = 0; strike < 2; ++strike)
+    {
+        assert(unholy.DoUnholyActions(&unholy.target, 1, 4.0f, false,
+            &disease, &disease, &disease, true, true, true));
+        assert(unholy.casts.back() == SCOURGE_STRIKE_1);
+        unholy.SpendRunes(sSpellMgr->GetSpellInfo(SCOURGE_STRIKE_1), true);
+        unholy.runicpower = unholy.player.power;
+    }
+    assert(unholy.player.power == 400);
+    unholy.ready.erase(BLOOD_STRIKE_1);
+    assert(unholy.DoUnholyActions(&unholy.target, 1, 4.0f, false,
+        &disease, &disease, &disease, true, true, true));
+    assert(unholy.casts.back() == DEATH_COIL_1); // Two 20 RP strikes fund the existing 40 RP spender.
+    std::cout << "NPCBot production rune spending/readiness and AoE/Unholy rotation checks passed\n";
+}
+catch (std::exception const& error)
+{
+    std::cerr << error.what() << '\n';
+    return 1;
+}

@@ -1,0 +1,121 @@
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+constexpr uint32_t kWraithWalkSpellId = 979600, kHoverAnimationId = 193;
+constexpr uint32_t kShoulderedWeaponAnimationId = 1076, kMissingAnimation = UINT32_MAX;
+uint32_t g_restoreBypassDepth = 0, g_modelGeneration = 1;
+struct Array { uint32_t count = 2; };
+struct Header { Array boneLookup; Array bones{64}; };
+struct Model { uint32_t fileSize = 8192; };
+struct Owner
+{
+    bool levitate = false, wraith = false, valid = true, hover = true, stand = true, shoulder = true;
+    void* instance = this;
+    Header header;
+    Model model;
+};
+struct LiveModel { void* instance; Header* header; Model* model; Owner* owner; };
+namespace event
+{
+    struct M2SetBoneSequenceArgs { void* unit; void* instance; uint32_t rawAnimationId; uint32_t* animationId; };
+    struct UnitSetAnimationCompleteArgs { void* unit; void* root; uint32_t rawAnimationId; uint64_t requestToken; };
+}
+int nativeCalls = 0;
+namespace gm2
+{
+    void SetBoneSequence(void*, uint32_t slot, uint32_t sequence, uint32_t prev, uint32_t sub,
+                         float blend, uint32_t loop, uint32_t primary)
+    {
+        assert(g_restoreBypassDepth == 1 && slot == 1 && sequence == 1076);
+        assert(prev == UINT32_MAX && sub == 0 && blend == 0.15f && loop == 1 && primary == 1);
+        ++nativeCalls;
+    }
+}
+bool HasHoverMovementAura(void* p, uint32_t spell = 0)
+{
+    if (!p) return false;
+    auto const& owner = *static_cast<Owner*>(p);
+    return spell == kWraithWalkSpellId ? owner.wraith : owner.wraith || owner.levitate;
+}
+bool IsLevitateMovement(uint32_t id) { return id == 5 || id == 13 || id == 143; }
+bool ResolveModelRoot(void* p, void* instance, bool accept, bool require, LiveModel& live,
+                      char const*&, bool fallback)
+{
+    assert(!accept && !require && fallback);
+    if (!p) return false;
+    auto& owner = *static_cast<Owner*>(p);
+    if (!owner.valid || owner.instance != instance) return false;
+    live = {instance, &owner.header, &owner.model, &owner};
+    return true;
+}
+bool ResolveTarget(LiveModel const& live, uint32_t id)
+{
+    return id == 193 ? live.owner->hover : id == 1076 ? live.owner->shoulder : id == 0 && live.owner->stand;
+}
+int16_t keys[] = {0, 1};
+bool relocated = true, arrayValid = true;
+bool ResolveArray(Array const&, size_t, uintptr_t, uint32_t, void*& result, bool& fileRelative)
+{
+    result = keys; fileRelative = !relocated; return arrayValid;
+}
+struct PendingWeaponPolicy
+{
+    uint32_t policy, generation;
+    void* player;
+    void* instance;
+    uint32_t sourceId;
+};
+PendingWeaponPolicy* FindPendingWeaponPolicy(uint64_t) { return nullptr; }
+bool RequiresPostWeaponPolicy(uint32_t) { return false; }
+void ApplySequenceWeaponPolicy(void*, uint32_t) { assert(false); }
+@FUNCTIONS@
+int main()
+{
+    Owner owner;
+    uint32_t target = 5;
+    event::M2SetBoneSequenceArgs request{&owner, owner.instance, 5, &target};
+    assert(!ApplyHoverSequence(request) && target == 5);
+    owner.levitate = true;
+    for (uint32_t raw : {0u, 4u, 5u, 13u, 143u})
+    {
+        request.rawAnimationId = raw; target = raw;
+        assert(ApplyHoverSequence(request) && target == 193);
+    }
+    // Tuskarr has Stand but neither Hover nor the modern arm pose.
+    owner.hover = false; owner.shoulder = false;
+    assert(ApplyHoverSequence(request) && target == 0);
+    owner.stand = false; assert(!ApplyHoverSequence(request)); owner.stand = true;
+    owner.valid = false; assert(!ApplyHoverSequence(request)); owner.valid = true;
+    request.instance = nullptr; assert(!ApplyHoverSequence(request)); request.instance = owner.instance;
+    for (uint32_t raw : {1u, 16u, 37u, 38u, 39u, 40u, 53u, 1076u})
+    {
+        request.rawAnimationId = raw; assert(!ApplyHoverSequence(request));
+    }
+    owner.wraith = true; owner.levitate = false;
+    request.rawAnimationId = 1076; assert(ApplyHoverSequence(request) && target == 0);
+    event::UnitSetAnimationCompleteArgs complete{&owner, owner.instance, 1076, 1};
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 0);
+    // Broken uses Hover without requesting a nonexistent modern shoulder sequence.
+    owner.hover = true; assert(ApplyHoverSequence(request) && target == 193);
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 0);
+    owner.shoulder = true;
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1 && g_restoreBypassDepth == 0);
+    owner.header.boneLookup.count = 1;
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1);
+    owner.header.boneLookup.count = 2; keys[1] = -1;
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1);
+    keys[1] = 64; OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1);
+    keys[1] = 1; relocated = false;
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1);
+    relocated = true; arrayValid = false;
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1); arrayValid = true;
+    g_restoreBypassDepth = 1;
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1); g_restoreBypassDepth = 0;
+    owner.wraith = false; owner.levitate = true;
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1);
+    owner.levitate = false; request.rawAnimationId = 5; target = 5;
+    assert(!ApplyHoverSequence(request) && target == 5);
+    OnUnitSetAnimationComplete(nullptr, &complete); assert(nativeCalls == 1);
+    std::cout << "Production hover/shoulder callbacks passed: older models, missing sequences, key-bone bounds, "
+                 "reentrancy, aura expiry, Levitate isolation and protected motion\n";
+}

@@ -1,0 +1,152 @@
+#include <cstdint>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+
+using int32 = std::int32_t;
+using uint32 = std::uint32_t;
+enum WeaponAttackType { BASE_ATTACK, OFF_ATTACK, RANGED_ATTACK };
+constexpr int ITEM_CLASS_WEAPON = 2, ITEM_CLASS_ARMOR = 4, SKILL_ENCHANTING = 333;
+constexpr int INVTYPE_WEAPON = 13, INVTYPE_WEAPONMAINHAND = 21, INVTYPE_WEAPONOFFHAND = 22;
+@CONSTANTS@
+
+struct SpellInfo
+{
+    int32 EquippedItemClass;
+    uint32 EquippedItemSubClassMask, EquippedItemInventoryTypeMask;
+    bool IsAbilityOfSkillType(int) const { return false; }
+};
+
+struct ItemTemplate
+{
+    uint32 Class, SubClass, InventoryType;
+    bool IsArmorVellum() const { return false; }
+    bool IsWeaponVellum() const { return false; }
+};
+
+struct Item
+{
+    ItemTemplate proto;
+    bool equipped = true;
+    int slot = BASE_ATTACK, guid = 1;
+    ItemTemplate const* GetTemplate() const { return &proto; }
+    bool IsEquipped() const { return equipped; }
+    int GetSlot() const { return slot; }
+    bool IsFitToSpellRequirements(SpellInfo const*) const;
+};
+@ITEM_FUNCTION@
+
+struct Player
+{
+    Item* weapons[3] = {};
+    bool isPlayer = true;
+    Player* ToPlayer() { return isPlayer ? this : nullptr; }
+    static WeaponAttackType GetAttackBySlot(int slot) { return WeaponAttackType(slot); }
+    Item* GetItemByGuid(int guid)
+    {
+        for (Item* item : weapons)
+            if (item && item->guid == guid)
+                return item;
+        return nullptr;
+    }
+};
+
+struct Aura
+{
+    int guid = 1;
+    int GetCastItemGUID() const { return guid; }
+};
+
+struct ProcEventInfo
+{
+    Player* player;
+    uint32 mask;
+    Player* GetActor() { return player; }
+    uint32 GetTypeMask() { return mask; }
+};
+
+struct Flametongue
+{
+    Aura aura;
+    Aura* GetAura() { return &aura; }
+@PROC_FUNCTION@
+};
+
+void Require(bool condition, char const* message)
+{
+    if (!condition)
+        throw std::runtime_error(message);
+}
+
+int main()
+{
+    try
+    {
+        @SPELLS@
+        std::vector<ItemTemplate> examples = { @ITEMS@ };
+        int cases = 0;
+        for (SpellInfo const& spell : after)
+        {
+            for (ItemTemplate const& proto : examples)
+            {
+                Item item{proto};
+                bool const melee = proto.Class == 2 && (proto.InventoryType == 13 || proto.InventoryType == 17 ||
+                    proto.InventoryType == 21 || proto.InventoryType == 22);
+                Require(item.IsFitToSpellRequirements(&spell) == melee, "Live database weapon compatibility");
+                ++cases;
+            }
+            for (uint32 subclass = 0; subclass <= 20; ++subclass)
+                for (uint32 inventory = 0; inventory <= 28; ++inventory)
+                {
+                    Item weapon{{2, subclass, inventory}};
+                    bool const melee = inventory == 13 || inventory == 17 || inventory == 21 || inventory == 22;
+                    Require(weapon.IsFitToSpellRequirements(&spell) == melee,
+                        "All melee subclasses accepted; ranged inventory rejected");
+                    Item armor{{4, subclass, inventory}};
+                    Require(!armor.IsFitToSpellRequirements(&spell), "Armor/shields must not receive a weapon imbue");
+                    ++cases;
+                }
+        }
+        // Reproduce an actual allowlist rejection; ordinary swords already passed these enchant masks.
+        Item omittedMelee{{2, 20, 17}};
+        for (size_t i = 0; i < before.size(); ++i)
+        {
+            Require(!omittedMelee.IsFitToSpellRequirements(&before[i]), "Old subclass restriction reproduced");
+            Require(omittedMelee.IsFitToSpellRequirements(&after[i]), "Every active rank/helper corrected");
+        }
+        for (ItemTemplate const& proto : examples)
+        {
+            if (proto.InventoryType != 13 && proto.InventoryType != 17 &&
+                proto.InventoryType != 21 && proto.InventoryType != 22)
+                continue;
+            Item weapon{proto};
+            Player player{{&weapon, nullptr, nullptr}};
+            Flametongue aura;
+            ProcEventInfo main{&player, PROC_FLAG_DONE_MAINHAND_ATTACK};
+            ProcEventInfo off{&player, PROC_FLAG_DONE_OFFHAND_ATTACK};
+            Require(aura.CheckProc(main), "Flametongue main-hand melee proc");
+            Require(!aura.CheckProc(off), "Other hand must not trigger main-hand enchant");
+            weapon.slot = OFF_ATTACK;
+            Require(aura.CheckProc(off) && !aura.CheckProc(main), "Flametongue off-hand routing");
+            weapon.slot = RANGED_ATTACK;
+            Require(!aura.CheckProc(main) && !aura.CheckProc(off), "No ranged Flametongue proc");
+            weapon.slot = BASE_ATTACK;
+            weapon.equipped = false;
+            Require(!aura.CheckProc(main), "Unequipped item cannot proc");
+            weapon.equipped = true;
+            aura.aura.guid = 999;
+            Require(!aura.CheckProc(main), "Missing enchanted item cannot proc");
+            aura.aura.guid = 1;
+            player.isPlayer = false;
+            Require(!aura.CheckProc(main), "Player proc script leaves NPC handling separate");
+        }
+        std::cout << "PASS: production item eligibility and Flametongue proc callbacks; " << after.size()
+                  << " ranks/helpers; " << examples.size() << " database examples; " << cases
+                  << " eligibility cases; main/off-hand, ranged, armor and missing-item isolation\n";
+    }
+    catch (std::exception const& error)
+    {
+        std::cerr << error.what() << '\n';
+        return 1;
+    }
+}

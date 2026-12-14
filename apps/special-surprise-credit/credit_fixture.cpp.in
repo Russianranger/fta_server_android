@@ -1,0 +1,103 @@
+#include <algorithm>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+
+using uint8 = std::uint8_t;
+using uint32 = std::uint32_t;
+constexpr uint32 CREATURE_FLAG_EXTRA_NO_PLAYER_DAMAGE_REQ = @FLAG@;
+
+struct Guid
+{
+    void Clear() {}
+};
+
+struct CreatureTemplate
+{
+    uint32 flags_extra = 0;
+    bool HasFlagsExtra(uint32 flag) const { return (flags_extra & flag) != 0; }
+};
+
+struct Creature
+{
+    CreatureTemplate data;
+    CreatureTemplate* m_creatureInfo = &data;
+    uint32 health = 0;
+    uint32 maxHealth = 0;
+    uint32 _playerDamageReq = 0;
+    uint8 _highestPlayerAttackerLevel = 0;
+    bool _damagedByPlayer = false;
+    bool _levelingChallengeAssisted = false;
+    Guid _levelingChallengeCombatOwner;
+    bool IsAlive() const { return health != 0; }
+    bool IsNPCBotOrPet() const { return false; }
+    uint32 GetHealth() const { return health; }
+    uint32 GetMaxHealth() const { return maxHealth; }
+    void SetHealth(uint32 value) { health = value; }
+    void SetFullHealth() { health = maxHealth; }
+    bool IsDamageEnoughForLootingAndReward() const;
+    void ResetPlayerDamageReq();
+    void LowerPlayerDamageReq(uint32 damage, bool damagedByPlayer, uint8 attackerLevel);
+};
+
+@FUNCTIONS@
+
+struct Prisoner
+{
+    uint32 entry;
+    uint32 loadedHealth;
+    uint32 beforeFlags;
+    uint32 afterFlags;
+};
+
+int main()
+{
+    std::vector<Prisoner> prisoners = {@PRISONERS@};
+    unsigned reproduced = 0;
+    unsigned cases = 0;
+    for (Prisoner const& prisoner : prisoners)
+    {
+        // 53/54 native max health is 10/11. Include larger scaled health as a regression case.
+        for (uint32 maximum : {10u, 11u, 20u, 100u})
+        {
+            for (uint32 loaded : {std::min(prisoner.loadedHealth, maximum), maximum})
+            {
+                Creature creature;
+                creature.maxHealth = maximum;
+                creature.health = loaded;
+                creature.data.flags_extra = prisoner.beforeFlags;
+                creature.ResetPlayerDamageReq();
+                ResetPlayerDamageRequirementForMaxHealth(&creature);
+                assert(creature.GetHealth() == loaded);
+                creature.LowerPlayerDamageReq(loaded, true, 55);
+                if (loaded < maximum / 2)
+                {
+                    assert(!creature.IsDamageEnoughForLootingAndReward());
+                    ++reproduced;
+                }
+                else
+                    assert(creature.IsDamageEnoughForLootingAndReward());
+
+                creature.data.flags_extra = prisoner.afterFlags;
+                assert(creature.IsDamageEnoughForLootingAndReward());
+                ++cases;
+            }
+        }
+    }
+
+    // Ordinary creatures retain the same half-health and player-participation requirements.
+    Creature ordinary;
+    ordinary.health = ordinary.maxHealth = 100;
+    ordinary.ResetPlayerDamageReq();
+    ordinary.LowerPlayerDamageReq(49, true, 55);
+    assert(!ordinary.IsDamageEnoughForLootingAndReward());
+    ordinary.LowerPlayerDamageReq(1, true, 55);
+    assert(ordinary.IsDamageEnoughForLootingAndReward());
+    ordinary.ResetPlayerDamageReq();
+    ordinary.LowerPlayerDamageReq(100, false, 0);
+    assert(!ordinary.IsDamageEnoughForLootingAndReward());
+    assert(reproduced > 0 && cases == 96);
+    std::cout << cases << " prisoner cases passed; " << reproduced
+              << " wounded-spawn failures reproduced and corrected; ordinary requirements preserved\n";
+}

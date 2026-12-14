@@ -1,0 +1,517 @@
+{
+  "models": [
+    {
+      "id": "helm_armor_worgen_d_01|22|0",
+      "family": "helm_armor_worgen_d_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_armor_worgen_d_01_WoM.m2",
+      "source_sha256": "73256081cf504bccef343be3b5b1077abcc32a169a6d3347c6c8fc663dc3cc44",
+      "sha256": "203c39696f32c5819f437190ade07259f0733634da20f18e1bb5ff23e1911ff2",
+      "operation": "transform",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        -0.02
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Lower Greyguard Tophat another 0.02 local vertical units; retain angle and other axes"
+    },
+    {
+      "id": "helm_armor_worgen_d_01|22|1",
+      "family": "helm_armor_worgen_d_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_armor_worgen_d_01_WoF.m2",
+      "source_sha256": "1bd6b7d543461271be5e127fcb6a72f0b49e2fb65ea9d300fd72274c4cf174c1",
+      "sha256": "00118d8ee04dec34cbb0cd3f4f83418e9afac1ba92e6e70ab6d72195d6a39c11",
+      "operation": "transform",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        -0.02
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Lower Greyguard Tophat another 0.02 local vertical units; retain angle and other axes"
+    },
+    {
+      "id": "helm_plate_raidwarrior_r_01|22|0",
+      "family": "helm_plate_raidwarrior_r_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarrior_r_01_WoM.m2",
+      "source_sha256": "bd4b29225eb66a9613741b0c54225616d68e47ee9a7c2f2c512515ce55e5c5cc",
+      "sha256": "55d1ce3400d0a8797750e60fee6a4364f4171a2e8dd9281b2d42e4c0bdcca8a6",
+      "operation": "restore",
+      "restore_sha256": "55d1ce3400d0a8797750e60fee6a4364f4171a2e8dd9281b2d42e4c0bdcca8a6",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.1051070145553082,
+        9.735953007201014e-09,
+        0.10720608074090476
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_plate_raidwarrior_r_01|22|1",
+      "family": "helm_plate_raidwarrior_r_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarrior_r_01_WoF.m2",
+      "source_sha256": "8ae6a9e3559e9fa6dbece5ab187940e32139e42ec0de7c52f7509e791d6361ba",
+      "sha256": "1cf1031807208db7a69c37246deb84a54523eca9d5795fb7923e78b9098fe24c",
+      "operation": "restore",
+      "restore_sha256": "1cf1031807208db7a69c37246deb84a54523eca9d5795fb7923e78b9098fe24c",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.12071831540222394,
+        -3.9057988690527345e-08,
+        0.20406161755792285
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_plate_raidwarrior_r_01|6|1",
+      "family": "helm_plate_raidwarrior_r_01",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarrior_r_01_TaF.m2",
+      "source_sha256": "79a7a9398d66234a64e1df3ca8556e811a280f8da70f92fffbf9d1c84d8baaa4",
+      "sha256": "0caaea3185b04b7c9738e4945164e03cf6e8c371a39ec1c6b69fee0ddb742155",
+      "operation": "restore",
+      "restore_sha256": "0caaea3185b04b7c9738e4945164e03cf6e8c371a39ec1c6b69fee0ddb742155",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        -0.0,
+        -0.0,
+        0.018
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_r_01|22|0",
+      "family": "helm_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarriormythic_r_01_WoM.m2",
+      "source_sha256": "38c019e4c7a2f96c36ca57955273e4e6e56912cdd4475b8995e92fb4f1bc6e60",
+      "sha256": "69d519bcdd941c78139d85c938c2c7fb2cbb75d0b940adbcedee57ecd3ef4a8d",
+      "operation": "restore",
+      "restore_sha256": "69d519bcdd941c78139d85c938c2c7fb2cbb75d0b940adbcedee57ecd3ef4a8d",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.1051070145553082,
+        9.735953007201014e-09,
+        0.10720608074090476
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_r_01|22|1",
+      "family": "helm_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarriormythic_r_01_WoF.m2",
+      "source_sha256": "0a144e3aa74007adec024497176dd576a7cf317bcdfb96f136bf7c95f5a316d1",
+      "sha256": "5fb804f4984c1b2246601928db96970415711a4e6f8742762193abd07d7109b9",
+      "operation": "restore",
+      "restore_sha256": "5fb804f4984c1b2246601928db96970415711a4e6f8742762193abd07d7109b9",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.12071831540222394,
+        -3.9057988690527345e-08,
+        0.20406161755792285
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01|22|0",
+      "family": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01_WoM.m2",
+      "source_sha256": "46972960a3e4468b4af1a4ba6c90ddbd10b09a06f797a46f16abf3a3cc51a9db",
+      "sha256": "e8ffd0bde05cc1d6fcec1f2752af377916fc22e659f93a096e0f9ec7d5839ebc",
+      "operation": "restore",
+      "restore_sha256": "e8ffd0bde05cc1d6fcec1f2752af377916fc22e659f93a096e0f9ec7d5839ebc",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.1051070145553082,
+        9.735953007201014e-09,
+        0.10720608074090476
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01|22|1",
+      "family": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01_WoF.m2",
+      "source_sha256": "5295634b5957241ac937fb53cebeedb13df194b31ca0cf2438493e410d9593c2",
+      "sha256": "20174171eaecd4c5d9a7e1ac0085214a8381fb09c76a949a2aeedf0b8b75205e",
+      "operation": "restore",
+      "restore_sha256": "20174171eaecd4c5d9a7e1ac0085214a8381fb09c76a949a2aeedf0b8b75205e",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.12071831540222394,
+        -3.9057988690527345e-08,
+        0.20406161755792285
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01|22|0",
+      "family": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_blood_plate_raidwarriormythic_r_01_WoM.m2",
+      "source_sha256": "8589d4454a713a7c25ad35ec4e5b1e97ad01231359295df7771c6042fbda252e",
+      "sha256": "db5446cb021c6235bc865064a3df92967280b12b556941d07402f8353cca087d",
+      "operation": "restore",
+      "restore_sha256": "db5446cb021c6235bc865064a3df92967280b12b556941d07402f8353cca087d",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.1051070145553082,
+        9.735953007201014e-09,
+        0.10720608074090476
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01|22|1",
+      "family": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_blood_plate_raidwarriormythic_r_01_WoF.m2",
+      "source_sha256": "5f713713303c6d5742333c32ddff129838decb3052db56922566b6c76a2b35b3",
+      "sha256": "64778a42ac7b746eb5189b88c8b4234b51556d2ca5621101f8bdd5a5c7d6d310",
+      "operation": "restore",
+      "restore_sha256": "64778a42ac7b746eb5189b88c8b4234b51556d2ca5621101f8bdd5a5c7d6d310",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.12071831540222394,
+        -3.9057988690527345e-08,
+        0.20406161755792285
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01|22|0",
+      "family": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_dk_plate_raidwarriormythic_r_01_WoM.m2",
+      "source_sha256": "ab29cbdea262bd71fed37aa804a2b4003f5a1f6bfe7696f497af98faa7904374",
+      "sha256": "4bf9f9af467b0110b8f1a3dbe47dff81a7ad7f7db81ae20a768ccdbb40283785",
+      "operation": "restore",
+      "restore_sha256": "4bf9f9af467b0110b8f1a3dbe47dff81a7ad7f7db81ae20a768ccdbb40283785",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.1051070145553082,
+        9.735953007201014e-09,
+        0.10720608074090476
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01|22|1",
+      "family": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_dk_plate_raidwarriormythic_r_01_WoF.m2",
+      "source_sha256": "70f460d9bd2212346b607e04adfff97a32220eb81e194767b51d820bce948d22",
+      "sha256": "256fafd2c34c6eb88afbccf9000998678c7accd7fec02a7d00d41fd5de40cc9a",
+      "operation": "restore",
+      "restore_sha256": "256fafd2c34c6eb88afbccf9000998678c7accd7fec02a7d00d41fd5de40cc9a",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.12071831540222394,
+        -3.9057988690527345e-08,
+        0.20406161755792285
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01|22|0",
+      "family": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_storm_plate_raidwarriormythic_r_01_WoM.m2",
+      "source_sha256": "dbb5517a281628a3f64b403c4c1acea25c28537667a0605efb25a4bf10283717",
+      "sha256": "64c096e21e4bba0f34a8f3df3567c5d758a170855a8369845e9b466a291373b8",
+      "operation": "restore",
+      "restore_sha256": "64c096e21e4bba0f34a8f3df3567c5d758a170855a8369845e9b466a291373b8",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.1051070145553082,
+        9.735953007201014e-09,
+        0.10720608074090476
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01|22|1",
+      "family": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_storm_plate_raidwarriormythic_r_01_WoF.m2",
+      "source_sha256": "20460fa69932eef24a1e37e479ab8377e3e009d374c7f119180f5993264ec52b",
+      "sha256": "16452a97a93913540062bcac6d57f78be5c83727eb56e7385cb3fc137a1a9bf2",
+      "operation": "restore",
+      "restore_sha256": "16452a97a93913540062bcac6d57f78be5c83727eb56e7385cb3fc137a1a9bf2",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.12071831540222394,
+        -3.9057988690527345e-08,
+        0.20406161755792285
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01|22|0",
+      "family": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_undead_plate_raidwarriormythic_r_01_WoM.m2",
+      "source_sha256": "e201c2a8442b4f93f90dd1dc3e414dc992e4774fd7eddf6b2029da370f7f4ee4",
+      "sha256": "d1553b8b8ee2c874d84dcea11b96c594c6be78ee2ff2a2b2f0a7089b0e161659",
+      "operation": "restore",
+      "restore_sha256": "d1553b8b8ee2c874d84dcea11b96c594c6be78ee2ff2a2b2f0a7089b0e161659",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.1051070145553082,
+        9.735953007201014e-09,
+        0.10720608074090476
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01|22|1",
+      "family": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_undead_plate_raidwarriormythic_r_01_WoF.m2",
+      "source_sha256": "21e4904f2f717e90262cb8f5ef2d0aa4c423a3be4ff698d1edb39f99eba27753",
+      "sha256": "6cd6acdb4df7ed56dacc9c5ad50dea41a4c8bf02137451621fa35b1460653cd9",
+      "operation": "restore",
+      "restore_sha256": "6cd6acdb4df7ed56dacc9c5ad50dea41a4c8bf02137451621fa35b1460653cd9",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.12071831540222394,
+        -3.9057988690527345e-08,
+        0.20406161755792285
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_void_plate_raidwarriormythic_r_01|22|0",
+      "family": "helm_wxl_mr_void_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_void_plate_raidwarriormythic_r_01_WoM.m2",
+      "source_sha256": "cbbd3abfb1ec920a93f889a65a5601ca5e7387af32c8eb751c10339e1140ef4c",
+      "sha256": "a108f1596172ee7448335a7cf5c1b27c00f9af98559bfa488d9b6850641cd44c",
+      "operation": "restore",
+      "restore_sha256": "a108f1596172ee7448335a7cf5c1b27c00f9af98559bfa488d9b6850641cd44c",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.1051070145553082,
+        9.735953007201014e-09,
+        0.10720608074090476
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    },
+    {
+      "id": "helm_wxl_mr_void_plate_raidwarriormythic_r_01|22|1",
+      "family": "helm_wxl_mr_void_plate_raidwarriormythic_r_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_void_plate_raidwarriormythic_r_01_WoF.m2",
+      "source_sha256": "d2ee92b317cb444614f939920e1811f4e53f7c7299738a84bec95ac8392af222",
+      "sha256": "c961e92eba6befcf96cecd0a91e13b7e32b6f9e2dc4007415e5b89fadf2e91c2",
+      "operation": "restore",
+      "restore_sha256": "c961e92eba6befcf96cecd0a91e13b7e32b6f9e2dc4007415e5b89fadf2e91c2",
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0.12071831540222394,
+        -3.9057988690527345e-08,
+        0.20406161755792285
+      ],
+      "previous_runtime_offset": [
+        0,
+        0,
+        0
+      ],
+      "request": "Restore the exact native fit from before the broad pass; it already sat on the head"
+    }
+  ],
+  "scope": "17 exact native restorations and two Greyguard height refinements; all ordinary MD20 v264, untagged.",
+  "in_game_verified": false
+}

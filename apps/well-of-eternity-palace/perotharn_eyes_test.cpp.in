@@ -1,0 +1,220 @@
+// Generated verification uses the production methods and EventMap; world services are fakes.
+#include <algorithm>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+using uint8 = uint8_t;
+using uint16 = uint16_t;
+using uint32 = uint32_t;
+using int32 = int32_t;
+using Seconds = std::chrono::seconds;
+using Milliseconds = std::chrono::milliseconds;
+using TimePoint = std::chrono::steady_clock::time_point;
+using namespace std::chrono_literals;
+Milliseconds randtime(Milliseconds min, Milliseconds) { return min; }
+@EVENT_MAP@
+@ENUMS@
+
+struct Position
+{
+    float m_positionX = 0, m_positionY = 0, m_positionZ = 0, orientation = 0;
+    void SetOrientation(float value) { orientation = std::fmod(value, 2 * float(M_PI)); }
+    float GetPositionX() const { return m_positionX; }
+    float GetPositionY() const { return m_positionY; }
+    float GetPositionZ() const { return m_positionZ; }
+    float GetOrientation() const { return orientation; }
+    float GetExactDist2d(float x, float y) const { return std::hypot(m_positionX - x, m_positionY - y); }
+    float GetExactDist2d(Position const& p) const { return GetExactDist2d(p.m_positionX, p.m_positionY); }
+};
+@CONSTANTS@
+constexpr int DATA_PEROTHARN_HIDING = 1, DATA_PEROTHARN_CLEAVE_WARNING = 2, DATA_BOSS_ATTACKABLE = 3;
+constexpr int NPC_ILLIDAN = 939005, NPC_HUNTING_EYE = 939020, TEMPSUMMON_TIMED_DESPAWN = 1;
+constexpr int SPELL_PEROTHARN_DRAIN_CHANNEL = 939115, SPELL_PEROTHARN_SHADOWCLOAK = 939110;
+constexpr int EVADE_REASON_OTHER = 1, LINEOFSIGHT_ALL_CHECKS = 0;
+constexpr int PATHFIND_NOPATH = 1, PATHFIND_INCOMPLETE = 2, PATHFIND_SHORT = 4, PATHFIND_FARFROMPOLY = 8;
+namespace VMAP { enum class ModelIgnoreFlags { Nothing }; }
+float randomFraction = 0.5f;
+float frand(float low, float high) { return low + (high - low) * randomFraction; }
+int pathMode = 0, pathAttempts = 0;
+struct Vec { float x, y, z; };
+struct Unit
+{
+    bool cloaked = false;
+    void AddAura(int spell, Unit*) { assert(spell == SPELL_PEROTHARN_SHADOWCLOAK); cloaked = true; }
+    int GetGUID() const { return 1; }
+};
+Unit player, bot, pet;
+struct Map
+{
+    bool isInLineOfSight(float, float, float, float, float, float, int, int, VMAP::ModelIgnoreFlags)
+    {
+        return pathMode != 8;
+    }
+};
+struct Creature : Unit, Position
+{
+    bool alive = true, engaged = true, visible = true;
+    int failSummon = -1, summonCalls = 0, launches = 0;
+    float speed = 0;
+    Map map;
+    std::vector<Position> spawns;
+    void SetImmuneToAll(bool, bool = false) { }
+    void Talk(int) { }
+    Creature* AI() { return this; }
+    void InterruptNonMeleeSpells(bool) { }
+    void RemoveAurasDueToSpell(int) { }
+    void SetVisible(bool value) { visible = value; }
+    void TextEmote(char const*, void*, bool) { }
+    bool IsAlive() const { return alive; }
+    bool IsEngaged() const { return engaged; }
+    Creature* SummonCreature(int id, Position const& p, int, uint32 duration)
+    {
+        assert(id == NPC_HUNTING_EYE && duration >= HuntDuration);
+        assert(player.cloaked && bot.cloaked && pet.cloaked);
+        if (summonCalls++ == failSummon)
+            return nullptr;
+        spawns.push_back(p);
+        return this;
+    }
+    void UpdateAllowedPositionZ(float, float, float& z) { if (pathMode == 10) z += 10; }
+    Map* GetMap() { return &map; }
+    int GetPhaseMask() { return 1; }
+};
+Creature* GetActor(Creature&, int) { return nullptr; }
+std::vector<Unit*> HuntParticipants(Creature&) { return { &player, &bot, &pet }; }
+struct Boss
+{
+    Creature unit;
+    Creature* me = &unit;
+    EventMap events;
+    Phase _phase = Phase::Drain;
+    bool _cleaving = false, evaded = false;
+    std::vector<int> _cloakedGuids;
+    void Talk(int) { }
+    void RemoveParticipantAuras() { player.cloaked = bot.cloaked = pet.cloaked = false; }
+    void EnterEvadeMode(int) { evaded = true; unit.spawns.clear(); _phase = Phase::Combat; events.Reset(); }
+    @BOSS_METHODS@
+};
+struct PathGenerator
+{
+    Creature* source;
+    std::vector<Vec> points;
+    explicit PathGenerator(Creature* c) : source(c) { }
+    void SetPathLengthLimit(float value) { assert(value >= 50); }
+    bool CalculatePath(float x, float y, float z, bool force)
+    {
+        assert(!force);
+        ++pathAttempts;
+        points = {{source->m_positionX, source->m_positionY, source->m_positionZ}, {x, y, z}};
+        if (pathMode == 6) points.back().z += 10;
+        if (pathMode == 7) points.back().x = ArenaCenter.m_positionX + 100;
+        if (pathMode == 9) points.resize(1);
+        return pathMode != 1;
+    }
+    int GetPathType() { return pathMode >= 2 && pathMode <= 5 ? 1 << (pathMode - 2) : 0; }
+    std::vector<Vec> const& GetPath() { return points; }
+};
+namespace Movement
+{
+    struct MoveSplineInit
+    {
+        Creature* unit;
+        Vec end;
+        explicit MoveSplineInit(Creature* c) : unit(c) { }
+        void MovebyPath(std::vector<Vec> const& points) { end = points.back(); }
+        void SetWalk(bool walk) { assert(!walk); }
+        void SetVelocity(float speed) { unit->speed = speed; }
+        void Launch()
+        {
+            ++unit->launches;
+            unit->m_positionX = end.x;
+            unit->m_positionY = end.y;
+            unit->m_positionZ = end.z;
+        }
+    };
+}
+struct Eye
+{
+    Creature unit;
+    Creature* me = &unit;
+    bool _dispersing = true;
+    @EYE_METHODS@
+};
+
+int main()
+{
+    unsigned cases = 0;
+    for (float fraction : {0.05f, 0.25f, 0.5f, 0.75f, 0.95f})
+    {
+        randomFraction = fraction;
+        Boss boss;
+        boss.BeginHunt();
+        boss.BeginHunt(); // Duplicate interruption must not schedule duplicate eyes.
+        assert(boss.unit.spawns.empty() && player.cloaked && bot.cloaked && pet.cloaked);
+        assert(boss.events.GetTimeUntilEvent(EVENT_SUMMON_EYES) == 2s);
+        assert(boss.events.GetTimeUntilEvent(EVENT_END_HUNT) == 20s);
+        boss.events.Update(1999);
+        assert(boss.events.ExecuteEvent() == 0 && boss.unit.spawns.empty());
+        boss.events.Update(1);
+        assert(boss.events.ExecuteEvent() == EVENT_SUMMON_EYES);
+        boss.SummonEyes();
+        assert(boss.events.ExecuteEvent() == 0 && boss.unit.spawns.size() == 8);
+        std::vector<float> directions;
+        for (Position const& spawn : boss.unit.spawns)
+        {
+            assert(spawn.GetExactDist2d(ArenaCenter) == 0 && spawn.GetPositionZ() == ArenaCenter.GetPositionZ());
+            Eye eye;
+            static_cast<Position&>(eye.unit) = spawn;
+            eye.SearchArena();
+            assert(eye.unit.launches == 1 && !eye._dispersing && eye.unit.speed == 7);
+            float radius = eye.unit.GetExactDist2d(ArenaCenter);
+            assert(radius >= 39.99f && radius <= 50.01f);
+            directions.push_back(std::atan2(eye.unit.m_positionY - ArenaCenter.m_positionY,
+                eye.unit.m_positionX - ArenaCenter.m_positionX));
+            eye.SearchArena();
+            assert(eye.unit.GetExactDist2d(ArenaCenter) <= EyeSearchRadius + 0.01f);
+            ++cases;
+        }
+        std::sort(directions.begin(), directions.end());
+        for (unsigned i = 1; i < directions.size(); ++i)
+            assert(std::abs(directions[i] - directions[i - 1] - float(M_PI) / 4) < 0.001f);
+        boss.events.Update(17999);
+        assert(boss.events.ExecuteEvent() == 0);
+        boss.events.Update(1);
+        assert(boss.events.ExecuteEvent() == EVENT_END_HUNT);
+        ++cases;
+    }
+    for (int scenario = 0; scenario < 5; ++scenario)
+    {
+        Boss boss;
+        boss.BeginHunt();
+        if (scenario == 0) boss._phase = Phase::Combat;
+        if (scenario == 1) boss._phase = Phase::Drain;
+        if (scenario == 2) boss.unit.alive = false;
+        if (scenario == 3) boss.unit.engaged = false;
+        if (scenario == 4) boss.unit.failSummon = 3;
+        boss.SummonEyes();
+        assert(boss.unit.spawns.empty());
+        assert(boss.evaded == (scenario == 4));
+        ++cases;
+    }
+    randomFraction = 0.5f;
+    for (int mode = 1; mode <= 10; ++mode)
+    {
+        pathMode = mode;
+        pathAttempts = 0;
+        Eye eye;
+        static_cast<Position&>(eye.unit) = ArenaCenter;
+        eye.SearchArena();
+        assert(eye.unit.launches == 0 && eye._dispersing && pathAttempts <= 12);
+        pathMode = 0;
+        eye.SearchArena();
+        assert(eye.unit.launches == 1 && !eye._dispersing);
+        ++cases;
+    }
+    std::cout << "PASS " << cases << " cases: 2-second delay, common spawn, eight sectors, 40-50 yard spread, "
+        << "20-second timeout, duplicate transition, phase guards, summon failure and path rejection/retry\n";
+}

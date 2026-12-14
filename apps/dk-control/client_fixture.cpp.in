@@ -1,0 +1,86 @@
+#include <cassert>
+#include <cstdint>
+#include <cstring>
+#include <iostream>
+#include <vector>
+#define __fastcall
+#define __thiscall
+#define __cdecl
+constexpr uint32_t kWraithWalkSpellId = 979600, kHoverAnimationId = 193;
+struct Owner
+{
+    uint8_t bytes[0xB00]{};
+    uint8_t fields[0x100]{};
+    bool hover=true, stand=true, valid=true, wraith=false, levitate=false;
+    Owner() { *reinterpret_cast<void**>(bytes+0xD0)=fields; }
+    void Channel(uint32_t id)
+    {
+        *reinterpret_cast<uint32_t*>(fields+0x40)=id;
+        *reinterpret_cast<uint32_t*>(bytes+0xA60)=id;
+    }
+};
+Owner* local=nullptr;
+namespace world
+{
+    constexpr uint32_t kTypeMaskPlayer=16;
+    uint64_t ActivePlayerGuid() { return 1; }
+    void* ResolveObject(uint64_t, uint32_t) { return local; }
+}
+namespace event { struct M2SetBoneSequenceArgs { void* unit; void* instance; uint32_t rawAnimationId; uint32_t* animationId; }; }
+struct LiveModel { Owner* owner; };
+bool HasHoverMovementAura(void* pointer, uint32_t id=0)
+{
+    auto* p=static_cast<Owner*>(pointer);
+    return p && (id==kWraithWalkSpellId ? p->wraith : p->wraith||p->levitate);
+}
+bool IsLevitateMovement(uint32_t id) { return id==5||id==13||id==143; }
+bool ResolveModelRoot(void* pointer, void* instance, bool, bool, LiveModel& model, char const*&, bool)
+{
+    auto* p=static_cast<Owner*>(pointer);
+    model.owner=p; return p && p->valid && instance==pointer;
+}
+bool ResolveTarget(LiveModel const& model,uint32_t id) { return id==193 ? model.owner->hover : id==0 && model.owner->stand; }
+using AttackCheckFn=int(*)(void*,uint64_t*,int,int,int,int);
+using CancelChannelFn=void(*)();
+std::vector<int> calls;
+int Original(void* p,uint64_t* target,int a,int b,int c,int report)
+{
+    assert(target && *target==42 && a==1 && b==0 && c==0);
+    calls.push_back(2);
+    return *reinterpret_cast<uint32_t*>(static_cast<Owner*>(p)->fields+0x40)==0 ? 7 : 0;
+}
+void Cancel() { calls.push_back(1);local->Channel(0); }
+AttackCheckFn g_originalAttackCheck=Original;
+CancelChannelFn g_cancelChannel=Cancel;
+@FUNCTIONS@
+int main()
+{
+    Owner owner,remote; local=&owner;uint64_t target=42;
+    owner.Channel(979600);
+    assert(CheckAttackAfterWraith(&owner,nullptr,&target,1,0,0,1)==7);
+    assert((calls==std::vector<int>{1,2}));
+    calls.clear();owner.Channel(979600);
+    assert(CheckAttackAfterWraith(&owner,nullptr,&target,1,0,0,0)==0);
+    assert((calls==std::vector<int>{2}));
+    calls.clear();owner.Channel(5143);
+    assert(CheckAttackAfterWraith(&owner,nullptr,&target,1,0,0,1)==0);
+    assert((calls==std::vector<int>{2}));
+    calls.clear();remote.Channel(979600);
+    assert(CheckAttackAfterWraith(&remote,nullptr,&target,1,0,0,1)==0);
+    assert((calls==std::vector<int>{2}));
+    owner.Channel(0);owner.wraith=true;
+    uint32_t animation=0;
+    event::M2SetBoneSequenceArgs request{&owner,&owner,0,&animation};
+    for (uint32_t raw : {0u,4u,5u,13u,143u,193u})
+    {
+        request.rawAnimationId=raw;assert(ApplyHoverSequence(request)&&animation==193);
+    }
+    owner.hover=false;assert(ApplyHoverSequence(request)&&animation==0);
+    owner.stand=false;assert(!ApplyHoverSequence(request));owner.stand=true;
+    request.rawAnimationId=1076;assert(!ApplyHoverSequence(request));
+    owner.wraith=false;owner.levitate=true;request.rawAnimationId=5;
+    assert(ApplyHoverSequence(request)&&animation==0);
+    owner.hover=true;assert(ApplyHoverSequence(request)&&animation==193);
+    owner.levitate=false;assert(!ApplyHoverSequence(request));
+    std::cout<<"Production callbacks: cancel-before-attack, passive queries, remote units, other channels, hover and older-model fallbacks passed\n";
+}

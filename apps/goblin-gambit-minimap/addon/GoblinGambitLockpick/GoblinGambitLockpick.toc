@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: |cff33ccff[Optional]|r Goblin Gambit Lockpick
+## Notes: Native WotLK-style client for the Goblin Gambit lockbox minigame.
+## Author: Dinkledork
+## Version: 5.4
+GoblinGambitLockpick.lua

@@ -1,0 +1,160 @@
+// Exercise extracted ally target selection, channel maintenance and reset with the native EventMap.
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <iostream>
+#include <list>
+#include <map>
+#include <vector>
+using uint8 = uint8_t;
+using uint16 = uint16_t;
+using uint32 = uint32_t;
+using int32 = int32_t;
+using Seconds = std::chrono::seconds;
+using Milliseconds = std::chrono::milliseconds;
+using TimePoint = std::chrono::steady_clock::time_point;
+using namespace std::chrono_literals;
+Milliseconds randtime(Milliseconds min, Milliseconds) { return min; }
+@EVENT_MAP@
+@ENUMS@
+constexpr uint32 NPC_MANNOROTH=939003, NPC_ILLIDAN_FINALE=939006, NPC_TYRANDE=939007, NPC_MALFURION=939008;
+constexpr uint32 NPC_FINALE_DEMON=939026, SPELL_TYRANDE_LUNAR_SHOT=939152, SPELL_MALFURION_SEAL_PORTAL=939153;
+constexpr uint32 NPC_FINALE_BAT_RIDER=939042;
+constexpr uint32 FinaleCombatFaction=1665, SHEATH_STATE_RANGED=2, SHEATH_STATE_UNARMED=0;
+constexpr uint32 REACT_PASSIVE=0, REACT_DEFENSIVE=1, UNIT_STATE_CASTING=1, EMOTE_STATE_NONE=0;
+constexpr float AllyShotRange=100.0f;
+struct ObjectGuid
+{
+    uint32 value=0;
+    bool IsEmpty() const { return !value; }
+    void Clear() { value=0; }
+    static ObjectGuid const Empty;
+    bool operator==(ObjectGuid const&) const = default;
+};
+ObjectGuid const ObjectGuid::Empty{};
+struct GameObject { ObjectGuid guid; bool phase=true; float distance=40; };
+struct Creature;
+std::vector<Creature*> units;
+std::map<uint32,GameObject*> objects;
+struct Creature
+{
+    ObjectGuid guid;
+    uint32 entry, faction=35, sheath=0;
+    bool alive=true, phase=true, los=true, hostile=true, casting=false, IsAIEnabled=true, active=true;
+    float distance=20;
+    Creature* owner=nullptr;
+    Creature* victim=nullptr;
+    uint32 shots=0, channels=0, interrupted=0, melee=0, attacks=0;
+    ObjectGuid target{};
+    struct Template { uint32 faction=35; } original;
+    Creature(uint32 id,uint32 e) : guid{id},entry(e) { units.push_back(this); }
+    bool IsAlive() const { return alive; }
+    uint32 GetEntry() const { return entry; }
+    ObjectGuid GetGUID() const { return guid; }
+    Creature* AI() { return this; }
+    uint32 GetData(uint32 id) const { assert(id==DATA_FINALE_ACTIVE); return active; }
+    bool InSamePhase(Creature* other) const { return phase && other->phase; }
+    bool InSamePhase(GameObject* other) const { return phase && other->phase; }
+    bool IsValidAttackTarget(Creature* other) const { return other->hostile; }
+    bool IsWithinLOSInMap(Creature* other) const { return other->los; }
+    bool IsWithinDistInMap(GameObject* other,float range) const { return other->distance<=range; }
+    float GetExactDist2d(Creature* other) const { return other->distance; }
+    bool HasUnitState(uint32) const { return casting; }
+    void GetCreatureListWithEntryInGrid(std::list<Creature*>& list,uint32 e,float range)
+    { for(auto* unit:units) if(unit->entry==e && unit->distance<=range) list.push_back(unit); }
+    void SetFaction(uint32 f) { faction=f; }
+    void SetSheath(uint32 s) { sheath=s; }
+    void SetReactState(uint32) {}
+    void SetTarget(ObjectGuid id) { target=id; }
+    template<class T> void SetFacingToObject(T*) {}
+    void CastSpell(GameObject*,uint32 spell,bool triggered)
+    { assert(spell==SPELL_MALFURION_SEAL_PORTAL && !triggered); ++channels; casting=true; }
+    void InterruptNonMeleeSpells(bool) { ++interrupted; casting=false; }
+    void CombatStop(bool) { victim=nullptr; }
+    Creature& GetThreatMgr() { return *this; }
+    void ClearAllThreat() {}
+    bool IsEngaged() const { return false; }
+    Creature* GetMotionMaster() { return this; }
+    void Clear() {}
+    void StopMoving() {}
+    void SetEmoteState(uint32) {}
+    Creature* GetVictim() const { return victim; }
+    Template const* GetCreatureTemplate() const { return &original; }
+};
+namespace ObjectAccessor
+{
+    Creature* GetCreature(Creature const&,ObjectGuid id)
+    { for(auto* unit:units) if(unit->guid==id) return unit; return nullptr; }
+    GameObject* GetGameObject(Creature const&,ObjectGuid id)
+    { auto i=objects.find(id.value);return i==objects.end()?nullptr:i->second; }
+}
+Creature* GetFinaleOwner(Creature* unit) { return unit->owner; }
+#define override
+struct Ally
+{
+    Creature* me;
+    ObjectGuid _opponent{},_portal{};
+    EventMap events;
+    explicit Ally(Creature* unit) : me(unit) {}
+    void AttackStart(Creature* boss) { ++me->attacks; me->victim=boss; }
+    bool UpdateVictim() { return me->victim && me->victim->IsAlive(); }
+    void DoMeleeAttackIfReady() { ++me->melee; }
+    void EngagementOver() {}
+    void DoCast(Creature* target,uint32 spell)
+    { assert(target && spell==SPELL_TYRANDE_LUNAR_SHOT); ++me->shots; }
+    @METHODS@
+};
+int main()
+{
+    Creature boss(1,NPC_MANNOROTH), tyrande(2,NPC_TYRANDE), malfurion(3,NPC_MALFURION), illidan(4,NPC_ILLIDAN_FINALE);
+    Creature good(10,NPC_FINALE_DEMON), bad(11,NPC_FINALE_DEMON), closer(12,NPC_FINALE_DEMON);
+    good.owner=&boss; closer.owner=&boss; closer.distance=10; bad.distance=1;
+    Ally archer(&tyrande);
+    archer.SetGUID(boss.guid,DATA_ALLY_OPPONENT);
+    archer.UpdateAI(999); assert(tyrande.shots==0);
+    archer.UpdateAI(1); assert(tyrande.shots==1 && tyrande.target==closer.guid && tyrande.sheath==2);
+    for(bool* flag:{&closer.alive,&closer.phase,&closer.los,&closer.hostile})
+    {
+        *flag=false;
+        archer.UpdateAI(3000); assert(tyrande.target==good.guid);
+        *flag=true;
+    }
+    closer.owner=nullptr;
+    archer.UpdateAI(3000); assert(tyrande.target==good.guid);
+    good.alive=false;
+    uint32 shots=tyrande.shots;
+    archer.UpdateAI(3000); assert(tyrande.target.IsEmpty() && tyrande.shots==shots);
+    good.alive=true; tyrande.casting=true;
+    archer.UpdateAI(3000); assert(tyrande.shots==shots);
+    tyrande.casting=false;
+    archer.UpdateAI(2999); assert(tyrande.shots==shots);
+    archer.UpdateAI(1); assert(tyrande.shots==shots+1);
+    Creature rider(13,NPC_FINALE_BAT_RIDER);
+    rider.owner=&boss; rider.distance=5;
+    archer.UpdateAI(3000); assert(tyrande.target==rider.guid);
+    rider.owner=nullptr;
+    archer.UpdateAI(3000); assert(tyrande.target==good.guid);
+    GameObject portal{{20}}; objects[20]=&portal;
+    Ally druid(&malfurion);
+    druid.SetGUID(portal.guid,DATA_ALLY_PORTAL); druid.SetGUID(boss.guid,DATA_ALLY_OPPONENT);
+    druid.UpdateAI(1000); assert(malfurion.channels==1 && malfurion.casting);
+    druid.UpdateAI(1000); assert(malfurion.channels==1);
+    malfurion.casting=false; druid.UpdateAI(1000); assert(malfurion.channels==2);
+    portal.phase=false; druid.UpdateAI(1000); assert(!malfurion.casting);
+    portal.phase=true; druid.UpdateAI(1000); assert(malfurion.channels==3);
+    portal.distance=101; druid.UpdateAI(1000); assert(!malfurion.casting);
+    portal.distance=40; druid.UpdateAI(1000); assert(malfurion.channels==4);
+    objects.clear(); druid.UpdateAI(1000); assert(!malfurion.casting);
+    objects[20]=&portal; druid.UpdateAI(1000); assert(malfurion.channels==5);
+    Ally warrior(&illidan); warrior.SetGUID(boss.guid,DATA_ALLY_OPPONENT);
+    warrior.UpdateAI(1000); assert(illidan.victim==&boss && illidan.melee==1);
+    boss.active=false;
+    druid.UpdateAI(1000); archer.UpdateAI(3000); warrior.UpdateAI(1000);
+    assert(!malfurion.casting && druid._portal.IsEmpty() && druid._opponent.IsEmpty());
+    assert(tyrande.faction==35 && tyrande.sheath==0 && tyrande.target.IsEmpty());
+    assert(!illidan.victim);
+    shots=tyrande.shots;
+    archer.UpdateAI(60000); assert(tyrande.shots==shots);
+    assert(druid.events.Empty() && archer.events.Empty() && warrior.events.Empty());
+    std::cout << "Production allies: owned/live/visible targets, 3s shots, sustained portal channel, reacquisition and reset passed\n";
+}

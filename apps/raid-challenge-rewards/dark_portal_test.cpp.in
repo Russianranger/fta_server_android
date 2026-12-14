@@ -1,0 +1,79 @@
+// Execute the production final-boss completion callback, including deferred defender losses.
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+using uint32=uint32_t;
+using namespace std::chrono_literals;
+constexpr uint32 DATA_PIT_COMMANDER=2, DATA_WRATH_LORD=0, NoStage=3, IN_PROGRESS=1, DONE=3;
+constexpr uint32 DATA_GM_DEFEAT=10, DATA_RAID_PARTICIPATED=11;
+constexpr uint32 AchievementUnassisted10=60103,AchievementUnassisted25=60104;
+constexpr uint32 AchievementUnbroken10=60105,AchievementUnbroken25=60106;
+constexpr int EVENT_RESET_ASSAULT=1,EVENT_FORM_UP=2,EVENT_NEXT_WAVE=3,EVENT_RECOVER_RAID=4,EVENT_RESTORE_GARRISON=5;
+struct AchievementEntry {uint32 ID;};
+struct Store {AchievementEntry rows[4]{{60103},{60104},{60105},{60106}};
+    AchievementEntry const* LookupEntry(uint32 id) {return &rows[id-60103];}} sAchievementStore;
+struct Group {bool raid=true;bool isRaidGroup() const {return raid;}};
+struct Creature;
+struct Player
+{
+    Group* group;bool gm=false,phase=true,near=true;std::vector<uint32> rewards;
+    Group* GetGroup() const{return group;}bool IsGameMaster() const{return gm;}
+    bool InSamePhase(Creature*) const{return phase;}bool IsAtGroupRewardDistance(Creature*) const{return near;}
+    void CompletedAchievement(AchievementEntry const* a){rewards.push_back(a->ID);}
+};
+struct AI {bool gm=false,participated=true;uint32 GetData(uint32 d) const{return d==DATA_GM_DEFEAT?gm:participated;}};
+struct Creature
+{
+    Group* group;bool alive=false,enough=true;struct AI ai;
+    bool IsAlive()const{return alive;} uint32 GetEntry()const{return 68003;}
+    bool IsDamageEnoughForLootingAndReward()const{return enough;}
+    Group* GetLootRecipientGroup()const{return group;}struct AI* AI(){return &ai;}
+};
+struct Ref {Player* p;Player* GetSource()const{return p;}};
+struct Map {Creature* boss;std::vector<Ref> players;Creature* GetCreature(int){return boss;}
+    auto const& GetPlayers()const{return players;}};
+uint32 GetEncounter(uint32) {return DATA_PIT_COMMANDER;}
+struct Raid
+{
+    Map* instance;int _boss=1;
+    bool _defenseFailed=false,_assistanceUsed=false,_defenderLost=false,_warframeUsed=false,vanguard=false;
+    uint32 state=IN_PROGRESS,stage=DATA_PIT_COMMANDER,_wave=0;
+    std::vector<int> _waveGuids;
+    struct Events {int resets=0;template<class T>void RescheduleEvent(int e,T){if(e==EVENT_RESET_ASSAULT)++resets;}
+        void CancelEvent(int){}} _events;
+    uint32 CurrentStage()const{return stage;}uint32 GetBossState(uint32)const{return state;}
+    void SetBossState(uint32,uint32 s){state=s;}
+    bool IsVanguard()const{return vanguard;}
+    bool IsHardModeEligible()const{return !_assistanceUsed&&!_warframeUsed;}
+    void Announce(char const*){}void ClearSupportAuras(){}void DismissChampion(){}void ClearEnemies(){}
+    void RallySurvivors(){}void UpdateWorldStates(){}void ClearWarframes(){}
+    @METHOD@
+};
+int main()
+{
+    for(bool small:{false,true})
+    {
+        Group group,other;Player player{&group},spectator{&other},far{&group},phased{&group},gm{&group};
+        far.near=false;phased.phase=false;gm.gm=true;
+        Creature boss{&group};Map map{&boss,{{&player},{&spectator},{&far},{&phased},{&gm}}};
+        for(int scenario=0;scenario<9;++scenario)
+        {
+            player.rewards.clear();Raid raid{&map};raid.vanguard=small;
+            boss.ai.gm=scenario==3;boss.ai.participated=scenario!=4;boss.enough=scenario!=5;
+            raid._defenderLost=scenario==1;raid._assistanceUsed=scenario==2;raid._defenseFailed=scenario==6;
+            raid._warframeUsed=scenario==8;
+            group.raid=scenario!=7;
+            raid.CompleteBossDeath();
+            if(scenario==0) assert((player.rewards==std::vector<uint32>{small?60103u:60104u,small?60105u:60106u}));
+            else if(scenario==1)assert((player.rewards==std::vector<uint32>{small?60103u:60104u}));
+            else assert(player.rewards.empty());
+            assert(spectator.rewards.empty()&&far.rewards.empty()&&phased.rewards.empty()&&gm.rewards.empty());
+            if(scenario==4||scenario==5)assert(raid.state==IN_PROGRESS&&raid._events.resets==1);
+        }
+    }
+    std::cout<<"PASS both raid sizes: hard mode, casualty failure, champion/Warframe assistance, "
+        "GM/no-participation guards, "
+        "raid membership and reward distance\n";
+}

@@ -1,0 +1,47 @@
+// Exercise production config enforcement without opening the launcher or touching a real client.
+#include "@SOURCE@/src/main.cpp"
+#include <filesystem>
+#include <iostream>
+#include <stdexcept>
+
+void Require(bool value, char const* message)
+{
+    if (!value)
+        throw std::runtime_error(message);
+}
+
+int main(int argc, char** argv)
+{
+    Require(argc == 2, "Supply an isolated fixture directory");
+    std::filesystem::path const root = std::filesystem::absolute(argv[1]);
+    Require(!std::filesystem::exists(root), "Fixture must be new");
+    std::filesystem::create_directories(root);
+    g_clientRoot = root.wstring();
+    Require(ApplyRequiredClientEffects(), "Fresh config creation");
+    std::string text;
+    Require(ReadTextFile(WowConfigPath(), text), "Read created config");
+    Require(text.find("SET projectedTextures \"1\"") != std::string::npos, "Projection enabled");
+    Require(text.find("SET specular \"0\"") != std::string::npos, "Specular retained");
+    Require(WriteTextFileAtomic(WowConfigPath(),
+        "# Artist note\r\nSET gxResolution \"2560x1440\"\r\n"
+        "SET projectedTextures \"0\"\r\nSET PROJECTEDTEXTURES \"0\"\r\n"
+        "SET specular \"1\"\r\nSET customKey \"keep-me\"\r\n"), "Write disabled fixture");
+    Require(ApplyRequiredClientEffects(), "Enforce existing config");
+    Require(ReadTextFile(WowConfigPath(), text), "Read enforced config");
+    Require(text.find("# Artist note") != std::string::npos &&
+        text.find("SET gxResolution \"2560x1440\"") != std::string::npos &&
+        text.find("SET customKey \"keep-me\"") != std::string::npos, "Unrelated settings preserved");
+    Require(text.find("SET projectedTextures \"1\"") != std::string::npos &&
+        text.find("SET PROJECTEDTEXTURES") == std::string::npos &&
+        text.find("SET projectedTextures \"0\"") == std::string::npos, "Duplicate disabled entries removed");
+    auto const once = text;
+    Require(ApplyRequiredClientEffects() && ReadTextFile(WowConfigPath(), text) && once == text,
+        "Repeated enforcement is idempotent");
+    auto const blocked = root / "blocked";
+    std::filesystem::create_directory(blocked);
+    Require(WriteTextFileAtomic((blocked / "WTF").wstring(), "not a directory"), "Create failure fixture");
+    g_clientRoot = blocked.wstring();
+    Require(!ApplyRequiredClientEffects(), "Unwritable settings stop launch");
+    std::cout << "Projection enforcement: fresh/existing configs, duplicates, preservation, "
+        "idempotence and failure passed\n";
+}

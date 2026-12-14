@@ -1,0 +1,353 @@
+// Execute the real completion, ledger import/save, reconciliation and reward-grant functions.
+#include "LevelingChallengeRules.h"
+#include "gtest/gtest.h"
+#include <atomic>
+#include <memory>
+#include <mutex>
+#include <set>
+#include <unordered_map>
+#include <variant>
+
+namespace RewardDelivery
+{
+using namespace LevelingChallenges;
+#define LOG_INFO(...) do {} while (false)
+#define LOG_ERROR(...) do {} while (false)
+constexpr uint32 AggregateBase = 943050;
+constexpr uint8 EFFECT_0 = 0, MAX_SPELL_EFFECTS = 3, EQUIPMENT_SLOT_START = 0, EQUIPMENT_SLOT_END = 19;
+constexpr uint8 INVENTORY_SLOT_BAG_0 = 255;
+namespace rbac { constexpr uint32 RBAC_PERM_CANNOT_EARN_ACHIEVEMENTS = 1; }
+namespace Acore
+{
+    template<class... T> std::string StringFormat(char const* format, T...) { return format; }
+}
+
+struct AchievementEntry { uint32 id; };
+struct CharTitlesEntry { uint32 id; };
+template<class T> struct Store
+{
+    std::map<uint32, T> entries;
+    T const* LookupEntry(uint32 id) { return &entries.try_emplace(id, T{id}).first->second; }
+};
+Store<AchievementEntry> sAchievementStore;
+Store<CharTitlesEntry> sCharTitlesStore;
+struct AuraEffect
+{
+    int32 amount = 0;
+    int32 GetAmount() const { return amount; }
+    void ChangeAmount(int32 value) { amount = value; }
+};
+struct Aura
+{
+    AuraEffect effects[3];
+    AuraEffect* GetEffect(uint8 i) { return &effects[i]; }
+    void* GetSpellInfo() { return nullptr; }
+};
+struct Application { Aura* GetBase() { return nullptr; } };
+struct Guid
+{
+    uint32 value = 1;
+    uint32 GetCounter() const { return value; }
+    std::string ToString() const { return std::to_string(value); }
+};
+struct Session
+{
+    uint32 account = 1;
+    uint32 GetAccountId() const { return account; }
+    bool HasPermission(uint32) const { return false; }
+};
+struct Player
+{
+    State state;
+    Guid guid;
+    Session session;
+    std::map<uint32, Aura> auras;
+    std::map<uint32, Application*> applications;
+    std::set<uint32> achievements, titles;
+    uint32 grants = 0, casts = 0;
+    State& GetLevelingChallengeState() { return state; }
+    State const& GetLevelingChallengeState() const { return state; }
+    Session const* GetSession() const { return &session; }
+    Guid GetGUID() const { return guid; }
+    bool IsGameMaster() const { return false; }
+    bool HasAchieved(uint32 id) const { return achievements.count(id) != 0; }
+    void CompletedAchievement(AchievementEntry const* entry) { achievements.insert(entry->id); ++grants; }
+    bool HasTitle(CharTitlesEntry const* entry) const { return titles.count(entry->id) != 0; }
+    void SetTitle(CharTitlesEntry const* entry) { titles.insert(entry->id); }
+    bool HasAura(uint32 id) const { return auras.count(id) != 0; }
+    Aura* GetAura(uint32 id) { auto it = auras.find(id); return it == auras.end() ? nullptr : &it->second; }
+    Aura* AddAura(uint32 id, Player*) { return &auras[id]; }
+    void RemoveAurasDueToSpell(uint32 id) { auras.erase(id); }
+    void CastCustomSpell(Player*, uint32 id, int32 const* a, int32 const* b, int32 const* c, bool)
+    {
+        ++casts;
+        auras[id] = {{{a ? *a : 0}, {b ? *b : 0}, {c ? *c : 0}}};
+    }
+    bool GetVehicle() const { return false; }
+    bool IsInFlight() const { return false; }
+    void* GetItemByPos(uint8, uint8) const { return nullptr; }
+    auto const& GetAppliedAuras() const { return applications; }
+};
+
+enum StatementId
+{
+    CHAR_SEL_ACCOUNT_CHALLENGE_REWARDS, CHAR_SEL_ALL_LEVELING_CHALLENGES,
+    CHAR_UPSERT_ACCOUNT_CHALLENGE_REWARDS, CHAR_REP_LEVELING_CHALLENGES
+};
+struct Field
+{
+    std::variant<uint64, std::string> value;
+    template<class T> T Get() const
+    {
+        if constexpr (std::is_same_v<T, std::string>)
+            return std::get<std::string>(value);
+        else
+            return T(std::get<uint64>(value));
+    }
+};
+struct Statement
+{
+    StatementId id;
+    std::array<Field, 9> values;
+    template<class T> void SetData(uint8 i, T value)
+    {
+        if constexpr (std::is_same_v<T, std::string>)
+            values[i].value = value;
+        else
+            values[i].value = uint64(value);
+    }
+};
+struct Result
+{
+    std::vector<std::vector<Field>> rows;
+    std::size_t current = 0;
+    Field* Fetch() { return rows[current].data(); }
+    bool NextRow() { return ++current < rows.size(); }
+};
+using PreparedQueryResult = std::shared_ptr<Result>;
+struct Transaction
+{
+    std::vector<Statement> statements;
+    void Append(Statement* value) { statements.push_back(*value); }
+};
+using CharacterDatabaseTransaction = std::shared_ptr<Transaction>;
+struct Database
+{
+    std::map<uint32, std::string> personal;
+    std::map<uint32, uint32> accounts;
+    std::map<uint32, Rewards> rewards;
+    std::vector<std::unique_ptr<Statement>> statements;
+    Statement* GetPreparedStatement(StatementId id)
+    {
+        statements.push_back(std::make_unique<Statement>(Statement{id, {}}));
+        return statements.back().get();
+    }
+    CharacterDatabaseTransaction BeginTransaction() { return std::make_shared<Transaction>(); }
+    void DirectCommitTransaction(CharacterDatabaseTransaction trans)
+    {
+        for (Statement const& statement : trans->statements)
+        {
+            uint32 const key = statement.values[0].Get<uint32>();
+            if (statement.id == CHAR_REP_LEVELING_CHALLENGES)
+                personal[key] = statement.values[1].Get<std::string>();
+            else
+            {
+                EXPECT_EQ(statement.id, CHAR_UPSERT_ACCOUNT_CHALLENGE_REWARDS);
+                Rewards& row = rewards[key];
+                for (uint8 i = 0; i < CampaignCount; ++i)
+                {
+                    row.completed[i] |= statement.values[1 + i * 2].Get<uint32>();
+                    row.stackTiers[i] = std::max(row.stackTiers[i], statement.values[2 + i * 2].Get<uint8>());
+                }
+                row.mastery |= statement.values[7].Get<uint32>();
+                row.fullStackTier = std::max(row.fullStackTier, statement.values[8].Get<uint8>());
+            }
+        }
+    }
+    PreparedQueryResult Query(Statement* statement)
+    {
+        auto result = std::make_shared<Result>();
+        if (statement->id == CHAR_SEL_ACCOUNT_CHALLENGE_REWARDS)
+            for (auto const& [account, row] : rewards)
+            {
+                std::vector<Field> fields{{uint64(account)}};
+                for (uint8 i = 0; i < CampaignCount; ++i)
+                {
+                    fields.push_back({uint64(row.completed[i])});
+                    fields.push_back({uint64(row.stackTiers[i])});
+                }
+                fields.push_back({uint64(row.mastery)});
+                fields.push_back({uint64(row.fullStackTier)});
+                result->rows.push_back(fields);
+            }
+        else
+        {
+            EXPECT_EQ(statement->id, CHAR_SEL_ALL_LEVELING_CHALLENGES);
+            for (auto const& [guid, text] : personal)
+                result->rows.push_back({{uint64(accounts[guid])}, {text}, {uint64(guid)}});
+        }
+        return result->rows.empty() ? nullptr : result;
+    }
+} CharacterDatabase;
+
+class LevelingChallengeMgr
+{
+public:
+    std::atomic<bool> _accountWideRewards = false;
+    mutable std::mutex _accountRewardsMutex;
+    mutable std::unordered_map<uint32, Rewards> _accountRewards;
+    Rewards GetRewards(Player const* player) const;
+    Bonuses GetBonuses(Player const* player) const;
+    void Save(Player const* player, CharacterDatabaseTransaction trans) const;
+    void LoadAccountRewards();
+    void Reconcile(Player* player);
+    void CloseCampaign(Player* player, uint8 index);
+    std::string Serialize(State const& state) const { return SerializeState(state); }
+    bool IsActive(Player const* player, Id id) const { return player->state.active & Bit(id); }
+    void EnforceNPCBotRestriction(Player*) { }
+    bool CanEquip(Player*, void*, uint8, bool) { return true; }
+    bool CanCast(Player*, void*) { return true; }
+    void Forfeit(Player*, uint32, char const*) { }
+    void Notify(Player*, std::string const&) { }
+    void RestoreReserve(Player* player) { player->state.reserve = 0; }
+};
+void RemoveHunter(Player*) { }
+@SAVE_ACCOUNT@
+@UNLOCK@
+@GET_REWARDS@
+@GET_BONUSES@
+@SAVE@
+@LOAD_ACCOUNT@
+@RECONCILE@
+@CLOSE_CAMPAIGN@
+
+class ChallengeDelivery : public testing::TestWithParam<bool>
+{
+protected:
+    void SetUp() override { CharacterDatabase = {}; }
+    static void Persist(LevelingChallengeMgr& manager, Player& player)
+    {
+        auto trans = CharacterDatabase.BeginTransaction();
+        manager.Save(&player, trans);
+        CharacterDatabase.accounts[player.guid.value] = player.session.account;
+        CharacterDatabase.DirectCommitTransaction(trans);
+    }
+};
+
+TEST_P(ChallengeDelivery, PersonalCompletionAwardsAchievementsTitlesAndAurasNormally)
+{
+    LevelingChallengeMgr manager;
+    manager._accountWideRewards = GetParam();
+    Player player;
+    player.state.loaded = true;
+    ASSERT_TRUE(EnrollChallenge(player.state, 1, Id::Unfallen));
+    ASSERT_TRUE(EnrollChallenge(player.state, 1, Id::SelfMade));
+    manager.CloseCampaign(&player, 0);
+    EXPECT_TRUE(player.HasAchieved(AchievementBase));
+    EXPECT_TRUE(player.HasAchieved(AchievementBase + 4));
+    EXPECT_TRUE(player.HasAchieved(AchievementBase + 32));
+    EXPECT_TRUE(player.titles.count(TitleBase));
+    EXPECT_TRUE(player.titles.count(TitleBase + 32));
+    ASSERT_TRUE(player.GetAura(AggregateBase));
+    EXPECT_EQ(player.GetAura(AggregateBase)->GetEffect(0)->GetAmount(), 1);
+    EXPECT_EQ(player.GetAura(AggregateBase)->GetEffect(1)->GetAmount(), 1);
+    EXPECT_EQ(player.GetAura(AggregateBase + 2)->GetEffect(1)->GetAmount(), 1);
+    uint32 const grants = player.grants;
+    uint32 const casts = player.casts;
+    manager.Reconcile(&player);
+    manager.CloseCampaign(&player, 0);
+    EXPECT_EQ(player.grants, grants);
+    EXPECT_EQ(player.casts, casts);
+    Persist(manager, player);
+    ASSERT_FALSE(CharacterDatabase.personal.empty());
+    ASSERT_EQ(CharacterDatabase.rewards.size(), 1u);
+}
+
+TEST_P(ChallengeDelivery, FailedAndForfeitedChallengesDoNotGrantOrInflateStacks)
+{
+    LevelingChallengeMgr manager;
+    manager._accountWideRewards = GetParam();
+    Player player;
+    player.state.loaded = true;
+    for (uint8 id = 0; id < 4; ++id)
+        ASSERT_TRUE(EnrollChallenge(player.state, 1, Id(id)));
+    player.state.campaigns[0].failed = Bit(Id::Unfallen);
+    player.state.campaigns[0].forfeited = Bit(Id::SelfMade);
+    player.state.campaigns[0].eligible &= ~(Bit(Id::Unfallen) | Bit(Id::SelfMade));
+    player.state.active &= ~Bit(Id::Unfallen);
+    manager.CloseCampaign(&player, 0);
+    EXPECT_FALSE(player.HasAchieved(AchievementBase));
+    EXPECT_FALSE(player.HasAchieved(AchievementBase + 4));
+    EXPECT_TRUE(player.HasAchieved(AchievementBase + 8));
+    EXPECT_TRUE(player.HasAchieved(AchievementBase + 12));
+    EXPECT_TRUE(player.HasAchieved(AchievementBase + 32));
+    EXPECT_FALSE(player.HasAchieved(AchievementBase + 33));
+    EXPECT_EQ(player.state.campaigns[0].stackTier, 1u);
+    Persist(manager, player);
+    EXPECT_EQ(CharacterDatabase.rewards[1].stackTiers[0], 1u);
+}
+
+TEST_P(ChallengeDelivery, RestartAndAltLoginRespectConfiguredScope)
+{
+    LevelingChallengeMgr previous;
+    Player source;
+    source.state.loaded = true;
+    ASSERT_TRUE(EnrollChallenge(source.state, 1, Id::Unfallen));
+    ASSERT_TRUE(EnrollChallenge(source.state, 1, Id::SelfMade));
+    previous.CloseCampaign(&source, 0);
+    Persist(previous, source);
+    LevelingChallengeMgr restarted;
+    restarted._accountWideRewards = GetParam();
+    restarted.LoadAccountRewards();
+    Player alt;
+    alt.guid.value = 2;
+    alt.state.loaded = true;
+    std::string const personal = SerializeState(alt.state);
+    restarted.Reconcile(&alt);
+    EXPECT_EQ(alt.HasAchieved(AchievementBase), GetParam());
+    EXPECT_EQ(alt.titles.count(TitleBase) != 0, GetParam());
+    EXPECT_EQ(alt.HasAura(AggregateBase), GetParam());
+    EXPECT_EQ(SerializeState(alt.state), personal);
+    Persist(restarted, alt);
+    State savedAlt;
+    ASSERT_TRUE(DeserializeState(CharacterDatabase.personal[2], savedAlt));
+    EXPECT_EQ(EarnedRewards(savedAlt), Rewards{});
+    Player unrelated;
+    unrelated.session.account = 2;
+    unrelated.state.loaded = true;
+    restarted.Reconcile(&unrelated);
+    EXPECT_TRUE(unrelated.achievements.empty());
+    EXPECT_TRUE(unrelated.titles.empty());
+    EXPECT_FALSE(unrelated.HasAura(AggregateBase));
+    restarted._accountWideRewards = !GetParam();
+    restarted.Reconcile(&alt);
+    EXPECT_EQ(alt.HasAura(AggregateBase), !GetParam());
+    EXPECT_EQ(SerializeState(alt.state), personal);
+}
+
+TEST_P(ChallengeDelivery, ExistingLedgerBackfillAndCharacterDeletionPreserveAccountRewards)
+{
+    LevelingChallengeMgr previous;
+    Player source;
+    source.state.loaded = true;
+    ASSERT_TRUE(EnrollChallenge(source.state, 1, Id::Unfallen));
+    previous.CloseCampaign(&source, 0);
+    CharacterDatabase.personal[1] = SerializeState(source.state);
+    CharacterDatabase.accounts[1] = 1;
+    LevelingChallengeMgr migrated;
+    migrated._accountWideRewards = GetParam();
+    migrated.LoadAccountRewards();
+    EXPECT_EQ(CharacterDatabase.rewards[1].completed[0], Bit(Id::Unfallen));
+    CharacterDatabase.personal.clear();
+    LevelingChallengeMgr restarted;
+    restarted._accountWideRewards = GetParam();
+    restarted.LoadAccountRewards();
+    Player alt;
+    alt.state.loaded = true;
+    restarted.Reconcile(&alt);
+    EXPECT_EQ(alt.HasAchieved(AchievementBase), GetParam());
+    EXPECT_EQ(alt.HasAura(AggregateBase), GetParam());
+}
+
+INSTANTIATE_TEST_SUITE_P(SharingOffAndOn, ChallengeDelivery, testing::Bool());
+}

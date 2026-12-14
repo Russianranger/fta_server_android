@@ -1,0 +1,22 @@
+{
+  "mode": "Built-in imagegen tool for the loading illustration and branded edit",
+  "user_supplied_map": "C:/Users/Randall/AppData/Local/Temp/codex-clipboard-3778e9d8-3867-4b5b-9ac4-3437722ca9ea.png",
+  "logo_archive": "G:/WoW Stuff/ChromieCraft_3.3.5a/Data/Patch-I.mpq",
+  "logo_member": "Interface/Glues/common/glues-wow-wotlklogo.blp",
+  "logo_original_blp_sha256": "d568c1bbba8122fc54654b84f83352a70534ff2b5d0bb91a90630464ff679814",
+  "input_logo_png": "FromTheAshesLogo.png",
+  "illustration": "HallOfThanesLoading.png",
+  "branded_output": "HallOfThanesLoading-Branded.png",
+  "prompts": [
+    "LoadingPrompt.txt",
+    "BrandingPrompt.txt"
+  ],
+  "sha256": {
+    "BrandingPrompt.txt": "1345fa7b7c84a566268e073d44a032efa4c10033da6765283be7d7b038b7dd31",
+    "FromTheAshesLogo.png": "8a159ec4eb88abb22277c8e8c19d427fe1ed47f60480eb09e0ef66cd5e79bd00",
+    "HallOfThanesLoading-Branded.png": "f9d3bf4f707346ab322f4486c9565dfed24d71f3501bf05a1bca2cf2541fef93",
+    "HallOfThanesLoading.png": "2e8e9b262b35e1a4a432c89a49afa5188133bc9ce458548c68a0b9204be20c03",
+    "HallOfThanesMap.png": "91572cc16ed1ed913ff7c8c0016cac4c249abd12fd81a39eb576e155b7fd039f",
+    "LoadingPrompt.txt": "56c0ef2c064fec39eefffc984ef98e3bf75f74163011b49ee569c51293dab6b0"
+  }
+}

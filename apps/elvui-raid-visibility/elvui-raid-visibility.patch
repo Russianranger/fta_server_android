@@ -1,0 +1,60 @@
+--- a/Modules/UnitFrames/UnitFrames.lua
++++ b/Modules/UnitFrames/UnitFrames.lua
+@@ -60,0 +61,17 @@
++
++-- Use the same capacity for smart visibility and subgroup creation. Custom
++-- difficulties can report fewer slots than the roster actually occupies.
++function UF:GetSmartRaidCapacity()
++	local _, instanceType, _, _, maxPlayers = GetInstanceInfo()
++	if instanceType == "raid" or instanceType == "pvp" then
++		maxPlayers = self.instanceMapIDs[GetCurrentMapAreaID()] or maxPlayers or 0
++		local members = GetNumRaidMembers()
++		maxPlayers = math.max(5, maxPlayers, members)
++		for index = 1, members do
++			local _, _, subgroup = GetRaidRosterInfo(index)
++			if subgroup then maxPlayers = math.max(maxPlayers, subgroup * 5) end
++		end
++		maxPlayers = math.min(40, maxPlayers)
++	end
++	return instanceType, maxPlayers
++end
+@@ -801 +818 @@
+-		local _, instanceType, _, _, maxPlayers = GetInstanceInfo()
++		local instanceType, maxPlayers = self:GetSmartRaidCapacity()
+@@ -803,4 +819,0 @@
+-			local mapID = GetCurrentMapAreaID()
+-			if UF.instanceMapIDs[mapID] then
+-				maxPlayers = UF.instanceMapIDs[mapID]
+-			end
+@@ -856 +869,2 @@
+-			if not self[group].isForced and not self[group].blockVisibilityChanges then
++			if not self[group].isForced and not (raidFilter and self[group].isInstanceForced)
++				and not self[group].blockVisibilityChanges then
+--- a/Modules/UnitFrames/Groups/Raid.lua
++++ b/Modules/UnitFrames/Groups/Raid.lua
+@@ -10 +9,0 @@
+-local GetInstanceInfo = GetInstanceInfo
+@@ -74 +73 @@
+-		local _, instanceType, _, _, maxPlayers = GetInstanceInfo()
++		local instanceType, maxPlayers = UF:GetSmartRaidCapacity()
+@@ -76,4 +74,0 @@
+-			local mapID = GetCurrentMapAreaID()
+-			if UF.instanceMapIDs[mapID] then
+-				maxPlayers = UF.instanceMapIDs[mapID]
+-			end
+@@ -120,0 +116 @@
++		headerHolder:RegisterEvent("RAID_ROSTER_UPDATE")
+--- a/Modules/UnitFrames/Groups/Raid40.lua
++++ b/Modules/UnitFrames/Groups/Raid40.lua
+@@ -10 +9,0 @@
+-local GetInstanceInfo = GetInstanceInfo
+@@ -74 +73 @@
+-		local _, instanceType, _, _, maxPlayers = GetInstanceInfo()
++		local instanceType, maxPlayers = UF:GetSmartRaidCapacity()
+@@ -76,4 +74,0 @@
+-			local mapID = GetCurrentMapAreaID()
+-			if UF.instanceMapIDs[mapID] then
+-				maxPlayers = UF.instanceMapIDs[mapID]
+-			end
+@@ -122,0 +118 @@
++		headerHolder:RegisterEvent("RAID_ROSTER_UPDATE")

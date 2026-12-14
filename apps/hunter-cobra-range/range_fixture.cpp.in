@@ -1,0 +1,200 @@
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+
+using uint8 = uint8_t;
+using uint32 = uint32_t;
+constexpr uint32 CLASS_HUNTER = 3, SPELLFAMILY_HUNTER = 9, SPELL_DAMAGE_CLASS_RANGED = 3;
+constexpr uint32 SPELL_HUNTER_LONE_WOLF = 601666, SPELL_RANGE_MELEE = 1, SPELL_RANGE_RANGED = 2;
+constexpr uint32 SPELLMOD_RANGE = 5, SPELL_FACING_FLAG_INFRONT = 1;
+constexpr float MIN_MELEE_REACH = 2.0f, M_PI = 3.14159265358979323846f;
+constexpr uint32 MEND_PET_1 = 136, SCATTER_SHOT_1 = 19503;
+enum SpellCastResult { SPELL_CAST_OK, SPELL_FAILED_OUT_OF_RANGE, SPELL_FAILED_TOO_CLOSE,
+                       SPELL_FAILED_UNIT_NOT_INFRONT };
+struct flag96
+{
+    uint32 words[3];
+    uint32 operator[](int i) const { return words[i]; }
+    explicit operator bool() const { return words[0] || words[1] || words[2]; }
+    flag96 operator&(flag96 const& other) const
+    { return {{ words[0] & other.words[0], words[1] & other.words[1], words[2] & other.words[2] }}; }
+};
+struct Range { uint32 ID = 114, Flags = 2; float minimum = 0; } nativeRange;
+struct SpellInfo
+{
+    uint32 Id = 601650, SpellFamilyName = 9, DmgClass = 3, FacingCasterFlags = 1;
+    flag96 SpellFamilyFlags{{0, 0, 0x200000}};
+    Range const* RangeEntry = &nativeRange;
+    float maxRange = 35;
+    SpellInfo const* GetFirstRankSpell() const { return this; }
+    bool IsAffected(uint32 familyName, flag96 const& familyFlags) const;
+};
+@AFFECTED@
+
+struct Player;
+struct Unit
+{
+    bool player = true, loneWolf = false, facing = true, npcBot = false;
+    uint8 level = 80;
+    uint32 classId = CLASS_HUNTER;
+    float distance = 10, bonus = 0;
+    flag96 talentMask{{0, 0, 0}};
+    bool IsPlayer() const { return player; }
+    bool IsCreature() const { return !player; }
+    bool IsClass(uint32 id) const { return classId == id; }
+    bool IsNPCBot() const { return npcBot; }
+    bool HasAura(uint32 id) const { return id == SPELL_HUNTER_LONE_WOLF && loneWolf; }
+    float GetSpellMaxRangeForTarget(Unit*, SpellInfo const* info) const { return info->maxRange; }
+    float GetSpellMinRangeForTarget(Unit*, SpellInfo const* info) const { return info->RangeEntry->minimum; }
+    float GetMeleeRange(Unit*) const { return 5; }
+    float GetLeewayBonusRange(Unit*) const { return 0; }
+    bool IsWithinRange(Unit*, float range) const { return distance < range; }
+    bool IsWithinCombatRange(Unit*, float range) const { return distance <= range; }
+    bool IsWithinMeleeRange(Unit*, float range) const { return distance <= range; }
+    bool HasInArc(float, Unit*) const { return facing; }
+    bool IsWithinBoundaryRadius(Unit*) const { return distance < 1; }
+    Unit* GetVehicleBase() const { return nullptr; }
+    Unit* ToCreature() { return this; }
+    Player* ToPlayer();
+    Player* GetSpellModOwner();
+    struct Guid { bool IsPlayer() const { return true; } };
+    Guid GetOwnerGUID() const { return {}; }
+    uint8 GetLevel() const { return level; }
+    void ApplyCreatureSpellRangeMods(SpellInfo const*, float&);
+};
+SpellInfo* currentSpell;
+struct Player : Unit
+{
+    void ApplySpellMod(uint32, uint32, float& range, void*)
+    { if (bonus && currentSpell->IsAffected(9, talentMask)) range += bonus; }
+};
+Player* Unit::ToPlayer() { return static_cast<Player*>(this); }
+Player* Unit::GetSpellModOwner() { return player ? ToPlayer() : nullptr; }
+struct Bot
+{
+    Unit* me;
+    @BOT_RANGE@
+};
+void Unit::ApplyCreatureSpellRangeMods(SpellInfo const* info, float& range)
+{ Bot{this}.ApplyClassSpellRangeMods(info, range); }
+struct Targets
+{
+    Unit* victim;
+    Unit* GetUnitTarget() const { return victim; }
+};
+struct Spell
+{
+    uint32 m_casttime = 1500;
+    Unit* m_caster;
+    SpellInfo const* m_spellInfo;
+    Targets m_targets;
+    Unit* GetCaster() { return m_caster; }
+    SpellCastResult CheckRange(bool strict);
+};
+@CHECK_RANGE@
+
+namespace range
+{
+    constexpr size_t kFamilyOffset = 0x240, kDamageClassOffset = 0x254;
+}
+constexpr uint32 kHunterSpellFamily = 9, kRangedDamageClass = 3;
+void* activeHunter;
+void* ActiveLoneWolfHunter() { return activeHunter; }
+float clientMaximum;
+void OriginalCalculate(void*, void const*, float* minimum, float* maximum, int, void*)
+{ *minimum = 5; *maximum = clientMaximum; }
+void (*g_calculate)(void*, void const*, float*, float*, int, void*) = OriginalCalculate;
+@CLIENT_FUNCTIONS@
+
+int main()
+{
+    SpellInfo cobra, aimed, gravehook;
+    Range graveRange{979613, 0, 8};
+    @CANDIDATE_DATA@
+    aimed.Id = 19434;
+    aimed.SpellFamilyFlags = {{0x20000, 0, 0}};
+    Player hunter;
+    Unit victim;
+    Spell spell{1500, &hunter, &cobra, {&victim}};
+    currentSpell = &cobra;
+    for (uint32 rank = 0; rank <= 3; ++rank)
+    {
+        hunter.bonus = rank ? amounts[rank - 1] : 0;
+        hunter.talentMask = rank ? masks[rank - 1] : flag96{{0, 0, 0}};
+        float maximum = 35 + 2 * rank;
+        hunter.loneWolf = false;
+        hunter.distance = 4;
+        assert(spell.CheckRange(true) == SPELL_FAILED_TOO_CLOSE);
+        hunter.distance = 5;
+        assert(spell.CheckRange(true) == SPELL_CAST_OK);
+        hunter.distance = maximum;
+        assert(spell.CheckRange(true) == SPELL_CAST_OK);
+        hunter.distance = maximum + 0.1f;
+        assert(spell.CheckRange(true) == SPELL_FAILED_OUT_OF_RANGE);
+        hunter.loneWolf = true;
+        hunter.distance = 0.1f;
+        assert(spell.CheckRange(true) == SPELL_CAST_OK);
+        hunter.distance = maximum + 0.1f;
+        assert(spell.CheckRange(true) == SPELL_FAILED_OUT_OF_RANGE);
+        hunter.distance = 10;
+        hunter.facing = false;
+        assert(spell.CheckRange(true) == SPELL_FAILED_UNIT_NOT_INFRONT);
+        hunter.facing = true;
+        hunter.loneWolf = false;
+        hunter.distance = 4;
+        assert(spell.CheckRange(true) == SPELL_FAILED_TOO_CLOSE);
+        // The reference shot receives the same range extension and keeps its original mask.
+        for (uint32 j = 0; j < 3; ++j)
+            assert(aimed.IsAffected(9, masks[j]) && cobra.IsAffected(9, masks[j]));
+    }
+    hunter.loneWolf = true;
+    hunter.classId = 8;
+    assert(spell.CheckRange(true) == SPELL_FAILED_TOO_CLOSE);
+    hunter.classId = CLASS_HUNTER;
+    cobra.SpellFamilyName = 3;
+    assert(spell.CheckRange(true) == SPELL_FAILED_TOO_CLOSE);
+    cobra.SpellFamilyName = 9;
+
+    Unit botUnit;
+    Bot bot{&botUnit};
+    for (uint8 level : {9, 10, 80})
+    {
+        botUnit.level = level;
+        float botRange = 35;
+        bot.ApplyClassSpellRangeMods(&cobra, botRange);
+        assert(botRange == (level < 10 ? 35 : 41));
+    }
+    alignas(uint32) std::array<uint8, 0x2A8> record{};
+    *reinterpret_cast<uint32*>(record.data() + range::kFamilyOffset) = cobra.SpellFamilyName;
+    *reinterpret_cast<uint32*>(record.data() + range::kDamageClassOffset) = cobra.DmgClass;
+    assert(IsHunterShot(record.data()));
+    for (float maximum : {35.f, 37.f, 39.f, 41.f})
+    {
+        clientMaximum = maximum;
+        float minimum = 0, actualMaximum = 0;
+        activeHunter = nullptr;
+        Calculate(&hunter, record.data(), &minimum, &actualMaximum, 0, &victim);
+        assert(minimum == 5 && actualMaximum == maximum);
+        activeHunter = &hunter;
+        Calculate(&hunter, record.data(), &minimum, &actualMaximum, 0, &victim);
+        assert(minimum == 0 && actualMaximum == maximum);
+        Calculate(&victim, record.data(), &minimum, &actualMaximum, 0, &hunter);
+        assert(minimum == 5 && actualMaximum == maximum);
+    }
+    gravehook.RangeEntry = &graveRange;
+    spell.m_spellInfo = currentSpell = &gravehook;
+    hunter.classId = 6;
+    hunter.distance = 7.99f;
+    assert(spell.CheckRange(true) == SPELL_FAILED_TOO_CLOSE);
+    hunter.distance = 8.01f;
+    assert(spell.CheckRange(true) == SPELL_CAST_OK);
+    hunter.distance = 35.f;
+    assert(spell.CheckRange(true) == SPELL_CAST_OK);
+    hunter.distance = 35.1f;
+    assert(spell.CheckRange(true) == SPELL_FAILED_OUT_OF_RANGE);
+    std::cout << "PASS: production unit-range checks, Hawk Eye 0-3, Lone Wolf on/off, max/facing, "
+                 "NPCBot range, client minimum-only override and Gravehook 8-35 yards\n";
+}

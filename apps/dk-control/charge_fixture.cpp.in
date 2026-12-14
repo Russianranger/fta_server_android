@@ -1,0 +1,110 @@
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <iostream>
+#include <vector>
+using SpellEffIndex=int;
+namespace G3D
+{
+    struct Vector3
+    {
+        float x=0,y=0,z=0;
+        Vector3()=default;
+        Vector3(float a,float b,float c):x(a),y(b),z(c){}
+        Vector3 operator-(Vector3 b)const{return {x-b.x,y-b.y,z-b.z};}
+        Vector3 operator*(float f)const{return {x*f,y*f,z*f};}
+        Vector3& operator+=(Vector3 b){x+=b.x;y+=b.y;z+=b.z;return *this;}
+        float squaredLength()const{return x*x+y*y+z*z;}
+        float length()const{return std::sqrt(squaredLength());}
+        Vector3 direction()const{return *this*(1/length());}
+    };
+    bool fuzzyGt(float a,float b){return a>b;}
+}
+struct Position{float m_positionX=0,m_positionY=0,m_positionZ=0;};
+struct ObjectGuid{int value=0;static ObjectGuid Empty;bool operator==(ObjectGuid const&)const=default;};
+ObjectGuid ObjectGuid::Empty{};
+constexpr int SPELL_EFFECT_HANDLE_LAUNCH_TARGET=1,SPELL_ATTR0_CANCELS_AUTO_ATTACK_COMBAT=1,EVENT_CHARGE=1;
+constexpr float SPEED_CHARGE=42;
+constexpr int PATHFIND_BLANK=0,PATHFIND_NORMAL=1,PATHFIND_NOT_USING_PATH=2,LINEOFSIGHT_ALL_CHECKS=1;
+namespace VMAP{enum class ModelIgnoreFlags{Nothing};}
+#define LOG_ERROR(...) assert(false)
+struct Map{template<class... T>bool isInLineOfSight(T...){return true;}};
+struct PathGenerator;
+struct MotionMaster
+{
+    G3D::Vector3 end;int moves=0;
+    void MoveCharge(float x,float y,float z,float,int,void*,bool,float,ObjectGuid){end={x,y,z};++moves;}
+    void MoveCharge(PathGenerator const&,float,ObjectGuid);
+};
+struct Player;
+struct Unit
+{
+    G3D::Vector3 position;float reach=1.5f,orientation=0;MotionMaster motion;Map map;
+    Player* ToPlayer(){return nullptr;}
+    float GetPositionX()const{return position.x;}
+    float GetPositionY()const{return position.y;}
+    float GetPositionZ()const{return position.z;}
+    float GetCombatReach()const{return reach;}
+    float GetExactDist(Unit const* other)const{return (position-other->position).length();}
+    ObjectGuid GetTarget()const{return {1};}
+    ObjectGuid GetGUID()const{return {1};}
+    float GetRelativeAngle(Unit const* other)const
+    {return std::atan2(other->position.y-position.y,other->position.x-position.x)-orientation;}
+    Position GetFirstCollisionPosition(float distance,float relative)const
+    {return {position.x+distance*std::cos(relative+orientation),position.y+distance*std::sin(relative+orientation),position.z};}
+    MotionMaster* GetMotionMaster(){return &motion;}
+    float GetCollisionHeight()const{return 2.0f;}
+    void GetHitSpherePointFor(G3D::Vector3 point,float& x,float& y,float& z){x=point.x;y=point.y;z=point.z;}
+    Map* GetMap(){return &map;}
+    int GetPhaseMask(){return 1;}
+};
+struct Player:Unit{void SetFallInformation(long long,float){}};
+namespace GameTime{struct Time{long long count(){return 0;}};Time GetGameTime(){return {};}}
+struct ScriptMgr{void AnticheatSetUnderACKmount(Player*){}} manager;
+ScriptMgr* sScriptMgr=&manager;
+struct SpellInfo{float Speed=30;bool HasAttribute(int)const{return false;}bool IsPositive()const{return false;}};
+struct PathGenerator
+{
+    std::vector<G3D::Vector3> _pathPoints;Unit* _source;bool _slopeCheck=false;
+    int GetPathType()const{return PATHFIND_NORMAL;}
+    template<class... T>bool IsSwimmableSegment(T...){return false;}
+    template<class... T>bool IsWalkableClimb(T...){return true;}
+    void ShortenPathUntilDist(G3D::Vector3 const&,float);
+};
+void MotionMaster::MoveCharge(PathGenerator const& path,float,ObjectGuid)
+{end=path._pathPoints.back();++moves;}
+@SHORTEN@
+struct Spell
+{
+    Unit* m_caster;Unit* unitTarget;SpellInfo info;SpellInfo const* m_spellInfo=&info;
+    int effectHandleMode=SPELL_EFFECT_HANDLE_LAUNCH_TARGET;PathGenerator* m_preGeneratedPath=nullptr;
+    float m_chargeStopDistance=0.0f;
+    @SETTINGS@
+    void EffectCharge(SpellEffIndex);
+};
+@CHARGE@
+int main()
+{
+    for(float reach:{1.5f,2.0f,8.0f})
+        for(float angle:{0.0f,0.7f,1.5707963f,3.1415926f,4.712389f})
+        {
+            Unit caster,target;target.position={17,-9,4};target.reach=reach;target.orientation=1.1f;
+            auto approach=G3D::Vector3(std::cos(angle),std::sin(angle),0);
+            caster.position=target.position;caster.position+=approach*20;
+            Spell spell{&caster,&target};assert(spell.GetChargeStopDistance(&target)==reach);
+            spell.SetChargeStopDistance(3);auto radius=std::max(reach,3.0f);
+            PathGenerator path{{caster.position,target.position},&caster};
+            path.ShortenPathUntilDist(target.position,spell.GetChargeStopDistance(&target));
+            spell.m_preGeneratedPath=&path;spell.EffectCharge(0);
+            auto expected=target.position;expected+=approach*radius;
+            assert((caster.motion.end-expected).length()<0.0001f);
+            spell.m_preGeneratedPath=nullptr;spell.EffectCharge(0);
+            assert((caster.motion.end-expected).length()<0.0001f);
+            int previous=caster.motion.moves;caster.position=target.position;caster.position+=approach*2;
+            spell.EffectCharge(0);assert(caster.motion.moves==previous);
+            spell.SetChargeStopDistance(0);spell.EffectCharge(0);assert(caster.motion.moves==previous+1);
+            expected=target.position;expected+=approach*reach;
+            assert((caster.motion.end-expected).length()<0.0001f);
+        }
+    std::cout<<"Production charge effect/path shortening: 3-unit approach-side landing at five angles, large-target clearance, close-target no displacement, unchanged ordinary charges passed\n";
+}

@@ -1,0 +1,368 @@
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <set>
+#include <vector>
+
+using uint8 = std::uint8_t;
+using int8 = std::int8_t;
+using uint16 = std::uint16_t;
+using uint32 = std::uint32_t;
+using Difficulty = uint8;
+enum TeamId { TEAM_ALLIANCE, TEAM_HORDE, TEAM_NEUTRAL };
+enum { IPP_PVP_RANK_COUNT = 14, IPP_PVP_QUEST_BASE = 66100, PROGRESSION_PRE_TBC = 8 };
+enum { QUEST_STATUS_NONE, QUEST_STATUS_INCOMPLETE, QUEST_STATUS_COMPLETE, QUEST_STATUS_REWARDED };
+enum { PLAYER_FIELD_BYTES, PLAYER_FIELD_LIFETIME_HONORABLE_KILLS, PLAYER_CHOSEN_TITLE };
+enum { PLAYER__FIELD_KNOWN_TITLES = 8, PLAYER_FIELD_BYTES_OFFSET_LIFETIME_MAX_PVP_RANK = 0 };
+enum { QUEST_TYPE_RAID = 62, QUEST_TYPE_RAID_10 = 88, QUEST_TYPE_RAID_25 = 89 };
+enum { RAID_DIFFICULTY_MASK_25MAN = 1, CONFIG_QUEST_IGNORE_RAID, QUEST_SPECIAL_FLAGS_KILL };
+enum { ACHIEVEMENT_CRITERIA_TYPE_OWN_RANK, ACHIEVEMENT_CRITERIA_TYPE_KILL_CREATURE };
+enum { ACHIEVEMENT_TIMED_TYPE_CREATURE, ADDITIONAL_SAVING_QUEST_STATUS, SMSG_TITLE_EARNED };
+constexpr uint8 MAX_QUEST_LOG_SIZE = 25, QUEST_OBJECTIVES_COUNT = 4;
+@@TABLES@@
+
+struct ObjectGuid
+{
+    uint32 value = 0;
+    explicit operator bool() const { return value != 0; }
+};
+struct Creature { uint32 GetEntry() const { return 0; } };
+struct Map
+{
+    Creature* GetCreature(ObjectGuid) { return nullptr; }
+    Difficulty GetDifficulty() const { return 0; }
+};
+struct Group
+{
+    bool raid = true;
+    bool isRaidGroup() const { return raid; }
+    bool isBGGroup() const { return false; }
+    bool isBFGroup() const { return false; }
+};
+struct World { bool getBoolConfig(uint32) const { return false; } } world;
+auto* sWorld = &world;
+struct CharTitlesEntry { uint32 ID, bit_index; };
+struct TitleStore
+{
+    std::map<uint32, CharTitlesEntry> entries;
+    TitleStore()
+    {
+        for (uint32 id = 1; id <= 28; ++id)
+            entries.emplace(id, CharTitlesEntry{id, id + 64});
+    }
+    CharTitlesEntry const* LookupEntry(uint32 id) const
+    {
+        auto found = entries.find(id);
+        return found == entries.end() ? nullptr : &found->second;
+    }
+} sCharTitlesStore;
+struct Quest
+{
+    uint32 id = 0, Type = 62;
+    bool tracking = false, eventRequired = false;
+    std::array<int32_t, 4> RequiredNpcOrGo{};
+    std::array<uint32, 4> RequiredNpcOrGoCount{};
+    bool IsRaidQuest(Difficulty) const;
+    bool IsAllowedInRaid(Difficulty) const;
+    bool IsPVPQuest() const { return false; }
+    bool HasSpecialFlag(uint32) const { return true; }
+};
+struct QuestStore
+{
+    std::map<uint32, Quest> entries;
+    Quest const* GetQuestTemplate(uint32 id) const
+    {
+        auto found = entries.find(id);
+        return found == entries.end() ? nullptr : &found->second;
+    }
+} objects;
+auto* sObjectMgr = &objects;
+struct QuestStatusData
+{
+    uint32 Status = QUEST_STATUS_NONE;
+    std::array<uint16, 4> CreatureOrGOCount{};
+};
+struct WorldPacket
+{
+    std::vector<uint32> values;
+    WorldPacket(uint32, uint32) {}
+    WorldPacket& operator<<(uint32 value) { values.push_back(value); return *this; }
+};
+struct Player
+{
+    bool inWorld = true, teleport = false, bot = false;
+    TeamId team = TEAM_ALLIANCE;
+    uint8 stage = 0;
+    uint32 titlePackets = 0, rewardCalls = 0, removals = 0, announcementClock = 0;
+    std::map<uint32, uint32> fields, achievements;
+    std::set<uint32> rewarded;
+    std::map<uint32, QuestStatusData> m_QuestStatus;
+    std::map<uint32, bool> m_QuestStatusSave;
+    std::array<uint32, MAX_QUEST_LOG_SIZE> slots{};
+    Group* group = nullptr;
+    Map map;
+    bool IsInWorld() const { return inWorld; }
+    TeamId GetTeamId(bool) const { return team; }
+    bool IsBeingTeleportedFar() const { return teleport; }
+    bool IsQuestRewarded(uint32 id) const { return rewarded.contains(id); }
+    bool HasAchieved(uint32 id) const { return achievements.contains(id); }
+    uint32 GetUInt32Value(uint32 id) const
+    {
+        auto found = fields.find(id);
+        return found == fields.end() ? 0 : found->second;
+    }
+    bool HasFlag(uint32 field, uint32 flag) const { return (GetUInt32Value(field) & flag) != 0; }
+    void SetFlag(uint32 field, uint32 flag) { fields[field] |= flag; }
+    void RemoveFlag(uint32 field, uint32 flag) { fields[field] &= ~flag; }
+    bool HasTitle(uint32 bit) const { return HasFlag(PLAYER__FIELD_KNOWN_TITLES + bit / 32, 1u << (bit % 32)); }
+    bool HasTitle(CharTitlesEntry const* title) const { return HasTitle(title->bit_index); }
+    void SetCurrentTitle(CharTitlesEntry const* title, bool = false)
+    {
+        fields[PLAYER_CHOSEN_TITLE] = title ? title->bit_index : 0;
+    }
+    void SetTitle(CharTitlesEntry const*, bool = false);
+    void SendDirectMessage(WorldPacket const*) { ++titlePackets; }
+    void UpdateAchievementCriteria(uint32 kind, uint32 = 0, uint32 = 0, Creature const* = nullptr)
+    {
+        if (kind != ACHIEVEMENT_CRITERIA_TYPE_OWN_RANK || team == TEAM_NEUTRAL)
+            return;
+        for (uint8 rank = 0; rank < 14; ++rank)
+            if (CharTitlesEntry const* title = sCharTitlesStore.LookupEntry(TitleData[rank].TitleId[team]))
+                if (HasTitle(title) && !HasAchieved(AchievementData[rank].AchievementId[team]))
+                    achievements.emplace(AchievementData[rank].AchievementId[team], ++announcementClock);
+    }
+    uint32 GetQuestStatus(uint32 id) const
+    {
+        if (IsQuestRewarded(id))
+            return QUEST_STATUS_REWARDED;
+        auto found = m_QuestStatus.find(id);
+        return found == m_QuestStatus.end() ? QUEST_STATUS_NONE : found->second.Status;
+    }
+    void AddQuest(Quest const* quest, void*) { m_QuestStatus[quest->id].Status = QUEST_STATUS_INCOMPLETE; }
+    void RewardQuest(Quest const* quest, uint32, Player*, bool, bool = false)
+    {
+        ++rewardCalls;
+        rewarded.insert(quest->id);
+    }
+    void CompleteQuest(uint32 id)
+    {
+        m_QuestStatus[id].Status = QUEST_STATUS_COMPLETE;
+        Quest const* quest = objects.GetQuestTemplate(id);
+        if (quest && quest->tracking)
+            RewardQuest(quest, 0, this, false);
+    }
+    void RemoveRewardedQuest(uint32 id) { rewarded.erase(id); ++removals; }
+    void SetByteValue(uint32, uint32, uint8) {}
+    void StartTimedAchievement(uint32, uint32) {}
+    uint32 GetQuestSlotQuestId(uint8 slot) const { return slots[slot]; }
+    Map* GetMap() { return &map; }
+    Group* GetGroup() const { return group; }
+    void SendQuestUpdateAddCreatureOrGo(Quest const*, ObjectGuid, uint8, uint16, uint16) {}
+    void AdditionalSavingAddMask(uint32) {}
+    bool CanCompleteQuest(uint32 id) const
+    {
+        Quest const* quest = objects.GetQuestTemplate(id);
+        if (quest->eventRequired)
+            return false;
+        for (uint8 i = 0; i < 4; ++i)
+            if (m_QuestStatus.at(id).CreatureOrGOCount[i] < quest->RequiredNpcOrGoCount[i])
+                return false;
+        return true;
+    }
+    void KilledMonsterCredit(uint32, ObjectGuid, Creature const* = nullptr);
+};
+struct ScriptMgr
+{
+    bool OnPlayerPassedQuestKilledMonsterCredit(Player*, Quest const*, uint32, uint32, ObjectGuid) { return true; }
+} scripts;
+auto* sScriptMgr = &scripts;
+struct ChallengeMgr { void RecordQuestKill(Player*, uint32, Creature const*, uint8, uint16) {} } challenges;
+auto* sLevelingChallengeMgr = &challenges;
+struct IndividualProgression
+{
+    bool VanillaPvpTitlesKeepPostVanilla = true, VanillaPvpTitlesEarnPostVanilla = false;
+    bool VanillaPvpKeepAllEarnedTitles = false;
+    uint32 VanillaPvpKillRank1 = 100, VanillaPvpKillRank2 = 200, VanillaPvpKillRank3 = 400;
+    uint32 VanillaPvpKillRank4 = 800, VanillaPvpKillRank5 = 1400, VanillaPvpKillRank6 = 2000;
+    uint32 VanillaPvpKillRank7 = 3000, VanillaPvpKillRank8 = 4500, VanillaPvpKillRank9 = 6000;
+    uint32 VanillaPvpKillRank10 = 8000, VanillaPvpKillRank11 = 10000, VanillaPvpKillRank12 = 13000;
+    uint32 VanillaPvpKillRank13 = 18000, VanillaPvpKillRank14 = 24000;
+    bool isBeforeProgression(Player* player, uint8 state) { return player->stage < state; }
+    bool isBotAccount(Player* player) { return player->bot; }
+    uint32 GetVanillaPvpKillRequirement(uint8) const;
+    int8 GetEarnedVanillaPvpRank(Player*) const;
+    int8 GetRecordedVanillaPvpRank(Player*) const;
+    void CleanUpVanillaPvpTitles(Player*);
+    void AwardEarnedVanillaPvpTitles(Player*);
+    void Pass(Player& player) { AwardEarnedVanillaPvpTitles(&player); CleanUpVanillaPvpTitles(&player); }
+};
+@@TITLE@@
+@@QUEST_RAID@@
+@@KILL_CREDIT@@
+@@METHODS@@
+
+bool TeleportGuard(Player* player)
+{
+    @@TELEPORT_GUARD@@
+    return false; // Sentinel for the unchanged in-world progression checks.
+}
+uint32 checks = 0;
+void Require(bool condition, char const* reason)
+{
+    ++checks;
+    if (!condition)
+    {
+        std::cerr << "FAIL: " << reason << '\n';
+        std::exit(1);
+    }
+}
+int main()
+{
+    for (uint32 rank = 1; rank <= 14; ++rank)
+        objects.entries.emplace(66100 + rank, Quest{66100 + rank, 0, true});
+    IndividualProgression manager;
+    Player recovering;
+    recovering.inWorld = false;
+    Require(TeleportGuard(&recovering), "out-of-world homebind recovery is allowed");
+    Require(!TeleportGuard(nullptr), "null player is rejected");
+    recovering.inWorld = true;
+    Require(!TeleportGuard(&recovering), "in-world players still reach progression checks");
+
+    for (TeamId team : {TEAM_ALLIANCE, TEAM_HORDE})
+        for (uint8 rank = 0; rank < 14; ++rank)
+        {
+            Player player;
+            player.team = team;
+            player.fields[PLAYER_FIELD_LIFETIME_HONORABLE_KILLS] = manager.GetVanillaPvpKillRequirement(rank) - 1;
+            Require(manager.GetEarnedVanillaPvpRank(&player) == int8(rank) - 1, "threshold below boundary");
+            ++player.fields[PLAYER_FIELD_LIFETIME_HONORABLE_KILLS];
+            manager.Pass(player);
+            Require(player.achievements.size() == size_t(rank) + 1, "all reached achievements awarded");
+            Require(player.rewarded.size() == size_t(rank) + 1, "all reached rank records persisted");
+            Require(player.rewardCalls == uint32(rank) + 1, "tracking quests rewarded only once");
+            for (uint8 titleRank = 0; titleRank < 14; ++titleRank)
+                Require(player.HasTitle(sCharTitlesStore.LookupEntry(TitleData[titleRank].TitleId[team]))
+                    == (titleRank == rank), "highest title only");
+            auto achievements = player.achievements;
+            auto packets = player.titlePackets;
+            for (uint8 pass = 0; pass < 5; ++pass)
+                manager.Pass(player);
+            Require(player.achievements == achievements, "earned achievement dates do not churn");
+            Require(player.titlePackets == packets, "titles do not churn on map changes");
+            Require(player.rewardCalls == uint32(rank) + 1 && player.removals == 0, "rank quests do not churn");
+        }
+
+    for (uint8 stage : std::array<uint8, 3>{7, 8, 18})
+        for (bool persist : {false, true})
+            for (bool earn : {false, true})
+                for (bool keepAll : {false, true})
+                {
+                    IndividualProgression config;
+                    config.VanillaPvpTitlesKeepPostVanilla = persist;
+                    config.VanillaPvpTitlesEarnPostVanilla = earn;
+                    config.VanillaPvpKeepAllEarnedTitles = keepAll;
+                    Player player;
+                    player.stage = stage;
+                    player.fields[PLAYER_FIELD_LIFETIME_HONORABLE_KILLS] = 800;
+                    player.rewarded = {66101, 66102};
+                    config.Pass(player);
+                    int8 expected = stage < 8 || (persist && earn) ? 3 : (persist ? 1 : -1);
+                    Require(config.GetRecordedVanillaPvpRank(&player) == expected, "earning and persistence independent");
+                    Require(player.achievements.size() == (stage < 8 || earn ? 4u : 2u),
+                        "achievement earning is independent of title persistence");
+                    for (int8 rank = 0; rank < 14; ++rank)
+                        Require(player.HasTitle(sCharTitlesStore.LookupEntry(TitleData[rank].TitleId[0]))
+                            == (rank == expected || (keepAll && rank < expected)), "configured title visibility");
+                    auto announcements = player.achievements;
+                    auto packets = player.titlePackets;
+                    auto rewards = player.rewardCalls;
+                    config.Pass(player);
+                    Require(player.achievements == announcements && player.titlePackets == packets
+                        && player.rewardCalls == rewards, "all config combinations settle without churn");
+                }
+
+    Player legacy;
+    legacy.stage = 8;
+    legacy.fields[PLAYER_FIELD_LIFETIME_HONORABLE_KILLS] = 24000;
+    legacy.SetTitle(sCharTitlesStore.LookupEntry(TitleData[2].TitleId[0]));
+    legacy.achievements.clear();
+    manager.Pass(legacy);
+    Require(manager.GetRecordedVanillaPvpRank(&legacy) == 2, "legacy owned title recovered without a promotion");
+    Require(legacy.achievements.size() == 3, "persisted rank repairs missing achievements with earning disabled");
+
+    Player raised;
+    raised.fields[PLAYER_FIELD_LIFETIME_HONORABLE_KILLS] = 24000;
+    manager.Pass(raised);
+    raised.fields[PLAYER_FIELD_LIFETIME_HONORABLE_KILLS] = 200;
+    auto earned = raised.achievements;
+    manager.Pass(raised);
+    Require(raised.rewarded.size() == 2 && raised.achievements == earned, "reduced eligibility retains achievements");
+
+    Player configured;
+    configured.fields[PLAYER_FIELD_LIFETIME_HONORABLE_KILLS] = 24000;
+    manager.Pass(configured);
+    manager.VanillaPvpKillRank14 = 30000;
+    manager.Pass(configured);
+    Require(configured.rewarded.size() == 13 && configured.achievements.size() == 14,
+        "raising configured thresholds revokes rank eligibility without deleting its achievement");
+
+    Player chosen;
+    chosen.fields[PLAYER_FIELD_LIFETIME_HONORABLE_KILLS] = 800;
+    chosen.fields[PLAYER_CHOSEN_TITLE] = 999;
+    manager.Pass(chosen);
+    Require(chosen.GetUInt32Value(PLAYER_CHOSEN_TITLE) == 999, "non-PvP chosen title is preserved");
+    manager.VanillaPvpKeepAllEarnedTitles = true;
+    manager.Pass(chosen);
+    chosen.SetCurrentTitle(sCharTitlesStore.LookupEntry(TitleData[0].TitleId[0]));
+    manager.Pass(chosen);
+    Require(chosen.GetUInt32Value(PLAYER_CHOSEN_TITLE) == sCharTitlesStore.LookupEntry(1)->bit_index,
+        "keep-all mode preserves a lower chosen title using its bit index");
+    chosen.bot = true;
+    manager.Pass(chosen);
+    Require(chosen.GetUInt32Value(PLAYER_CHOSEN_TITLE) == sCharTitlesStore.LookupEntry(4)->bit_index,
+        "eligible bots show their highest rank");
+
+    Player unknown;
+    unknown.team = TEAM_NEUTRAL;
+    manager.Pass(unknown);
+    manager.AwardEarnedVanillaPvpTitles(nullptr);
+    manager.CleanUpVanillaPvpTitles(nullptr);
+    Require(unknown.achievements.empty(), "invalid team and null player are safe");
+
+    for (uint32 questId = 108744; questId <= 108747; ++questId)
+    {
+        Quest quest;
+        quest.id = questId;
+        quest.RequiredNpcOrGo[0] = int32_t(questId == 108744 ? 15818 : 15740 + questId - 108745);
+        quest.RequiredNpcOrGoCount[0] = 1;
+        if (questId == 108744)
+        {
+            quest.RequiredNpcOrGo[1] = 15743;
+            quest.RequiredNpcOrGoCount[1] = 3;
+            quest.RequiredNpcOrGo[2] = 15758;
+            quest.RequiredNpcOrGoCount[2] = 12;
+        }
+        objects.entries[questId] = quest;
+        Group raid;
+        Player accepted, unaccepted;
+        accepted.group = unaccepted.group = &raid;
+        accepted.slots[0] = questId;
+        accepted.m_QuestStatus[questId].Status = QUEST_STATUS_INCOMPLETE;
+        accepted.KilledMonsterCredit(99999, {});
+        Require(accepted.GetQuestStatus(questId) == QUEST_STATUS_INCOMPLETE, "wrong target cannot complete quest");
+        objects.entries[questId].Type = 82;
+        accepted.KilledMonsterCredit(uint32(quest.RequiredNpcOrGo[0]), {});
+        Require(accepted.m_QuestStatus[questId].CreatureOrGOCount[0] == 0, "old world-event type blocks raid credit");
+        objects.entries[questId].Type = 62;
+        for (uint8 objective = 0; objective < 4; ++objective)
+            for (uint32 kill = 0; kill < quest.RequiredNpcOrGoCount[objective]; ++kill)
+                accepted.KilledMonsterCredit(uint32(quest.RequiredNpcOrGo[objective]), {});
+        Require(accepted.GetQuestStatus(questId) == QUEST_STATUS_COMPLETE, "raid quest completes through core objectives");
+        unaccepted.KilledMonsterCredit(uint32(quest.RequiredNpcOrGo[0]), {});
+        Require(unaccepted.GetQuestStatus(questId) == QUEST_STATUS_NONE, "unaccepted quest receives no credit");
+    }
+    std::cout << "PASS: " << checks << " checks of extracted IP methods, title logic, raid credit and recovery guard\n";
+}

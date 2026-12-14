@@ -1,0 +1,97 @@
+{
+  "baseline_ref": "406d43c3174838d41e7347f81a2ed28601e30066",
+  "native": {
+    "rows": [
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 164,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 45463
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 249,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 49923
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 296,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 49924
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 111,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 49998
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 129,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 49999
+      },
+      {
+        "EffectBasePoints[1]": 24,
+        "EffectBasePoints[0]": 0,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 0,
+        "EffectDieSides[0]": 1,
+        "ID": 59336
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 55,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 66188
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 64,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 66950
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 81,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 66951
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 124,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 66952
+      },
+      {
+        "EffectBasePoints[1]": 74,
+        "EffectBasePoints[0]": 147,
+        "EffectDieSides[1]": 1,
+        "SpellClassMask[0]": 16,
+        "EffectDieSides[0]": 1,
+        "ID": 66953
+      }
+    ],
+    "sha256": "afd2e8f5613211726083f93455d87d8fdc6dde60726ca8588643b115a3856a79"
+  },
+  "overrides": []
+}

@@ -1,0 +1,132 @@
+// Execute the production damage gates, sword interaction and achievement award method.
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <vector>
+using uint32 = uint32_t;
+using int32 = int32_t;
+using DamageEffectType = int;
+using SpellSchoolMask = int;
+using namespace std::chrono_literals;
+@ENUMS@
+constexpr int DATA_FINALE_WIPE=1, DATA_FINALE_READY=2, DATA_BOSS_ATTACKABLE=3, BOSS_MANNOROTH=2;
+constexpr int IN_PROGRESS=1, DONE=3, AchievementWithoutTheBlade=60107;
+constexpr int EMOTE_ONESHOT_ATTACK_THROWN=1, SAY_MANNOROTH_DEATH_THROES=9;
+constexpr float ArenaRange=125.0f;
+struct ObjectGuid { int id=0; bool operator==(ObjectGuid const&) const=default; };
+struct AchievementEntry { int ID; };
+struct Store { AchievementEntry row{60107};
+    AchievementEntry const* LookupEntry(int) { return &row; } } sAchievementStore;
+struct Group { bool raid=true; bool isRaidGroup() const {return raid;} };
+struct Map;
+struct Unit { virtual ~Unit()=default; };
+struct Creature;
+struct Player:Unit
+{
+    ObjectGuid guid{10}; Map* map=nullptr; Group* group=nullptr;
+    bool gm=false, alive=true, inWorld=true, phase=true, near=true;
+    int rewards=0, throws=0;
+    bool IsGameMaster() const {return gm;} bool IsAlive() const {return alive;}
+    bool IsInWorld() const {return inWorld;} Map* FindMap() const {return map;}
+    ObjectGuid GetGUID() const {return guid;} Group* GetGroup() const {return group;}
+    bool InSamePhase(Creature*) const {return phase;}
+    bool IsAtGroupRewardDistance(Creature*) const {return near;}
+    int GetLevel() const {return 70;} void SetFacingToObject(Creature*) {}
+    void HandleEmoteCommand(int) {++throws;}
+    void CompletedAchievement(AchievementEntry const* a) {assert(a->ID==60107);++rewards;}
+};
+struct Ref {Player* player; Player* GetSource() const {return player;}};
+struct Map {std::vector<Ref> players; auto const& GetPlayers() const {return players;}};
+struct AI {int launches=0; void DoAction(int) {++launches;}};
+struct Creature:Unit
+{
+    bool alive=true, IsAIEnabled=true, los=true;
+    uint32 health=1000, maximum=1000, reductions=0;
+    Map* map=nullptr; Player* recipient=nullptr; AI ai;
+    bool IsAlive() const {return alive;}
+    bool IsWithinDistInMap(Player* p, float) const {return p->near;}
+    bool InSamePhase(Player* p) const {return p->phase;}
+    bool IsWithinLOSInMap(Player*) const {return los;}
+    Map* FindMap() const {return map;} Map* GetMap() const {return map;}
+    uint32 GetHealth() const {return health;} uint32 GetMaxHealth() const {return maximum;}
+    void SetLootRecipient(Player* p) {recipient=p;}
+    Player* GetLootRecipient() const {return recipient;}
+    Group* GetLootRecipientGroup() const {return recipient?recipient->group:nullptr;}
+    void LowerPlayerDamageReq(uint32, bool, int) {++reductions;}
+    bool HealthBelowPctDamaged(uint32 pct, uint32 damage) const
+    {return damage>=health || (health-damage)*100<maximum*pct;}
+    struct AI* AI() {return &ai;}
+};
+struct Instance {bool wipe=false; uint32 state=IN_PROGRESS;
+    uint32 GetData(int key) const {return key==DATA_FINALE_WIPE?wipe:1;}
+    uint32 GetBossState(int) const {return state;}};
+struct Bot:Unit {Player* owner;};
+Player* RaidDamageOwner(Unit* u)
+{if(auto* p=dynamic_cast<Player*>(u)) return p; if(auto* b=dynamic_cast<Bot*>(u)) return b->owner; return nullptr;}
+Player* selectedPlayer=nullptr;
+Creature* selectedBlade=nullptr;
+namespace ObjectAccessor
+{
+    Player* GetPlayer(Creature&, ObjectGuid) {return selectedPlayer;}
+    Creature* GetCreature(Creature&, ObjectGuid) {return selectedBlade;}
+}
+struct TestBoss
+{
+    Creature* me; Instance* instance;
+    Phase _phase=PHASE_CAPTAIN;
+    bool _failure=false, _raidDamageDone=false, _swordUsed=false, _bladeFlying=false;
+    ObjectGuid _blade{20}, _bladeUser{};
+    int portals=0, kills=0;
+    struct Events {std::map<int,int> timers;
+        void CancelEvent(int e) {timers.erase(e);}
+        void ScheduleEvent(int e, std::chrono::seconds t) {timers[e]=int(t.count());}} events;
+    void OpenNetherTear() {_phase=PHASE_PORTAL;++portals;}
+    void EmbedBlade(ObjectGuid) {}
+    void ClearEncounterEffects() {_bladeFlying=false;}
+    void Talk(int) {} void _JustDied() {++kills;instance->state=DONE;}
+    @METHODS@
+};
+int main()
+{
+    Group raid, otherRaid; Map map; Instance instance; Creature boss, blade;
+    boss.map=blade.map=&map;
+    Player owner, member, ghost, outsider, distant, phased, gm;
+    for(Player* p:{&owner,&member,&ghost,&outsider,&distant,&phased,&gm})
+    {p->map=&map;p->group=&raid;map.players.push_back({p});}
+    ghost.alive=false; outsider.group=&otherRaid; distant.near=false; phased.phase=false; gm.gm=true;
+    TestBoss ai{&boss,&instance}; selectedBlade=&blade; selectedPlayer=&owner;
+    uint32 damage=100;
+    ai.DamageTaken(&owner,damage,0,0); assert(damage==0 && !ai._raidDamageDone);
+    ai._phase=PHASE_BLADE; damage=100;
+    ai.DamageTaken(&owner,damage,0,0); assert(damage==100 && ai._raidDamageDone && boss.recipient==&owner);
+    assert(ai.GetData(DATA_BOSS_ATTACKABLE) && ai.GetData(DATA_BLADE_READY));
+    damage=800;ai.DamageTaken(&owner,damage,0,0);assert(ai._phase==PHASE_PORTAL && ai.portals==1);
+    ai.DamageTaken(&owner,damage,0,0);assert(ai.portals==1 && ai.GetData(DATA_BLADE_READY));
+    ai.JustDied(nullptr);
+    assert(owner.rewards==1 && member.rewards==1 && ghost.rewards==1);
+    assert(!outsider.rewards && !distant.rewards && !phased.rewards && !gm.rewards);
+    assert(ai.kills==1 && !ai.GetData(DATA_BLADE_READY));
+
+    ai=TestBoss{&boss,&instance}; instance.state=IN_PROGRESS;ai._phase=PHASE_PORTAL;
+    owner.near=false;ai.SetGUID(owner.guid,DATA_EMBED_BLADE);assert(!ai._swordUsed && !ai._bladeFlying);
+    owner.near=true;blade.los=false;ai.SetGUID(owner.guid,DATA_EMBED_BLADE);assert(!ai._swordUsed);
+    blade.los=true;ai.SetGUID(owner.guid,DATA_EMBED_BLADE);
+    assert(ai._swordUsed && ai._bladeFlying && ai._phase==PHASE_PORTAL && blade.ai.launches==1);
+    assert(!ai.GetData(DATA_BLADE_READY) && ai.GetData(DATA_BLADE_FLYING));
+    ai.SetGUID(owner.guid,DATA_EMBED_BLADE);assert(blade.ai.launches==1 && owner.throws==1);
+    ai._raidDamageDone=true;ai.JustDied(nullptr);assert(owner.rewards==1);
+    for(int invalid=0;invalid<3;++invalid)
+    {
+        ai=TestBoss{&boss,&instance}; instance.state=IN_PROGRESS;ai._phase=PHASE_BLADE;
+        ai._raidDamageDone=invalid!=0;ai._failure=invalid==1;instance.wipe=invalid==2;
+        ai.JustDied(nullptr);assert(owner.rewards==1);
+    }
+    instance.wipe=false;instance.state=IN_PROGRESS;
+    ai=TestBoss{&boss,&instance};ai._phase=PHASE_BLADE;
+    Unit ally;damage=1000;ai.DamageTaken(&ally,damage,0,0);assert(damage==999 && !ai._raidDamageDone);
+    Bot bot;bot.owner=&owner;damage=100;ai.DamageTaken(&bot,damage,0,0);assert(ai._raidDamageDone);
+    std::cout<<"PASS swordless combat, portal transition, optional late sword, throw forfeiture, NPCBot ownership, "
+        "and eligible participant achievements\n";
+}

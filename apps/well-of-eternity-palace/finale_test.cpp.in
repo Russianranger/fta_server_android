@@ -1,0 +1,135 @@
+// Run the production opening-spawn, portal-selection and validated sword-impact methods.
+#include <array>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+using namespace std::chrono_literals;
+using uint32=uint32_t;
+using int32=int32_t;
+struct ObjectGuid
+{
+    uint32 id=0;
+    void Clear() {id=0;}
+    bool operator==(ObjectGuid const&) const=default;
+    std::string ToString() const {return std::to_string(id);}
+};
+struct Position
+{
+    float x,y,z,o;
+    float GetPositionX() const{return x;} float GetPositionY() const{return y;}
+    float GetPositionZ() const{return z;} float GetOrientation() const{return o;}
+};
+constexpr uint32 NPC_VAROTHEN=939004,NPC_FINALE_BAT_RIDER=939042,GO_FINALE_FEL_PORTAL=939003;
+constexpr uint32 GO_MALFURION_FEL_PORTAL=939004,SPELL_FEL_IMPACT=939100,SPELL_MANNOROTH_PIERCED_ARMOR=939149;
+constexpr uint32 TEMPSUMMON_CORPSE_TIMED_DESPAWN=1,DATA_FINALE_WIPE=1,BOSS_MANNOROTH=2,IN_PROGRESS=1;
+constexpr uint32 SPELLVALUE_BASE_POINT0=0,SAY_MANNOROTH_BLADE=4;
+constexpr float BladeImpactDistance=3.0f;
+enum Phase {PHASE_BLADE,PHASE_EXPOSED,PHASE_PORTAL};
+enum Events {EVENT_BLADE_FLIGHT_TIMEOUT,EVENT_BLADE_DIALOGUE,EVENT_FEL_CLEAVE};
+namespace PowerUps {enum class Type{BerserkerBlade};}
+#define LOG_ERROR(...) ++errors
+uint32 errors=0;
+struct Unit;
+struct Creature;
+std::map<uint32,Creature*> creatures;
+std::map<uint32,Unit*> players;
+struct Unit
+{
+    ObjectGuid guid;
+    int map=1;
+    uint32 aura=0,applications=0;
+    Unit* auraCaster=nullptr;
+    int FindMap() const{return map;}
+    bool AddAura(uint32 id,Unit* target){target->aura=id;target->auraCaster=this;++target->applications;return true;}
+};
+struct GameObject
+{
+    ObjectGuid guid; uint32 entry; Position position;
+    ObjectGuid GetGUID() const{return guid;}
+};
+std::vector<GameObject> objects;
+struct Creature:Unit
+{
+    uint32 entry=0,spawnCalls=0,impact=0;
+    bool alive=true,phase=true,fail=false;
+    float distance=0;
+    ObjectGuid GetGUID() const{return guid;}
+    bool IsAlive() const{return alive;}
+    bool InSamePhase(Creature*) const{return phase;}
+    float GetExactDist(Position const&) const{return distance;}
+    uint32 GetMaxHealth() const{return 4000000;}
+    void DespawnOrUnsummon(std::chrono::seconds){}
+    void CastCustomSpell(uint32,uint32,int32,Creature* target,bool){++target->impact;assert(!target->aura);}
+    Creature* SummonCreature(uint32 e,Position const&,uint32,uint32)
+    {
+        ++spawnCalls;
+        if(fail)return nullptr;
+        auto* c=new Creature();c->entry=e;c->guid={uint32(creatures.size()+100)};creatures[c->guid.id]=c;return c;
+    }
+    GameObject* SummonGameObject(uint32 e,float x,float y,float z,float o,float,float,float rz,float rw,uint32)
+    {
+        assert(std::abs(rz-std::sin(o/2))<1e-5 && std::abs(rw-std::cos(o/2))<1e-5);
+        objects.push_back({{uint32(objects.size()+1000)},e,{x,y,z,o}});return &objects.back();
+    }
+};
+namespace ObjectAccessor
+{
+    Creature* GetCreature(Creature const&,ObjectGuid g)
+    {auto i=creatures.find(g.id);return i==creatures.end()?nullptr:i->second;}
+    Unit* GetPlayer(Creature const&,ObjectGuid g){auto i=players.find(g.id);return i==players.end()?nullptr:i->second;}
+}
+struct Instance
+{bool wipe=false;uint32 GetData(uint32) const{return wipe;}uint32 GetBossState(uint32)const{return IN_PROGRESS;}};
+Position BladeImpactPosition(Creature const&){return {0,0,6,0};}
+@POSITIONS@
+struct TestBoss
+{
+    Creature* me;
+    Instance* instance;
+    ObjectGuid _varothen{},_blade{},_bladeUser{},_suppressedPortal{};
+    std::array<ObjectGuid,2> _batRiders{};
+    std::array<ObjectGuid,3> _portals{};
+    Phase _phase=PHASE_BLADE;
+    bool _bladeFlying=true;
+    bool _failure=false;
+    Position _bladePosition{};
+    struct EventMap
+    {
+        void CancelEvent(uint32){}
+        void ScheduleEvent(uint32,std::chrono::seconds){}
+    } events;
+    void Talk(uint32){}
+    void SpawnAid(PowerUps::Type,Position const&){}
+    @METHODS@
+};
+int main()
+{
+    Creature boss;boss.guid={1};Instance instance;TestBoss ai{&boss,&instance};
+    assert(ai.PrepareOpeningForces());assert(creatures.size()==3 && boss.spawnCalls==3);
+    assert(ai.PrepareOpeningForces());assert(creatures.size()==3 && boss.spawnCalls==3);
+    assert(creatures.at(ai._varothen.id)->entry==NPC_VAROTHEN);
+    for(auto id:ai._batRiders)assert(creatures.at(id.id)->entry==NPC_FINALE_BAT_RIDER);
+    assert(ai.OpenFelPortals());assert(objects.size()==4);
+    auto const& portal=objects.back();assert(portal.entry==GO_MALFURION_FEL_PORTAL);
+    assert(portal.position.x==3314 && portal.position.y==-5646 && portal.position.z==22.06f && portal.position.o==4.2f);
+    assert(ai._suppressedPortal==portal.guid && ai._suppressedPortal!=ai._portals.front());
+    Creature blade;blade.guid={9};creatures[9]=&blade;ai._blade=blade.guid;
+    Unit player;player.guid={20};players[20]=&player;ai._bladeUser=player.guid;
+    blade.distance=3.01f;ai.EmbedBlade(blade.guid);assert(!boss.aura && ai._bladeFlying);
+    blade.distance=0;instance.wipe=true;ai.EmbedBlade(blade.guid);assert(!boss.aura);
+    instance.wipe=false;ai.EmbedBlade({8});assert(!boss.aura);
+    ai.EmbedBlade(blade.guid);assert(boss.aura==SPELL_MANNOROTH_PIERCED_ARMOR && boss.auraCaster==&player);
+    assert(boss.impact==1 && boss.applications==1 && ai._phase==PHASE_EXPOSED);
+    ai.EmbedBlade(blade.guid);assert(boss.applications==1);
+    ai._phase=PHASE_PORTAL;ai._bladeFlying=true;ai._blade=blade.guid;ai._bladeUser=player.guid;
+    players.clear();boss.aura=0;
+    ai.EmbedBlade(blade.guid);assert(boss.auraCaster==&boss && boss.applications==2 && errors==0);
+    assert(ai._phase==PHASE_PORTAL && !ai._bladeFlying);
+    std::cout<<"Finale: one captain/two riders, idempotent staging, separate large portal, "
+        "impact guards, player-owned aura and logout fallback passed\n";
+}

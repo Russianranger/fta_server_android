@@ -1,0 +1,41 @@
+{
+  "tool": "built-in image_gen",
+  "use_case": "precise-object-edit",
+  "edit_target": "Audit/Textures/world/expansion06/doodads/araknashal/7an_treeleaves_03.png",
+  "environment_reference_directory": "C:/Users/Randall/AppData/Local/Temp",
+  "environment_reference": "codex-clipboard-61f2c624-3ece-4212-a502-5c5c4f2478f1.png",
+  "draft_generated_file": "exec-2dd667af-3f9d-4e5d-aba1-8d40b8558c11.png",
+  "final_generated_file": "exec-7b26a188-a378-482a-b351-8d6c30a1a46a.png",
+  "generated_directory": "C:/Users/Randall/.codex/generated_images/01a148d0-e8cd-7e40-aa56-70f3ea6bdcfb",
+  "prompt": [
+    "Image 1 is the EDIT TARGET: an existing square game diffuse atlas containing a narrow vertical",
+    "brown trunk strip on the left and a single pine-needle branch island in the middle. Image 2 is ONLY",
+    "the environment reference; the circled conifer foliage currently looks too black and cold against",
+    "sunny Loch Modan. Perform a restrained COLOR AND VALUE CORRECTION of image 1, preserving the exact",
+    "original artwork and UV layout. Lift the visible green needle midtones by roughly 30 to 40 percent,",
+    "opening their dark interiors enough to read as natural muted pine green. Use slightly warmer",
+    "moss/pine greens rather than the existing almost-black blue-green. Retain deep green recesses and",
+    "clear needle contrast; keep the strongest highlights subdued. Lighten the bark strip and branch",
+    "wood by about 15 percent into readable weathered brown. Preserve every needle silhouette, branch",
+    "position, knot, pinecone, original painted detail, island edge and relative size. Do not add new",
+    "needles, new branches, moss, glows or other decorations. No redesign or smoothing; no yellow autumn",
+    "leaves, bright lime, cyan, gray haze, chalky highlights, new lighting or baked shadow. Keep original",
+    "transparent areas transparent and do not change the cutout silhouette. Full-canvas square game",
+    "atlas only, no scene, border, text or margins. This should look like the SAME texture in a lighter,",
+    "more natural pine palette, with the exact same silhouette and arrangement."
+  ],
+  "refinement_prompt": [
+    "Precise COLOR-ONLY revision for a game UV atlas. Image 1 is the exact original atlas to preserve.",
+    "Image 2 is a too-bright draft; use ONLY as an upper bound for lightness. Produce a restrained",
+    "halfway correction between these two palettes, distinctly DARKER and less golden than image 2,",
+    "yet more readable than the almost-black original. Target the visible atlas overall midtone near",
+    "RGB 42,63,29, with natural muted pine greens, moderate warm-green highlights, and deep green shaded",
+    "needles. Preserve all exact original painted needle details, pinecones, branch positions, vertical",
+    "bark strip, UV island outlines, scale and full-canvas arrangement from IMAGE 1. Do NOT redraw,",
+    "enlarge or move any part. Keep needle greenery greener and less yellow/brown than image 2, no lime,",
+    "yellow, orange or cyan. Brown bark should be only modestly brighter than the original, with no",
+    "cream highlights. No new shapes, branches or detail, no smoothing or new lighting. Original",
+    "background transparency and cutout shapes must remain. Output only the same square diffuse atlas",
+    "with a controlled medium-dark pine color correction."
+  ]
+}

@@ -1,0 +1,943 @@
+{
+  "schema": "reviewed_helmet_root_fits_v2",
+  "models": [
+    {
+      "id": "dp_siege_901120|22|1",
+      "family": "dp_siege_901120",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_WoF.m2",
+      "source_sha256": "414a937f45608fd1fdbdcbb7a94ac2c966f420ab1a6f75de87e980073be09b1c",
+      "sha256": "740907d5a3979a838d100a7181bd511b34a2fb643200786dd6f4cc1eb80d6a56",
+      "translation": [
+        -0.09,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Move female Worgen crown back; retain the accepted collar height"
+    },
+    {
+      "id": "HE26_Harvest_Wolfshead|6|0",
+      "family": "HE26_Harvest_Wolfshead",
+      "race": 6,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Harvest_Wolfshead_TaM.m2",
+      "source_sha256": "1d23a711e88771e6237f2d71d87fb6c16476f96792a6944be4360e9e2479c0e1",
+      "sha256": "d8c3aeea671945eb402592167cd02e18adca5ecf5c580067d7fa4c95b51b66f1",
+      "translation": [
+        0,
+        0,
+        -0.115
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Tauren wolfhead; includes the requested second small lowering"
+    },
+    {
+      "id": "HE26_Duskhaven_Floral_TopHat|6|1",
+      "family": "HE26_Duskhaven_Floral_TopHat",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Duskhaven_Floral_TopHat_TaF.m2",
+      "source_sha256": "8b8099ca7d538da75b02358011938475111e297ba1b9bd8f1e06e50261f5824b",
+      "sha256": "034af388412b72e0a97c579830879ef8a4c80d3e58dc07dd8bf88521ba091b1d",
+      "translation": [
+        0,
+        0,
+        -0.03
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren floral hat slightly; preserve tilt"
+    },
+    {
+      "id": "HE26_Harvest_Wolfshead|6|1",
+      "family": "HE26_Harvest_Wolfshead",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Harvest_Wolfshead_TaF.m2",
+      "source_sha256": "e16351ba75ff5e6b5fa805f18de50addf151881bde45fa355a07bcbde2cf30ff",
+      "sha256": "7e6bc79d17e59b3acd2d98c99ec03426ae51266648975866a92d4d5d608f23fe",
+      "translation": [
+        -0.03,
+        0,
+        -0.08
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren wolfhead and move it back; includes the requested second lowering"
+    },
+    {
+      "id": "DKT5_Blood_Helm|6|1",
+      "family": "DKT5_Blood_Helm",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Blood_Helm_TaF.m2",
+      "source_sha256": "bd1884ba1e8cf0dbf854efb4442fcfecf17efde76718033569c77c36f273a0ca",
+      "sha256": "b1cbab3b16237d05413af35bf68349954bbedc7e5f9881321a231eb0ec43837d",
+      "translation": [
+        -0.1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Move all DKT5 colors back toward female Tauren face; includes the second small rearward adjustment"
+    },
+    {
+      "id": "DKT5_Frost_Helm|6|1",
+      "family": "DKT5_Frost_Helm",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Frost_Helm_TaF.m2",
+      "source_sha256": "2522007dbbf9075ead0513220f10c57bc8bd84a057602d13a7c8b6314895ba66",
+      "sha256": "40a897c4b340d053b6a7626227f8f7e7df8eb254ff8dc299a167520955c81c2e",
+      "translation": [
+        -0.1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Move all DKT5 colors back toward female Tauren face; includes the second small rearward adjustment"
+    },
+    {
+      "id": "DKT5_Unholy_Helm|6|1",
+      "family": "DKT5_Unholy_Helm",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Unholy_Helm_TaF.m2",
+      "source_sha256": "8e09d87fda63716376a4c1102167592d4ebd274cb72a3e080b3e4503373a1c27",
+      "sha256": "2f1e626fafc92640a006a2fd234bce82e9ed7bb2efb1e73ae8795ee4b39e5b00",
+      "translation": [
+        -0.1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Move all DKT5 colors back toward female Tauren face; includes the second small rearward adjustment"
+    },
+    {
+      "id": "HE26_Pirate_Helm|6|1",
+      "family": "HE26_Pirate_Helm",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Pirate_Helm_TaF.m2",
+      "source_sha256": "883ac45463bfb39e6a31e017e39e3784c0c41b5ccebdd5e3d57df459ba2f7d01",
+      "sha256": "e9b7c989295cde4721016f43a1a6fbed1174952b2e9a62c71dd06c36a1ee6488",
+      "translation": [
+        -0.07,
+        0,
+        0.025
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        -0.13,
+        0.0,
+        -0.1
+      ],
+      "pitch_degrees": 0,
+      "request": "Move female Tauren Admiral tricorne up and farther back"
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_r_01|6|1",
+      "family": "helm_plate_raidwarriormythic_r_01",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarriormythic_r_01_TaF.m2",
+      "source_sha256": "cdc8b25f3401aba36f35ea1709bead9645970f912158309ca6acc770a14bc850",
+      "sha256": "f773d3dc2dae9c92d11dae3f28439879d91e63bf52548a0195b258012de8a6db",
+      "translation": [
+        0,
+        0,
+        -0.018
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren Onslaught and related recolors a tiny amount"
+    },
+    {
+      "id": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01|6|1",
+      "family": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01_TaF.m2",
+      "source_sha256": "e03fb4e2eb8f7afbfa1846f17e1a12ca963525911f89d608be8cc6e58983664a",
+      "sha256": "bdd24b80c4fb894f179c4f418e1379df115c4f0b2b99b394720071c4b140223b",
+      "translation": [
+        0,
+        0,
+        -0.018
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren Onslaught and related recolors a tiny amount"
+    },
+    {
+      "id": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01|6|1",
+      "family": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_blood_plate_raidwarriormythic_r_01_TaF.m2",
+      "source_sha256": "dab9fcc5d2153d3a1526c97832e7703b445e753ac6b7a9042427c157a6336f18",
+      "sha256": "6bb193d3e781f29f7953e48172ca4c048cda2b9d6b5d51ad517f172d7b6f7da7",
+      "translation": [
+        0,
+        0,
+        -0.018
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren Onslaught and related recolors a tiny amount"
+    },
+    {
+      "id": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01|6|1",
+      "family": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_dk_plate_raidwarriormythic_r_01_TaF.m2",
+      "source_sha256": "5e9ea36e1c97da53de9f0bc1e33f92e6928c57a43e3a022e52b73f67a59012a5",
+      "sha256": "1df4bfb2a97e78dbf63e7445262a09c74135ae3e18d016f47cce871319abfb8c",
+      "translation": [
+        0,
+        0,
+        -0.018
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren Onslaught and related recolors a tiny amount"
+    },
+    {
+      "id": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01|6|1",
+      "family": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_storm_plate_raidwarriormythic_r_01_TaF.m2",
+      "source_sha256": "af4fd6a5c13d5f720977d5f1d4d19a14fd2f9df54c6b54e284ee5e7f942c289a",
+      "sha256": "7d41e74a84deb097efba154b6d52e981484658130505d04f9e6d70c742ad15a5",
+      "translation": [
+        0,
+        0,
+        -0.018
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren Onslaught and related recolors a tiny amount"
+    },
+    {
+      "id": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01|6|1",
+      "family": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_undead_plate_raidwarriormythic_r_01_TaF.m2",
+      "source_sha256": "bdff5f5b419aa3536563a8acbe437af5c21847370a9a64d0165d5a5160de7822",
+      "sha256": "79880776aab9bc54a1ac0cdbc80be8bd5badbbc9760499726e5c0ce2e834bc84",
+      "translation": [
+        0,
+        0,
+        -0.018
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren Onslaught and related recolors a tiny amount"
+    },
+    {
+      "id": "helm_wxl_mr_void_plate_raidwarriormythic_r_01|6|1",
+      "family": "helm_wxl_mr_void_plate_raidwarriormythic_r_01",
+      "race": 6,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_void_plate_raidwarriormythic_r_01_TaF.m2",
+      "source_sha256": "60447d4560eebabfc048b53ea089cb3b898b9818ba5e23116d8efffac018fc7a",
+      "sha256": "e61b1bdea23cc49d2f04d8856f04ed9ed05c3ca8b71980e3b4a99b82aafade72",
+      "translation": [
+        0,
+        0,
+        -0.018
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Tauren Onslaught and related recolors a tiny amount"
+    },
+    {
+      "id": "DKT5_Blood_Helm|14|0",
+      "family": "DKT5_Blood_Helm",
+      "race": 14,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Blood_Helm_BrM.m2",
+      "source_sha256": "30c562167b991a4ca9aceebc271cbfba0efccbd38e8d119119c0c8851827f4b0",
+      "sha256": "6abc5cab37bd88d2267ccf10fd42bd152adf90c4c8787a366777a7265233f53e",
+      "translation": [
+        0,
+        0,
+        -0.035
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Broken DKT5 and related colors"
+    },
+    {
+      "id": "DKT5_Frost_Helm|14|0",
+      "family": "DKT5_Frost_Helm",
+      "race": 14,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Frost_Helm_BrM.m2",
+      "source_sha256": "19d640055f37a9e82543a0a263a2b55a158ca4b500dce6e99b26bc2996672f3f",
+      "sha256": "902567686defa2572da7c3221a824dc725f1f01df4b47d19d92ef2e2731e35a4",
+      "translation": [
+        0,
+        0,
+        -0.035
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Broken DKT5 and related colors"
+    },
+    {
+      "id": "DKT5_Unholy_Helm|14|0",
+      "family": "DKT5_Unholy_Helm",
+      "race": 14,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Unholy_Helm_BrM.m2",
+      "source_sha256": "47c5249fbc83367f194fbac51b6382336cca27a9ba2021b0e6c5690e5b9ec8b4",
+      "sha256": "a723084af55e09b2ca5c078bddde76d532266b9fd0637f5d9b3e3350eb26ed59",
+      "translation": [
+        0,
+        0,
+        -0.035
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Broken DKT5 and related colors"
+    },
+    {
+      "id": "HE26_Crimson_Bunny_Ears|14|0",
+      "family": "HE26_Crimson_Bunny_Ears",
+      "race": 14,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Crimson_Bunny_Ears_BrM.m2",
+      "source_sha256": "55c52819c66e64005848daa0ff9e6af6617c2ee589ca09deba20335a40c09b8a",
+      "sha256": "c562457b5e53c21b6df2b5d6bb4bfac4c2d63d3df0e4b5b13d2c83cbd1b1146d",
+      "translation": [
+        -0.1,
+        0,
+        0.09
+      ],
+      "scale": [
+        1,
+        1.22,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Seat male Broken band on scalp and clear the eyes"
+    },
+    {
+      "id": "HE26_Duskhaven_TopHat|14|0",
+      "family": "HE26_Duskhaven_TopHat",
+      "race": 14,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Duskhaven_TopHat_BrM.m2",
+      "source_sha256": "8dc8ce5faa9cadeccb9aabcd0bf6ee8b9d4afabd398f2fc58645f68e1af7affc",
+      "sha256": "b60019ea5381ee86699d52c21e9c792ca4db41797788300ea8b7794da01d5632",
+      "translation": [
+        0.035,
+        0,
+        -0.02
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Move male Broken top hat forward and down slightly"
+    },
+    {
+      "id": "HE26_Duskhaven_Floral_TopHat|14|0",
+      "family": "HE26_Duskhaven_Floral_TopHat",
+      "race": 14,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Duskhaven_Floral_TopHat_BrM.m2",
+      "source_sha256": "ebd882425cf45e1806738c9835efdb4797e1d9df3df946eb90414a310d0b6f52",
+      "sha256": "fa43d15b643835bcdf091cc7162874cbf2db5e84ef0b41ef8992a435f51a16bf",
+      "translation": [
+        0,
+        -0.015,
+        -0.015
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Broken floral hat and shift toward viewer left"
+    },
+    {
+      "id": "HE26_Spectral_Corsair_Hat|14|0",
+      "family": "HE26_Spectral_Corsair_Hat",
+      "race": 14,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Spectral_Corsair_Hat_BrM.m2",
+      "source_sha256": "8fe649cc7ab4677f14fdcea7c45d1906f5799151d4777c307b3c7e92788374ae",
+      "sha256": "37ed10bdf71ef1ef47c788d3006bcdc481d6c6a8295f4e55141c172e81b3ee80",
+      "translation": [
+        0.06,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Move male Broken Corsair tricorne forward"
+    },
+    {
+      "id": "HE26_Wicklight_Hat|14|0",
+      "family": "HE26_Wicklight_Hat",
+      "race": 14,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Wicklight_Hat_BrM.m2",
+      "source_sha256": "485d8a953ada0aaf5e39a7627d0edd7e2f5db173fcc8cc2dd8797a04da09ac56",
+      "sha256": "8c526b77d23d915a1e9ed7d13f77b8d79fe40d82b33629ef82508463efd0a796",
+      "translation": [
+        0.055,
+        0,
+        0.025
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 4,
+      "request": "Move male Broken Wicklight hat forward, raise slightly and tilt forward four degrees"
+    },
+    {
+      "id": "HE26_Spectral_Corsair_Hat|14|1",
+      "family": "HE26_Spectral_Corsair_Hat",
+      "race": 14,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Spectral_Corsair_Hat_BrF.m2",
+      "source_sha256": "97ee3b86a0106218630f2bd0c2c2742f75c416ec8ce1397dbd79d3242812f226",
+      "sha256": "8ab19ea664ad29749391a5a83b25837610f9ba0ea227ccbe95bd148653c13b4a",
+      "translation": [
+        0.025,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Move female Broken Corsair tricorne forward slightly"
+    },
+    {
+      "id": "DKT4_Blood_Helm|22|0",
+      "family": "DKT4_Blood_Helm",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\DKT4_Blood_Helm_WoM.m2",
+      "source_sha256": "a733fadb3d1bf9affe9ddee512d0b083c8e771b0d37dbc5e38ba00288f5b7b00",
+      "sha256": "d7ea4694f9b0c2af53f94f3f7a48b5ba5b418a2d29bee1610ca2ccc096800898",
+      "translation": [
+        -0.045,
+        0,
+        -0.025
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Worgen DKT4 colors and move back; includes the second rearward adjustment"
+    },
+    {
+      "id": "DKT4_Frost_Helm|22|0",
+      "family": "DKT4_Frost_Helm",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\DKT4_Frost_Helm_WoM.m2",
+      "source_sha256": "a787a1361bd69cde6229ae6bfcda446c3e0da6d38d63b9df571dd2e9690a523b",
+      "sha256": "541179e909fcb48f06ccd83b06f298cab22a57f97639a86a775ed47118c8b1c8",
+      "translation": [
+        -0.045,
+        0,
+        -0.025
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Worgen DKT4 colors and move back; includes the second rearward adjustment"
+    },
+    {
+      "id": "DKT4_Unholy_Helm|22|0",
+      "family": "DKT4_Unholy_Helm",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\DKT4_Unholy_Helm_WoM.m2",
+      "source_sha256": "481210cbbbb8800ef0fc87f41276d5c2aa911fdc605fc126b3720b2018dffa51",
+      "sha256": "9ed08eedf78d2849cb3eea1f417b3838e2eec427438a362b1c6493fca739ae91",
+      "translation": [
+        -0.045,
+        0,
+        -0.025
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Worgen DKT4 colors and move back; includes the second rearward adjustment"
+    },
+    {
+      "id": "HE26_Crimson_Bunny_Ears|22|0",
+      "family": "HE26_Crimson_Bunny_Ears",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Crimson_Bunny_Ears_WoM.m2",
+      "source_sha256": "9c4063948a01523a3e7efbc46f5caf51792fe678f22eebe512c813b8874a9a84",
+      "sha256": "aa98ae6ac0179a5f771ce64400ce4df1cd85c2f2ee714a62cfd1b01005d4bb8c",
+      "translation": [
+        0,
+        0,
+        -0.025
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Worgen bunny ears slightly"
+    },
+    {
+      "id": "HE26_Spectral_Corsair_Hat|22|0",
+      "family": "HE26_Spectral_Corsair_Hat",
+      "race": 22,
+      "sex": 0,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Spectral_Corsair_Hat_WoM.m2",
+      "source_sha256": "7ab50370eff7f4deb4202b04a2bab9cacb818ed33f3c87048789feb5f59f2f28",
+      "sha256": "7f2d787580778890dbd2f6e3d698f90f5fec1d91518afa4e00e5295e4997b391",
+      "translation": [
+        0,
+        0,
+        -0.025
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower male Worgen Corsair tricorne slightly"
+    },
+    {
+      "id": "DKT5_Blood_Helm|22|1",
+      "family": "DKT5_Blood_Helm",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Blood_Helm_WoF.m2",
+      "source_sha256": "be9fad693e47043076bbd321d0d625ac182ba679aa050c10206e64c5167ee85c",
+      "sha256": "584176296905a3abc4784a4d0ff5eeb248810e982e718e5a9cbc03ba943867ad",
+      "translation": [
+        0,
+        0,
+        -0.035
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Worgen DKT5 and related colors"
+    },
+    {
+      "id": "DKT5_Frost_Helm|22|1",
+      "family": "DKT5_Frost_Helm",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Frost_Helm_WoF.m2",
+      "source_sha256": "64e9e3ffb41af3fadee42454c3ca5ec231e3df7c0e60c6420730cfe6e6370a31",
+      "sha256": "8800646750027339aa9e75ac93dd7a553154365fe23ed75911643c5172219582",
+      "translation": [
+        0,
+        0,
+        -0.035
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Worgen DKT5 and related colors"
+    },
+    {
+      "id": "DKT5_Unholy_Helm|22|1",
+      "family": "DKT5_Unholy_Helm",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\DKT5_Unholy_Helm_WoF.m2",
+      "source_sha256": "7ca4a3feea6909c85db632ed943e53976824da63587a5e949c9a8b860dbc24ba",
+      "sha256": "a53e2ce28c9395cf3f57b9afa67335e0f89e15c589e117a1b36ed7336242bc8d",
+      "translation": [
+        0,
+        0,
+        -0.035
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Worgen DKT5 and related colors"
+    },
+    {
+      "id": "HE26_Duskhaven_Floral_TopHat|22|1",
+      "family": "HE26_Duskhaven_Floral_TopHat",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Duskhaven_Floral_TopHat_WoF.m2",
+      "source_sha256": "0e7f50ead6e314255d04a5e6d6f7afa4828c42a539008560a7a5c34370c46b6e",
+      "sha256": "2cd86e1bb8192eb1f356fdf69cee769ebe6353b510033ffb12541d60134309db",
+      "translation": [
+        0.025,
+        0,
+        -0.045
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Lower female Worgen floral hat and nudge forward; retain the existing tilt"
+    },
+    {
+      "id": "HE26_Pirate_Helm|22|1",
+      "family": "HE26_Pirate_Helm",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\HE26_Pirate_Helm_WoF.m2",
+      "source_sha256": "cef7daf15111ab3d527b8185c05d70b561c1d4b520cf940cb44691e9e1e00f84",
+      "sha256": "06b787a422b7ef2226fcb451f73caf043525775ecd0df749fec659fb4a616e4a",
+      "translation": [
+        -0.035,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        -0.0587258,
+        0.0,
+        -0.18623257
+      ],
+      "pitch_degrees": 0,
+      "request": "Move female Worgen Admiral tricorne back slightly"
+    },
+    {
+      "id": "helm_armor_kultiras_b_06|22|1",
+      "family": "helm_armor_kultiras_b_06",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_armor_kultiras_b_06_WoF.m2",
+      "source_sha256": "cdb64956585e6f2a171f83379d40ab72cf8df86195250de73a54413cf8704297",
+      "sha256": "15564b24f68d58a5f96cc63fab49ddbbc3a6c2fb6a4e3fbc860b4292ee44ab13",
+      "translation": [
+        -0.165,
+        0,
+        -0.115
+      ],
+      "scale": [
+        1,
+        1.1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Seat the female Worgen Kul Tiras tricorne; final small forward and downward nudge"
+    },
+    {
+      "id": "helm_sunglasses_a_01|22|1",
+      "family": "helm_sunglasses_a_01",
+      "race": 22,
+      "sex": 1,
+      "member": "Item\\ObjectComponents\\Head\\helm_sunglasses_a_01_WoF.m2",
+      "source_sha256": "b61ae21432dedf46a453a592ebe3e1c85ad80a5a4c5bfd8c6c26c21cfda7d37a",
+      "sha256": "48e14489c522e665bba0b0c1b4392d436bb3d1cc387af77ca60eb00fac9ae302",
+      "translation": [
+        -0.13,
+        0,
+        -0.205
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "previous_runtime_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pitch_degrees": 0,
+      "request": "Move glasses down and back beyond the earlier isolated candidate"
+    }
+  ],
+  "scope": "36 named race/sex models only; no shared character, runtime, DBC, SKIN or texture changes.",
+  "in_game_verified": false
+}

@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: Dinkle Minimap Dock
+## Notes: A movable dropdown that dynamically gathers add-on minimap launcher buttons into a clean grid.
+## Author: Dinkledork
+## Version: 2.2
+## SavedVariablesPerCharacter: DinkleMinimapDockDB
+## X-Commands: /dinkledock, /dmd
+## X-Help: /dinkledock help
+
+Core.lua

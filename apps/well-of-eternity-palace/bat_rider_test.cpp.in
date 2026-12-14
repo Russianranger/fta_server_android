@@ -1,0 +1,136 @@
+// Exercise the production rider AI and native EventMap, including an empty opening threat list.
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <vector>
+using uint8 = uint8_t;
+using uint16 = uint16_t;
+using uint32 = uint32_t;
+using int32 = int32_t;
+using Seconds = std::chrono::seconds;
+using Milliseconds = std::chrono::milliseconds;
+using TimePoint = std::chrono::steady_clock::time_point;
+using namespace std::chrono_literals;
+Milliseconds randtime(Milliseconds min, Milliseconds) { return min; }
+@EVENT_MAP@
+@ENUMS@
+constexpr uint32 SPELL_BAT_RIDER_FLAME = 939154, NPC_TYRANDE = 939007, UNIT_STATE_CASTING = 1;
+constexpr float ArenaRange = 125.0f;
+enum SpellCastResult { SPELL_CAST_OK, SPELL_FAILED_LINE_OF_SIGHT, SPELL_FAILED_BAD_TARGETS };
+struct Unit
+{
+    bool alive = true, hostile = true, samePhase = true, inWorld = true, los = true;
+    float distance = 20;
+    bool IsAlive() const { return alive; }
+};
+struct ScriptedAI;
+struct Creature : Unit
+{
+    ScriptedAI* ai = nullptr;
+    Unit* victim = nullptr;
+    bool active = false, staged = true, casting = false, despawned = false, engaged = false;
+    unsigned engagements = 0, starts = 0, evades = 0, shots = 0, attempts = 0;
+    float chaseDistance = 0;
+    ScriptedAI* AI() { return ai; }
+    bool IsValidAttackTarget(Unit* who) { return who && who->alive && who->hostile && who->samePhase && who->inWorld; }
+    bool InSamePhase(Unit* who) { return who->samePhase; }
+    bool IsWithinDistInMap(Unit* who, float range) { return who->distance <= range; }
+    float GetExactDist(Unit* who) { return who->distance; }
+    void EngageWithTarget(Unit*) { ++engagements; }
+    Unit* GetVictim() { return victim; }
+    bool HasUnitState(uint32) { return casting; }
+    void AttackStop() { victim = nullptr; }
+    void DespawnOrUnsummon() { despawned = true; }
+    void SetCombatMovement(bool) {}
+};
+Creature* owner = nullptr;
+Creature* defender = nullptr;
+std::vector<Unit*> raid;
+Creature* GetFinaleOwner(Creature*) { return owner; }
+bool IsFinaleActive(Creature*) { return owner && owner->active; }
+Creature* GetActor(Creature&, uint32 entry) { assert(entry == NPC_TYRANDE); return defender; }
+std::vector<Unit*> GetRaidTargets(Creature* me, float range)
+{
+    std::vector<Unit*> result;
+    for (Unit* unit : raid)
+        if (unit->alive && unit->samePhase && unit->inWorld && me->IsWithinDistInMap(unit, range))
+            result.push_back(unit);
+    return result;
+}
+struct ScriptedAI
+{
+    enum EvadeReason { EVADE_REASON_OTHER };
+    Creature* me;
+    EventMap events;
+    explicit ScriptedAI(Creature* c) : me(c) { c->ai = this; }
+    virtual ~ScriptedAI() = default;
+    virtual void Reset() {}
+    virtual void JustEngagedWith(Unit*) {}
+    virtual void UpdateAI(uint32) {}
+    virtual void DoAction(int32) {}
+    virtual uint32 GetData(uint32 type)
+    { return type == DATA_FINALE_ACTIVE ? me->active : type == DATA_FINALE_STAGED && me->staged; }
+    virtual void AttackStart(Unit* who) { me->victim = who; ++me->starts; }
+    virtual void EnterEvadeMode(EvadeReason = EVADE_REASON_OTHER) { ++me->evades; }
+    void AttackStartCaster(Unit* who, float distance)
+    {
+        me->victim = who; me->chaseDistance = distance; ++me->starts;
+        if (!me->engaged) { me->engaged = true; JustEngagedWith(who); }
+    }
+    bool UpdateVictim()
+    {
+        if (me->victim && me->victim->alive) return true;
+        EnterEvadeMode(); return false;
+    }
+    SpellCastResult DoCastVictim(uint32 spell)
+    {
+        assert(spell == SPELL_BAT_RIDER_FLAME); ++me->attempts;
+        if (!me->victim) return SPELL_FAILED_BAD_TARGETS;
+        if (!me->victim->los) return SPELL_FAILED_LINE_OF_SIGHT;
+        ++me->shots; return SPELL_CAST_OK;
+    }
+};
+@RIDER@
+int main()
+{
+    Creature boss, rider, tyrande;
+    ScriptedAI bossAI(&boss); owner = &boss; defender = &tyrande;
+    npc_fta_finale_bat_rider ai(&rider); ai.Reset();
+    ai.UpdateAI(10000);
+    assert(!rider.despawned && !rider.victim && rider.shots == 0);
+    ai.DoAction(ACTION_START_BAT_RIDER_COMBAT);
+    assert(!rider.victim);
+
+    Unit player, bot, dead, friendly, phased;
+    player.distance = 45; bot.distance = 12; dead.alive = false;
+    friendly.hostile = false; phased.samePhase = false;
+    raid = {&dead, &friendly, &phased, &player, &bot};
+    boss.active = true; boss.staged = false;
+    ai.DoAction(ACTION_START_BAT_RIDER_COMBAT);
+    assert(rider.victim == &bot && rider.engagements == 2 && rider.chaseDistance == 30);
+    ai.UpdateAI(1999); assert(rider.shots == 0);
+    ai.UpdateAI(1); assert(rider.shots == 1);
+    ai.UpdateAI(3999); assert(rider.shots == 1);
+    ai.UpdateAI(1); assert(rider.shots == 2);
+    bot.los = false;
+    ai.UpdateAI(4000); assert(rider.attempts == 3 && rider.shots == 2);
+    bot.los = true;
+    ai.UpdateAI(999); assert(rider.attempts == 3);
+    ai.UpdateAI(1); assert(rider.shots == 3);
+    bot.alive = false;
+    ai.UpdateAI(1000); assert(rider.victim == &player);
+    ai.EnterEvadeMode(); assert(boss.evades == 0 && !rider.victim);
+    ai.UpdateAI(1000); assert(rider.victim == &player);
+    raid.clear(); rider.victim = nullptr;
+    ai.UpdateAI(1000); assert(rider.victim == &tyrande);
+    tyrande.alive = false; rider.victim = nullptr;
+    ai.UpdateAI(1000); assert(!rider.despawned && boss.evades == 0);
+    raid = {&player};
+    ai.UpdateAI(1000); assert(rider.victim == &player);
+    boss.active = false;
+    ai.UpdateAI(1); assert(rider.despawned);
+    std::cout << "Bat riders: staged idle, explicit raid/bot acquisition, caster pursuit, shot cadence, "
+        "failed-shot retry, target loss/recovery, ally fallback and owner-controlled wipe passed\n";
+}

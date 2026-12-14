@@ -1,0 +1,320 @@
+{
+  "440223": {
+    "Texture[2]": [
+      "WXL_SW_440223_HA",
+      "FTA_ST26_440223_Hand"
+    ]
+  },
+  "440823": {
+    "Texture[2]": [
+      "WXL_SW_440823_HA",
+      "FTA_ST26_440823_Hand"
+    ]
+  },
+  "441023": {
+    "Texture[2]": [
+      "WXL_SW_441023_HA",
+      "FTA_ST26_441023_Hand"
+    ]
+  },
+  "441223": {
+    "Texture[2]": [
+      "WXL_SW_441223_HA",
+      "FTA_ST26_441223_Hand"
+    ]
+  },
+  "480503": {
+    "Texture[2]": [
+      "WXL_ER_480503_HA",
+      "FTA_ST26_480503_Hand"
+    ]
+  },
+  "480823": {
+    "Texture[2]": [
+      "WXL_ER_480823_HA",
+      "FTA_ST26_480823_Hand"
+    ]
+  },
+  "480643": {
+    "Texture[2]": [
+      "WXL_ER_480643_HA",
+      "FTA_ST26_480643_Hand"
+    ]
+  },
+  "484200": {
+    "Texture[0]": [
+      "WXL_ER_484200_AU",
+      "FTA_ST26_484200_ArmUpper"
+    ],
+    "Texture[3]": [
+      "WXL_ER_484200_TU",
+      "FTA_ST26_484200_TorsoUpper"
+    ],
+    "Texture[4]": [
+      "WXL_ER_484200_TL",
+      "FTA_ST26_484200_TorsoLower"
+    ]
+  },
+  "484201": {
+    "Texture[5]": [
+      "WXL_ER_484201_LU",
+      "FTA_ST26_484201_LegUpper"
+    ],
+    "Texture[6]": [
+      "WXL_ER_484201_LL",
+      "FTA_ST26_484201_LegLower"
+    ]
+  },
+  "484202": {
+    "Texture[1]": [
+      "WXL_ER_484202_AL",
+      "FTA_ST26_484202_ArmLower"
+    ]
+  },
+  "484203": {
+    "Texture[1]": [
+      "WXL_ER_484203_AL",
+      "FTA_ST26_484203_ArmLower"
+    ],
+    "Texture[2]": [
+      "WXL_ER_484203_HA",
+      "FTA_ST26_484203_Hand"
+    ]
+  },
+  "484204": {
+    "Texture[6]": [
+      "WXL_ER_484204_LL",
+      "FTA_ST26_484204_LegLower"
+    ],
+    "Texture[7]": [
+      "WXL_ER_484204_FO",
+      "FTA_ST26_484204_Foot"
+    ]
+  },
+  "484205": {
+    "Texture[5]": [
+      "WXL_ER_484205_LU",
+      "FTA_ST26_484205_LegUpper"
+    ]
+  },
+  "484220": {
+    "Texture[0]": [
+      "WXL_ER_484220_AU",
+      "FTA_ST26_484220_ArmUpper"
+    ],
+    "Texture[3]": [
+      "WXL_ER_484220_TU",
+      "FTA_ST26_484220_TorsoUpper"
+    ],
+    "Texture[4]": [
+      "WXL_ER_484220_TL",
+      "FTA_ST26_484220_TorsoLower"
+    ]
+  },
+  "484221": {
+    "Texture[5]": [
+      "WXL_ER_484221_LU",
+      "FTA_ST26_484221_LegUpper"
+    ],
+    "Texture[6]": [
+      "WXL_ER_484221_LL",
+      "FTA_ST26_484221_LegLower"
+    ]
+  },
+  "484222": {
+    "Texture[1]": [
+      "WXL_ER_484222_AL",
+      "FTA_ST26_484222_ArmLower"
+    ]
+  },
+  "484223": {
+    "Texture[1]": [
+      "WXL_ER_484223_AL",
+      "FTA_ST26_484223_ArmLower"
+    ],
+    "Texture[2]": [
+      "WXL_ER_484223_HA",
+      "FTA_ST26_484223_Hand"
+    ]
+  },
+  "484224": {
+    "Texture[6]": [
+      "WXL_ER_484224_LL",
+      "FTA_ST26_484224_LegLower"
+    ],
+    "Texture[7]": [
+      "WXL_ER_484224_FO",
+      "FTA_ST26_484224_Foot"
+    ]
+  },
+  "484225": {
+    "Texture[5]": [
+      "WXL_ER_484225_LU",
+      "FTA_ST26_484225_LegUpper"
+    ]
+  },
+  "484320": {
+    "Texture[0]": [
+      "WXL_ER_484320_AU",
+      "FTA_ST26_484320_ArmUpper"
+    ],
+    "Texture[3]": [
+      "WXL_ER_484320_TU",
+      "FTA_ST26_484320_TorsoUpper"
+    ],
+    "Texture[4]": [
+      "WXL_ER_484320_TL",
+      "FTA_ST26_484320_TorsoLower"
+    ]
+  },
+  "484321": {
+    "Texture[5]": [
+      "WXL_ER_484321_LU",
+      "FTA_ST26_484321_LegUpper"
+    ],
+    "Texture[6]": [
+      "WXL_ER_484321_LL",
+      "FTA_ST26_484321_LegLower"
+    ]
+  },
+  "484322": {
+    "Texture[1]": [
+      "WXL_ER_484322_AL",
+      "FTA_ST26_484322_ArmLower"
+    ]
+  },
+  "484323": {
+    "Texture[1]": [
+      "WXL_ER_484323_AL",
+      "FTA_ST26_484323_ArmLower"
+    ],
+    "Texture[2]": [
+      "WXL_ER_484323_HA",
+      "FTA_ST26_484323_Hand"
+    ]
+  },
+  "484324": {
+    "Texture[6]": [
+      "WXL_ER_484324_LL",
+      "FTA_ST26_484324_LegLower"
+    ],
+    "Texture[7]": [
+      "WXL_ER_484324_FO",
+      "FTA_ST26_484324_Foot"
+    ]
+  },
+  "484325": {
+    "Texture[5]": [
+      "WXL_ER_484325_LU",
+      "FTA_ST26_484325_LegUpper"
+    ]
+  },
+  "484340": {
+    "Texture[0]": [
+      "WXL_ER_484340_AU",
+      "FTA_ST26_484340_ArmUpper"
+    ],
+    "Texture[3]": [
+      "WXL_ER_484340_TU",
+      "FTA_ST26_484340_TorsoUpper"
+    ],
+    "Texture[4]": [
+      "WXL_ER_484340_TL",
+      "FTA_ST26_484340_TorsoLower"
+    ]
+  },
+  "484341": {
+    "Texture[5]": [
+      "WXL_ER_484341_LU",
+      "FTA_ST26_484341_LegUpper"
+    ]
+  },
+  "484342": {
+    "Texture[1]": [
+      "WXL_ER_484342_AL",
+      "FTA_ST26_484342_ArmLower"
+    ]
+  },
+  "484343": {
+    "Texture[1]": [
+      "WXL_ER_484343_AL",
+      "FTA_ST26_484343_ArmLower"
+    ],
+    "Texture[2]": [
+      "WXL_ER_484343_HA",
+      "FTA_ST26_484343_Hand"
+    ]
+  },
+  "484344": {
+    "Texture[6]": [
+      "WXL_ER_484344_LL",
+      "FTA_ST26_484344_LegLower"
+    ],
+    "Texture[7]": [
+      "WXL_ER_484344_FO",
+      "FTA_ST26_484344_Foot"
+    ]
+  },
+  "484345": {
+    "Texture[5]": [
+      "WXL_ER_484345_LU",
+      "FTA_ST26_484345_LegUpper"
+    ]
+  },
+  "484440": {
+    "Texture[0]": [
+      "WXL_ER_484440_AU",
+      "FTA_ST26_484440_ArmUpper"
+    ],
+    "Texture[3]": [
+      "WXL_ER_484440_TU",
+      "FTA_ST26_484440_TorsoUpper"
+    ],
+    "Texture[4]": [
+      "WXL_ER_484440_TL",
+      "FTA_ST26_484440_TorsoLower"
+    ]
+  },
+  "484441": {
+    "Texture[5]": [
+      "WXL_ER_484441_LU",
+      "FTA_ST26_484441_LegUpper"
+    ],
+    "Texture[6]": [
+      "WXL_ER_484441_LL",
+      "FTA_ST26_484441_LegLower"
+    ]
+  },
+  "484442": {
+    "Texture[1]": [
+      "WXL_ER_484442_AL",
+      "FTA_ST26_484442_ArmLower"
+    ]
+  },
+  "484443": {
+    "Texture[1]": [
+      "WXL_ER_484443_AL",
+      "FTA_ST26_484443_ArmLower"
+    ],
+    "Texture[2]": [
+      "WXL_ER_484443_HA",
+      "FTA_ST26_484443_Hand"
+    ]
+  },
+  "484444": {
+    "Texture[6]": [
+      "WXL_ER_484444_LL",
+      "FTA_ST26_484444_LegLower"
+    ],
+    "Texture[7]": [
+      "WXL_ER_484444_FO",
+      "FTA_ST26_484444_Foot"
+    ]
+  },
+  "484445": {
+    "Texture[5]": [
+      "WXL_ER_484445_LU",
+      "FTA_ST26_484445_LegUpper"
+    ]
+  }
+}

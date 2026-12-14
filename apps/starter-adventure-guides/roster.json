@@ -1,0 +1,18 @@
+[
+  {"entry": 750002, "guid": 5300510, "name": "Elyndor", "area": "Shadowglen", "race": 4, "gender": 0,
+    "tier1": 205, "set": "Cenarion"},
+  {"entry": 750003, "guid": 5300508, "name": "Dawnguard Aelira", "area": "Northshire Valley", "race": 25, "gender": 1,
+    "tier1": 208, "set": "Lawbringer"},
+  {"entry": 750004, "guid": 5300509, "name": "Thane Brannoc", "area": "Coldridge Valley", "race": 3, "gender": 0,
+    "tier1": 209, "set": "Might"},
+  {"entry": 750005, "guid": 5300506, "name": "Seer Zarethi", "area": "Valley of Trials", "race": 26, "gender": 1,
+    "tier1": 207, "set": "Earthfury"},
+  {"entry": 750006, "guid": 5300507, "name": "Darkcaller Maeron", "area": "Deathknell", "race": 5, "gender": 0,
+    "tier1": 203, "set": "Felheart"},
+  {"entry": 750007, "guid": 5300504, "name": "Huntmaster Kalu", "area": "Camp Narache", "race": 17, "gender": 0,
+    "tier1": 206, "set": "Giantstalker"},
+  {"entry": 750008, "guid": 5300505, "name": "Magister Valessa", "area": "Sunstrider Isle", "race": 10, "gender": 1,
+    "tier1": 201, "set": "Arcanist"},
+  {"entry": 750009, "guid": 5300511, "name": "Elder Toruun", "area": "Ammen Vale", "race": 14, "gender": 0,
+    "tier1": 202, "set": "Prophecy"}
+]

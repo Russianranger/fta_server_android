@@ -1,0 +1,233 @@
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <list>
+#include <memory>
+#include <set>
+#include <vector>
+using uint32 = uint32_t;
+using SpellEffIndex = int;
+enum SpellCastResult { SPELL_CAST_OK, SPELL_FAILED_BAD_TARGETS, SPELL_FAILED_NOT_ON_TAXI,
+    SPELL_FAILED_NOT_ON_MOUNTED, SPELL_FAILED_MOVING, SPELL_FAILED_LINE_OF_SIGHT };
+constexpr uint32 CLASS_DEATH_KNIGHT=6, UNIT_STATE_JUMPING=1, UNIT_STATE_STUNNED=2,
+    UNIT_STATE_NOT_MOVE=4, MOVEMENTFLAG_FALLING=1, UNIT_FLAG_DISABLE_MOVE=8;
+constexpr int EFFECT_0=0, TRIGGERED_FULL_MASK=0x7ffff, EVENT_JUMP=100, MOTION_SLOT_CONTROLLED=2;
+@CONSTANTS@
+struct Position
+{
+    float x=0,y=0,z=0;
+    float GetPositionX() const { return x; }
+    float GetPositionY() const { return y; }
+    float GetPositionZ() const { return z; }
+};
+namespace Movement { using PointsArray=std::vector<Position>; }
+struct PathGenerator
+{
+    Movement::PointsArray path;
+    Movement::PointsArray const& GetPath() const { return path; }
+};
+struct SpellInfo { uint32 Id; float Speed=36; };
+struct Manager
+{
+    SpellInfo grip{49576},pull{49560},custom{979611};
+    SpellInfo const* GetSpellInfo(uint32 id) { return id==49576?&grip:id==49560?&pull:&custom; }
+} manager;
+Manager* sSpellMgr=&manager;
+struct Creature;
+struct Player;
+struct SpellCastTargets;
+struct MotionMaster;
+struct Unit
+{
+    Position pos;
+    uint32 cls=6,state=0,movement=0,flags=0;
+    bool alive=true,player=false,inFlight=false,mounted=false,vehicle=false,vehicleKit=false,totem=false;
+    bool sameMap=true,samePhase=true,enemy=true,visible=true,deterrence=false,immuneEffect=false;
+    std::set<uint32> immunities;
+    std::set<Unit const*> blocked;
+    Creature* creature=nullptr;
+    uint32 getClass() const { return cls; }
+    bool IsAlive() const { return alive; }
+    bool IsPlayer() const { return player; }
+    bool IsInFlight() const { return inFlight; }
+    bool IsMounted() const { return mounted; }
+    bool GetVehicle() const { return vehicle; }
+    bool GetVehicleKit() const { return vehicleKit; }
+    bool IsTotem() const { return totem; }
+    bool HasUnitFlag(uint32 f) const { return flags&f; }
+    bool HasUnitState(uint32 f) const { return state&f; }
+    bool HasUnitMovementFlag(uint32 f) const { return movement&f; }
+    bool IsInMap(Unit const* u) const { return u->sameMap; }
+    bool InSamePhase(Unit const* u) const { return u->samePhase; }
+    bool IsValidAttackTarget(Unit const* u) const { return u!=this&&u->enemy; }
+    bool IsValidAssistTarget(Unit const* u) const { return u==this||!u->enemy; }
+    bool CanSeeOrDetect(Unit const* u) const { return u->visible; }
+    bool HasDetectSpellsAura() const { return deterrence; }
+    bool IsWithinLOSInMap(Unit const* u) const { return !blocked.contains(u); }
+    bool IsImmunedToSpell(SpellInfo const* spell,Unit const*) const { return immunities.contains(spell->Id); }
+    bool IsImmunedToSpellEffect(SpellInfo const*,int,Unit const*) const { return immuneEffect; }
+    Creature* ToCreature() { return creature; }
+    Creature const* ToCreature() const { return creature; }
+    Player* ToPlayer();
+    MotionMaster* GetMotionMaster();
+    float GetExactDist(Unit const* u) const
+    { return std::sqrt(std::pow(pos.x-u->pos.x,2)+std::pow(pos.y-u->pos.y,2)+std::pow(pos.z-u->pos.z,2)); }
+    Position GetPosition() const { return pos; }
+    float GetPositionZ() const { return pos.z; }
+    float GetRelativeAngle(Unit const* u) const { return std::atan2(u->pos.y-pos.y,u->pos.x-pos.x); }
+    Position GetFirstCollisionPosition(float d,float a) const { return {pos.x+d*std::cos(a),pos.y+d*std::sin(a),pos.z}; }
+    void CastSpell(SpellCastTargets const&,SpellInfo const*,void*,int);
+    void CastSpell(Unit*,uint32,bool);
+};
+struct Creature : Unit
+{
+    bool boss=false,trigger=false,evading=false; uint32 entry=1;
+    Creature() { creature=this; }
+    bool isWorldBoss() const { return boss; }
+    bool IsDungeonBoss() const { return boss; }
+    bool IsTrigger() const { return trigger; }
+    bool IsEvadingAttacks() const { return evading; }
+    uint32 GetEntry() const { return entry; }
+};
+struct Player : Unit { void SetFallInformation(int,float) {} };
+Player* Unit::ToPlayer() { return nullptr; }
+struct SpellCastTargets
+{
+    Unit* target=nullptr;Position destination;
+    void SetUnitTarget(Unit* p) { target=p; }
+    void SetDst(Position p) { destination=p; }
+};
+struct PullRecord { Unit* caster;Unit* target;Position destination; };
+struct CastRecord { Unit* caster;Unit* target;uint32 spell; };
+std::vector<PullRecord> pulls;
+std::vector<CastRecord> casts;
+void Unit::CastSpell(SpellCastTargets const& t,SpellInfo const* info,void*,int flags)
+{ assert(info->Id==SPELL_DK_GRASP_PULL&&flags==TRIGGERED_FULL_MASK);pulls.push_back({this,t.target,t.destination}); }
+void Unit::CastSpell(Unit* target,uint32 spell,bool triggered)
+{ assert(triggered);casts.push_back({this,target,spell}); }
+std::list<Unit*> grid;
+Unit* searchedCenter=nullptr;
+namespace Acore
+{
+    struct AnyUnitInObjectRangeCheck { AnyUnitInObjectRangeCheck(Unit*,float r) { assert(r==20); } };
+    template<class T> struct UnitListSearcher
+    {
+        std::list<Unit*>& targets;
+        UnitListSearcher(Unit* c,std::list<Unit*>& list,T&) : targets(list) { searchedCenter=c; }
+    };
+}
+namespace Cell
+{
+    template<class T> void VisitObjects(Unit* c,T& search,float radius)
+    { assert(c==searchedCenter&&radius==20);search.targets=grid; }
+}
+namespace DeathGrip { @BOSS@ }
+@FUNCTIONS@
+struct Grasp
+{
+    Unit* caster;Unit* anchor;SpellInfo info{979610};
+    Unit* GetCaster() { return caster; }
+    // Deliberately no GetHitUnit: anchors must not depend on hostile hit dispatch.
+    Unit* GetExplTargetUnit() { return anchor; }
+    SpellInfo const* GetSpellInfo() { return &info; }
+    @GRASP@
+};
+namespace GameTime { struct Time { int count() { return 1; } }; Time GetGameTime() { return {}; } }
+struct ScriptManager { void AnticheatSetUnderACKmount(Player*) {} } scriptManager;
+ScriptManager* sScriptMgr=&scriptManager;
+namespace Movement
+{
+    struct MoveSplineInit
+    {
+        PointsArray points;float height=0,speed=0;Unit* facing=nullptr;
+        MoveSplineInit(Unit*) {}
+        void MovebyPath(PointsArray const& p) { points=p; }
+        void MoveTo(float x,float y,float z,bool generate) { assert(!generate);points={{x,y,z}}; }
+        void SetParabolic(float h,int delay) { assert(delay==0);height=h; }
+        void SetVelocity(float v) { speed=v; }
+        void SetFacing(Unit* t) { facing=t; }
+    };
+}
+struct EffectMovementGenerator
+{
+    Movement::MoveSplineInit spline;
+    EffectMovementGenerator(Movement::MoveSplineInit& s,int id) : spline(s) { assert(id==EVENT_GRAVEHOOK_LANDING); }
+};
+struct MotionMaster
+{
+    std::unique_ptr<EffectMovementGenerator> active;
+    void Add(EffectMovementGenerator* generator,int slot) { assert(slot==MOTION_SLOT_CONTROLLED);active.reset(generator); }
+} motion;
+MotionMaster* Unit::GetMotionMaster() { return &motion; }
+struct HookBase
+{
+    Unit* caster;Unit* target;float stop=0;bool prevented=false;SpellInfo info{979615};
+    std::unique_ptr<PathGenerator> m_preGeneratedPath;
+    Unit* GetCaster() { return caster; }
+    Unit* GetHitUnit() { return target; }
+    Unit* GetExplTargetUnit() { return target; }
+    HookBase* GetSpell() { return this; }
+    SpellInfo const* GetSpellInfo() { return &info; }
+    void SetChargeStopDistance(float value) { stop=value; }
+    float GetChargeStopDistance(Unit*) { return stop; }
+    PathGenerator const* GetPreGeneratedPath() const { return m_preGeneratedPath.get(); }
+    void PreventHitDefaultEffect(int) { prevented=true; }
+};
+struct Hook : HookBase { @HOOK@ };
+struct Arc : HookBase { @ARC@ };
+int main()
+{
+    Unit caster,anchor,target;SpellInfo grasp{979610};
+    anchor.pos.x=30;target.pos.x=49;
+    assert(CanGrasp(&caster,&anchor,&target,&grasp));
+    target.pos.x=50;assert(CanGrasp(&caster,&anchor,&target,&grasp));
+    target.pos.x=50.01f;assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.pos.x=40;
+    for(bool Unit::* flag : {&Unit::alive,&Unit::sameMap,&Unit::samePhase,&Unit::enemy,&Unit::visible})
+    {target.*flag=false;assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.*flag=true;}
+    for(bool Unit::* flag : {&Unit::vehicle,&Unit::vehicleKit,&Unit::inFlight,&Unit::totem})
+    {target.*flag=true;assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.*flag=false;}
+    target.flags=UNIT_FLAG_DISABLE_MOVE;assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.flags=0;
+    assert(!CanGrasp(&caster,&anchor,&caster,&grasp)&&CanGrasp(&caster,&anchor,&anchor,&grasp));
+    caster.blocked.insert(&target);assert(!CanGrasp(&caster,&anchor,&target,&grasp));caster.blocked.clear();
+    anchor.blocked.insert(&target);assert(!CanGrasp(&caster,&anchor,&target,&grasp));anchor.blocked.clear();
+    for(uint32 id:{49576u,49560u,979610u})
+    {target.immunities.insert(id);assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.immunities.clear();}
+    target.immuneEffect=true;assert(!CanGrasp(&caster,&anchor,&target,&grasp));target.immuneEffect=false;
+    target.deterrence=true;assert(!CanGrasp(&caster,&anchor,&target,&grasp));
+    target.state=UNIT_STATE_STUNNED;assert(CanGrasp(&caster,&anchor,&target,&grasp));target.state=0;target.deterrence=false;
+    target.player=true;target.pos.x=37.99f;assert(!CanGrasp(&caster,&anchor,&target,&grasp));
+    target.pos.x=38;assert(CanGrasp(&caster,&anchor,&target,&grasp));target.player=false;
+    Creature boss;boss.boss=true;boss.pos.x=40;
+    for(uint32 entry:{1u,34455u,34461u}){boss.entry=entry;assert(!CanGrasp(&caster,&anchor,&boss,&grasp));}
+    boss.boss=false;boss.trigger=true;assert(!CanGrasp(&caster,&anchor,&boss,&grasp));
+    boss.trigger=false;boss.evading=true;assert(!CanGrasp(&caster,&anchor,&boss,&grasp));
+    Grasp script{&caster,&anchor};grid={&caster,&target,&boss};script.Pull();
+    assert(searchedCenter==&anchor&&pulls.size()==2);
+    assert(pulls[0].target==&target&&pulls[0].destination.x==30);
+    assert(pulls[1].target==&anchor&&pulls[1].destination.x==29.25f);
+    assert(casts.size()==1&&casts[0].caster==&anchor&&casts[0].target==&target);
+    pulls.clear();casts.clear();anchor.enemy=false;assert(script.CheckCast()==SPELL_CAST_OK);script.Pull();
+    assert(pulls.size()==1&&pulls[0].destination.x==30&&casts[0].caster==&anchor);
+    pulls.clear();casts.clear();script.anchor=&caster;target.pos.x=15;
+    assert(script.CheckCast()==SPELL_CAST_OK);script.Pull();
+    assert(pulls.size()==1&&pulls[0].destination.x==0&&casts[0].caster==&caster);
+    Hook hook;hook.caster=&caster;hook.target=&target;
+    assert(hook.CheckCast()==SPELL_CAST_OK&&hook.stop==3);
+    casts.clear();hook.DeferMovement(0);assert(hook.prevented&&casts.empty()&&!motion.active);
+    hook.PullOnHit(0);assert(casts.size()==1&&casts[0].spell==SPELL_DK_GRAVEHOOK_PULL);
+    target.alive=false;hook.PullOnHit(0);assert(casts.size()==1);target.alive=true;
+    Arc arc;arc.caster=&caster;arc.target=&target;assert(arc.CheckCast()==SPELL_CAST_OK&&arc.stop==3);
+    arc.m_preGeneratedPath=std::make_unique<PathGenerator>();
+    arc.m_preGeneratedPath->path={{0,0,0},{5,1,0},{12,0,0}};
+    casts.clear();arc.LaunchArc(0);
+    assert(arc.prevented&&motion.active&&motion.active->spline.height==1.5f&&motion.active->spline.speed==36);
+    assert(motion.active->spline.points.size()==3&&motion.active->spline.points.back().x==12);
+    assert(casts.size()==1&&casts[0].spell==SPELL_DK_GRAVEHOOK_STUN);
+    motion.active.reset();target.pos.x=2;arc.LaunchArc(0);assert(!motion.active);
+    target.pos.x=15;caster.flags=UNIT_FLAG_DISABLE_MOVE;casts.clear();arc.LaunchArc(0);
+    assert(!motion.active&&casts.empty());caster.flags=0;
+    arc.m_preGeneratedPath.reset();arc.LaunchArc(0);assert(motion.active&&motion.active->spline.points.back().x==12);
+    std::cout<<"PASS: friendly/self/hostile anchor, target shift, tendril direction, boss/immobile/immunity/LoS/PvP gates; "
+        "throw deferral, impact helper, visible stun dispatch, low arc, path retention and close-range landing\n";
+}

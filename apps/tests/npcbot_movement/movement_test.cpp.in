@@ -1,0 +1,211 @@
+#include "botmovement.h"
+#include <algorithm>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <functional>
+#include <iostream>
+#include <vector>
+using uint32 = std::uint32_t;
+using uint64 = std::uint64_t;
+struct ObjectGuid
+{
+    uint64 value = 0;
+    static ObjectGuid const Empty;
+    bool IsEmpty() const { return value == 0; }
+    bool operator==(ObjectGuid const&) const = default;
+};
+ObjectGuid const ObjectGuid::Empty{};
+constexpr uint32 BOT_COMMAND_STAY = 1, BOT_COMMAND_FULLSTOP = 2, BOT_COMMAND_INACTION = 4;
+constexpr uint32 IN_PROGRESS = 1;
+struct Position { float m_positionX = 0, m_positionY = 0, m_positionZ = 0; };
+struct InstanceScript
+{
+    uint32 state = IN_PROGRESS;
+    uint32 GetBossState(uint32) const { return state; }
+};
+struct Creature;
+struct Map
+{
+    uint64 generation = 0;
+    InstanceScript instance;
+    Creature* boss = nullptr;
+};
+uint64 GetNpcBotEncounterGeneration(Map* map, uint32) { return map->generation; }
+struct Creature
+{
+    ObjectGuid guid{1};
+    Map* map = nullptr;
+    Creature* victim = nullptr;
+    uint32 mapId = 533, instanceId = 5;
+    bool alive = true, inWorld = true, phase = true, combat = true, crowdControlled = false;
+    ObjectGuid GetGUID() const { return guid; }
+    bool IsInWorld() const { return inWorld; }
+    bool IsAlive() const { return alive; }
+    bool IsInCombat() const { return combat; }
+    Creature* GetVictim() const { return victim; }
+    uint32 GetMapId() const { return mapId; }
+    uint32 GetInstanceId() const { return instanceId; }
+    Map* GetMap() const { return map; }
+    Map* FindMap() const { return map; }
+    InstanceScript* GetInstanceScript() const { return &map->instance; }
+    bool InSamePhase(Creature const*) const { return phase; }
+    bool CanFly() const { return false; }
+    void UpdateAllowedPositionZ(float, float, float&) {}
+    float GetExactDist(Position const& pos) const { return std::abs(pos.m_positionX); }
+};
+namespace ObjectAccessor
+{
+    Creature* GetCreature(Creature const& bot, ObjectGuid guid)
+    {
+        return bot.map->boss && bot.map->boss->guid == guid ? bot.map->boss : nullptr;
+    }
+}
+struct EventQueue
+{
+    struct Event { uint64 when; std::function<void()> callback; };
+    uint64 now = 0;
+    std::vector<Event> events;
+    void AddEventAtOffset(std::function<void()> callback, std::chrono::milliseconds offset)
+    {
+        events.push_back({now + uint64(offset.count()), std::move(callback)});
+    }
+    void Update(uint32 diff)
+    {
+        now += diff;
+        std::stable_sort(events.begin(), events.end(), [](Event const& a, Event const& b) { return a.when < b.when; });
+        while (!events.empty() && events.front().when <= now)
+        {
+            auto callback = std::move(events.front().callback);
+            events.erase(events.begin());
+            callback();
+        }
+    }
+};
+struct bot_ai
+{
+    Creature* me;
+    Creature* master;
+    NPCBots::MovementSequence _movementSequence;
+    EventQueue Events;
+    uint64 teleportEpoch = 0;
+    bool free = false, teleporting = false;
+    uint32 command = 0, moves = 0;
+    float lastX = 0;
+    bool IAmFree() const { return free; }
+    bool IsDuringTeleport() const { return teleporting; }
+    uint64 GetTeleportGeneration() const { return teleportEpoch; }
+    bool IsTeleportGenerationCurrent(uint64 generation) const { return generation == teleportEpoch; }
+    bool HasBotCommandState(uint32 mask) const { return command & mask; }
+    bool CCed(Creature const* bot, bool) const { return bot->crowdControlled; }
+    void CancelAllActions() { _movementSequence.Cancel(); }
+    void SetBotCommandState(uint32 state) { _movementSequence.Cancel(); command = state; }
+    void MoveToSendPosition(Position const& position)
+    {
+        _movementSequence.Cancel();
+        CancelAllActions();
+        SetBotCommandState(BOT_COMMAND_STAY);
+        ++moves;
+        lastX = position.m_positionX;
+    }
+    uint64 BeginMovementSequence();
+    void QueueSendPosition(Position const&, uint32);
+    void QueueMovementStep(Position const&, uint32, uint64, Creature* = nullptr, uint32 = 0, float = 100.0f);
+};
+
+// PRODUCTION_FUNCTIONS
+
+struct Fixture
+{
+    Map map, elsewhere;
+    Creature owner, bot, boss;
+    bot_ai ai{&bot, &owner};
+    Fixture()
+    {
+        owner.guid = {2}; boss.guid = {3};
+        owner.map = bot.map = boss.map = &map;
+        map.boss = &boss;
+        boss.victim = &bot;
+    }
+    void QueueRoute()
+    {
+        uint64 sequence = ai.BeginMovementSequence();
+        ai.QueueMovementStep({10}, 600, sequence, &boss, 6, 80);
+        ai.QueueMovementStep({20}, 1200, sequence, &boss, 6, 80);
+    }
+};
+
+int main()
+{
+    Fixture normal;
+    normal.QueueRoute();
+    assert(normal.ai.moves == 0);
+    normal.ai.Events.Update(599); assert(normal.ai.moves == 0);
+    normal.ai.Events.Update(1); assert(normal.ai.moves == 1);
+    normal.ai.Events.Update(600); assert(normal.ai.moves == 2 && normal.ai.lastX == 20);
+
+    Fixture replaced;
+    replaced.QueueRoute();
+    replaced.ai.QueueSendPosition({30}, 50);
+    replaced.ai.Events.Update(50); assert(replaced.ai.lastX == 30);
+    replaced.ai.Events.Update(2000); assert(replaced.ai.moves == 1);
+
+    Fixture manual;
+    manual.QueueRoute(); manual.ai.Events.Update(600);
+    manual.ai.SetBotCommandState(BOT_COMMAND_STAY);
+    manual.ai.Events.Update(600); assert(manual.ai.moves == 1);
+
+    std::vector<std::function<void(Fixture&)>> invalidate = {
+        [](Fixture& f) { f.bot.alive = false; },
+        [](Fixture& f) { f.bot.inWorld = false; },
+        [](Fixture& f) { f.owner.inWorld = false; },
+        [](Fixture& f) { f.owner.guid = {99}; },
+        [](Fixture& f) { f.owner.map = &f.elsewhere; },
+        [](Fixture& f) { f.owner.phase = false; },
+        [](Fixture& f) { f.bot.instanceId = 6; },
+        [](Fixture& f) { f.bot.mapId = 0; },
+        [](Fixture& f) { ++f.ai.teleportEpoch; },
+        [](Fixture& f) { f.ai.teleporting = true; },
+        [](Fixture& f) { f.ai.free = true; },
+        [](Fixture& f) { f.ai.SetBotCommandState(BOT_COMMAND_FULLSTOP); },
+        [](Fixture& f) { f.ai.SetBotCommandState(BOT_COMMAND_INACTION); },
+        [](Fixture& f) { ++f.map.generation; },
+        [](Fixture& f) { f.map.instance.state = 0; },
+        [](Fixture& f) { f.map.boss = nullptr; },
+        [](Fixture& f) { f.boss.alive = false; },
+        [](Fixture& f) { f.boss.combat = false; },
+        [](Fixture& f) { f.boss.victim = &f.owner; },
+        [](Fixture& f) { f.bot.crowdControlled = true; }
+    };
+    for (auto const& change : invalidate)
+    {
+        Fixture f;
+        f.QueueRoute();
+        change(f);
+        f.ai.Events.Update(2000);
+        assert(f.ai.moves == 0);
+    }
+    Fixture temporary;
+    temporary.QueueRoute(); temporary.bot.crowdControlled = true;
+    temporary.ai.Events.Update(600); temporary.bot.crowdControlled = false;
+    temporary.ai.Events.Update(600); assert(temporary.ai.moves == 0);
+
+    Fixture tooFar;
+    auto token = tooFar.ai.BeginMovementSequence();
+    tooFar.ai.QueueMovementStep({81}, 1, token, &tooFar.boss, 6, 80);
+    tooFar.ai.Events.Update(1); assert(tooFar.ai.moves == 0);
+
+    // Formation scheduling returns immediately and keeps the original per-bot stagger.
+    Fixture first, second, third;
+    first.ai.QueueSendPosition({10}, 0);
+    second.ai.QueueSendPosition({20}, 50);
+    third.ai.QueueSendPosition({30}, 100);
+    assert(first.ai.moves + second.ai.moves + third.ai.moves == 0);
+    for (Fixture* f : {&first, &second, &third}) f->ai.Events.Update(49);
+    assert(first.ai.moves == 1 && second.ai.moves == 0 && third.ai.moves == 0);
+    for (Fixture* f : {&first, &second, &third}) f->ai.Events.Update(1);
+    assert(second.ai.moves == 1 && third.ai.moves == 0);
+    third.ai.Events.Update(50); assert(third.ai.moves == 1);
+
+    std::cout << "PASS: production movement scheduling, stagger, replacement, cancellation, ownership, reset, teleport\n";
+}

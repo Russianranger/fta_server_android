@@ -1,0 +1,157 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ cmake_minimum_required(VERSION 3.20)
+ 
+-project(DinklepackLauncher VERSION 1.8.31 LANGUAGES CXX)
++project(DinklepackLauncher VERSION 1.8.32 LANGUAGES CXX)
+ 
+ option(DINKLE_CLIENT_ONLY "Build the standalone Windows client launcher" OFF)
+ 
+@@ -56,3 +56,15 @@
+ endif()
+ 
+ target_compile_features(DinklepackLauncher PRIVATE cxx_std_17)
++
++# Explicit verification target; excluded from normal launcher builds.
++if(WIN32)
++    add_executable(DatabaseReadyTests EXCLUDE_FROM_ALL tests/DatabaseReadyTests.cpp)
++    target_compile_features(DatabaseReadyTests PRIVATE cxx_std_17)
++    target_compile_definitions(DatabaseReadyTests PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
++    target_link_libraries(DatabaseReadyTests PRIVATE comctl32 shell32 msimg32 ole32)
++    if(MSVC)
++        set_property(TARGET DatabaseReadyTests PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++        target_compile_options(DatabaseReadyTests PRIVATE /W4 /permissive- /EHsc)
++    endif()
++endif()
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -6,12 +6,15 @@
+ 
+ #include "resource.h"
+ #include "ClientCache.h"
++#include "DatabaseReady.h"
+ #include "AuthRepair.h"
+ 
+ #include <algorithm>
+ #include <array>
+ #include <cmath>
+ #include <cstdlib>
++#include <chrono>
++#include <future>
+ #include <cwchar>
+ #include <cwctype>
+ #include <string>
+@@ -290,6 +293,10 @@
+ ClientRenderBackend g_clientRenderBackend = ClientRenderBackend::Automatic;
+ Operation g_operation = Operation::Idle;
+ ULONGLONG g_phaseStarted = 0;
++std::future<DatabaseReady::Result> g_databaseProbe;
++ULONGLONG g_nextDatabaseProbe = 0;
++unsigned int g_databaseReadyChecks = 0;
++DWORD g_databaseProbePid = 0;
+ DWORD g_lastObservedWorldPid = 0;
+ bool g_autoRestartWorld = false;
+ bool g_worldRestartSuppressed = false;
+@@ -2651,10 +2658,11 @@
+     {
+         if (!StartPackProcess(L"mysql\\bin\\mysqld.exe", L"--standalone --console", true))
+             return;
+-        BeginPhase(Operation::StartingMySql, L"Starting MySQL...");
+-        return;
+-    }
+-    BeginStartingAuth();
++    }
++    g_databaseReadyChecks = 0;
++    g_databaseProbePid = 0;
++    g_nextDatabaseProbe = 0;
++    BeginPhase(Operation::StartingMySql, L"Waiting for MySQL and the server databases to finish loading...");
+ }
+ 
+ void StartWorldOnly()
+@@ -2797,11 +2805,58 @@
+     switch (g_operation)
+     {
+         case Operation::StartingMySql:
+-            if (MySqlPid() && elapsed >= 3000)
++        {
++            DWORD const pid = MySqlPid();
++            if (elapsed >= 120000)
++            {
++                BeginPhase(Operation::Idle, L"MySQL databases did not become ready within 2 minutes. "
++                    L"Authentication and world servers were not started. Check the MySQL log and server configs.");
++                break;
++            }
++            if (!pid || pid != g_databaseProbePid)
++                g_databaseReadyChecks = 0;
++            if (g_databaseProbe.valid())
++            {
++                if (g_databaseProbe.wait_for(std::chrono::milliseconds(0)) != std::future_status::ready)
++                    break;
++                DatabaseReady::Result const result = g_databaseProbe.get();
++                if (result == DatabaseReady::Result::ConfigurationError || result == DatabaseReady::Result::LibraryError)
++                {
++                    BeginPhase(Operation::Idle, result == DatabaseReady::Result::ConfigurationError ?
++                        L"Cannot check MySQL readiness. Check database connections in configs/authserver.conf "
++                        L"and configs/worldserver.conf." :
++                        L"Cannot check MySQL readiness. Check the pack's libmysql.dll.");
++                    break;
++                }
++                if (pid && pid == g_databaseProbePid && result == DatabaseReady::Result::Ready)
++                    ++g_databaseReadyChecks;
++                else
++                    g_databaseReadyChecks = 0;
++                g_nextDatabaseProbe = GetTickCount64() + 1000;
++            }
++            if (pid && g_databaseReadyChecks >= 2 && elapsed >= 5000)
++            {
+                 BeginStartingAuth();
+-            else if (elapsed >= 15000)
+-                FailTimedOperation(L"MySQL");
++                break;
++            }
++            if (pid && GetTickCount64() >= g_nextDatabaseProbe)
++            {
++                std::string auth, world;
++                if (!DatabaseReady::ReadConfig(JoinPath(g_root, L"configs\\authserver.conf"), auth) ||
++                    !DatabaseReady::ReadConfig(JoinPath(g_root, L"configs\\worldserver.conf"), world))
++                {
++                    BeginPhase(Operation::Idle, L"Cannot read server configs to check MySQL readiness.");
++                    break;
++                }
++                g_databaseProbePid = pid;
++                std::wstring const library = JoinPath(g_root, L"libmysql.dll");
++                g_databaseProbe = std::async(std::launch::async, [library, auth, world]
++                {
++                    return DatabaseReady::Probe(library, auth, world);
++                });
++            }
+             break;
++        }
+         case Operation::StartingAuth:
+             if (AuthPid() && elapsed >= 1500)
+                 BeginStartingWorld();
+--- a/src/DinklepackLauncher.rc
++++ b/src/DinklepackLauncher.rc
+@@ -5,8 +5,8 @@
+ 1 RT_MANIFEST "DinklepackLauncher.manifest"
+ 
+ 1 VERSIONINFO
+- FILEVERSION 1,8,31,0
+- PRODUCTVERSION 1,8,31,0
++ FILEVERSION 1,8,32,0
++ PRODUCTVERSION 1,8,32,0
+  FILEFLAGSMASK 0x3fL
+ #ifdef _DEBUG
+  FILEFLAGS VS_FF_DEBUG
+@@ -33,8 +33,8 @@
+             VALUE "OriginalFilename", "DinklepackLauncher.exe\0"
+             VALUE "ProductName", "From the Ashes - Dinklepack Server Launcher\0"
+ #endif
+-            VALUE "FileVersion", "1.8.31\0"
+-            VALUE "ProductVersion", "1.8.31\0"
++            VALUE "FileVersion", "1.8.32\0"
++            VALUE "ProductVersion", "1.8.32\0"
+         END
+     END
+     BLOCK "VarFileInfo"

@@ -1,0 +1,30 @@
+# HALL OF THANES - level 13, minimum level 10, normal five-player dungeon, map 903
+# Neutral initial rates; encounter templates and tuning will be added separately.
+# Positive mcr_creature_override values replace their corresponding map/rank rate.
+# NPCBots and player-owned helpers retain the existing MCR exclusions.
+# Reload rates with .reload config after installing the map-903 MCR registration.
+Rate.Creature.Map.HallOfThanes.Normal.HP = 1.0
+Rate.Creature.Map.HallOfThanes.Normal.Damage = 1.0
+Rate.Creature.Map.HallOfThanes.Normal.SpellDamage = 1.0
+Rate.Creature.Map.HallOfThanes.Elite.HP = 1.0
+Rate.Creature.Map.HallOfThanes.Elite.Damage = 1.0
+Rate.Creature.Map.HallOfThanes.Elite.SpellDamage = 1.0
+Rate.Creature.Map.HallOfThanes.RareElite.HP = 1.0
+Rate.Creature.Map.HallOfThanes.RareElite.Damage = 1.0
+Rate.Creature.Map.HallOfThanes.RareElite.SpellDamage = 1.0
+Rate.Creature.Map.HallOfThanes.WorldBoss.HP = 1.0
+Rate.Creature.Map.HallOfThanes.WorldBoss.Damage = 1.0
+Rate.Creature.Map.HallOfThanes.WorldBoss.SpellDamage = 1.0
+Rate.Creature.Map.HallOfThanes.Rare.HP = 1.0
+Rate.Creature.Map.HallOfThanes.Rare.Damage = 1.0
+Rate.Creature.Map.HallOfThanes.Rare.SpellDamage = 1.0
+
+# QUESTIE SERVER BRIDGE
+# Advertise current server quest/spawn/map data to the matching Questie addon.
+# The module already defaults to enabled; this makes the setting explicit.
+QuestieBridge.Enable = 1
+
+# Kill living non-GM players below the playable Hall floors; Easy Respawn handles release.
+# Read when each instance is created. Normal floors stay well above this chasm threshold.
+HallOfThanes.VoidDeath.Enable = 1
+HallOfThanes.VoidDeath.Z = -80.0

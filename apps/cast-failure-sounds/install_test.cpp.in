@@ -1,0 +1,107 @@
+// Exercise production registration and MinHook against mapped build-12340 native sound code.
+#include <windows.h>
+
+#include "common/Config.hpp"
+#include "core/Hook.hpp"
+#include "core/Logger.hpp"
+#include "offsets/engine/Sound.hpp"
+
+#include <cstdint>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <iterator>
+#include <stdexcept>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
+#pragma section(".native", read, write, execute)
+__declspec(allocate(".native")) uint8_t g_nativeSpace[0x100000] = {};
+
+namespace
+{
+namespace snd = wxl::offsets::engine::sound;
+snd::PlaySoundKitFn g_origPlaySoundKit = nullptr;
+
+void Require(bool value, char const* message)
+{
+    if (!value)
+        throw std::runtime_error(message);
+}
+
+@HOOK@
+@INSTALL@
+}
+
+int main(int argc, char** argv)
+{
+    try
+    {
+        Require(argc == 3, "expected mode and native-code fixture");
+        // The fixed-base test executable owns this scratch section before loader/CRT mappings exist.
+        // Never overwrite a system mapping when reproducing the client's exact native addresses.
+        uintptr_t const scratch = reinterpret_cast<uintptr_t>(g_nativeSpace);
+        Require(scratch <= 0x004C0000 && scratch + sizeof(g_nativeSpace) >= 0x004D0000,
+            "native fixture address is outside the test executable's scratch section");
+        void* memory = reinterpret_cast<void*>(0x004C0000);
+        DWORD oldProtection = 0;
+        Require(VirtualProtect(memory, 0x10000, PAGE_EXECUTE_READWRITE, &oldProtection) != FALSE,
+            "native scratch protection could not be set");
+        std::string const mode = argv[1];
+        bool const enabled = mode == "on" || mode == "mismatch";
+        SetEnvironmentVariableA("WXL_MUTE_CAST_FAILURE_SOUNDS",
+            mode == "default" ? nullptr : enabled ? "1" : "0");
+        wxl::log::EnableConsole("[sound-fixture] ");
+        Require(wxl::core::hook::Init(), "MinHook initialization failed");
+        std::ifstream input(argv[2], std::ios::binary);
+        std::vector<char> code((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
+        Require(code.size() == 0x700, "unexpected native fixture size");
+        auto* target = reinterpret_cast<uint8_t*>(snd::kPlaySoundKit);
+        std::memcpy(target, code.data(), code.size());
+        // SoundEntries lookup returns null: native pass-through should return its own code 5.
+        uint8_t const missingRecord[] = { 0x31, 0xC0, 0xC3 };
+        std::memcpy(reinterpret_cast<void*>(0x004CC180), missingRecord, sizeof(missingRecord));
+        if (mode == "mismatch")
+            target[0] = 0x54;
+        FlushInstructionCache(GetCurrentProcess(), memory, 0x10000);
+
+        InstallCastFailureSoundFilter();
+        Require(wxl::core::hook::EnableAll(), "registered hooks could not be enabled");
+        if (mode == "mismatch")
+        {
+            Require(target[0] == 0x54 && !g_origPlaySoundKit,
+                "mismatched client code was patched");
+            std::cout << "PASS mismatched native prologue safely rejected\n";
+            return 0;
+        }
+
+        Require((target[0] == 0xE9) == enabled, "opt-in did not control native detour installation");
+        Require((g_origPlaySoundKit != nullptr) == enabled, "native trampoline state incorrect");
+        auto play = reinterpret_cast<snd::PlaySoundKitFn>(snd::kPlaySoundKit);
+        unsigned checks = 0;
+        for (int kit : { 0, 88, 682, 847, 850, 882, 1423, 1424, 1425, 1426, 1427, 1428,
+                        1429, 10846, 19382, 19423, 992111, 992222, -1, 0x7FFFFFFF })
+        {
+            for (bool output : { false, true })
+            {
+                int group = 999;
+                uint32_t handle = 0xDEADBEEF;
+                int const result = play(kit, 17, 23, &group, 31, output ? &handle : nullptr, 37, 41);
+                bool const muted = enabled && kit >= 1424 && kit <= 1428;
+                Require(result == (muted ? 0 : 5), "native entry did not route to the correct path");
+                Require(group == 999, "native input group was modified");
+                if (output)
+                    Require(handle == (muted ? 0u : 0xDEADBEEFu), "native sound handle incorrect");
+                ++checks;
+            }
+        }
+        std::cout << "PASS " << checks << " installed native-entry cases; mode=" << mode << '\n';
+        return 0;
+    }
+    catch (std::exception const& error)
+    {
+        std::cerr << "FAIL: " << error.what() << '\n';
+        return 1;
+    }
+}

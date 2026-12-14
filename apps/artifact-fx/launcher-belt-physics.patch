@@ -1,0 +1,116 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ cmake_minimum_required(VERSION 3.20)
+ 
+-project(DinklepackLauncher VERSION 1.8.33 LANGUAGES CXX)
++project(DinklepackLauncher VERSION 1.8.34 LANGUAGES CXX)
+ 
+ option(DINKLE_CLIENT_ONLY "Build the standalone Windows client launcher" OFF)
+ 
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -101,6 +101,7 @@
+ constexpr int ID_VISUAL_LOOT_BEAM = 1063;
+ constexpr int ID_VISUAL_TREE_WIND = 1064;
+ constexpr int ID_MUTE_CAST_FAILURE_SOUNDS = 1065;
++constexpr int ID_FEATURE_BELT_PHYSICS = 1066;
+ 
+ constexpr wchar_t DEFAULT_DXVK_BACKEND_PATH[] =
+     L"Utils\\WarcraftXL\\backends\\dxvk\\d3d9.dll";
+@@ -244,7 +245,7 @@
+ int g_shadowDistancePercent = 100;
+ int g_grassDistancePercent = 100;
+ int g_objectDistancePercent = 100;
+-std::array<ClientFeatureOption, 4> g_clientFeatures = {{
++std::array<ClientFeatureOption, 5> g_clientFeatures = {{
+     { L"GameObject Editor", "wxl_gameobject_editor_enabled", L"WXL_GAMEOBJECT_EDITOR",
+         ID_FEATURE_GAMEOBJECT_EDITOR, nullptr, true },
+     { L"Unit Overlays", "wxl_unit_overlays_enabled", L"WXL_UNIT_OVERLAYS",
+@@ -252,7 +253,9 @@
+     { L"Quest Rendering", "wxl_quest_rendering_enabled", L"WXL_QUEST_RENDERING",
+         ID_FEATURE_QUEST_RENDERING, nullptr, true },
+     { L"Grass Motion", "wxl_grass_motion_enabled", L"WXL_GRASS_MOTION",
+-        ID_FEATURE_GRASS_MOTION, nullptr, true }
++        ID_FEATURE_GRASS_MOTION, nullptr, true },
++    { L"Belt physics", "wxl_belt_physics_enabled", L"WXL_ITEM_PHYSICS_BELTS",
++        ID_FEATURE_BELT_PHYSICS, nullptr, true }
+ }};
+ ClientFeatureOption g_castFailureSoundOption = {
+     L"Mute casting failure sounds", "wxl_mute_cast_failure_sounds", L"WXL_MUTE_CAST_FAILURE_SOUNDS",
+@@ -3241,6 +3244,9 @@
+         case ID_FEATURE_UNIT_OVERLAYS: return L"Shows WarcraftXL's extra information overlays for units.";
+         case ID_FEATURE_QUEST_RENDERING: return L"Enables WarcraftXL's enhanced quest display.";
+         case ID_FEATURE_GRASS_MOTION: return L"Animates supported grass and vegetation.";
++        case ID_FEATURE_BELT_PHYSICS:
++            return L"Animates supported belt attachments. Turn off to keep their normal shape. "
++                L"Fully restart WoW to apply.";
+         case ID_MUTE_CAST_FAILURE_SOUNDS:
+             return L"Mutes failed-cast and cooldown fizzles. Keeps spoken errors, normal spell sounds, "
+                 L"and interface clicks. Fully restart WoW to apply.";
+@@ -3747,8 +3753,7 @@
+     addFeatureCheckbox(g_clientFeatures[2], 44, FEATURE_SECTION_TOP + 92, 270);
+     addFeatureCheckbox(g_clientFeatures[3], 344, FEATURE_SECTION_TOP + 92, 270);
+     addFeatureCheckbox(g_castFailureSoundOption, 44, FEATURE_SECTION_TOP + 122, 292);
+-    AddControl(L"STATIC", L"Back Sheath Flip is always enabled.", SS_LEFT,
+-        344, FEATURE_SECTION_TOP + 122, 292, 24);
++    addFeatureCheckbox(g_clientFeatures[4], 344, FEATURE_SECTION_TOP + 122, 270);
+     AddControl(L"BUTTON", L"DISABLE ALL EXTRAS", BS_OWNERDRAW,
+         44, FEATURE_SECTION_TOP + 156, 270, 36, ID_FEATURE_DISABLE_ALL);
+     g_performanceProfilingCheckbox = AddControl(L"BUTTON", L"Collect performance timing data",
+@@ -3809,6 +3814,7 @@
+                 case ID_FEATURE_UNIT_OVERLAYS:
+                 case ID_FEATURE_QUEST_RENDERING:
+                 case ID_FEATURE_GRASS_MOTION:
++                case ID_FEATURE_BELT_PHYSICS:
+                 case ID_MUTE_CAST_FAILURE_SOUNDS:
+                 case ID_VISUAL_MODERN_WATER:
+                 case ID_VISUAL_MULTISAMPLING:
+--- a/src/DinklepackLauncher.rc
++++ b/src/DinklepackLauncher.rc
+@@ -5,8 +5,8 @@
+ 1 RT_MANIFEST "DinklepackLauncher.manifest"
+ 
+ 1 VERSIONINFO
+- FILEVERSION 1,8,33,0
+- PRODUCTVERSION 1,8,33,0
++ FILEVERSION 1,8,34,0
++ PRODUCTVERSION 1,8,34,0
+  FILEFLAGSMASK 0x3fL
+ #ifdef _DEBUG
+  FILEFLAGS VS_FF_DEBUG
+@@ -33,8 +33,8 @@
+             VALUE "OriginalFilename", "DinklepackLauncher.exe\0"
+             VALUE "ProductName", "From the Ashes - Dinklepack Server Launcher\0"
+ #endif
+-            VALUE "FileVersion", "1.8.33\0"
+-            VALUE "ProductVersion", "1.8.33\0"
++            VALUE "FileVersion", "1.8.34\0"
++            VALUE "ProductVersion", "1.8.34\0"
+         END
+     END
+     BLOCK "VarFileInfo"
+--- a/tests/LauncherVisualOptionsTests.cpp
++++ b/tests/LauncherVisualOptionsTests.cpp
+@@ -279,6 +279,21 @@
+             "visual or WarcraftXL feature tooltips missing");
+         Require(GetDlgItem(g_window, ID_MUTE_CAST_FAILURE_SOUNDS) == g_castFailureSoundOption.control,
+             "cast failure sound checkbox missing");
++        auto& beltPhysics = *FindClientFeature(ID_FEATURE_BELT_PHYSICS);
++        Require(beltPhysics.control && GetDlgItem(g_window, ID_FEATURE_BELT_PHYSICS) == beltPhysics.control,
++            "belt physics checkbox missing");
++        RECT beltArea{};
++        GetWindowRect(beltPhysics.control, &beltArea);
++        MapWindowPoints(nullptr, g_window, reinterpret_cast<POINT*>(&beltArea), 2);
++        Require(beltArea.top >= FEATURE_SECTION_TOP - CLIENT_LAYOUT_OFFSET &&
++            beltArea.bottom <= FEATURE_SECTION_BOTTOM - CLIENT_LAYOUT_OFFSET,
++            "belt physics checkbox outside feature panel");
++        ClickFeature(beltPhysics, false);
++        RequireConfig("WXL_ITEM_PHYSICS_BELTS", L"0");
++        Require(LoadClientLocalSettings(), "reload belt physics settings");
++        Require(!beltPhysics.enabled, "belt physics preference did not reload");
++        ClickFeature(beltPhysics, true);
++        RequireConfig("WXL_ITEM_PHYSICS_BELTS", L"1");
+         RECT soundOptionArea{};
+         GetWindowRect(g_castFailureSoundOption.control, &soundOptionArea);
+         MapWindowPoints(nullptr, g_window, reinterpret_cast<POINT*>(&soundOptionArea), 2);

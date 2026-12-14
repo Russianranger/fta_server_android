@@ -1,0 +1,184 @@
+{
+  "format": "MD20 v264",
+  "allowed_byte_range_inclusive": [
+    "0xA0",
+    "0xBB"
+  ],
+  "source_archive": "G:\\WoW Stuff\\ChromieCraft_3.3.5a\\Data\\patch-ZB.mpq",
+  "models": [
+    {
+      "member": "Character/BloodElf/Female/BloodElfFemale_hd.m2",
+      "before_sha256": "69f872ab6cd0ac4a314e824cb665aaf3609629d5ca41dbd9a0f5b88ea9b8227a",
+      "after_sha256": "c6abd522857c2e344b6624e9ff1a50bf805534af8989e7982de3f4a0c39ac21a",
+      "wrath_donor": {
+        "archive": "patch-3.MPQ",
+        "member": "Character/BloodElf/Female/BloodElfFemale.m2",
+        "sha256": "37c8e03e551e3020a74e249b8c7858c4c30a66a113f3733c615aac636280a5ed"
+      },
+      "wrath_bounds_hex": "18faa1bf6030a4bfd18966bfe185fe3f6782943f5ceb36402c723240",
+      "before_bounds": [
+        -8.990147590637207,
+        -9.654905319213867,
+        -0.9213246703147888,
+        9.162842750549316,
+        9.55344009399414,
+        8.70976734161377,
+        15.523136138916016
+      ],
+      "after_bounds": [
+        -1.2654447555541992,
+        -1.2827262878417969,
+        -0.9005404114723206,
+        1.988460659980774,
+        1.1602295637130737,
+        2.8581151962280273,
+        2.7882184982299805
+      ]
+    },
+    {
+      "member": "Character/BloodElf/Male/BloodElfMale_hd.m2",
+      "before_sha256": "4a8c75d2bd64de880cc509f2d98cbbafe1a26f89509184c96a84afca3ba527d5",
+      "after_sha256": "89ed8ec4cf59736944913c677a751744dbc8155b20bcc53c91461f823eccbcab",
+      "wrath_donor": {
+        "archive": "patch-3.MPQ",
+        "member": "Character/BloodElf/Male/BloodElfMale.m2",
+        "sha256": "9ecb63d46a6c1068fc35e3bae554102cd24d712e816d561867d4dffe48bd5aa4"
+      },
+      "wrath_bounds_hex": "f086f0bfe2f805c089a551bfa24b1c404c850240255e73404ad47540",
+      "before_bounds": [
+        -9.55357551574707,
+        -10.38237190246582,
+        -0.9790313243865967,
+        9.958221435546875,
+        10.33034610748291,
+        8.847552299499512,
+        16.506107330322266
+      ],
+      "after_bounds": [
+        -1.8791179656982422,
+        -2.093315601348877,
+        -0.8189321160316467,
+        2.4421162605285645,
+        2.0393857955932617,
+        3.8026211261749268,
+        3.8410820960998535
+      ]
+    },
+    {
+      "member": "Character/HighElfPlayer/Female/HighElfFemale_hd.m2",
+      "before_sha256": "34182c88effffd84e00c6afc874cc41552a02f7e9624aac49c44220eb9788075",
+      "after_sha256": "777e0d984ef4f0e41e034d43d88d25fdc131342b5674ba243680e78ed14b5bc0",
+      "wrath_donor": {
+        "archive": "patch-3.MPQ",
+        "member": "Character/BloodElf/Female/BloodElfFemale.m2",
+        "sha256": "37c8e03e551e3020a74e249b8c7858c4c30a66a113f3733c615aac636280a5ed"
+      },
+      "wrath_bounds_hex": "18faa1bf6030a4bfd18966bfe185fe3f6782943f5ceb36402c723240",
+      "before_bounds": [
+        -8.990147590637207,
+        -9.654905319213867,
+        -0.9213246703147888,
+        9.162842750549316,
+        9.55344009399414,
+        8.70976734161377,
+        15.523136138916016
+      ],
+      "after_bounds": [
+        -1.2654447555541992,
+        -1.2827262878417969,
+        -0.9005404114723206,
+        1.988460659980774,
+        1.1602295637130737,
+        2.8581151962280273,
+        2.7882184982299805
+      ]
+    },
+    {
+      "member": "Character/HighElfPlayer/Male/HighElfMale_hd.m2",
+      "before_sha256": "a25ecdf137833c53eda778538cdcd4a9493097f48ce6c6c41bbfc6be14a02de1",
+      "after_sha256": "ddb74e4bcff973d4d561e76eea9aef6948ad74432fb2ae4da095c635dfa7e073",
+      "wrath_donor": {
+        "archive": "patch-3.MPQ",
+        "member": "Character/BloodElf/Male/BloodElfMale.m2",
+        "sha256": "9ecb63d46a6c1068fc35e3bae554102cd24d712e816d561867d4dffe48bd5aa4"
+      },
+      "wrath_bounds_hex": "f086f0bfe2f805c089a551bfa24b1c404c850240255e73404ad47540",
+      "before_bounds": [
+        -9.55357551574707,
+        -10.38237190246582,
+        -0.9790313243865967,
+        9.958221435546875,
+        10.33034610748291,
+        8.847552299499512,
+        16.506107330322266
+      ],
+      "after_bounds": [
+        -1.8791179656982422,
+        -2.093315601348877,
+        -0.8189321160316467,
+        2.4421162605285645,
+        2.0393857955932617,
+        3.8026211261749268,
+        3.8410820960998535
+      ]
+    },
+    {
+      "member": "Character/VoidElfPlayer/Female/voidelffemale.m2",
+      "before_sha256": "77454ea510c1e0918b34acb633a6f4360116a2e6d59e57519960c78d746b9679",
+      "after_sha256": "d2aa2f3bdbc1f78b48eccc0bc5e868190505eafa8339f68097cf93ba75bd2fbd",
+      "wrath_donor": {
+        "archive": "patch-3.MPQ",
+        "member": "Character/BloodElf/Female/BloodElfFemale.m2",
+        "sha256": "37c8e03e551e3020a74e249b8c7858c4c30a66a113f3733c615aac636280a5ed"
+      },
+      "wrath_bounds_hex": "18faa1bf6030a4bfd18966bfe185fe3f6782943f5ceb36402c723240",
+      "before_bounds": [
+        -8.991277694702148,
+        -9.6480073928833,
+        -0.920777440071106,
+        9.148509979248047,
+        9.545907974243164,
+        8.576355934143066,
+        9.6480073928833
+      ],
+      "after_bounds": [
+        -1.2654447555541992,
+        -1.2827262878417969,
+        -0.9005404114723206,
+        1.988460659980774,
+        1.1602295637130737,
+        2.8581151962280273,
+        2.7882184982299805
+      ]
+    },
+    {
+      "member": "Character/VoidElfPlayer/Male/voidelfmale.m2",
+      "before_sha256": "0b648b2092bc8c2b280b36e2b23353d7e4e7d20b3b4e9fc8bd522e851a5084da",
+      "after_sha256": "b1e7e5040ab483f49ce569ff27932e0f39f69b9faab88b945567d348436f6d4e",
+      "wrath_donor": {
+        "archive": "patch-3.MPQ",
+        "member": "Character/BloodElf/Male/BloodElfMale.m2",
+        "sha256": "9ecb63d46a6c1068fc35e3bae554102cd24d712e816d561867d4dffe48bd5aa4"
+      },
+      "wrath_bounds_hex": "f086f0bfe2f805c089a551bfa24b1c404c850240255e73404ad47540",
+      "before_bounds": [
+        -9.327873229980469,
+        -9.864219665527344,
+        -0.9784839153289795,
+        9.212305068969727,
+        9.740702629089355,
+        8.682723045349121,
+        9.864219665527344
+      ],
+      "after_bounds": [
+        -1.8791179656982422,
+        -2.093315601348877,
+        -0.8189321160316467,
+        2.4421162605285645,
+        2.0393857955932617,
+        3.8026211261749268,
+        3.8410820960998535
+      ]
+    }
+  ]
+}

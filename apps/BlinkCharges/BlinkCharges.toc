@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: BlinkCharges
+## Author: Custom
+## Version: 1.0.1
+## Notes: Shows custom Blink charge count on stock and ElvUI action buttons.
+## OptionalDeps: ElvUI
+## SavedVariablesPerCharacter: BlinkChargesDB
+BlinkCharges.lua

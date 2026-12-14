@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "bounds_region": [160, 188],
+  "models": [
+    {
+      "member": "Character/NightElf/Female/NightElfFemale_hd.m2",
+      "bytes": 21584848,
+      "before_sha256": "46d5e37ef58422837592eab70a0f5308b73f332252a7d8b93fbbfb3a3e19a80d",
+      "before_bounds_hex": "787a16c171f022c1dca780bff2bc1b4104d92141f5c30e419d668041",
+      "method": "stock_wrath_bounds",
+      "donor_member": "Character/NightElf/Female/NightElfFemale.m2",
+      "donor_sha256": "33ca943dc11a49774bc57f1398a81ba6f813c6233770005cdcb1b1c33e14c1eb",
+      "after_bounds_hex": "a45625c0f816dbbf1db959bf58c92740a983e93f074d5d4010697640",
+      "after_sha256": "4d3a2028a46bb143cd9ee5fa91cbccb36138b82cf9668115bb43e11545897fcd"
+    },
+    {
+      "member": "Character/NightElf/Male/NightElfMale_hd.m2",
+      "bytes": 17012192,
+      "before_sha256": "5a6176f26aa53384f4956a61bf06b8949630693fa87833b1477bb027d9e05cc5",
+      "before_bounds_hex": "68751cc134a62bc150aa86bf8d1e264186892b4143a01341e85d8641",
+      "method": "stock_wrath_bounds",
+      "donor_member": "Character/NightElf/Male/NightElfMale.m2",
+      "donor_sha256": "7a952dcce6bf1f8e1adf065788676fc213ec1a631dc88316836c9b693e408185",
+      "after_bounds_hex": "f043cebf3a7abcbf59746ebf4261f23faad4cd3f1e8f404096e73d40",
+      "after_sha256": "5ba3d1e10b78c909b83ddd48e64a3d05612605b149880ab3dd07c26ab790c3cd"
+    },
+    {
+      "member": "Character/Tauren/Female/TaurenFemale_hd.m2",
+      "bytes": 20135984,
+      "before_sha256": "1e905c9dcac3134134b04549019985253a15f59e095a3b3cb0de9262621d9dfc",
+      "before_bounds_hex": "b6238fc0da0c28c00f5771bfc410644088021d402d45a1404b87b240",
+      "method": "previous_15_percent_repair_times_0.75",
+      "scale": 0.75,
+      "original_scale": 0.6375,
+      "after_bounds_hex": "91b556c04713fcbf4b0135bf930c2b40cc83eb3fc4e7714078e58540",
+      "after_sha256": "35e0bb2d6a87e036cfc5e00f063112b9501d69bc17f94cfc6d96a7665a5d3d41"
+    },
+    {
+      "member": "Character/Tauren/Male/TaurenMale_hd.m2",
+      "bytes": 22031712,
+      "before_sha256": "473fcba8dcc6f63247b179e4f10b213303c051320c6532b3321b96145bbf1365",
+      "before_bounds_hex": "9ed068c0a6ca41c028969fbf03da8440914235405b27ad4012d3ae40",
+      "method": "previous_15_percent_repair_times_0.75",
+      "scale": 0.75,
+      "original_scale": 0.6375,
+      "after_bounds_hex": "769c2ec0fc5711c03c616fbf04474740edf1074084dd81404e1e8340",
+      "after_sha256": "504d22454c0b2cccc0e281ef793c0243232e815aca770a1b565aed4e903604a6"
+    }
+  ]
+}

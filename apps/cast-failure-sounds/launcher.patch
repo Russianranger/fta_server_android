@@ -1,0 +1,279 @@
+--- a/Launcher/src/main.cpp
++++ b/Launcher/src/main.cpp
+@@ -100,6 +100,7 @@
+ constexpr int ID_VISUAL_OBJECT_DISTANCE_SLIDER = 1062;
+ constexpr int ID_VISUAL_LOOT_BEAM = 1063;
+ constexpr int ID_VISUAL_TREE_WIND = 1064;
++constexpr int ID_MUTE_CAST_FAILURE_SOUNDS = 1065;
+ 
+ constexpr wchar_t DEFAULT_DXVK_BACKEND_PATH[] =
+     L"Utils\\WarcraftXL\\backends\\dxvk\\d3d9.dll";
+@@ -253,6 +254,10 @@
+     { L"Grass Motion", "wxl_grass_motion_enabled", L"WXL_GRASS_MOTION",
+         ID_FEATURE_GRASS_MOTION, nullptr, true }
+ }};
++ClientFeatureOption g_castFailureSoundOption = {
++    L"Mute casting failure sounds", "wxl_mute_cast_failure_sounds", L"WXL_MUTE_CAST_FAILURE_SOUNDS",
++    ID_MUTE_CAST_FAILURE_SOUNDS, nullptr, false, false
++};
+ std::array<ClientFeatureOption, 16> g_visualFeatures = {{
+     { L"Modern water", "wxl_modern_water_enabled", L"WXL_MODERN_WATER",
+         ID_VISUAL_MODERN_WATER, nullptr, true },
+@@ -1356,6 +1361,9 @@
+ 
+ void CaptureWarcraftXlControlState()
+ {
++    if (g_castFailureSoundOption.control)
++        g_castFailureSoundOption.enabled =
++            SendMessageW(g_castFailureSoundOption.control, BM_GETCHECK, 0, 0) == BST_CHECKED;
+     if (g_performanceProfilingCheckbox)
+     {
+         g_performanceProfilingEnabled =
+@@ -1402,7 +1410,7 @@
+         return false;
+ 
+     std::vector<ClientConfigUpdate> updates;
+-    updates.reserve(34);
++    updates.reserve(35);
+     // Required for the fixed ZA/ZB modern-asset mount scope, not optional extras.
+     updates.push_back({ "WXL_MODERN_ASSETS", L"1" });
+     updates.push_back({ "WXL_BACK_SHEATH_FLIP", L"1" });
+@@ -1410,6 +1418,7 @@
+     updates.push_back({ "WXL_CLIENT_ASSET_PROFILE", BooleanConfigValue(g_performanceProfilingEnabled) });
+     updates.push_back({ "WXL_IPC_PROFILE", BooleanConfigValue(g_performanceProfilingEnabled) });
+     updates.push_back({ "WXL_HOST_PROFILE", BooleanConfigValue(g_performanceProfilingEnabled) });
++    updates.push_back({ "WXL_MUTE_CAST_FAILURE_SOUNDS", BooleanConfigValue(g_castFailureSoundOption.enabled) });
+     for (ClientFeatureOption const& feature : g_clientFeatures)
+         updates.push_back({ ToUtf8(feature.environmentName), BooleanConfigValue(feature.enabled) });
+     updates.push_back({ "WXL_VISUAL_ENVIRONMENT", BooleanConfigValue(VisualEnvironmentEnabled()) });
+@@ -1430,6 +1439,7 @@
+ 
+ void LoadLegacyWarcraftXlSettings()
+ {
++    g_castFailureSoundOption.enabled = false;
+     g_performanceProfilingEnabled = ReadSetting("wxl_performance_profiling_enabled") == L"1";
+     g_fogDensityPercent = 50;
+     g_shadowDistancePercent = 100;
+@@ -1471,6 +1481,9 @@
+     {
+         needsMigration = true;
+     }
++
++    if (!WarcraftXlConfigBool("WXL_MUTE_CAST_FAILURE_SOUNDS", g_castFailureSoundOption.enabled))
++        needsMigration = true;
+ 
+     for (ClientFeatureOption& feature : g_clientFeatures)
+     {
+@@ -1651,6 +1664,9 @@
+     RefreshFogDensityControls();
+     RefreshShadowDistanceControls();
+     RefreshDrawDistanceControls();
++    if (g_castFailureSoundOption.control)
++        SendMessageW(g_castFailureSoundOption.control, BM_SETCHECK,
++            g_castFailureSoundOption.enabled ? BST_CHECKED : BST_UNCHECKED, 0);
+     if (g_performanceProfilingCheckbox)
+         SendMessageW(g_performanceProfilingCheckbox, BM_SETCHECK,
+             g_performanceProfilingEnabled ? BST_CHECKED : BST_UNCHECKED, 0);
+@@ -1658,6 +1674,8 @@
+ 
+ ClientFeatureOption* FindClientFeature(int controlId)
+ {
++    if (controlId == g_castFailureSoundOption.controlId)
++        return &g_castFailureSoundOption;
+     for (ClientFeatureOption& feature : g_clientFeatures)
+     {
+         if (feature.controlId == controlId)
+@@ -1883,7 +1901,8 @@
+                     break;
+                 }
+             }
+-            if (IsEnvironmentVariable(value, L"WXL_BACK_SHEATH_FLIP") ||
++            if (IsEnvironmentVariable(value, L"WXL_MUTE_CAST_FAILURE_SOUNDS") ||
++                IsEnvironmentVariable(value, L"WXL_BACK_SHEATH_FLIP") ||
+                 IsEnvironmentVariable(value, L"WXL_MODERN_ASSETS") ||
+                 IsEnvironmentVariable(value, L"WXL_ASSET_HOST") ||
+                 IsEnvironmentVariable(value, L"WXL_CLIENT_ASSET_PROFILE") ||
+@@ -1915,6 +1934,8 @@
+     AppendEnvironmentVariable(environment, L"WXL_CLIENT_ASSET_PROFILE", profilingValue);
+     AppendEnvironmentVariable(environment, L"WXL_IPC_PROFILE", profilingValue);
+     AppendEnvironmentVariable(environment, L"WXL_HOST_PROFILE", profilingValue);
++    AppendEnvironmentVariable(environment, L"WXL_MUTE_CAST_FAILURE_SOUNDS",
++        BooleanConfigValue(g_castFailureSoundOption.enabled));
+     for (ClientFeatureOption const& feature : g_clientFeatures)
+     {
+         AppendEnvironmentVariable(environment, feature.environmentName,
+@@ -3220,6 +3241,9 @@
+         case ID_FEATURE_UNIT_OVERLAYS: return L"Shows WarcraftXL's extra information overlays for units.";
+         case ID_FEATURE_QUEST_RENDERING: return L"Enables WarcraftXL's enhanced quest display.";
+         case ID_FEATURE_GRASS_MOTION: return L"Animates supported grass and vegetation.";
++        case ID_MUTE_CAST_FAILURE_SOUNDS:
++            return L"Mutes failed-cast and cooldown fizzles. Keeps spoken errors, normal spell sounds, "
++                L"and interface clicks. Fully restart WoW to apply.";
+         default: return nullptr;
+     }
+ }
+@@ -3722,7 +3746,9 @@
+     addFeatureCheckbox(g_clientFeatures[1], 344, FEATURE_SECTION_TOP + 62, 270);
+     addFeatureCheckbox(g_clientFeatures[2], 44, FEATURE_SECTION_TOP + 92, 270);
+     addFeatureCheckbox(g_clientFeatures[3], 344, FEATURE_SECTION_TOP + 92, 270);
+-    AddControl(L"STATIC", L"Back Sheath Flip is always enabled.", SS_LEFT, 44, FEATURE_SECTION_TOP + 122, 540, 24);
++    addFeatureCheckbox(g_castFailureSoundOption, 44, FEATURE_SECTION_TOP + 122, 292);
++    AddControl(L"STATIC", L"Back Sheath Flip is always enabled.", SS_LEFT,
++        344, FEATURE_SECTION_TOP + 122, 292, 24);
+     AddControl(L"BUTTON", L"DISABLE ALL EXTRAS", BS_OWNERDRAW,
+         44, FEATURE_SECTION_TOP + 156, 270, 36, ID_FEATURE_DISABLE_ALL);
+     g_performanceProfilingCheckbox = AddControl(L"BUTTON", L"Collect performance timing data",
+@@ -3783,6 +3809,7 @@
+                 case ID_FEATURE_UNIT_OVERLAYS:
+                 case ID_FEATURE_QUEST_RENDERING:
+                 case ID_FEATURE_GRASS_MOTION:
++                case ID_MUTE_CAST_FAILURE_SOUNDS:
+                 case ID_VISUAL_MODERN_WATER:
+                 case ID_VISUAL_MULTISAMPLING:
+                 case ID_VISUAL_DENSITY_VARIATION:
+--- a/Launcher/README.md
++++ b/Launcher/README.md
+@@ -45,6 +45,8 @@
+   Windows client launch, plus allow MSAA with water and fog when the renderer can copy multisampled depth;
+ - independently disable four optional WarcraftXL subsystems for every launch of the Windows client,
+   or disable all four at once without changing the water/atmosphere controls or Modern Assets;
++- mute casting failure and cooldown fizzle sounds with a separate checkbox; spoken errors, ordinary
++  spell audio, and interface sounds keep their existing settings;
+ - keep WarcraftXL performance timing collection off by default, with one troubleshooting switch controlling
+   the client asset, client-to-host IPC, and asset-host timing collectors together.
+ - open the official Pizza Hut site from the intentionally unserious `ORDER PIZZA` button.
+@@ -54,7 +56,8 @@
+ `DinklepackLauncher.conf` beside the launcher. Windows and Linux use separate client-path keys, so a
+ shared pack can remember an appropriate location for each operating system. On Windows, the selected
+ backend, Modern Assets and its host, the optional WarcraftXL features, water/atmosphere controls,
+-performance timing, DXVK profile/cache paths, and MPQ-control metadata are stored in the client-root `WarcraftXL.cfg`.
++performance timing, casting failure sounds, DXVK profile/cache paths, and MPQ-control metadata are stored
++in the client-root `WarcraftXL.cfg`.
+ `WTF\Config.wtf` remains authoritative for display mode, MSAA, VSync, resolution, and refresh rate. Client-local values are
+ read first; missing values are migrated once from the old launcher settings. The launcher continues
+ to pass matching child-process environment values for compatibility, while opening `Wow.exe` directly
+@@ -234,4 +237,4 @@
+ VISUALS OFF and RESET VISUALS return both sliders to 100%.
+ 
+ **Loot beams** and **Tree wind** have separate toggles in Lighting & Optional Effects.
+-They are saved per client as `WXL_LOOT_BEAM` and `WXL_TREE_WIND`; both require a full WoW restart.+They are saved per client as `WXL_LOOT_BEAM` and `WXL_TREE_WIND`; both require a full WoW restart.
+--- a/Launcher/tests/LauncherVisualOptionsTests.cpp
++++ b/Launcher/tests/LauncherVisualOptionsTests.cpp
+@@ -202,6 +202,8 @@
+             "SunScatter=2.75\nGodRays=0.37\nLocalLightIntensity=1.4\nGroundFog=0.44\n"),
+             "write old client configuration");
+         Require(LoadClientLocalSettings(), "default config migration");
++        RequireConfig("WXL_MUTE_CAST_FAILURE_SOUNDS", L"0");
++        Require(!g_castFailureSoundOption.enabled, "cast failure mute must be opt-in");
+         RequireVisualDefaults();
+         RequirePreservedConfig();
+         RequireConfig("WXL_VISUAL_ENVIRONMENT", L"1");
+@@ -275,6 +277,14 @@
+         Require(g_tooltip != nullptr && IsWindow(g_tooltip), "mouseover tooltip window missing");
+         Require(SendMessageW(g_tooltip, TTM_GETTOOLCOUNT, 0, 0) >= 26,
+             "visual or WarcraftXL feature tooltips missing");
++        Require(GetDlgItem(g_window, ID_MUTE_CAST_FAILURE_SOUNDS) == g_castFailureSoundOption.control,
++            "cast failure sound checkbox missing");
++        RECT soundOptionArea{};
++        GetWindowRect(g_castFailureSoundOption.control, &soundOptionArea);
++        MapWindowPoints(nullptr, g_window, reinterpret_cast<POINT*>(&soundOptionArea), 2);
++        Require(soundOptionArea.top >= FEATURE_SECTION_TOP - CLIENT_LAYOUT_OFFSET &&
++            soundOptionArea.bottom <= FEATURE_SECTION_BOTTOM - CLIENT_LAYOUT_OFFSET,
++            "cast failure sound checkbox outside feature panel");
+         Require(g_fogDensitySlider != nullptr && GetDlgItem(g_window, ID_VISUAL_FOG_DENSITY_SLIDER) ==
+             g_fogDensitySlider, "fog slider missing");
+         Require(SendMessageW(g_fogDensitySlider, TBM_GETPOS, 0, 0) == 50,
+@@ -408,6 +418,34 @@
+         Require(LoadClientLocalSettings(), "draw original-client load");
+         Require(g_grassDistancePercent == 125 && g_objectDistancePercent == 200, "draw preferences lost");
+         RefreshClientSettingControls();
++        // The audio choice persists per client, including when Wow.exe is opened directly.
++        ClickFeature(g_castFailureSoundOption, true);
++        Require(LoadClientLocalSettings(), "reload cast failure mute");
++        Require(g_castFailureSoundOption.enabled, "cast failure mute did not persist");
++        g_clientRoot = clientB.wstring();
++        Require(LoadClientLocalSettings(), "switch audio preference to second client");
++        Require(!g_castFailureSoundOption.enabled, "audio preference leaked between clients");
++        g_clientRoot = clientA.wstring();
++        Require(LoadClientLocalSettings(), "restore original client's audio preference");
++        Require(g_castFailureSoundOption.enabled, "original client's audio preference lost");
++        RefreshClientSettingControls();
++        Require(SendMessageW(g_castFailureSoundOption.control, BM_GETCHECK, 0, 0) == BST_CHECKED,
++            "audio checkbox does not reflect selected client");
++        SetEnvironmentVariableW(L"WXL_MUTE_CAST_FAILURE_SOUNDS", L"0");
++        std::vector<wchar_t> audioEnvironment = CreateClientEnvironment();
++        unsigned audioKeys = 0;
++        for (wchar_t const* entry = audioEnvironment.data(); *entry; entry += std::wcslen(entry) + 1)
++        {
++            if (IsEnvironmentVariable(entry, L"WXL_MUTE_CAST_FAILURE_SOUNDS"))
++            {
++                ++audioKeys;
++                Require(std::wstring(entry) == L"WXL_MUTE_CAST_FAILURE_SOUNDS=1",
++                    "inherited audio setting overrode selected client");
++            }
++        }
++        SetEnvironmentVariableW(L"WXL_MUTE_CAST_FAILURE_SOUNDS", nullptr);
++        Require(audioKeys == 1, "cast failure mute environment key missing or duplicated");
++
+         // Each new checkbox saves independently through real WM_COMMAND dispatch.
+         for (std::size_t index = 5; index < g_visualFeatures.size(); ++index)
+         {
+@@ -416,6 +454,7 @@
+             RequirePreservedConfig();
+         }
+         WindowProcedure(g_window, WM_COMMAND, MAKEWPARAM(ID_VISUAL_DISABLE_ALL, BN_CLICKED), 0);
++        RequireConfig("WXL_MUTE_CAST_FAILURE_SOUNDS", L"1");
+         for (ClientFeatureOption const& feature : g_visualFeatures)
+             RequireConfig(ToUtf8(feature.environmentName).c_str(), FeatureConfigValue(feature).c_str());
+         RequireConfig("WXL_FOG_DENSITY_SCALE", L"1");
+@@ -516,12 +555,16 @@
+         RequireConfig("WXL_VISUAL_ENVIRONMENT", L"0");
+ 
+         WindowProcedure(g_window, WM_COMMAND, MAKEWPARAM(ID_FEATURE_DISABLE_ALL, BN_CLICKED), 0);
++        RequireConfig("WXL_MUTE_CAST_FAILURE_SOUNDS", L"1");
+         for (ClientFeatureOption const& feature : g_clientFeatures)
+             RequireConfig(ToUtf8(feature.environmentName).c_str(), L"0");
+         g_performanceProfilingEnabled = true;
+         SendMessageW(g_performanceProfilingCheckbox, BM_SETCHECK, BST_CHECKED, 0);
+         Require(SavePerformanceProfilingSetting(false), "set profiling before reset");
+         WindowProcedure(g_window, WM_COMMAND, MAKEWPARAM(ID_VISUAL_RESET_DEFAULTS, BN_CLICKED), 0);
++        RequireConfig("WXL_MUTE_CAST_FAILURE_SOUNDS", L"1");
++        ClickFeature(g_castFailureSoundOption, false);
++        RequireConfig("WXL_MUTE_CAST_FAILURE_SOUNDS", L"0");
+         RequireVisualDefaults();
+         Require(SendMessageW(g_fogDensitySlider, TBM_GETPOS, 0, 0) == 50,
+             "reset visuals did not refresh fog slider");
+--- a/Launcher/CMakeLists.txt
++++ b/Launcher/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ cmake_minimum_required(VERSION 3.20)
+ 
+-project(DinklepackLauncher VERSION 1.8.32 LANGUAGES CXX)
++project(DinklepackLauncher VERSION 1.8.33 LANGUAGES CXX)
+ 
+ option(DINKLE_CLIENT_ONLY "Build the standalone Windows client launcher" OFF)
+ 
+--- a/Launcher/src/DinklepackLauncher.rc
++++ b/Launcher/src/DinklepackLauncher.rc
+@@ -5,8 +5,8 @@
+ 1 RT_MANIFEST "DinklepackLauncher.manifest"
+ 
+ 1 VERSIONINFO
+- FILEVERSION 1,8,32,0
+- PRODUCTVERSION 1,8,32,0
++ FILEVERSION 1,8,33,0
++ PRODUCTVERSION 1,8,33,0
+  FILEFLAGSMASK 0x3fL
+ #ifdef _DEBUG
+  FILEFLAGS VS_FF_DEBUG
+@@ -33,8 +33,8 @@
+             VALUE "OriginalFilename", "DinklepackLauncher.exe\0"
+             VALUE "ProductName", "From the Ashes - Dinklepack Server Launcher\0"
+ #endif
+-            VALUE "FileVersion", "1.8.32\0"
+-            VALUE "ProductVersion", "1.8.32\0"
++            VALUE "FileVersion", "1.8.33\0"
++            VALUE "ProductVersion", "1.8.33\0"
+         END
+     END
+     BLOCK "VarFileInfo"

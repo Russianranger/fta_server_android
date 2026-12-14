@@ -1,0 +1,2290 @@
+{
+  "sound_entries_strings": [
+    {
+      "id": 7097,
+      "field": 23,
+      "old": "Sound\\Music\\ZoneMusic\\BarrenDry",
+      "new": "sound\\music"
+    },
+    {
+      "id": 7097,
+      "field": 3,
+      "old": "orgrimmar01-zone.mp3",
+      "new": "citymusic\\orgrimmar\\orgrimmar01-zone.mp3"
+    },
+    {
+      "id": 7097,
+      "field": 4,
+      "old": "Thunderbluff Walking 03.mp3",
+      "new": "citymusic\\thunderbluff\\thunderbluff walking 03.mp3"
+    },
+    {
+      "id": 7097,
+      "field": 5,
+      "old": "orgrimmar02-zone.mp3",
+      "new": "citymusic\\orgrimmar\\orgrimmar02-zone.mp3"
+    },
+    {
+      "id": 7097,
+      "field": 6,
+      "old": "DayBarrenDry03.mp3",
+      "new": "zonemusic\\barrendry\\daybarrendry03.mp3"
+    },
+    {
+      "id": 8014,
+      "field": 23,
+      "old": "Sound\\Music\\ZoneMusic\\CursedLand",
+      "new": "sound\\music"
+    },
+    {
+      "id": 8014,
+      "field": 3,
+      "old": "CursedLand01.mp3",
+      "new": "zonemusic\\cursedland\\cursedland01.mp3"
+    },
+    {
+      "id": 8014,
+      "field": 4,
+      "old": "CursedLand02.mp3",
+      "new": "zonemusic\\cursedland\\cursedland02.mp3"
+    },
+    {
+      "id": 8014,
+      "field": 5,
+      "old": "battle05.mp3",
+      "new": "musical moments\\battle\\battle05.mp3"
+    },
+    {
+      "id": 8014,
+      "field": 6,
+      "old": "CursedLand03.mp3",
+      "new": "zonemusic\\cursedland\\cursedland03.mp3"
+    },
+    {
+      "id": 8014,
+      "field": 7,
+      "old": "CursedLand04.mp3",
+      "new": "zonemusic\\cursedland\\cursedland04.mp3"
+    },
+    {
+      "id": 8014,
+      "field": 8,
+      "old": "battle06.mp3",
+      "new": "musical moments\\battle\\battle06.mp3"
+    },
+    {
+      "id": 8014,
+      "field": 9,
+      "old": "CursedLand05.mp3",
+      "new": "zonemusic\\cursedland\\cursedland05.mp3"
+    },
+    {
+      "id": 8014,
+      "field": 10,
+      "old": "CursedLand06.mp3",
+      "new": "zonemusic\\cursedland\\cursedland06.mp3"
+    },
+    {
+      "id": 10730,
+      "field": 23,
+      "old": "Sound\\Music\\ZoneMusic",
+      "new": "sound\\music\\zonemusic\\hellfirepeninsula"
+    },
+    {
+      "id": 10730,
+      "field": 3,
+      "old": "HellfirePeninsula\\HE_CitadelDemonWalkUni01.mp3",
+      "new": "he_citadeldemonwalkuni01.mp3"
+    },
+    {
+      "id": 10730,
+      "field": 4,
+      "old": "HellfirePeninsula\\HE_CitadelDemonWalkUni02.mp3",
+      "new": "he_citadeldemonwalkuni02.mp3"
+    },
+    {
+      "id": 10730,
+      "field": 5,
+      "old": "BladesEdge\\BL_HE_OgreWalkUni01.mp3",
+      "new": "bl_he_ogrewalkuni01.mp3"
+    },
+    {
+      "id": 10730,
+      "field": 6,
+      "old": "BladesEdge\\BL_HE_OgreWalkUni02.mp3",
+      "new": "bl_he_ogrewalkuni02.mp3"
+    },
+    {
+      "id": 22247,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22248,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22250,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22252,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22253,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22260,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22262,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22268,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22269,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22270,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22271,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22272,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22273,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22280,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22284,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22285,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22288,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22289,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22292,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22293,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22294,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22295,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22303,
+      "field": 23,
+      "old": "sound\\music\\zonemusic\\mountain",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22303,
+      "field": 8,
+      "old": "daymountain01.mp3",
+      "new": "zonemusic\\mountain\\daymountain01.mp3"
+    },
+    {
+      "id": 22303,
+      "field": 9,
+      "old": "daymountain02.mp3",
+      "new": "zonemusic\\mountain\\daymountain02.mp3"
+    },
+    {
+      "id": 22303,
+      "field": 10,
+      "old": "daymountain03.mp3",
+      "new": "zonemusic\\mountain\\daymountain03.mp3"
+    },
+    {
+      "id": 22304,
+      "field": 23,
+      "old": "sound\\music\\zonemusic\\mountain",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22304,
+      "field": 9,
+      "old": "nightmountain01.mp3",
+      "new": "zonemusic\\mountain\\nightmountain01.mp3"
+    },
+    {
+      "id": 22304,
+      "field": 10,
+      "old": "nightmountain02.mp3",
+      "new": "zonemusic\\mountain\\nightmountain02.mp3"
+    },
+    {
+      "id": 22304,
+      "field": 11,
+      "old": "nightmountain03.mp3",
+      "new": "zonemusic\\mountain\\nightmountain03.mp3"
+    },
+    {
+      "id": 22304,
+      "field": 12,
+      "old": "nightmountain04.mp3",
+      "new": "zonemusic\\mountain\\nightmountain04.mp3"
+    },
+    {
+      "id": 22307,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22315,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22316,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22356,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22357,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22552,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22552,
+      "field": 3,
+      "old": "mus_goblin_uu10.mp3",
+      "new": "cataclysm\\mus_goblin_uu10.mp3"
+    },
+    {
+      "id": 22552,
+      "field": 5,
+      "old": "mus_goblin_uu12.mp3",
+      "new": "cataclysm\\mus_goblin_uu12.mp3"
+    },
+    {
+      "id": 22558,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22559,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22561,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22563,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22565,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22567,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22569,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22588,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22588,
+      "field": 4,
+      "old": "mus_haunted_uu01.mp3",
+      "new": "cataclysm\\mus_haunted_uu01.mp3"
+    },
+    {
+      "id": 22590,
+      "field": 23,
+      "old": "sound\\music\\citymusic\\stormwind",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22590,
+      "field": 5,
+      "old": "stormwind04-zone.mp3",
+      "new": "citymusic\\stormwind\\stormwind04-zone.mp3"
+    },
+    {
+      "id": 22590,
+      "field": 6,
+      "old": "stormwind_highseas-moment.mp3",
+      "new": "citymusic\\stormwind\\stormwind_highseas-moment.mp3"
+    },
+    {
+      "id": 22592,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22595,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22596,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22597,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22598,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22599,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22600,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22601,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22603,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22604,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22623,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22627,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22629,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22631,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22637,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22645,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22646,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22651,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22655,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22656,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22658,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22664,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22666,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22668,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22668,
+      "field": 5,
+      "old": "mus_burningsteppes_gu01.mp3",
+      "new": "cataclysm\\mus_burningsteppes_gu01.mp3"
+    },
+    {
+      "id": 22668,
+      "field": 6,
+      "old": "mus_burningsteppes_gu02.mp3",
+      "new": "cataclysm\\mus_burningsteppes_gu02.mp3"
+    },
+    {
+      "id": 22668,
+      "field": 7,
+      "old": "mus_burningsteppes_gu03.mp3",
+      "new": "cataclysm\\mus_burningsteppes_gu03.mp3"
+    },
+    {
+      "id": 22668,
+      "field": 8,
+      "old": "mus_burningsteppes_gu04.mp3",
+      "new": "cataclysm\\mus_burningsteppes_gu04.mp3"
+    },
+    {
+      "id": 22669,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22673,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22675,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22682,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22683,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22684,
+      "field": 23,
+      "old": "sound\\music\\citymusic\\stormwind",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22684,
+      "field": 5,
+      "old": "stormwind_highseas-moment.mp3",
+      "new": "citymusic\\stormwind\\stormwind_highseas-moment.mp3"
+    },
+    {
+      "id": 22684,
+      "field": 6,
+      "old": "stormwind04-zone.mp3",
+      "new": "citymusic\\stormwind\\stormwind04-zone.mp3"
+    },
+    {
+      "id": 22690,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22691,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22693,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22695,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22696,
+      "field": 23,
+      "old": "sound\\music\\event",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22696,
+      "field": 3,
+      "old": "za_zulaman_amb10.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb10.mp3"
+    },
+    {
+      "id": 22696,
+      "field": 4,
+      "old": "za_zulaman_amb11.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb11.mp3"
+    },
+    {
+      "id": 22696,
+      "field": 5,
+      "old": "za_zulaman_amb12.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb12.mp3"
+    },
+    {
+      "id": 22696,
+      "field": 6,
+      "old": "za_zulaman_amb13.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb13.mp3"
+    },
+    {
+      "id": 22696,
+      "field": 7,
+      "old": "zfquiet1.mp3",
+      "new": "event\\zfquiet1.mp3"
+    },
+    {
+      "id": 22696,
+      "field": 8,
+      "old": "zfquiet2.mp3",
+      "new": "event\\zfquiet2.mp3"
+    },
+    {
+      "id": 22696,
+      "field": 9,
+      "old": "zfquiet7.mp3",
+      "new": "event\\zfquiet7.mp3"
+    },
+    {
+      "id": 22696,
+      "field": 10,
+      "old": "zfquietshort8.mp3",
+      "new": "event\\zfquietshort8.mp3"
+    },
+    {
+      "id": 22697,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22698,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22699,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22700,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22701,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22702,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22703,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22730,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22737,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22738,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22740,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22748,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22750,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22757,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22759,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22760,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22762,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22764,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22766,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22768,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22770,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22770,
+      "field": 3,
+      "old": "mus_haunted_uu01.mp3",
+      "new": "cataclysm\\mus_haunted_uu01.mp3"
+    },
+    {
+      "id": 22772,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22773,
+      "field": 23,
+      "old": "sound\\music\\citymusic\\undercity",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22773,
+      "field": 8,
+      "old": "undercity03-zone.mp3",
+      "new": "citymusic\\undercity\\undercity03-zone.mp3"
+    },
+    {
+      "id": 22779,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22786,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22789,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22790,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22793,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22794,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22797,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22798,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22799,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22808,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22812,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22818,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22820,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22825,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22826,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22829,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22829,
+      "field": 3,
+      "old": "naxxramashubbase1.mp3",
+      "new": "zonemusic\\naxxramas\\naxxramashubbase1.mp3"
+    },
+    {
+      "id": 22829,
+      "field": 4,
+      "old": "naxxramashubbase2.mp3",
+      "new": "zonemusic\\naxxramas\\naxxramashubbase2.mp3"
+    },
+    {
+      "id": 22833,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22839,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22849,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22855,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22857,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22858,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22859,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22860,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22863,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22864,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22866,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22868,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22873,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22875,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22876,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22877,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22878,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22879,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22880,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22881,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22882,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22884,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22886,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22906,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22907,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22911,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22930,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22932,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22935,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22936,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22951,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22951,
+      "field": 6,
+      "old": "mus_vashjirnagathrone_gu04.mp3",
+      "new": "cataclysm\\mus_vashjirnagathrone_gu04.mp3"
+    },
+    {
+      "id": 22953,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22960,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22964,
+      "field": 23,
+      "old": "sound\\music\\legion",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22964,
+      "field": 3,
+      "old": "mus_70_highmountain10_h.mp3",
+      "new": "legion\\mus_70_highmountain10_h.mp3"
+    },
+    {
+      "id": 22964,
+      "field": 5,
+      "old": "mus_70_highmountain5_h.mp3",
+      "new": "legion\\mus_70_highmountain5_h.mp3"
+    },
+    {
+      "id": 22964,
+      "field": 6,
+      "old": "mus_70_highmountain3_h.mp3",
+      "new": "legion\\mus_70_highmountain3_h.mp3"
+    },
+    {
+      "id": 22964,
+      "field": 7,
+      "old": "mus_70_highmountain2_h.mp3",
+      "new": "legion\\mus_70_highmountain2_h.mp3"
+    },
+    {
+      "id": 22965,
+      "field": 23,
+      "old": "sound\\music\\zonemusic\\cavernsoftime",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22965,
+      "field": 6,
+      "old": "ct_hyjalextwalkuni02.mp3",
+      "new": "zonemusic\\cavernsoftime\\ct_hyjalextwalkuni02.mp3"
+    },
+    {
+      "id": 22965,
+      "field": 7,
+      "old": "ct_hyjalextwalkuni06.mp3",
+      "new": "zonemusic\\cavernsoftime\\ct_hyjalextwalkuni06.mp3"
+    },
+    {
+      "id": 22965,
+      "field": 8,
+      "old": "ct_hyjalextwalkuni12.mp3",
+      "new": "zonemusic\\cavernsoftime\\ct_hyjalextwalkuni12.mp3"
+    },
+    {
+      "id": 22970,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22975,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22981,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22981,
+      "field": 6,
+      "old": "mus_vashjirnagathrone_gu04.mp3",
+      "new": "cataclysm\\mus_vashjirnagathrone_gu04.mp3"
+    },
+    {
+      "id": 22987,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22991,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22991,
+      "field": 3,
+      "old": "mus_twilighthighlands_gu03.mp3",
+      "new": "cataclysm\\mus_twilighthighlands_gu03.mp3"
+    },
+    {
+      "id": 22991,
+      "field": 4,
+      "old": "mus_twilighthighlands_gu04.mp3",
+      "new": "cataclysm\\mus_twilighthighlands_gu04.mp3"
+    },
+    {
+      "id": 22991,
+      "field": 7,
+      "old": "mus_twilightshammer_uu03.mp3",
+      "new": "cataclysm\\mus_twilightshammer_uu03.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 23,
+      "old": "sound\\music\\zonemusic\\zulaman",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22996,
+      "field": 3,
+      "old": "zfrally9.mp3",
+      "new": "event\\zfrally9.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 4,
+      "old": "zfquiet1.mp3",
+      "new": "event\\zfquiet1.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 5,
+      "old": "zfquiet2.mp3",
+      "new": "event\\zfquiet2.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 6,
+      "old": "zfquiet7.mp3",
+      "new": "event\\zfquiet7.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 7,
+      "old": "zfquietshort8.mp3",
+      "new": "event\\zfquietshort8.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 8,
+      "old": "za_zulaman_amb11.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb11.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 9,
+      "old": "za_zulaman_amb12.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb12.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 10,
+      "old": "za_zulaman_amb13.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb13.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 11,
+      "old": "za_zulaman_amb14.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb14.mp3"
+    },
+    {
+      "id": 22996,
+      "field": 12,
+      "old": "za_zulaman_amb15.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb15.mp3"
+    },
+    {
+      "id": 22998,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 22999,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23000,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23002,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23004,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23004,
+      "field": 4,
+      "old": "mus_vashjirnagathrone_gu03.mp3",
+      "new": "cataclysm\\mus_vashjirnagathrone_gu03.mp3"
+    },
+    {
+      "id": 23011,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23013,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23013,
+      "field": 3,
+      "old": "daydesert01.mp3",
+      "new": "zonemusic\\desert\\daydesert01.mp3"
+    },
+    {
+      "id": 23013,
+      "field": 4,
+      "old": "daydesert02.mp3",
+      "new": "zonemusic\\desert\\daydesert02.mp3"
+    },
+    {
+      "id": 23013,
+      "field": 5,
+      "old": "daydesert03.mp3",
+      "new": "zonemusic\\desert\\daydesert03.mp3"
+    },
+    {
+      "id": 23014,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23014,
+      "field": 3,
+      "old": "nightdesert01.mp3",
+      "new": "zonemusic\\desert\\nightdesert01.mp3"
+    },
+    {
+      "id": 23014,
+      "field": 4,
+      "old": "nightdesert02.mp3",
+      "new": "zonemusic\\desert\\nightdesert02.mp3"
+    },
+    {
+      "id": 23014,
+      "field": 5,
+      "old": "nightdesert03.mp3",
+      "new": "zonemusic\\desert\\nightdesert03.mp3"
+    },
+    {
+      "id": 23018,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23021,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23023,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23028,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23032,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23033,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23036,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23039,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23039,
+      "field": 3,
+      "old": "naxxramashubbase1.mp3",
+      "new": "zonemusic\\naxxramas\\naxxramashubbase1.mp3"
+    },
+    {
+      "id": 23039,
+      "field": 4,
+      "old": "naxxramashubbase2.mp3",
+      "new": "zonemusic\\naxxramas\\naxxramashubbase2.mp3"
+    },
+    {
+      "id": 23757,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 23780,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 24681,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 24681,
+      "field": 3,
+      "old": "za_zulaman_amb10.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb10.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 4,
+      "old": "za_zulaman_amb11.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb11.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 5,
+      "old": "za_zulaman_amb12.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb12.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 6,
+      "old": "za_zulaman_amb13.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb13.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 7,
+      "old": "za_zulaman_amb14.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb14.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 8,
+      "old": "za_zulaman_amb15.mp3",
+      "new": "zonemusic\\zulaman\\za_zulaman_amb15.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 9,
+      "old": "mus_41_za_altarbloodgod_uu02.mp3",
+      "new": "cataclysm\\mus_41_za_altarbloodgod_uu02.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 10,
+      "old": "mus_41_za_cacheofmadness_uu02.mp3",
+      "new": "cataclysm\\mus_41_za_cacheofmadness_uu02.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 11,
+      "old": "mus_41_za_templebethek_uu02.mp3",
+      "new": "cataclysm\\mus_41_za_templebethek_uu02.mp3"
+    },
+    {
+      "id": 24681,
+      "field": 12,
+      "old": "mus_41_za_thecoil_uu02.mp3",
+      "new": "cataclysm\\mus_41_za_thecoil_uu02.mp3"
+    },
+    {
+      "id": 26596,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    },
+    {
+      "id": 26597,
+      "field": 23,
+      "old": "sound\\music\\cataclysm",
+      "new": "sound\\music"
+    }
+  ],
+  "integer_fields": [
+    {
+      "table": "AreaTable",
+      "id": 1777,
+      "field": 8,
+      "old": 654,
+      "new": 223,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 13416,
+      "field": 7,
+      "old": 654,
+      "new": 205,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 75,
+      "field": 8,
+      "old": 658,
+      "new": 223,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 496,
+      "field": 8,
+      "old": 658,
+      "new": 214,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 860,
+      "field": 7,
+      "old": 32735,
+      "new": 22970,
+      "reason": "Intact music from the same zone playlist replaces a collided sound ID."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 895,
+      "field": 7,
+      "old": 32736,
+      "new": 23044,
+      "reason": "Intact music from the same zone playlist replaces a collided sound ID."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1132,
+      "field": 6,
+      "old": 32733,
+      "new": 6074,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1132,
+      "field": 7,
+      "old": 32733,
+      "new": 6074,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 12581,
+      "field": 7,
+      "old": 1133,
+      "new": 156,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 20327,
+      "field": 7,
+      "old": 1133,
+      "new": 156,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 12373,
+      "field": 7,
+      "old": 1133,
+      "new": 156,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 20505,
+      "field": 7,
+      "old": 1133,
+      "new": 156,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 14157,
+      "field": 7,
+      "old": 1133,
+      "new": 156,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 32656,
+      "field": 7,
+      "old": 1133,
+      "new": 156,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 15398,
+      "field": 7,
+      "old": 1133,
+      "new": 156,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 14041,
+      "field": 7,
+      "old": 1133,
+      "new": 0,
+      "reason": "Original WMO had no explicit music override; restore inherited area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 12261,
+      "field": 7,
+      "old": 1134,
+      "new": 0,
+      "reason": "Original WMO had no explicit music override; restore inherited area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 33442,
+      "field": 7,
+      "old": 1134,
+      "new": 235,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 431,
+      "field": 8,
+      "old": 1135,
+      "new": 228,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 2637,
+      "field": 8,
+      "old": 1135,
+      "new": 228,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 33255,
+      "field": 7,
+      "old": 1135,
+      "new": 228,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 35308,
+      "field": 7,
+      "old": 1135,
+      "new": 204,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1136,
+      "field": 6,
+      "old": 32741,
+      "new": 2901,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1136,
+      "field": 7,
+      "old": 32741,
+      "new": 2901,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1137,
+      "field": 6,
+      "old": 32742,
+      "new": 5294,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1137,
+      "field": 7,
+      "old": 32742,
+      "new": 5294,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1138,
+      "field": 6,
+      "old": 32743,
+      "new": 2523,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1138,
+      "field": 7,
+      "old": 32744,
+      "new": 2523,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1139,
+      "field": 6,
+      "old": 32745,
+      "new": 2524,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1139,
+      "field": 7,
+      "old": 32745,
+      "new": 2534,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1140,
+      "field": 6,
+      "old": 32746,
+      "new": 2524,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1140,
+      "field": 7,
+      "old": 32747,
+      "new": 2534,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1141,
+      "field": 6,
+      "old": 32748,
+      "new": 2523,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1141,
+      "field": 7,
+      "old": 32749,
+      "new": 2523,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "AreaTable",
+      "id": 328,
+      "field": 8,
+      "old": 1142,
+      "new": 192,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 598,
+      "field": 8,
+      "old": 1142,
+      "new": 227,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1143,
+      "field": 6,
+      "old": 32752,
+      "new": 2527,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1143,
+      "field": 7,
+      "old": 32752,
+      "new": 2537,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1144,
+      "field": 6,
+      "old": 32753,
+      "new": 2528,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1144,
+      "field": 7,
+      "old": 32753,
+      "new": 2538,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "AreaTable",
+      "id": 2245,
+      "field": 8,
+      "old": 1145,
+      "new": 223,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 33396,
+      "field": 7,
+      "old": 1145,
+      "new": 227,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 33476,
+      "field": 7,
+      "old": 1145,
+      "new": 227,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1146,
+      "field": 6,
+      "old": 32755,
+      "new": 2527,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1146,
+      "field": 7,
+      "old": 32755,
+      "new": 2537,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1148,
+      "field": 6,
+      "old": 32757,
+      "new": 4754,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1148,
+      "field": 7,
+      "old": 32757,
+      "new": 4755,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 20118,
+      "field": 7,
+      "old": 1149,
+      "new": 229,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 20997,
+      "field": 7,
+      "old": 1149,
+      "new": 229,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 29379,
+      "field": 7,
+      "old": 1149,
+      "new": 2,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 31068,
+      "field": 7,
+      "old": 1149,
+      "new": 227,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1150,
+      "field": 6,
+      "old": 32759,
+      "new": 5494,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1150,
+      "field": 7,
+      "old": 32759,
+      "new": 2535,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1151,
+      "field": 6,
+      "old": 32760,
+      "new": 6065,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1151,
+      "field": 7,
+      "old": 32760,
+      "new": 6065,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1152,
+      "field": 6,
+      "old": 32761,
+      "new": 2527,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1152,
+      "field": 7,
+      "old": 32761,
+      "new": 2537,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1153,
+      "field": 6,
+      "old": 32762,
+      "new": 6066,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "ZoneMusic",
+      "id": 1153,
+      "field": 7,
+      "old": 32762,
+      "new": 6066,
+      "reason": "All affected AreaTable/WMO references resolve to this same original stock day/night music pair."
+    },
+    {
+      "table": "AreaTable",
+      "id": 135,
+      "field": 8,
+      "old": 1154,
+      "new": 8,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 20146,
+      "field": 7,
+      "old": 1154,
+      "new": 227,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 20980,
+      "field": 7,
+      "old": 1154,
+      "new": 227,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 190,
+      "field": 8,
+      "old": 1155,
+      "new": 205,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 203,
+      "field": 8,
+      "old": 1155,
+      "new": 193,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 2266,
+      "field": 8,
+      "old": 1155,
+      "new": 193,
+      "reason": "Restore the exact stock area/WMO music assignment, following stock area parents where its direct assignment is zero."
+    },
+    {
+      "table": "AreaTable",
+      "id": 4988,
+      "field": 8,
+      "old": 1156,
+      "new": 836,
+      "reason": "Current custom area parent supplies an intact music theme; preserve that parent theme instead of a collided override.",
+      "current_parent_trace": [
+        {
+          "area_id": 616,
+          "name": "Hyjal",
+          "zone_music": 836
+        }
+      ]
+    },
+    {
+      "table": "AreaTable",
+      "id": 408,
+      "field": 8,
+      "old": 1157,
+      "new": 0,
+      "reason": "Gillijims Isle originally has no assigned music or parent. Remove the collided custom ReznikIsland override; original custom playlist is unrecoverable."
+    },
+    {
+      "table": "AreaTable",
+      "id": 2253,
+      "field": 8,
+      "old": 103,
+      "new": 607,
+      "reason": "Dangling looping-playlist ID is also absent in stock; current parent supplies this verified intact music theme.",
+      "current_parent_trace": [
+        {
+          "area_id": 618,
+          "name": "Winterspring",
+          "zone_music": 607
+        }
+      ]
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 36623,
+      "field": 7,
+      "old": 260,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 36773,
+      "field": 7,
+      "old": 260,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 37879,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 38452,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 38454,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 39817,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 38329,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 38453,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 38455,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 39818,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 40234,
+      "field": 7,
+      "old": 336,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 41695,
+      "field": 7,
+      "old": 369,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 41706,
+      "field": 7,
+      "old": 369,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 41707,
+      "field": 7,
+      "old": 369,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 41711,
+      "field": 7,
+      "old": 369,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 41712,
+      "field": 7,
+      "old": 369,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    },
+    {
+      "table": "WMOAreaTable",
+      "id": 42152,
+      "field": 7,
+      "old": 369,
+      "new": 0,
+      "reason": "Dangling legacy WMO looping-playlist override has no row in either stock or current ZoneMusic. Clear that override to inherit the current containing area music."
+    }
+  ]
+}

@@ -1,0 +1,994 @@
+#include <algorithm>
+#include <array>
+#include <charconv>
+#include <cmath>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <optional>
+#include <set>
+#include <sstream>
+#include <string>
+#include <string_view>
+#include <type_traits>
+#include <unordered_map>
+#include <utility>
+#include <vector>
+
+using uint8 = uint8_t;
+using uint16 = uint16_t;
+using uint32 = uint32_t;
+using uint64 = uint64_t;
+@@ENUMS@@
+
+enum QuestStatus { QUEST_STATUS_NONE, QUEST_STATUS_INCOMPLETE, QUEST_STATUS_COMPLETE, QUEST_STATUS_REWARDED };
+enum { CHAR_SEL_IPP_PENDING_PROGRESSION, CHAR_INS_IPP_PENDING_PROGRESSION, CHAR_DEL_IPP_PENDING_PROGRESSION };
+constexpr uint32 ACHIEVEMENT_CRITERIA_TYPE_KILL_CREATURE = 0;
+constexpr int CONFIG_GROUP_XP_DISTANCE = 0;
+int errorLogs = 0;
+#define LOG_ERROR(...) do { ++errorLogs; } while (false)
+
+namespace Acore
+{
+template<class T> std::optional<T> StringTo(std::string_view text)
+{
+    T value{};
+    auto result = std::from_chars(text.data(), text.data() + text.size(), value);
+    if (result.ec != std::errc() || result.ptr != text.data() + text.size())
+        return std::nullopt;
+    return value;
+}
+
+template<class T> std::string Printable(T const& value)
+{
+    std::ostringstream stream;
+    if constexpr (std::is_integral_v<T>)
+        stream << static_cast<int64_t>(value);
+    else
+        stream << value;
+    return stream.str();
+}
+
+template<class... Args> std::string StringFormat(std::string text, Args const&... args)
+{
+    std::array<std::string, sizeof...(args)> values{ Printable(args)... };
+    for (auto const& value : values)
+    {
+        auto position = text.find("{}");
+        if (position != std::string::npos)
+            text.replace(position, 2, value);
+    }
+    return text;
+}
+}
+
+struct ObjectGuid
+{
+    using LowType = uint32;
+    uint32 value = 42;
+    uint32 GetCounter() const { return value; }
+    std::string ToString() const { return std::to_string(value); }
+    bool operator<(ObjectGuid const& other) const { return value < other.value; }
+};
+
+struct Map
+{
+    bool dungeon = true;
+    bool IsDungeon() const { return dungeon; }
+} dungeonMap, outdoorMap{ false }, otherMap;
+
+struct WorldObject
+{
+    Map* map = &dungeonMap;
+    float position = 0;
+    std::set<ObjectGuid> _allowedLooters;
+    bool IsInMap(WorldObject const* other) const { return other && map == other->map; }
+    Map* GetMap() const { return map; }
+    float GetDistance(WorldObject const* other) const { return std::abs(position - other->position); }
+    bool HasAllowedLooter(ObjectGuid guid) const;
+};
+
+struct World
+{
+    float rewardDistance = 100;
+    float getFloatConfig(int) const { return rewardDistance; }
+} world;
+auto* sWorld = &world;
+
+struct Player;
+struct Creature;
+struct Group;
+struct Unit : WorldObject
+{
+    Player* playerOwner = nullptr;
+    Creature* creature = nullptr;
+    uint8 actorKind = 0;
+    Creature* ToCreature() { return creature; }
+    Player* ToPlayer() { return playerOwner; }
+};
+
+struct Statement
+{
+    int id;
+    std::array<uint32, 2> values{};
+    void SetData(uint32 index, uint32 value) { values.at(index) = value; }
+};
+struct Transaction
+{
+    uint32 guid = 0;
+    bool snapshot = false;
+    std::set<uint32> quests;
+    std::vector<std::unique_ptr<Statement>> statements;
+    void Append(Statement* statement) { statements.emplace_back(statement); }
+};
+using CharacterDatabaseTransaction = std::shared_ptr<Transaction>;
+struct Field
+{
+    uint64 value;
+    template<class T> T Get() const { return static_cast<T>(value); }
+};
+struct Result
+{
+    std::optional<uint64> value;
+    std::vector<uint64> remaining{};
+    size_t row = 0;
+    explicit operator bool() const { return value.has_value(); }
+    std::array<Field, 1> operator*() const { return { Field{row ? remaining.at(row - 1) : value.value()} }; }
+    bool NextRow() { return row < remaining.size() && (++row, true); }
+    Result* operator->() { return this; }
+};
+using QueryResult = Result;
+using PreparedQueryResult = Result;
+
+struct Database
+{
+    std::map<uint32, uint8> pending, maxima;
+    std::map<std::pair<uint32, uint16>, uint32> backups, dates;
+    std::map<uint32, std::set<uint32>> rewarded;
+    bool defer = false;
+    uint32 recorded = 0, acknowledged = 0, commits = 0;
+    std::vector<CharacterDatabaseTransaction> queued;
+
+    Statement* GetPreparedStatement(int id) { return new Statement{ id }; }
+    Result Query(Statement* raw)
+    {
+        std::unique_ptr<Statement> statement(raw);
+        auto found = pending.find(statement->values[0]);
+        return { found == pending.end() ? std::nullopt : std::optional<uint64>(found->second) };
+    }
+    Result Query(char const*, char const* table, uint32 guid)
+    {
+        if (std::string(table).find("progression_state") == std::string::npos)
+            std::abort();
+        auto found = maxima.find(guid);
+        return { found == maxima.end() ? std::nullopt : std::optional<uint64>(found->second) };
+    }
+    Result Query(char const*, char const*, uint32 guid, uint16 achievement)
+    {
+        auto found = backups.find({ guid, achievement });
+        return { found == backups.end() ? std::nullopt : std::optional<uint64>(found->second) };
+    }
+    Result Query(char const*, uint32 guid, uint16 achievement)
+    {
+        auto found = dates.find({ guid, achievement });
+        return { found == dates.end() ? std::nullopt : std::optional<uint64>(found->second) };
+    }
+    Result Query(char const*, uint32 /*account*/, uint32 minQuest, uint32 maxQuest)
+    {
+        Result result;
+        for (auto const& [guid, quests] : rewarded)
+            for (uint32 quest : quests)
+                if (quest >= minQuest && quest <= maxQuest)
+                {
+                    if (result.value)
+                        result.remaining.push_back(quest);
+                    else
+                        result.value = quest;
+                }
+        return result;
+    }
+    void Apply(Statement const& statement)
+    {
+        uint32 guid = statement.values[0];
+        if (statement.id == CHAR_INS_IPP_PENDING_PROGRESSION)
+        {
+            pending[guid] = std::max(pending[guid], static_cast<uint8>(statement.values[1]));
+            ++recorded;
+        }
+        else if (statement.id == CHAR_DEL_IPP_PENDING_PROGRESSION)
+        {
+            auto found = pending.find(guid);
+            if (found != pending.end() && found->second <= statement.values[1])
+                pending.erase(found);
+            ++acknowledged;
+        }
+        else
+            std::abort();
+    }
+    void DirectExecute(Statement* raw)
+    {
+        std::unique_ptr<Statement> statement(raw);
+        Apply(*statement);
+    }
+    void DirectExecute(char const*, char const*, uint32 guid, uint8 state)
+    {
+        maxima[guid] = std::max(maxima[guid], state);
+    }
+    void DirectExecute(char const*, char const*, uint32 guid, uint16 achievement, uint32 date)
+    {
+        auto& saved = backups[{ guid, achievement }];
+        if (!saved || (date && date < saved))
+            saved = date;
+    }
+    void DirectExecute(char const*, uint32 guid, uint16 achievement, uint32 date)
+    {
+        dates[{ guid, achievement }] = date;
+    }
+    CharacterDatabaseTransaction BeginTransaction() { return std::make_shared<Transaction>(); }
+    void CommitTransaction(CharacterDatabaseTransaction const& transaction)
+    {
+        if (defer)
+            queued.push_back(transaction);
+        else
+        {
+            for (auto const& statement : transaction->statements)
+                Apply(*statement);
+            if (transaction->snapshot)
+                rewarded[transaction->guid] = transaction->quests;
+            ++commits;
+        }
+    }
+    void Flush()
+    {
+        defer = false;
+        auto transactions = std::move(queued);
+        queued.clear();
+        for (auto const& transaction : transactions)
+            CommitTransaction(transaction);
+    }
+} CharacterDatabase;
+
+struct AchievementEntry { uint16 ID; };
+struct AchievementCriteriaEntry
+{
+    uint32 ID, requiredType;
+    struct { uint32 creatureID, creatureCount; } kill_creature;
+};
+struct CriteriaProgress { uint32 counter = 0; };
+struct CompletedAchievement { uint32 date = 123; };
+using CompletedAchievementMap = std::map<uint16, CompletedAchievement>;
+struct AchievementMgr
+{
+    CompletedAchievementMap completed;
+    std::map<uint32, CriteriaProgress> progress;
+    CompletedAchievementMap const& GetCompletedAchievements() const { return completed; }
+    CriteriaProgress* GetCriteriaProgress(AchievementCriteriaEntry const* criteria)
+    {
+        auto found = progress.find(criteria->ID);
+        return found == progress.end() ? nullptr : &found->second;
+    }
+    void RemoveCompletedAchievement(uint16 id) { completed.erase(id); }
+    void RestoreCompletedAchievement(AchievementEntry const* entry, uint32 date)
+    {
+        completed[entry->ID] = { date };
+    }
+};
+struct AchievementStore
+{
+    std::map<uint16, AchievementEntry> entries;
+    AchievementEntry const* LookupEntry(uint16 id) const
+    {
+        auto found = entries.find(id);
+        return found == entries.end() ? nullptr : &found->second;
+    }
+} sAchievementStore;
+struct CriteriaStore
+{
+    std::map<uint32, AchievementCriteriaEntry> entries;
+    uint32 GetNumRows() const { return entries.empty() ? 0 : entries.rbegin()->first + 1; }
+    AchievementCriteriaEntry const* LookupEntry(uint32 id) const
+    {
+        auto found = entries.find(id);
+        return found == entries.end() ? nullptr : &found->second;
+    }
+} sAchievementCriteriaStore;
+namespace GameTime
+{
+struct Clock { uint32 count() const { return 1000; } };
+Clock GetGameTime() { return {}; }
+}
+
+struct Quest
+{
+    uint32 id;
+    bool tracking = true;
+    uint32 GetQuestId() const { return id; }
+};
+struct ObjectManager
+{
+    std::map<uint32, Quest> quests;
+    Quest const* GetQuestTemplate(uint32 id) const
+    {
+        auto found = quests.find(id);
+        return found == quests.end() ? nullptr : &found->second;
+    }
+} objects;
+auto* sObjectMgr = &objects;
+struct Session {};
+
+struct Player : Unit
+{
+    Player() { playerOwner = this; }
+    ObjectGuid guid;
+    Session session;
+    bool inWorld = true, normal = true, alive = true, pendingBind = false, teleporting = false;
+    bool hasSession = true, fullLog = false;
+    WorldObject* corpse = nullptr;
+    std::set<uint32> rewarded, blockedRewards, blockedCompletions;
+    std::map<uint32, QuestStatus> statuses;
+    AchievementMgr achievements;
+    uint32 rewardCalls = 0, mailCalls = 0, adjustmentCalls = 0, phaseCalls = 0, saves = 0;
+    uint32 currency = 100, spent = 0;
+    std::vector<std::string> messages;
+    ObjectGuid GetGUID() const { return guid; }
+    bool IsInWorld() const { return inWorld; }
+    bool IsBeingTeleportedFar() const { return teleporting; }
+    bool IsAlive() const { return alive; }
+    bool HasPendingBind() const { return pendingBind; }
+    WorldObject const* GetCorpse() const { return corpse; }
+    Session* GetSession() { return hasSession ? &session : nullptr; }
+    uint32 GetAreaId() const { return 1; }
+    bool IsQuestRewarded(uint32 id) const { return rewarded.contains(id); }
+    QuestStatus GetQuestStatus(uint32 id) const
+    {
+        if (rewarded.contains(id))
+            return QUEST_STATUS_REWARDED;
+        auto found = statuses.find(id);
+        return found == statuses.end() ? QUEST_STATUS_NONE : found->second;
+    }
+    AchievementMgr* GetAchievementMgr() { return &achievements; }
+    bool HasAchieved(uint16 id) const { return achievements.completed.contains(id); }
+    void CompletedAchievement(AchievementEntry const* entry) { achievements.completed[entry->ID] = {}; }
+    void RemoveRewardedQuest(uint32 id) { rewarded.erase(id); }
+    void AddQuest(Quest const* quest, void*)
+    {
+        if (!fullLog)
+            statuses[quest->id] = QUEST_STATUS_INCOMPLETE;
+    }
+    void CompleteQuest(uint32 id);
+    void RewardQuest(Quest const* quest, uint32, Player*, bool, bool = false);
+    void SaveToDB(bool, bool);
+    bool IsAtGroupRewardDistance(WorldObject const* source) const;
+    bool IsAtLootRewardDistance(WorldObject const* source) const;
+    bool HasItemCount(uint32, uint32 count, bool) const { return currency >= count; }
+    void DestroyItemCount(uint32, uint32 count, bool)
+    {
+        currency -= count;
+        spent += count;
+    }
+};
+
+struct GroupReference
+{
+    Player* player;
+    GroupReference* nextReference = nullptr;
+    Player* GetSource() const { return player; }
+    GroupReference* next() const { return nextReference; }
+};
+struct Group
+{
+    std::vector<GroupReference> references;
+    void SetMembers(std::initializer_list<Player*> players)
+    {
+        references.clear();
+        for (Player* player : players)
+            references.push_back({ player, nullptr });
+        for (size_t i = 0; i + 1 < references.size(); ++i)
+            references[i].nextReference = &references[i + 1];
+    }
+    GroupReference* GetFirstMember() { return references.empty() ? nullptr : &references.front(); }
+};
+struct Creature : Unit
+{
+    uint32 entry = MALCHEZAAR;
+    Player* recipient = nullptr;
+    Group* recipientGroup = nullptr;
+    bool enoughDamage = true, disabledLoot = false;
+    Creature() { creature = this; }
+    uint32 GetEntry() const { return entry; }
+    Player* GetLootRecipient() const { return recipient; }
+    Group* GetLootRecipientGroup() const { return recipientGroup; }
+    bool IsLootRewardDisabled() const { return disabledLoot; }
+    bool IsDamageEnoughForLootingAndReward() const { return enoughDamage; }
+};
+
+struct IndividualProgression
+{
+    bool enabled = true, disableDefaultProgression = false;
+    bool EnablePlayerProgressionChanges = true, PlayerProgressionAllowUnearned = false;
+    bool PlayerProgressionRequireCurrency = false;
+    int progressionLimit = 0;
+    uint32 PlayerProgressionCurrencyItem = 1, PlayerProgressionCurrencyCount = 25;
+    uint32 RequiredZulGurubProgression = 3, RequiredZulAmanProgression = 12;
+    uint32 eligibilityChecks = 0;
+    std::map<uint32, uint8> customProgressionMap;
+    static constexpr uint32 ProgressionQuestBase = 66000;
+    static constexpr uint32 ProgressionScrollItemBase = 811600;
+    static constexpr uint32 ProgressionScrollSpellBase = 978200;
+    static bool IsValidProgressionState(uint8);
+    uint8 GetPlayerProgressionFromQuests(Player*) const;
+    static uint8 GetAccountProgression(uint32);
+    uint8 GetStoredMaxProgression(Player*) const;
+    void SaveMaxProgression(Player*, uint8) const;
+    uint8 GetPendingProgression(Player*) const;
+    void SavePendingProgression(Player*, uint8) const;
+    void ClearPendingProgression(Player*, uint8, CharacterDatabaseTransaction = {}) const;
+    void PreserveProgressionAchievements(Player*, uint8, uint8) const;
+    void RestoreProgressionAchievements(Player*, uint8) const;
+    bool SetProgressionState(Player*, uint8, bool = true);
+    void UpdateProgressionState(Player*, ProgressionState) const;
+    static void ForceUpdateProgressionState(Player*, ProgressionState);
+    static void LoadCustomProgressionEntries(std::string const&);
+    bool hasCustomProgressionValue(uint32);
+    void checkIPProgression(Player*);
+    bool checkCustomKillProgression(Player*, Creature*);
+    void checkKillProgression(Player*, Creature*);
+    void RewardKillProgression(Creature*);
+    void UpdateProgressionAchievements(Player*, uint16);
+    void NotifyProgressionChanged(Player*) const;
+    bool isNormalAccount(Player* player)
+    {
+        ++eligibilityChecks;
+        return player && player->normal;
+    }
+    void MailProgressionScrolls(Player* player, uint8) const { ++player->mailCalls; }
+    void CheckAdjustments(Player* player) const { ++player->adjustmentCalls; }
+    void checkIPPhasing(Player* player, uint32) { ++player->phaseCalls; }
+} manager;
+auto* sIndividualProgression = &manager;
+constexpr char const* IPP_STATE_TABLE = "custom_ip_progression_state_zz_custom";
+constexpr char const* IPP_ACHIEVEMENT_BACKUP_TABLE = "custom_ip_progression_achievement_backup_zz_custom";
+@@GLOBALS@@
+@@ELIGIBILITY@@
+@@HELPERS@@
+@@METHODS@@
+
+std::string GetCurrencyName() { return "token"; }
+void SendAddonMessage(Player* player, std::string const& text)
+{
+    if (player && player->GetSession())
+        player->messages.push_back(text);
+}
+@@CONTROLS@@
+
+struct PlayerScript
+{
+    virtual ~PlayerScript() = default;
+    virtual void OnPlayerQuestReward(Player*, Quest const*, uint32, bool, CharacterDatabaseTransaction) {}
+};
+struct ProgressionQuestHook : PlayerScript
+{
+    @@QUEST_HOOK@@
+} questHook;
+struct UnitScript
+{
+    virtual ~UnitScript() = default;
+    virtual void OnUnitDeath(Unit*, Unit*) {}
+};
+struct ProgressionDeathHook : UnitScript
+{
+    @@DEATH_HOOK@@
+} deathHook;
+
+enum SpellCastResult
+{
+    SPELL_CAST_OK, SPELL_FAILED_BAD_TARGETS, SPELL_FAILED_NOT_HERE, SPELL_FAILED_ITEM_NOT_READY,
+    SPELL_FAILED_DONT_REPORT
+};
+using SpellEffIndex = int;
+struct Item
+{
+    uint32 entry = 811609;
+    uint32 GetEntry() const { return entry; }
+};
+struct SpellInfo { uint32 Id = 978209; };
+struct ScriptHook
+{
+    template<class T> void operator+=(T) {}
+};
+struct SpellScript
+{
+    Unit* caster = nullptr;
+    Item* castItem = nullptr;
+    SpellInfo info;
+    ScriptHook OnCheckCast, OnEffectHitTarget;
+    virtual ~SpellScript() = default;
+    virtual void Register() {}
+    Unit* GetCaster() { return caster; }
+    Item* GetCastItem() { return castItem; }
+    SpellInfo const* GetSpellInfo() const { return &info; }
+};
+struct ChatHandler
+{
+    explicit ChatHandler(Session*) {}
+    void SendSysMessage(char const*) {}
+};
+#define PrepareSpellScript(type) public:
+#define SpellCheckCastFn(method) 0
+#define SpellEffectFn(method, effect, type) 0
+@@SCROLL@@
+
+void Player::CompleteQuest(uint32 id)
+{
+    if (blockedCompletions.contains(id))
+        return;
+    statuses[id] = QUEST_STATUS_COMPLETE;
+    if (Quest const* quest = sObjectMgr->GetQuestTemplate(id))
+        if (quest->tracking)
+            RewardQuest(quest, 0, this, false);
+}
+
+void Player::RewardQuest(Quest const* quest, uint32, Player*, bool, bool)
+{
+    if (teleporting || blockedRewards.contains(quest->id))
+        return;
+    ++rewardCalls;
+    bool const previouslyRewarded = rewarded.contains(quest->id);
+    rewarded.insert(quest->id);
+    statuses.erase(quest->id);
+    auto transaction = CharacterDatabase.BeginTransaction();
+    questHook.OnPlayerQuestReward(this, quest, 0, previouslyRewarded, transaction);
+    transaction->guid = guid.value;
+    transaction->snapshot = true;
+    transaction->quests = rewarded;
+    CharacterDatabase.CommitTransaction(transaction);
+}
+
+void Player::SaveToDB(bool, bool)
+{
+    ++saves;
+    auto transaction = CharacterDatabase.BeginTransaction();
+    transaction->guid = guid.value;
+    transaction->snapshot = true;
+    transaction->quests = rewarded;
+    CharacterDatabase.CommitTransaction(transaction);
+}
+
+int checks = 0;
+void Require(bool condition, std::string const& label)
+{
+    ++checks;
+    if (!condition)
+    {
+        std::cerr << "FAIL: " << label << '\n';
+        std::exit(1);
+    }
+}
+
+void Reset()
+{
+    manager = {};
+    CharacterDatabase = {};
+    objects = {};
+    sAchievementStore = {};
+    sAchievementCriteriaStore = {};
+    errorLogs = 0;
+    for (uint32 stage = 1; stage <= 18; ++stage)
+        objects.quests.emplace(66000 + stage, Quest{66000 + stage});
+    for (uint16 id : std::initializer_list<uint16>{574, 575, 684, 685, 686, 687, 690, 696, 697, 698, 2892, 2893,
+        3812, 3916, 3917, 3918, 4530, 4583, 4584, 4597, 4815, 4816, 4817, 4818})
+        sAchievementStore.entries.emplace(id, AchievementEntry{id});
+}
+
+void AtStage(Player& player, uint8 stage)
+{
+    for (uint32 i = 1; i <= stage; ++i)
+        if (i != 11)
+            player.rewarded.insert(66000 + i);
+    CharacterDatabase.rewarded[player.guid.value] = player.rewarded;
+    CharacterDatabase.maxima[player.guid.value] = stage;
+}
+
+void AddCriterion(Player& player, uint32 id, uint32 creature, uint32 counter = 1, uint32 type = 0)
+{
+    sAchievementCriteriaStore.entries.emplace(id, AchievementCriteriaEntry{id, type, {creature, 1}});
+    player.achievements.progress[id] = {counter};
+}
+
+int main()
+{
+    struct MilestoneCase { uint32 Entry; uint8 Stage; };
+    struct AchievementCase { uint16 Id; uint8 Stage; };
+    std::array<MilestoneCase, 14> const bossCases =
+    {{
+        {11502, 1}, {301000, 2}, {11583, 3}, {15727, 6}, {351019, 7}, {15690, 9}, {19622, 10},
+        {22917, 12}, {25315, 13}, {15990, 14}, {33288, 15}, {34564, 16}, {36597, 17}, {39863, 18}
+    }};
+    for (auto const& [entry, stage] : bossCases)
+    {
+        for (uint8 actor = 0; actor != 8; ++actor)
+        {
+            Reset();
+            Player player;
+            AtStage(player, stage == 12 ? uint8(10) : uint8(stage - 1));
+            Creature killed;
+            killed.entry = entry;
+            killed.recipient = &player;
+            killed._allowedLooters.insert(player.guid);
+            Unit finalAttacker;
+            finalAttacker.actorKind = actor;
+            deathHook.OnUnitDeath(&killed, &finalAttacker);
+            Require(manager.GetPlayerProgressionFromQuests(&player) == stage, "every boss and final attacker type");
+            Require(player.rewardCalls == 1, "tracking progression quest rewarded once");
+            Require(player.mailCalls == 1 && player.messages.size() == 1, "one scroll mail and addon refresh");
+            Require(!CharacterDatabase.pending.contains(42), "quest transaction acknowledges earned credit");
+            deathHook.OnUnitDeath(&killed, &finalAttacker);
+            Require(player.rewardCalls == 1 && player.mailCalls == 1 && player.messages.size() == 1,
+                "repeated death callback is idempotent");
+        }
+    }
+    {
+        Reset();
+        Player pending, eligible, excluded, nonlooter, distant, offline;
+        pending.guid.value = 1;
+        eligible.guid.value = 2;
+        excluded.guid.value = 3;
+        nonlooter.guid.value = 4;
+        distant.guid.value = 5;
+        offline.guid.value = 6;
+        pending.pendingBind = true;
+        eligible.alive = false;
+        excluded.normal = false;
+        distant.map = &otherMap;
+        offline.inWorld = false;
+        Group group;
+        group.SetMembers({&pending, nullptr, &eligible, &excluded, &nonlooter, &distant, &offline});
+        Creature killed;
+        killed.recipient = &pending;
+        killed.recipientGroup = &group;
+        killed._allowedLooters = {pending.guid, eligible.guid, excluded.guid, distant.guid, offline.guid};
+        Unit botVehicle;
+        deathHook.OnUnitDeath(&killed, &botVehicle);
+        Require(manager.GetPlayerProgressionFromQuests(&eligible) == 9,
+            "dead eligible human receives credit even if killer pending and no human alive");
+        for (Player* player : {&pending, &excluded, &nonlooter, &distant, &offline})
+            Require(manager.GetPlayerProgressionFromQuests(player) == 0, "member-specific eligibility");
+    }
+    {
+        Reset();
+        Player recipient, finalPlayer;
+        finalPlayer.guid.value = 99;
+        Creature killed;
+        killed.recipient = &recipient;
+        killed._allowedLooters.insert(recipient.guid);
+        deathHook.OnUnitDeath(&killed, &finalPlayer);
+        Require(manager.GetPlayerProgressionFromQuests(&recipient) == 9, "tap owner receives credit");
+        Require(manager.GetPlayerProgressionFromQuests(&finalPlayer) == 0, "killing blow cannot steal credit");
+    }
+    for (int failure = 0; failure != 6; ++failure)
+    {
+        Reset();
+        Player player;
+        Creature killed;
+        killed.recipient = &player;
+        if (failure == 0) killed.disabledLoot = true;
+        if (failure == 1) killed.enoughDamage = false;
+        if (failure == 2) manager.enabled = false;
+        if (failure == 3) killed.recipient = nullptr;
+        if (failure == 4) player.pendingBind = true;
+        if (failure == 5) { killed.map = &outdoorMap; player.map = &outdoorMap; player.position = 101; }
+        deathHook.OnUnitDeath(&killed, nullptr);
+        Require(player.rewarded.empty() && CharacterDatabase.pending.empty(), "unqualified death cannot grant credit");
+    }
+    {
+        Reset();
+        Player player;
+        Creature killed;
+        killed.entry = 1;
+        killed.recipient = &player;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        deathHook.OnUnitDeath(&player, nullptr);
+        deathHook.OnUnitDeath(nullptr, nullptr);
+        Require(manager.eligibilityChecks == 0 && CharacterDatabase.recorded == 0, "ordinary deaths stay cheap");
+    }
+    for (bool disable : {false, true})
+    {
+        Reset();
+        manager.disableDefaultProgression = disable;
+        manager.customProgressionMap[15690] = 10;
+        Player first, second;
+        second.guid.value = 43;
+        Group group;
+        group.SetMembers({&first, &second});
+        Creature killed;
+        killed.recipientGroup = &group;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        Require(manager.GetPlayerProgressionFromQuests(&first) == 10
+            && manager.GetPlayerProgressionFromQuests(&second) == 10, "custom override credits each group member");
+    }
+    {
+        Reset();
+        manager.disableDefaultProgression = true;
+        Player player;
+        Creature killed;
+        killed.recipient = &player;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        player.achievements.completed[690] = {};
+        AddCriterion(player, 599, 15690);
+        manager.checkIPProgression(&player);
+        Require(player.rewarded.empty(), "disabled defaults do not leak live or historical credit");
+        manager.customProgressionMap[1] = 8;
+        killed.entry = 1;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 8, "normal-ranked custom entry supported");
+    }
+    {
+        Reset();
+        Player player;
+        Creature killed;
+        killed.recipient = &player;
+        manager.customProgressionMap[15690] = 0;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        player.achievements.completed[690] = {};
+        AddCriterion(player, 599, 15690);
+        manager.checkIPProgression(&player);
+        Require(player.rewarded.empty(), "zero custom stage suppresses default live and recovery credit");
+    }
+    {
+        Reset();
+        manager.LoadCustomProgressionEntries(
+            "639 8, 3975 13, 15690 0, 123 11, 124 19, 125 256, 126 -1, -1 8, 0 9, "
+            "127x 8, 128 9x, 129, 130 8 extra, 4294967296 8");
+        Require(manager.customProgressionMap == std::map<uint32, uint8>
+            {{639, uint8(8)}, {3975, uint8(13)}, {15690, uint8(0)}},
+            "custom parser rejects missing, retired, overflowing and malformed entries");
+        Require(errorLogs == 11, "malformed configuration is reported");
+    }
+    std::array<MilestoneCase, 4> const questCases =
+    {{{8743, 4}, {108743, 4}, {108744, 5}, {10259, 8}}};
+    for (auto const& [quest, stage] : questCases)
+    {
+        Reset();
+        Player player;
+        player.rewarded.insert(quest);
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == stage, "all quest milestone recovery paths");
+    }
+    std::array<AchievementCase, 16> const achievements =
+    {{
+        {574, 14}, {575, 14}, {2892, 15}, {2893, 15}, {3916, 16}, {3917, 16}, {3918, 16}, {3812, 16},
+        {4530, 17}, {4597, 17}, {4583, 17}, {4584, 17}, {4815, 18}, {4816, 18}, {4817, 18}, {4818, 18}
+    }};
+    for (auto const& [achievement, stage] : achievements)
+    {
+        Reset();
+        Player player;
+        player.achievements.completed[achievement] = {};
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == stage, "both raid sizes and heroic achievements");
+    }
+    for (auto const& [creature, stage] : bossCases)
+    {
+        if (creature == 301000 || creature == 351019)
+            continue;
+        Reset();
+        Player player;
+        AddCriterion(player, 77, creature);
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == stage,
+            "personal final-boss criterion works without a whole-raid achievement");
+    }
+    {
+        Reset();
+        manager.progressionLimit = 14;
+        Player player;
+        AddCriterion(player, 381, 15990);
+        AddCriterion(player, 9951, 33288);
+        AddCriterion(player, 13451, 39863);
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 14, "recovery selects highest allowed milestone");
+        Creature killed;
+        killed.entry = 39863;
+        killed.recipient = &player;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        Require(CharacterDatabase.pending.empty(), "capped kill cannot queue an unavailable stage");
+    }
+    {
+        Reset();
+        Player player;
+        AtStage(player, 17);
+        AddCriterion(player, 599, 15690);
+        AddCriterion(player, 12909, 36597);
+        player.achievements.completed[690] = {321};
+        player.achievements.completed[4530] = {456};
+        Require(manager.SetProgressionState(&player, 3), "deliberate rewind succeeds");
+        Require(!player.HasAchieved(690) && !player.HasAchieved(4530), "both raid-size achievements preserved");
+        Require(player.achievements.progress[599].counter == 1, "historical criteria remain as in real core");
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 3, "criteria cannot undo a deliberate rewind");
+        player.blockedRewards.insert(66009);
+        Creature killed;
+        killed.recipient = &player;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        Require(CharacterDatabase.pending[42] == 9, "new kill after rewind retains credit if reward is rejected");
+        player.blockedRewards.clear();
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 9, "new pending credit survives a prior rewind");
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 9, "old higher criteria cannot undo the new stage");
+        Require(manager.SetProgressionState(&player, 17), "return to earned stage succeeds");
+        Require(player.achievements.completed[690].date == 321
+            && player.achievements.completed[4530].date == 456, "original achievement dates restored");
+        Require(CharacterDatabase.rewarded[42] == player.rewarded, "rewind and restoration persisted");
+    }
+    {
+        Reset();
+        Player player;
+        AtStage(player, 8);
+        objects.quests.erase(66009);
+        Creature killed;
+        killed.recipient = &player;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 8
+            && CharacterDatabase.pending[42] == 9 && errorLogs == 1, "missing target retains earned kill credit");
+        objects.quests.emplace(66009, Quest{66009});
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 9
+            && !CharacterDatabase.pending.contains(42), "credit recovers after target quest becomes available");
+        Require(player.messages.back().find("STATE|0|1|9|9|0|") == 0, "actual addon STATE advertises new stage");
+    }
+    {
+        Reset();
+        Player player;
+        AtStage(player, 6);
+        CharacterDatabase.defer = true;
+        Creature killed;
+        killed.entry = 351019;
+        killed.recipient = &player;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 7
+            && CharacterDatabase.pending[42] == 7, "Naxx40 credit remains until async quest transaction commits");
+        manager.checkIPProgression(&player);
+        Require(CharacterDatabase.pending[42] == 7, "map check cannot acknowledge unsaved in-memory progression");
+        CharacterDatabase.queued.clear();
+        Player afterCrash;
+        afterCrash.rewarded = CharacterDatabase.rewarded[42];
+        CharacterDatabase.defer = false;
+        manager.checkIPProgression(&afterCrash);
+        Require(manager.GetPlayerProgressionFromQuests(&afterCrash) == 7
+            && !CharacterDatabase.pending.contains(42), "Naxx40 recovers without nonexistent achievement 533");
+    }
+    {
+        Reset();
+        Player player;
+        AtStage(player, 8);
+        player.teleporting = true;
+        manager.UpdateProgressionState(&player, PROGRESSION_TBC_TIER_1);
+        Require(CharacterDatabase.pending[42] == 9, "teleporting player retains credit");
+        player.teleporting = false;
+        player.fullLog = true;
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 9, "full quest log cannot strand hidden credit");
+    }
+    for (int veto = 0; veto != 2; ++veto)
+    {
+        Reset();
+        Player player;
+        AtStage(player, 8);
+        if (veto == 0) player.blockedRewards.insert(66009);
+        else player.blockedCompletions.insert(66009);
+        manager.UpdateProgressionState(&player, PROGRESSION_TBC_TIER_1);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 8 && CharacterDatabase.pending[42] == 9,
+            "script rejection retains credit");
+        player.blockedRewards.clear();
+        player.blockedCompletions.clear();
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 9, "deferred credit can retry rejected reward");
+    }
+    {
+        Reset();
+        Player player;
+        manager.SavePendingProgression(&player, 17);
+        manager.SavePendingProgression(&player, 9);
+        manager.ClearPendingProgression(&player, 9);
+        Require(manager.GetPendingProgression(&player) == 17, "lower acknowledgement retains a higher earned stage");
+        Require(manager.SetProgressionState(&player, 0), "explicit initial-stage selection");
+        Require(!CharacterDatabase.pending.contains(42) && manager.GetStoredMaxProgression(&player) == 17,
+            "explicit choice cancels pending credit but preserves highest earned stage");
+        AddCriterion(player, 12909, 36597);
+        manager.checkIPProgression(&player);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 0, "cancelled credit does not undo chosen stage");
+    }
+    for (int failure = 0; failure != 3; ++failure)
+    {
+        Reset();
+        manager.PlayerProgressionAllowUnearned = true;
+        manager.PlayerProgressionRequireCurrency = true;
+        Player player;
+        AtStage(player, 3);
+        if (failure == 0) objects.quests.erase(66009);
+        if (failure == 1) player.blockedRewards.insert(66009);
+        if (failure == 2) player.teleporting = true;
+        std::string error;
+        Require(!TryChangeProgression(&player, 9, error), "failed stage change reports failure");
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 3
+            && player.currency == 100 && player.spent == 0, "failed stage change preserves old stage and currency");
+        Require(manager.GetStoredMaxProgression(&player) == 3, "failed choice cannot mint an unearned stage");
+    }
+    {
+        Reset();
+        manager.PlayerProgressionAllowUnearned = true;
+        manager.PlayerProgressionRequireCurrency = true;
+        Player player;
+        AtStage(player, 3);
+        std::string error;
+        Require(TryChangeProgression(&player, 9, error) && player.currency == 75 && player.spent == 25,
+            "successful explicit stage change charges once");
+        Require(TryChangeProgression(&player, 9, error) && player.currency == 75,
+            "same-stage choice is free and idempotent");
+    }
+    {
+        Reset();
+        Player player;
+        player.rewarded.insert(66011);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 10,
+            "retired stage normalizes to previous valid stage");
+        CharacterDatabase.rewarded[42] = player.rewarded;
+        Require(manager.GetAccountProgression(1) == 10, "account inheritance also normalizes retired stage");
+        CharacterDatabase.rewarded[43] = {66009};
+        Require(manager.GetAccountProgression(1) == 10, "lower character cannot change account maximum");
+        CharacterDatabase.rewarded[43].insert(66012);
+        Require(manager.GetAccountProgression(1) == 12, "higher valid character stage remains inheritable");
+        manager.UpdateProgressionState(&player, static_cast<ProgressionState>(11));
+        manager.UpdateProgressionState(&player, static_cast<ProgressionState>(19));
+        Require(CharacterDatabase.pending.empty(), "invalid stage cannot queue credit");
+    }
+    for (auto const& [entry, quest] : std::array<std::pair<uint32, uint32>, 3>
+        {{{15740, 108745}, {15741, 108746}, {15742, 108747}}})
+    {
+        Reset();
+        Player player;
+        player.statuses[quest] = QUEST_STATUS_INCOMPLETE;
+        objects.quests.emplace(quest, Quest{quest, false});
+        Creature killed;
+        killed.entry = entry;
+        killed.recipient = &player;
+        deathHook.OnUnitDeath(&killed, nullptr);
+        Require(player.GetQuestStatus(quest) == QUEST_STATUS_INCOMPLETE,
+            "Colossus script leaves accepted quest objectives to normal core kill credit");
+        Require(player.messages.empty() && CharacterDatabase.pending.empty(),
+            "colossus does not advance a stage directly");
+    }
+    for (int failure = 0; failure != 4; ++failure)
+    {
+        Reset();
+        Player player;
+        AtStage(player, 8);
+        Item item;
+        spell_individual_progression_scroll spell;
+        spell.caster = &player;
+        spell.castItem = &item;
+        if (failure == 0) objects.quests.erase(66009);
+        if (failure == 1) player.teleporting = true;
+        if (failure == 2) manager.progressionLimit = 8;
+        if (failure == 3) player.normal = false;
+        Require(spell.CheckCast() == SPELL_FAILED_NOT_HERE, "unavailable scroll stage rejected before consumption");
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 8, "failed scroll admission preserves stage");
+    }
+    {
+        Reset();
+        Player player;
+        AtStage(player, 8);
+        Item item;
+        spell_individual_progression_scroll spell;
+        spell.caster = &player;
+        spell.castItem = &item;
+        Require(spell.CheckCast() == SPELL_CAST_OK, "valid progression scroll admitted");
+        spell.HandleDummy(0);
+        Require(manager.GetPlayerProgressionFromQuests(&player) == 9, "actual scroll handler advances stage");
+        Require(spell.CheckCast() == SPELL_FAILED_DONT_REPORT, "already earned scroll stage cannot be reused");
+    }
+    std::cout << checks << " extracted production progression checks passed.\n";
+}

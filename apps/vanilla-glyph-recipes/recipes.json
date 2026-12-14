@@ -1,0 +1,8990 @@
+[
+  {
+    "item": 40896,
+    "name": "Glyph of Frenzied Regeneration",
+    "spell": 56943,
+    "removed_alternate": 210001,
+    "skill_line_ability": 19806,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40897,
+    "name": "Glyph of Maul",
+    "spell": 56961,
+    "removed_alternate": 210002,
+    "skill_line_ability": 19796,
+    "skill": 90,
+    "old_skill": 90,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40899,
+    "name": "Glyph of Growl",
+    "spell": 56944,
+    "removed_alternate": 210003,
+    "skill_line_ability": 19811,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40900,
+    "name": "Glyph of Mangle",
+    "spell": 56950,
+    "removed_alternate": 210004,
+    "skill_line_ability": 19810,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40901,
+    "name": "Glyph of Shred",
+    "spell": 56957,
+    "removed_alternate": 210005,
+    "skill_line_ability": 19804,
+    "skill": 260,
+    "old_skill": 260,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40902,
+    "name": "Glyph of Rip",
+    "spell": 56956,
+    "removed_alternate": 210006,
+    "skill_line_ability": 19802,
+    "skill": 200,
+    "old_skill": 200,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40903,
+    "name": "Glyph of Rake",
+    "spell": 56952,
+    "removed_alternate": 210007,
+    "skill_line_ability": 19805,
+    "skill": 230,
+    "old_skill": 310,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40906,
+    "name": "Glyph of Swiftmend",
+    "spell": 56960,
+    "removed_alternate": 210008,
+    "skill_line_ability": 19809,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40908,
+    "name": "Glyph of Innervate",
+    "spell": 56947,
+    "removed_alternate": 210009,
+    "skill_line_ability": 19808,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40909,
+    "name": "Glyph of Rebirth",
+    "spell": 56953,
+    "removed_alternate": 210010,
+    "skill_line_ability": 19801,
+    "skill": 170,
+    "old_skill": 170,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40912,
+    "name": "Glyph of Regrowth",
+    "spell": 56954,
+    "removed_alternate": 210011,
+    "skill_line_ability": 19812,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40913,
+    "name": "Glyph of Rejuvenation",
+    "spell": 56955,
+    "removed_alternate": 210012,
+    "skill_line_ability": 19794,
+    "skill": 80,
+    "old_skill": 80,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40914,
+    "name": "Glyph of Healing Touch",
+    "spell": 56945,
+    "removed_alternate": 210013,
+    "skill_line_ability": 19798,
+    "skill": 115,
+    "old_skill": 115,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40915,
+    "name": "Glyph of Lifebloom",
+    "spell": 56949,
+    "removed_alternate": 210014,
+    "skill_line_ability": 19814,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40916,
+    "name": "Glyph of Starfire",
+    "spell": 56959,
+    "removed_alternate": 210015,
+    "skill_line_ability": 19803,
+    "skill": 220,
+    "old_skill": 220,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40919,
+    "name": "Glyph of Insect Swarm",
+    "spell": 56948,
+    "removed_alternate": 210016,
+    "skill_line_ability": 19800,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40920,
+    "name": "Glyph of Hurricane",
+    "spell": 56946,
+    "removed_alternate": 210017,
+    "skill_line_ability": 19807,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40921,
+    "name": "Glyph of Starfall",
+    "spell": 56958,
+    "removed_alternate": 210018,
+    "skill_line_ability": 19813,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40922,
+    "name": "Glyph of Wrath",
+    "spell": 56963,
+    "removed_alternate": 210019,
+    "skill_line_ability": 19795,
+    "skill": 85,
+    "old_skill": 85,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40923,
+    "name": "Glyph of Moonfire",
+    "spell": 56951,
+    "removed_alternate": 210020,
+    "skill_line_ability": 19799,
+    "skill": 130,
+    "old_skill": 130,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 40924,
+    "name": "Glyph of Entangling Roots",
+    "spell": 48121,
+    "removed_alternate": 210021,
+    "skill_line_ability": 19797,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41092,
+    "name": "Glyph of Judgement",
+    "spell": 57030,
+    "removed_alternate": 210022,
+    "skill_line_ability": 19859,
+    "skill": 120,
+    "old_skill": 120,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41094,
+    "name": "Glyph of Seal of Command",
+    "spell": 57033,
+    "removed_alternate": 210023,
+    "skill_line_ability": 19867,
+    "skill": 245,
+    "old_skill": 335,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41095,
+    "name": "Glyph of Hammer of Justice",
+    "spell": 57027,
+    "removed_alternate": 210024,
+    "skill_line_ability": 19857,
+    "skill": 90,
+    "old_skill": 90,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41096,
+    "name": "Glyph of Spiritual Attunement",
+    "spell": 57022,
+    "removed_alternate": 210025,
+    "skill_line_ability": 19856,
+    "skill": 80,
+    "old_skill": 80,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41097,
+    "name": "Glyph of Hammer of Wrath",
+    "spell": 57028,
+    "removed_alternate": 210026,
+    "skill_line_ability": 19872,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41098,
+    "name": "Glyph of Crusader Strike",
+    "spell": 57024,
+    "removed_alternate": 210027,
+    "skill_line_ability": 19864,
+    "skill": 230,
+    "old_skill": 230,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41099,
+    "name": "Glyph of Consecration",
+    "spell": 57023,
+    "removed_alternate": 210028,
+    "skill_line_ability": 19863,
+    "skill": 205,
+    "old_skill": 205,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41100,
+    "name": "Glyph of Righteous Defense",
+    "spell": 57032,
+    "removed_alternate": 210029,
+    "skill_line_ability": 19861,
+    "skill": 155,
+    "old_skill": 155,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41101,
+    "name": "Glyph of Avenger's Shield",
+    "spell": 57019,
+    "removed_alternate": 210030,
+    "skill_line_ability": 19873,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41102,
+    "name": "Glyph of Turn Evil",
+    "spell": 57036,
+    "removed_alternate": 210031,
+    "skill_line_ability": 19868,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41103,
+    "name": "Glyph of Exorcism",
+    "spell": 57025,
+    "removed_alternate": 210032,
+    "skill_line_ability": 19865,
+    "skill": 265,
+    "old_skill": 265,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41104,
+    "name": "Glyph of Cleansing",
+    "spell": 57020,
+    "removed_alternate": 210033,
+    "skill_line_ability": 19862,
+    "skill": 180,
+    "old_skill": 180,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41105,
+    "name": "Glyph of Flash of Light",
+    "spell": 57026,
+    "removed_alternate": 210034,
+    "skill_line_ability": 19866,
+    "skill": 300,
+    "old_skill": 300,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": true,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41106,
+    "name": "Glyph of Holy Light",
+    "spell": 57029,
+    "removed_alternate": 210035,
+    "skill_line_ability": 19858,
+    "skill": 105,
+    "old_skill": 105,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41107,
+    "name": "Glyph of Avenging Wrath",
+    "spell": 57021,
+    "removed_alternate": 210036,
+    "skill_line_ability": 19871,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41108,
+    "name": "Glyph of Divinity",
+    "spell": 57031,
+    "removed_alternate": 210037,
+    "skill_line_ability": 19860,
+    "skill": 135,
+    "old_skill": 135,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41109,
+    "name": "Glyph of Seal of Wisdom",
+    "spell": 57035,
+    "removed_alternate": 210038,
+    "skill_line_ability": 19870,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41110,
+    "name": "Glyph of Seal of Light",
+    "spell": 57034,
+    "removed_alternate": 210039,
+    "skill_line_ability": 19869,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41517,
+    "name": "Glyph of Chain Heal",
+    "spell": 57232,
+    "removed_alternate": 210040,
+    "skill_line_ability": 19929,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41518,
+    "name": "Glyph of Chain Lightning",
+    "spell": 57233,
+    "removed_alternate": 210041,
+    "skill_line_ability": 19928,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41524,
+    "name": "Glyph of Lava",
+    "spell": 57234,
+    "removed_alternate": 210042,
+    "skill_line_ability": 19935,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41526,
+    "name": "Glyph of Shocking",
+    "spell": 57235,
+    "removed_alternate": 210043,
+    "skill_line_ability": 19932,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41527,
+    "name": "Glyph of Earthliving Weapon",
+    "spell": 57236,
+    "removed_alternate": 210044,
+    "skill_line_ability": 19926,
+    "skill": 300,
+    "old_skill": 300,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": true,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41529,
+    "name": "Glyph of Fire Elemental Totem",
+    "spell": 57237,
+    "removed_alternate": 210045,
+    "skill_line_ability": 19936,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41530,
+    "name": "Glyph of Fire Nova",
+    "spell": 57238,
+    "removed_alternate": 210046,
+    "skill_line_ability": 19918,
+    "skill": 110,
+    "old_skill": 110,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41531,
+    "name": "Glyph of Flame Shock",
+    "spell": 57239,
+    "removed_alternate": 210047,
+    "skill_line_ability": 19916,
+    "skill": 85,
+    "old_skill": 85,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41532,
+    "name": "Glyph of Flametongue Weapon",
+    "spell": 57240,
+    "removed_alternate": 210048,
+    "skill_line_ability": 19919,
+    "skill": 125,
+    "old_skill": 125,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41533,
+    "name": "Glyph of Healing Stream Totem",
+    "spell": 57242,
+    "removed_alternate": 210049,
+    "skill_line_ability": 19923,
+    "skill": 215,
+    "old_skill": 215,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41534,
+    "name": "Glyph of Healing Wave",
+    "spell": 57243,
+    "removed_alternate": 210050,
+    "skill_line_ability": 19933,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41535,
+    "name": "Glyph of Lesser Healing Wave",
+    "spell": 57244,
+    "removed_alternate": 210051,
+    "skill_line_ability": 19924,
+    "skill": 235,
+    "old_skill": 235,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41536,
+    "name": "Glyph of Lightning Bolt",
+    "spell": 57245,
+    "removed_alternate": 210052,
+    "skill_line_ability": 19920,
+    "skill": 140,
+    "old_skill": 140,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41537,
+    "name": "Glyph of Lightning Shield",
+    "spell": 57246,
+    "removed_alternate": 210053,
+    "skill_line_ability": 19917,
+    "skill": 95,
+    "old_skill": 95,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41538,
+    "name": "Glyph of Mana Tide Totem",
+    "spell": 57247,
+    "removed_alternate": 210054,
+    "skill_line_ability": 19930,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41539,
+    "name": "Glyph of Stormstrike",
+    "spell": 57248,
+    "removed_alternate": 210055,
+    "skill_line_ability": 19931,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41540,
+    "name": "Glyph of Lava Lash",
+    "spell": 57249,
+    "removed_alternate": 210056,
+    "skill_line_ability": 19921,
+    "skill": 165,
+    "old_skill": 165,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41541,
+    "name": "Glyph of Water Mastery",
+    "spell": 57251,
+    "removed_alternate": 210057,
+    "skill_line_ability": 19925,
+    "skill": 275,
+    "old_skill": 275,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41542,
+    "name": "Glyph of Windfury Weapon",
+    "spell": 57252,
+    "removed_alternate": 210058,
+    "skill_line_ability": 19927,
+    "skill": 245,
+    "old_skill": 330,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41547,
+    "name": "Glyph of Frost Shock",
+    "spell": 57241,
+    "removed_alternate": 210059,
+    "skill_line_ability": 19922,
+    "skill": 185,
+    "old_skill": 185,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 41552,
+    "name": "Glyph of Elemental Mastery",
+    "spell": 57250,
+    "removed_alternate": 210060,
+    "skill_line_ability": 19934,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42396,
+    "name": "Glyph of Circle of Healing",
+    "spell": 57181,
+    "removed_alternate": 210061,
+    "skill_line_ability": 19892,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42397,
+    "name": "Glyph of Dispel Magic",
+    "spell": 57183,
+    "removed_alternate": 210062,
+    "skill_line_ability": 19882,
+    "skill": 230,
+    "old_skill": 230,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42398,
+    "name": "Glyph of Fade",
+    "spell": 57184,
+    "removed_alternate": 210063,
+    "skill_line_ability": 19876,
+    "skill": 105,
+    "old_skill": 105,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42399,
+    "name": "Glyph of Fear Ward",
+    "spell": 57185,
+    "removed_alternate": 210064,
+    "skill_line_ability": 19883,
+    "skill": 270,
+    "old_skill": 270,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42400,
+    "name": "Glyph of Flash Heal",
+    "spell": 57186,
+    "removed_alternate": 210065,
+    "skill_line_ability": 19877,
+    "skill": 120,
+    "old_skill": 120,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42401,
+    "name": "Glyph of Holy Nova",
+    "spell": 57187,
+    "removed_alternate": 210066,
+    "skill_line_ability": 19884,
+    "skill": 235,
+    "old_skill": 315,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42402,
+    "name": "Glyph of Inner Fire",
+    "spell": 57188,
+    "removed_alternate": 210067,
+    "skill_line_ability": 19878,
+    "skill": 135,
+    "old_skill": 135,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42403,
+    "name": "Glyph of Lightwell",
+    "spell": 57189,
+    "removed_alternate": 210068,
+    "skill_line_ability": 19891,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42404,
+    "name": "Glyph of Mass Dispel",
+    "spell": 57190,
+    "removed_alternate": 210069,
+    "skill_line_ability": 19894,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42405,
+    "name": "Glyph of Mind Control",
+    "spell": 57191,
+    "removed_alternate": 210070,
+    "skill_line_ability": 19888,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42406,
+    "name": "Glyph of Shadow Word: Pain",
+    "spell": 57192,
+    "removed_alternate": 210071,
+    "skill_line_ability": 19885,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42407,
+    "name": "Glyph of Shadow",
+    "spell": 57193,
+    "removed_alternate": 210072,
+    "skill_line_ability": 19886,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42408,
+    "name": "Glyph of Power Word: Shield",
+    "spell": 57194,
+    "removed_alternate": 210073,
+    "skill_line_ability": 19874,
+    "skill": 80,
+    "old_skill": 80,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42409,
+    "name": "Glyph of Prayer of Healing",
+    "spell": 57195,
+    "removed_alternate": 210074,
+    "skill_line_ability": 19889,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42410,
+    "name": "Glyph of Psychic Scream",
+    "spell": 57196,
+    "removed_alternate": 210075,
+    "skill_line_ability": 19875,
+    "skill": 95,
+    "old_skill": 95,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42411,
+    "name": "Glyph of Renew",
+    "spell": 57197,
+    "removed_alternate": 210076,
+    "skill_line_ability": 19879,
+    "skill": 160,
+    "old_skill": 160,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42412,
+    "name": "Glyph of Scourge Imprisonment",
+    "spell": 57198,
+    "removed_alternate": 210077,
+    "skill_line_ability": 19887,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42414,
+    "name": "Glyph of Shadow Word: Death",
+    "spell": 57199,
+    "removed_alternate": 210078,
+    "skill_line_ability": 19893,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42415,
+    "name": "Glyph of Mind Flay",
+    "spell": 57200,
+    "removed_alternate": 210079,
+    "skill_line_ability": 19880,
+    "skill": 180,
+    "old_skill": 180,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42416,
+    "name": "Glyph of Smite",
+    "spell": 57201,
+    "removed_alternate": 210080,
+    "skill_line_ability": 19881,
+    "skill": 210,
+    "old_skill": 210,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42417,
+    "name": "Glyph of Spirit of Redemption",
+    "spell": 57202,
+    "removed_alternate": 210081,
+    "skill_line_ability": 19890,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42453,
+    "name": "Glyph of Incinerate",
+    "spell": 57257,
+    "removed_alternate": 210082,
+    "skill_line_ability": 19948,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42454,
+    "name": "Glyph of Conflagrate",
+    "spell": 57258,
+    "removed_alternate": 210083,
+    "skill_line_ability": 19951,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42455,
+    "name": "Glyph of Corruption",
+    "spell": 57259,
+    "removed_alternate": 210084,
+    "skill_line_ability": 19937,
+    "skill": 85,
+    "old_skill": 85,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42456,
+    "name": "Glyph of Curse of Agony",
+    "spell": 57260,
+    "removed_alternate": 210085,
+    "skill_line_ability": 19953,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42457,
+    "name": "Glyph of Death Coil",
+    "spell": 57261,
+    "removed_alternate": 210086,
+    "skill_line_ability": 19955,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42458,
+    "name": "Glyph of Fear",
+    "spell": 57262,
+    "removed_alternate": 210087,
+    "skill_line_ability": 19940,
+    "skill": 125,
+    "old_skill": 125,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42459,
+    "name": "Glyph of Felguard",
+    "spell": 57263,
+    "removed_alternate": 210088,
+    "skill_line_ability": 19956,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42460,
+    "name": "Glyph of Felhunter",
+    "spell": 57264,
+    "removed_alternate": 210089,
+    "skill_line_ability": 19949,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42461,
+    "name": "Glyph of Health Funnel",
+    "spell": 57265,
+    "removed_alternate": 210090,
+    "skill_line_ability": 19939,
+    "skill": 110,
+    "old_skill": 110,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42462,
+    "name": "Glyph of Healthstone",
+    "spell": 57266,
+    "removed_alternate": 210091,
+    "skill_line_ability": 19938,
+    "skill": 95,
+    "old_skill": 95,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42463,
+    "name": "Glyph of Howl of Terror",
+    "spell": 57267,
+    "removed_alternate": 210092,
+    "skill_line_ability": 19952,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42464,
+    "name": "Glyph of Immolate",
+    "spell": 57268,
+    "removed_alternate": 210093,
+    "skill_line_ability": 19954,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42465,
+    "name": "Glyph of Imp",
+    "spell": 57269,
+    "removed_alternate": 210094,
+    "skill_line_ability": 19941,
+    "skill": 140,
+    "old_skill": 140,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42466,
+    "name": "Glyph of Searing Pain",
+    "spell": 57270,
+    "removed_alternate": 210095,
+    "skill_line_ability": 19944,
+    "skill": 215,
+    "old_skill": 215,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42467,
+    "name": "Glyph of Shadow Bolt",
+    "spell": 57271,
+    "removed_alternate": 210096,
+    "skill_line_ability": 19942,
+    "skill": 165,
+    "old_skill": 165,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42468,
+    "name": "Glyph of Shadowburn",
+    "spell": 57272,
+    "removed_alternate": 210097,
+    "skill_line_ability": 19946,
+    "skill": 275,
+    "old_skill": 275,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42469,
+    "name": "Glyph of Siphon Life",
+    "spell": 57273,
+    "removed_alternate": 210098,
+    "skill_line_ability": 19950,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42470,
+    "name": "Glyph of Soulstone",
+    "spell": 57274,
+    "removed_alternate": 210099,
+    "skill_line_ability": 19945,
+    "skill": 240,
+    "old_skill": 240,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42471,
+    "name": "Glyph of Succubus",
+    "spell": 57275,
+    "removed_alternate": 210100,
+    "skill_line_ability": 19947,
+    "skill": 240,
+    "old_skill": 325,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42472,
+    "name": "Glyph of Unstable Affliction",
+    "spell": 57276,
+    "removed_alternate": 210101,
+    "skill_line_ability": 19957,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42473,
+    "name": "Glyph of Voidwalker",
+    "spell": 57277,
+    "removed_alternate": 210102,
+    "skill_line_ability": 19943,
+    "skill": 190,
+    "old_skill": 190,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42734,
+    "name": "Glyph of Arcane Explosion",
+    "spell": 56968,
+    "removed_alternate": 210103,
+    "skill_line_ability": 19837,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42735,
+    "name": "Glyph of Arcane Missiles",
+    "spell": 56971,
+    "removed_alternate": 210104,
+    "skill_line_ability": 19838,
+    "skill": 115,
+    "old_skill": 115,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42736,
+    "name": "Glyph of Arcane Power",
+    "spell": 56972,
+    "removed_alternate": 210105,
+    "skill_line_ability": 19846,
+    "skill": 245,
+    "old_skill": 335,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42737,
+    "name": "Glyph of Blink",
+    "spell": 56973,
+    "removed_alternate": 210106,
+    "skill_line_ability": 19839,
+    "skill": 130,
+    "old_skill": 130,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42738,
+    "name": "Glyph of Evocation",
+    "spell": 56974,
+    "removed_alternate": 210107,
+    "skill_line_ability": 19840,
+    "skill": 155,
+    "old_skill": 155,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42739,
+    "name": "Glyph of Fireball",
+    "spell": 56975,
+    "removed_alternate": 210108,
+    "skill_line_ability": 19852,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42740,
+    "name": "Glyph of Fire Blast",
+    "spell": 57719,
+    "removed_alternate": 210109,
+    "skill_line_ability": 19851,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42741,
+    "name": "Glyph of Frost Nova",
+    "spell": 56976,
+    "removed_alternate": 210110,
+    "skill_line_ability": 19835,
+    "skill": 80,
+    "old_skill": 80,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42742,
+    "name": "Glyph of Frostbolt",
+    "spell": 56977,
+    "removed_alternate": 210111,
+    "skill_line_ability": 19853,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42743,
+    "name": "Glyph of Ice Armor",
+    "spell": 56978,
+    "removed_alternate": 210112,
+    "skill_line_ability": 19836,
+    "skill": 90,
+    "old_skill": 90,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42744,
+    "name": "Glyph of Ice Block",
+    "spell": 56979,
+    "removed_alternate": 210113,
+    "skill_line_ability": 19843,
+    "skill": 225,
+    "old_skill": 225,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42745,
+    "name": "Glyph of Ice Lance",
+    "spell": 56980,
+    "removed_alternate": 210114,
+    "skill_line_ability": 19849,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42746,
+    "name": "Glyph of Icy Veins",
+    "spell": 56981,
+    "removed_alternate": 210115,
+    "skill_line_ability": 19841,
+    "skill": 175,
+    "old_skill": 175,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42747,
+    "name": "Glyph of Scorch",
+    "spell": 56982,
+    "removed_alternate": 210116,
+    "skill_line_ability": 19842,
+    "skill": 205,
+    "old_skill": 205,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42748,
+    "name": "Glyph of Invisibility",
+    "spell": 56983,
+    "removed_alternate": 210117,
+    "skill_line_ability": 19850,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42749,
+    "name": "Glyph of Mage Armor",
+    "spell": 56984,
+    "removed_alternate": 210118,
+    "skill_line_ability": 19845,
+    "skill": 240,
+    "old_skill": 325,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42750,
+    "name": "Glyph of Mana Gem",
+    "spell": 56985,
+    "removed_alternate": 210119,
+    "skill_line_ability": 19844,
+    "skill": 280,
+    "old_skill": 280,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42751,
+    "name": "Glyph of Molten Armor",
+    "spell": 56986,
+    "removed_alternate": 210120,
+    "skill_line_ability": 19848,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42752,
+    "name": "Glyph of Polymorph",
+    "spell": 56987,
+    "removed_alternate": 210121,
+    "skill_line_ability": 19854,
+    "skill": 285,
+    "old_skill": 400,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42753,
+    "name": "Glyph of Remove Curse",
+    "spell": 56988,
+    "removed_alternate": 210122,
+    "skill_line_ability": 19855,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42754,
+    "name": "Glyph of Water Elemental",
+    "spell": 56989,
+    "removed_alternate": 210123,
+    "skill_line_ability": 19847,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42897,
+    "name": "Glyph of Aimed Shot",
+    "spell": 56994,
+    "removed_alternate": 210124,
+    "skill_line_ability": 19821,
+    "skill": 175,
+    "old_skill": 175,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42898,
+    "name": "Glyph of Arcane Shot",
+    "spell": 56995,
+    "removed_alternate": 210125,
+    "skill_line_ability": 19817,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42899,
+    "name": "Glyph of the Beast",
+    "spell": 56996,
+    "removed_alternate": 210126,
+    "skill_line_ability": 19827,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42900,
+    "name": "Glyph of Mending",
+    "spell": 56997,
+    "removed_alternate": 210127,
+    "skill_line_ability": 19818,
+    "skill": 115,
+    "old_skill": 115,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42901,
+    "name": "Glyph of Aspect of the Viper",
+    "spell": 56998,
+    "removed_alternate": 210128,
+    "skill_line_ability": 19833,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42902,
+    "name": "Glyph of Bestial Wrath",
+    "spell": 56999,
+    "removed_alternate": 210129,
+    "skill_line_ability": 19828,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42903,
+    "name": "Glyph of Deterrence",
+    "spell": 57000,
+    "removed_alternate": 210130,
+    "skill_line_ability": 19822,
+    "skill": 200,
+    "old_skill": 200,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42904,
+    "name": "Glyph of Disengage",
+    "spell": 57001,
+    "removed_alternate": 210131,
+    "skill_line_ability": 19823,
+    "skill": 225,
+    "old_skill": 225,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42905,
+    "name": "Glyph of Freezing Trap",
+    "spell": 57002,
+    "removed_alternate": 210132,
+    "skill_line_ability": 19824,
+    "skill": 260,
+    "old_skill": 260,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42906,
+    "name": "Glyph of Frost Trap",
+    "spell": 57003,
+    "removed_alternate": 210133,
+    "skill_line_ability": 19826,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42907,
+    "name": "Glyph of Hunter's Mark",
+    "spell": 57004,
+    "removed_alternate": 210134,
+    "skill_line_ability": 19815,
+    "skill": 80,
+    "old_skill": 80,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42908,
+    "name": "Glyph of Immolation Trap",
+    "spell": 57005,
+    "removed_alternate": 210135,
+    "skill_line_ability": 19819,
+    "skill": 130,
+    "old_skill": 130,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42909,
+    "name": "Glyph of the Hawk",
+    "spell": 57006,
+    "removed_alternate": 210136,
+    "skill_line_ability": 19831,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42910,
+    "name": "Glyph of Multi-Shot",
+    "spell": 57007,
+    "removed_alternate": 210137,
+    "skill_line_ability": 19820,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42911,
+    "name": "Glyph of Rapid Fire",
+    "spell": 57008,
+    "removed_alternate": 210138,
+    "skill_line_ability": 19825,
+    "skill": 235,
+    "old_skill": 315,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42912,
+    "name": "Glyph of Serpent Sting",
+    "spell": 57009,
+    "removed_alternate": 210139,
+    "skill_line_ability": 19816,
+    "skill": 90,
+    "old_skill": 90,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42913,
+    "name": "Glyph of Snake Trap",
+    "spell": 57010,
+    "removed_alternate": 210140,
+    "skill_line_ability": 19834,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42914,
+    "name": "Glyph of Steady Shot",
+    "spell": 57011,
+    "removed_alternate": 210141,
+    "skill_line_ability": 19832,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42915,
+    "name": "Glyph of Trueshot Aura",
+    "spell": 57012,
+    "removed_alternate": 210142,
+    "skill_line_ability": 19829,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42916,
+    "name": "Glyph of Volley",
+    "spell": 57013,
+    "removed_alternate": 210143,
+    "skill_line_ability": 19830,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42917,
+    "name": "Glyph of Wyvern Sting",
+    "spell": 57014,
+    "removed_alternate": 210144,
+    "skill_line_ability": 20660,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42954,
+    "name": "Glyph of Adrenaline Rush",
+    "spell": 57112,
+    "removed_alternate": 210145,
+    "skill_line_ability": 19913,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42955,
+    "name": "Glyph of Ambush",
+    "spell": 57113,
+    "removed_alternate": 210146,
+    "skill_line_ability": 19906,
+    "skill": 250,
+    "old_skill": 340,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42956,
+    "name": "Glyph of Backstab",
+    "spell": 57114,
+    "removed_alternate": 210147,
+    "skill_line_ability": 19895,
+    "skill": 80,
+    "old_skill": 80,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42957,
+    "name": "Glyph of Blade Flurry",
+    "spell": 57115,
+    "removed_alternate": 210148,
+    "skill_line_ability": 19910,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42958,
+    "name": "Glyph of Crippling Poison",
+    "spell": 57116,
+    "removed_alternate": 210149,
+    "skill_line_ability": 19907,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42959,
+    "name": "Glyph of Deadly Throw",
+    "spell": 57117,
+    "removed_alternate": 210150,
+    "skill_line_ability": 19914,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42960,
+    "name": "Glyph of Evasion",
+    "spell": 57119,
+    "removed_alternate": 210151,
+    "skill_line_ability": 19896,
+    "skill": 95,
+    "old_skill": 95,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42961,
+    "name": "Glyph of Eviscerate",
+    "spell": 57120,
+    "removed_alternate": 210152,
+    "skill_line_ability": 19897,
+    "skill": 105,
+    "old_skill": 105,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42962,
+    "name": "Glyph of Expose Armor",
+    "spell": 57121,
+    "removed_alternate": 210153,
+    "skill_line_ability": 19898,
+    "skill": 120,
+    "old_skill": 120,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42963,
+    "name": "Glyph of Feint",
+    "spell": 57122,
+    "removed_alternate": 210154,
+    "skill_line_ability": 19905,
+    "skill": 230,
+    "old_skill": 305,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42964,
+    "name": "Glyph of Garrote",
+    "spell": 57123,
+    "removed_alternate": 210155,
+    "skill_line_ability": 19899,
+    "skill": 135,
+    "old_skill": 135,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42965,
+    "name": "Glyph of Ghostly Strike",
+    "spell": 57124,
+    "removed_alternate": 210156,
+    "skill_line_ability": 19908,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42966,
+    "name": "Glyph of Gouge",
+    "spell": 57125,
+    "removed_alternate": 210157,
+    "skill_line_ability": 19900,
+    "skill": 160,
+    "old_skill": 160,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42967,
+    "name": "Glyph of Hemorrhage",
+    "spell": 57126,
+    "removed_alternate": 210158,
+    "skill_line_ability": 19911,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42968,
+    "name": "Glyph of Preparation",
+    "spell": 57127,
+    "removed_alternate": 210159,
+    "skill_line_ability": 19912,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42969,
+    "name": "Glyph of Rupture",
+    "spell": 57128,
+    "removed_alternate": 210160,
+    "skill_line_ability": 19909,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42970,
+    "name": "Glyph of Sap",
+    "spell": 57129,
+    "removed_alternate": 210161,
+    "skill_line_ability": 19901,
+    "skill": 185,
+    "old_skill": 185,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42971,
+    "name": "Glyph of Vigor",
+    "spell": 57130,
+    "removed_alternate": 210162,
+    "skill_line_ability": 19915,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42972,
+    "name": "Glyph of Sinister Strike",
+    "spell": 57131,
+    "removed_alternate": 210163,
+    "skill_line_ability": 19902,
+    "skill": 210,
+    "old_skill": 210,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42973,
+    "name": "Glyph of Slice and Dice",
+    "spell": 57132,
+    "removed_alternate": 210164,
+    "skill_line_ability": 19903,
+    "skill": 235,
+    "old_skill": 235,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 42974,
+    "name": "Glyph of Sprint",
+    "spell": 57133,
+    "removed_alternate": 210165,
+    "skill_line_ability": 19904,
+    "skill": 285,
+    "old_skill": 285,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43316,
+    "name": "Glyph of Aquatic Form",
+    "spell": 58286,
+    "removed_alternate": 210166,
+    "skill_line_ability": 20537,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43331,
+    "name": "Glyph of Unburdened Rebirth",
+    "spell": 58288,
+    "removed_alternate": 210167,
+    "skill_line_ability": 20538,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43332,
+    "name": "Glyph of Thorns",
+    "spell": 58289,
+    "removed_alternate": 210168,
+    "skill_line_ability": 20515,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43334,
+    "name": "Glyph of Challenging Roar",
+    "spell": 58287,
+    "removed_alternate": 210169,
+    "skill_line_ability": 20554,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43335,
+    "name": "Glyph of the Wild",
+    "spell": 58296,
+    "removed_alternate": 210170,
+    "skill_line_ability": 20514,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43338,
+    "name": "Glyph of Revive Pet",
+    "spell": 58299,
+    "removed_alternate": 210171,
+    "skill_line_ability": 20516,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43339,
+    "name": "Glyph of Arcane Intellect",
+    "spell": 58303,
+    "removed_alternate": 210172,
+    "skill_line_ability": 20520,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43340,
+    "name": "Glyph of Blessing of Might",
+    "spell": 58314,
+    "removed_alternate": 210173,
+    "skill_line_ability": 20525,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43342,
+    "name": "Glyph of Fading",
+    "spell": 58317,
+    "removed_alternate": 210174,
+    "skill_line_ability": 20529,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43343,
+    "name": "Glyph of Pick Pocket",
+    "spell": 58326,
+    "removed_alternate": 210175,
+    "skill_line_ability": 20530,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43344,
+    "name": "Glyph of Water Breathing",
+    "spell": 58331,
+    "removed_alternate": 210176,
+    "skill_line_ability": 20551,
+    "skill": 125,
+    "old_skill": 125,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43350,
+    "name": "Glyph of Mend Pet",
+    "spell": 58301,
+    "removed_alternate": 210177,
+    "skill_line_ability": 20517,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43351,
+    "name": "Glyph of Feign Death",
+    "spell": 58302,
+    "removed_alternate": 210178,
+    "skill_line_ability": 20555,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43354,
+    "name": "Glyph of Possessed Strength",
+    "spell": 58300,
+    "removed_alternate": 210179,
+    "skill_line_ability": 20519,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43355,
+    "name": "Glyph of the Pack",
+    "spell": 58297,
+    "removed_alternate": 210180,
+    "skill_line_ability": 20564,
+    "skill": 200,
+    "old_skill": 200,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43356,
+    "name": "Glyph of Scare Beast",
+    "spell": 58298,
+    "removed_alternate": 210181,
+    "skill_line_ability": 20518,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43357,
+    "name": "Glyph of Fire Ward",
+    "spell": 58305,
+    "removed_alternate": 210182,
+    "skill_line_ability": 20539,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43359,
+    "name": "Glyph of Frost Armor",
+    "spell": 58306,
+    "removed_alternate": 210183,
+    "skill_line_ability": 20521,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43360,
+    "name": "Glyph of Frost Ward",
+    "spell": 58307,
+    "removed_alternate": 210184,
+    "skill_line_ability": 20548,
+    "skill": 125,
+    "old_skill": 125,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43361,
+    "name": "Glyph of the Penguin",
+    "spell": 58310,
+    "removed_alternate": 210185,
+    "skill_line_ability": 20523,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43362,
+    "name": "Glyph of the Bear Cub",
+    "spell": 58309,
+    "removed_alternate": 210186,
+    "skill_line_ability": 34186,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43364,
+    "name": "Glyph of Slow Fall",
+    "spell": 58308,
+    "removed_alternate": 210187,
+    "skill_line_ability": 20524,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43365,
+    "name": "Glyph of Blessing of Kings",
+    "spell": 58311,
+    "removed_alternate": 210188,
+    "skill_line_ability": 20540,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43366,
+    "name": "Glyph of Blessing of Wisdom",
+    "spell": 58312,
+    "removed_alternate": 210189,
+    "skill_line_ability": 20527,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43367,
+    "name": "Glyph of Lay on Hands",
+    "spell": 58313,
+    "removed_alternate": 210190,
+    "skill_line_ability": 20526,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43368,
+    "name": "Glyph of Sense Undead",
+    "spell": 58315,
+    "removed_alternate": 210191,
+    "skill_line_ability": 20541,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43369,
+    "name": "Glyph of the Wise",
+    "spell": 58316,
+    "removed_alternate": 210192,
+    "skill_line_ability": 20556,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43370,
+    "name": "Glyph of Levitate",
+    "spell": 58319,
+    "removed_alternate": 210193,
+    "skill_line_ability": 20563,
+    "skill": 175,
+    "old_skill": 175,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43371,
+    "name": "Glyph of Fortitude",
+    "spell": 58318,
+    "removed_alternate": 210194,
+    "skill_line_ability": 20528,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43372,
+    "name": "Glyph of Shadow Protection",
+    "spell": 58321,
+    "removed_alternate": 210195,
+    "skill_line_ability": 20557,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43373,
+    "name": "Glyph of Shackle Undead",
+    "spell": 58320,
+    "removed_alternate": 210196,
+    "skill_line_ability": 20542,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43374,
+    "name": "Glyph of Shadowfiend",
+    "spell": 58322,
+    "removed_alternate": 210197,
+    "skill_line_ability": 20567,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43376,
+    "name": "Glyph of Distract",
+    "spell": 58324,
+    "removed_alternate": 210198,
+    "skill_line_ability": 20549,
+    "skill": 125,
+    "old_skill": 125,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43377,
+    "name": "Glyph of Pick Lock",
+    "spell": 58325,
+    "removed_alternate": 210199,
+    "skill_line_ability": 20543,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43378,
+    "name": "Glyph of Safe Fall",
+    "spell": 58327,
+    "removed_alternate": 210200,
+    "skill_line_ability": 20565,
+    "skill": 200,
+    "old_skill": 200,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43379,
+    "name": "Glyph of Blurred Speed",
+    "spell": 58323,
+    "removed_alternate": 210201,
+    "skill_line_ability": 20531,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43380,
+    "name": "Glyph of Vanish",
+    "spell": 58328,
+    "removed_alternate": 210202,
+    "skill_line_ability": 20550,
+    "skill": 125,
+    "old_skill": 125,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43381,
+    "name": "Glyph of Astral Recall",
+    "spell": 58329,
+    "removed_alternate": 210203,
+    "skill_line_ability": 20559,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43385,
+    "name": "Glyph of Renewed Life",
+    "spell": 58330,
+    "removed_alternate": 210204,
+    "skill_line_ability": 20560,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43386,
+    "name": "Glyph of Water Shield",
+    "spell": 58332,
+    "removed_alternate": 210205,
+    "skill_line_ability": 20544,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43388,
+    "name": "Glyph of Water Walking",
+    "spell": 58333,
+    "removed_alternate": 210206,
+    "skill_line_ability": 20558,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43389,
+    "name": "Glyph of Unending Breath",
+    "spell": 58336,
+    "removed_alternate": 210207,
+    "skill_line_ability": 20546,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43390,
+    "name": "Glyph of Drain Soul",
+    "spell": 58337,
+    "removed_alternate": 210208,
+    "skill_line_ability": 20532,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43391,
+    "name": "Glyph of Kilrogg",
+    "spell": 58340,
+    "removed_alternate": 210209,
+    "skill_line_ability": 20552,
+    "skill": 125,
+    "old_skill": 125,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43392,
+    "name": "Glyph of Curse of Exhaustion",
+    "spell": 58338,
+    "removed_alternate": 210210,
+    "skill_line_ability": 20561,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43393,
+    "name": "Glyph of Enslave Demon",
+    "spell": 58339,
+    "removed_alternate": 210211,
+    "skill_line_ability": 20562,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43394,
+    "name": "Glyph of Souls",
+    "spell": 58341,
+    "removed_alternate": 210212,
+    "skill_line_ability": 20568,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43395,
+    "name": "Glyph of Battle",
+    "spell": 58342,
+    "removed_alternate": 210213,
+    "skill_line_ability": 20533,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43396,
+    "name": "Glyph of Bloodrage",
+    "spell": 58343,
+    "removed_alternate": 210214,
+    "skill_line_ability": 20536,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43397,
+    "name": "Glyph of Charge",
+    "spell": 58344,
+    "removed_alternate": 210215,
+    "skill_line_ability": 20534,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43398,
+    "name": "Glyph of Mocking Blow",
+    "spell": 58345,
+    "removed_alternate": 210216,
+    "skill_line_ability": 20547,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43399,
+    "name": "Glyph of Thunder Clap",
+    "spell": 58346,
+    "removed_alternate": 210217,
+    "skill_line_ability": 20535,
+    "skill": 75,
+    "old_skill": 75,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43400,
+    "name": "Glyph of Enduring Victory",
+    "spell": 58347,
+    "removed_alternate": 210218,
+    "skill_line_ability": 20566,
+    "skill": 240,
+    "old_skill": 325,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43412,
+    "name": "Glyph of Bloodthirst",
+    "spell": 57153,
+    "removed_alternate": 210219,
+    "skill_line_ability": 20612,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43413,
+    "name": "Glyph of Rapid Charge",
+    "spell": 57162,
+    "removed_alternate": 210220,
+    "skill_line_ability": 20569,
+    "skill": 85,
+    "old_skill": 85,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43414,
+    "name": "Glyph of Cleaving",
+    "spell": 57154,
+    "removed_alternate": 210221,
+    "skill_line_ability": 20587,
+    "skill": 240,
+    "old_skill": 240,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43415,
+    "name": "Glyph of Devastate",
+    "spell": 57155,
+    "removed_alternate": 210222,
+    "skill_line_ability": 20610,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43416,
+    "name": "Glyph of Execution",
+    "spell": 57156,
+    "removed_alternate": 210223,
+    "skill_line_ability": 20590,
+    "skill": 285,
+    "old_skill": 285,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43417,
+    "name": "Glyph of Hamstring",
+    "spell": 57157,
+    "removed_alternate": 210224,
+    "skill_line_ability": 20574,
+    "skill": 125,
+    "old_skill": 125,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43418,
+    "name": "Glyph of Heroic Strike",
+    "spell": 57158,
+    "removed_alternate": 210225,
+    "skill_line_ability": 20570,
+    "skill": 95,
+    "old_skill": 95,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43419,
+    "name": "Glyph of Intervene",
+    "spell": 57159,
+    "removed_alternate": 210226,
+    "skill_line_ability": 20603,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43420,
+    "name": "Glyph of Barbaric Insults",
+    "spell": 57151,
+    "removed_alternate": 210227,
+    "skill_line_ability": 20586,
+    "skill": 220,
+    "old_skill": 220,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43421,
+    "name": "Glyph of Mortal Strike",
+    "spell": 57160,
+    "removed_alternate": 210228,
+    "skill_line_ability": 20607,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43422,
+    "name": "Glyph of Overpower",
+    "spell": 57161,
+    "removed_alternate": 210229,
+    "skill_line_ability": 20578,
+    "skill": 170,
+    "old_skill": 170,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43423,
+    "name": "Glyph of Rending",
+    "spell": 57163,
+    "removed_alternate": 210230,
+    "skill_line_ability": 20573,
+    "skill": 110,
+    "old_skill": 110,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43424,
+    "name": "Glyph of Revenge",
+    "spell": 57165,
+    "removed_alternate": 210231,
+    "skill_line_ability": 20579,
+    "skill": 190,
+    "old_skill": 190,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43425,
+    "name": "Glyph of Blocking",
+    "spell": 57152,
+    "removed_alternate": 210232,
+    "skill_line_ability": 20605,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43426,
+    "name": "Glyph of Last Stand",
+    "spell": 57166,
+    "removed_alternate": 210233,
+    "skill_line_ability": 20608,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43427,
+    "name": "Glyph of Sunder Armor",
+    "spell": 57167,
+    "removed_alternate": 210234,
+    "skill_line_ability": 20575,
+    "skill": 140,
+    "old_skill": 140,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43428,
+    "name": "Glyph of Sweeping Strikes",
+    "spell": 57168,
+    "removed_alternate": 210235,
+    "skill_line_ability": 20594,
+    "skill": 235,
+    "old_skill": 320,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43429,
+    "name": "Glyph of Taunt",
+    "spell": 57169,
+    "removed_alternate": 210236,
+    "skill_line_ability": 20606,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43430,
+    "name": "Glyph of Resonating Power",
+    "spell": 57164,
+    "removed_alternate": 210237,
+    "skill_line_ability": 20614,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43431,
+    "name": "Glyph of Victory Rush",
+    "spell": 57170,
+    "removed_alternate": 210238,
+    "skill_line_ability": 20604,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43432,
+    "name": "Glyph of Whirlwind",
+    "spell": 57172,
+    "removed_alternate": 210239,
+    "skill_line_ability": 20597,
+    "skill": 250,
+    "old_skill": 345,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43533,
+    "name": "Glyph of Anti-Magic Shell",
+    "spell": 57207,
+    "removed_alternate": 210240,
+    "skill_line_ability": 19675,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43534,
+    "name": "Glyph of Heart Strike",
+    "spell": 57208,
+    "removed_alternate": 210241,
+    "skill_line_ability": 19676,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43535,
+    "name": "Glyph of Blood Tap",
+    "spell": 57209,
+    "removed_alternate": 210242,
+    "skill_line_ability": 19677,
+    "skill": 240,
+    "old_skill": 325,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43536,
+    "name": "Glyph of Bone Shield",
+    "spell": 57210,
+    "removed_alternate": 210243,
+    "skill_line_ability": 19678,
+    "skill": 265,
+    "old_skill": 265,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43537,
+    "name": "Glyph of Chains of Ice",
+    "spell": 57211,
+    "removed_alternate": 210244,
+    "skill_line_ability": 19679,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43538,
+    "name": "Glyph of Dark Command",
+    "spell": 57212,
+    "removed_alternate": 210245,
+    "skill_line_ability": 19680,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43539,
+    "name": "Glyph of Death's Embrace",
+    "spell": 57215,
+    "removed_alternate": 210246,
+    "skill_line_ability": 19683,
+    "skill": 300,
+    "old_skill": 300,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": true,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43541,
+    "name": "Glyph of Death Grip",
+    "spell": 57213,
+    "removed_alternate": 210247,
+    "skill_line_ability": 19681,
+    "skill": 285,
+    "old_skill": 285,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43542,
+    "name": "Glyph of Death and Decay",
+    "spell": 57214,
+    "removed_alternate": 210248,
+    "skill_line_ability": 19682,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43543,
+    "name": "Glyph of Frost Strike",
+    "spell": 57216,
+    "removed_alternate": 210249,
+    "skill_line_ability": 19684,
+    "skill": 270,
+    "old_skill": 270,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43544,
+    "name": "Glyph of Horn of Winter",
+    "spell": 57217,
+    "removed_alternate": 210250,
+    "skill_line_ability": 19685,
+    "skill": 240,
+    "old_skill": 325,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43545,
+    "name": "Glyph of Icebound Fortitude",
+    "spell": 57218,
+    "removed_alternate": 210251,
+    "skill_line_ability": 19686,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43546,
+    "name": "Glyph of Icy Touch",
+    "spell": 57219,
+    "removed_alternate": 210252,
+    "skill_line_ability": 19687,
+    "skill": 280,
+    "old_skill": 280,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43547,
+    "name": "Glyph of Obliterate",
+    "spell": 57220,
+    "removed_alternate": 210253,
+    "skill_line_ability": 19688,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43548,
+    "name": "Glyph of Plague Strike",
+    "spell": 57221,
+    "removed_alternate": 210254,
+    "skill_line_ability": 19689,
+    "skill": 300,
+    "old_skill": 300,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": true,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43549,
+    "name": "Glyph of the Ghoul",
+    "spell": 57222,
+    "removed_alternate": 210255,
+    "skill_line_ability": 19690,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43550,
+    "name": "Glyph of Rune Strike",
+    "spell": 57223,
+    "removed_alternate": 210256,
+    "skill_line_ability": 19691,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43551,
+    "name": "Glyph of Scourge Strike",
+    "spell": 57224,
+    "removed_alternate": 210257,
+    "skill_line_ability": 19692,
+    "skill": 245,
+    "old_skill": 330,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43552,
+    "name": "Glyph of Strangulate",
+    "spell": 57225,
+    "removed_alternate": 210258,
+    "skill_line_ability": 19693,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43553,
+    "name": "Glyph of Unbreakable Armor",
+    "spell": 57226,
+    "removed_alternate": 210259,
+    "skill_line_ability": 19694,
+    "skill": 230,
+    "old_skill": 305,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43554,
+    "name": "Glyph of Vampiric Blood",
+    "spell": 57227,
+    "removed_alternate": 210260,
+    "skill_line_ability": 19695,
+    "skill": 250,
+    "old_skill": 345,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43671,
+    "name": "Glyph of Corpse Explosion",
+    "spell": 57229,
+    "removed_alternate": 210261,
+    "skill_line_ability": 19697,
+    "skill": 300,
+    "old_skill": 300,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": true,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43672,
+    "name": "Glyph of Pestilence",
+    "spell": 57230,
+    "removed_alternate": 210262,
+    "skill_line_ability": 19698,
+    "skill": 300,
+    "old_skill": 300,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": true,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43673,
+    "name": "Glyph of Raise Dead",
+    "spell": 57228,
+    "removed_alternate": 210263,
+    "skill_line_ability": 19696,
+    "skill": 300,
+    "old_skill": 300,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": true,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43674,
+    "name": "Glyph of Dash",
+    "spell": 59315,
+    "removed_alternate": 210264,
+    "skill_line_ability": 20553,
+    "skill": 150,
+    "old_skill": 150,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43118,
+        1
+      ],
+      [
+        10648,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43725,
+    "name": "Glyph of Ghost Wolf",
+    "spell": 59326,
+    "removed_alternate": 210265,
+    "skill_line_ability": 20545,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43116,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43825,
+    "name": "Glyph of Rune Tap",
+    "spell": 59338,
+    "removed_alternate": 210266,
+    "skill_line_ability": 20593,
+    "skill": 230,
+    "old_skill": 310,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43826,
+    "name": "Glyph of Blood Strike",
+    "spell": 59339,
+    "removed_alternate": 210267,
+    "skill_line_ability": 20595,
+    "skill": 235,
+    "old_skill": 320,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43827,
+    "name": "Glyph of Death Strike",
+    "spell": 59340,
+    "removed_alternate": 210268,
+    "skill_line_ability": 20596,
+    "skill": 250,
+    "old_skill": 340,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43867,
+    "name": "Glyph of Holy Wrath",
+    "spell": 59559,
+    "removed_alternate": 210269,
+    "skill_line_ability": 20609,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43868,
+    "name": "Glyph of Seal of Righteousness",
+    "spell": 59560,
+    "removed_alternate": 210270,
+    "skill_line_ability": 20615,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 43869,
+    "name": "Glyph of Seal of Vengeance",
+    "spell": 59561,
+    "removed_alternate": 210271,
+    "skill_line_ability": 20611,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 44684,
+    "name": "Glyph of Frostfire",
+    "spell": 61677,
+    "removed_alternate": 210273,
+    "skill_line_ability": 20669,
+    "skill": 275,
+    "old_skill": 385,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 44920,
+    "name": "Glyph of Blast Wave",
+    "spell": 56990,
+    "removed_alternate": 210274,
+    "skill_line_ability": 20744,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 44922,
+    "name": "Glyph of Typhoon",
+    "spell": 56965,
+    "removed_alternate": 210275,
+    "skill_line_ability": 20746,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 44923,
+    "name": "Glyph of Thunderstorm",
+    "spell": 57253,
+    "removed_alternate": 210276,
+    "skill_line_ability": 20745,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 44928,
+    "name": "Glyph of Focus",
+    "spell": 62162,
+    "removed_alternate": 210277,
+    "skill_line_ability": 20749,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 44955,
+    "name": "Glyph of Arcane Blast",
+    "spell": 56991,
+    "removed_alternate": 210278,
+    "skill_line_ability": 20761,
+    "skill": 235,
+    "old_skill": 315,
+    "mode": "converted",
+    "reagents": [
+      [
+        43120,
+        1
+      ],
+      [
+        43121,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45601,
+    "name": "Glyph of Berserk",
+    "spell": 64268,
+    "removed_alternate": 210279,
+    "skill_line_ability": 20945,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45602,
+    "name": "Glyph of Wild Growth",
+    "spell": 64270,
+    "removed_alternate": 210280,
+    "skill_line_ability": 20971,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45603,
+    "name": "Glyph of Nourish",
+    "spell": 64313,
+    "removed_alternate": 210281,
+    "skill_line_ability": 20987,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45604,
+    "name": "Glyph of Savage Roar",
+    "spell": 64307,
+    "removed_alternate": 210282,
+    "skill_line_ability": 20979,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45622,
+    "name": "Glyph of Monsoon",
+    "spell": 64258,
+    "removed_alternate": 210283,
+    "skill_line_ability": 20937,
+    "skill": 250,
+    "old_skill": 250,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45623,
+    "name": "Glyph of Barkskin",
+    "spell": 64256,
+    "removed_alternate": 210284,
+    "skill_line_ability": 20934,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45625,
+    "name": "Glyph of Chimera Shot",
+    "spell": 64271,
+    "removed_alternate": 210285,
+    "skill_line_ability": 20948,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45731,
+    "name": "Glyph of Explosive Shot",
+    "spell": 64273,
+    "removed_alternate": 210286,
+    "skill_line_ability": 20953,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45732,
+    "name": "Glyph of Kill Shot",
+    "spell": 64304,
+    "removed_alternate": 210287,
+    "skill_line_ability": 20976,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45733,
+    "name": "Glyph of Explosive Trap",
+    "spell": 64253,
+    "removed_alternate": 210288,
+    "skill_line_ability": 20931,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45734,
+    "name": "Glyph of Scatter Shot",
+    "spell": 64249,
+    "removed_alternate": 210289,
+    "skill_line_ability": 20927,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45735,
+    "name": "Glyph of Raptor Strike",
+    "spell": 64246,
+    "removed_alternate": 210290,
+    "skill_line_ability": 20925,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45736,
+    "name": "Glyph of Deep Freeze",
+    "spell": 64274,
+    "removed_alternate": 210291,
+    "skill_line_ability": 20950,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45737,
+    "name": "Glyph of Living Bomb",
+    "spell": 64275,
+    "removed_alternate": 210292,
+    "skill_line_ability": 20963,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45738,
+    "name": "Glyph of Arcane Barrage",
+    "spell": 64276,
+    "removed_alternate": 210293,
+    "skill_line_ability": 20943,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45739,
+    "name": "Glyph of Mirror Image",
+    "spell": 64314,
+    "removed_alternate": 210294,
+    "skill_line_ability": 20986,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45740,
+    "name": "Glyph of Ice Barrier",
+    "spell": 64257,
+    "removed_alternate": 210295,
+    "skill_line_ability": 20935,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45741,
+    "name": "Glyph of Beacon of Light",
+    "spell": 64277,
+    "removed_alternate": 210296,
+    "skill_line_ability": 20944,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45742,
+    "name": "Glyph of Hammer of the Righteous",
+    "spell": 64278,
+    "removed_alternate": 210297,
+    "skill_line_ability": 20956,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45743,
+    "name": "Glyph of Divine Storm",
+    "spell": 64279,
+    "removed_alternate": 210298,
+    "skill_line_ability": 20952,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45744,
+    "name": "Glyph of Shield of Righteousness",
+    "spell": 64308,
+    "removed_alternate": 210299,
+    "skill_line_ability": 20981,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45745,
+    "name": "Glyph of Divine Plea",
+    "spell": 64305,
+    "removed_alternate": 210300,
+    "skill_line_ability": 20975,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45746,
+    "name": "Glyph of Holy Shock",
+    "spell": 64254,
+    "removed_alternate": 210301,
+    "skill_line_ability": 20932,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45747,
+    "name": "Glyph of Salvation",
+    "spell": 64251,
+    "removed_alternate": 210302,
+    "skill_line_ability": 20929,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45753,
+    "name": "Glyph of Dispersion",
+    "spell": 64280,
+    "removed_alternate": 210303,
+    "skill_line_ability": 20951,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45755,
+    "name": "Glyph of Guardian Spirit",
+    "spell": 64281,
+    "removed_alternate": 210304,
+    "skill_line_ability": 20955,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45756,
+    "name": "Glyph of Penance",
+    "spell": 64282,
+    "removed_alternate": 210305,
+    "skill_line_ability": 20965,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45757,
+    "name": "Glyph of Mind Sear",
+    "spell": 64309,
+    "removed_alternate": 210306,
+    "skill_line_ability": 20978,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45758,
+    "name": "Glyph of Hymn of Hope",
+    "spell": 64283,
+    "removed_alternate": 210307,
+    "skill_line_ability": 20961,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45760,
+    "name": "Glyph of Pain Suppression",
+    "spell": 64259,
+    "removed_alternate": 210308,
+    "skill_line_ability": 20939,
+    "skill": 255,
+    "old_skill": 255,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45761,
+    "name": "Glyph of Hunger for Blood",
+    "spell": 64284,
+    "removed_alternate": 210309,
+    "skill_line_ability": 20959,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45762,
+    "name": "Glyph of Killing Spree",
+    "spell": 64285,
+    "removed_alternate": 210310,
+    "skill_line_ability": 20962,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45764,
+    "name": "Glyph of Shadow Dance",
+    "spell": 64286,
+    "removed_alternate": 210311,
+    "skill_line_ability": 20967,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45766,
+    "name": "Glyph of Fan of Knives",
+    "spell": 64315,
+    "removed_alternate": 210312,
+    "skill_line_ability": 20984,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45767,
+    "name": "Glyph of Tricks of the Trade",
+    "spell": 64310,
+    "removed_alternate": 210313,
+    "skill_line_ability": 20982,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45768,
+    "name": "Glyph of Mutilate",
+    "spell": 64260,
+    "removed_alternate": 210314,
+    "skill_line_ability": 20938,
+    "skill": 255,
+    "old_skill": 255,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45769,
+    "name": "Glyph of Cloak of Shadows",
+    "spell": 64303,
+    "removed_alternate": 210315,
+    "skill_line_ability": 20974,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45770,
+    "name": "Glyph of Thunder",
+    "spell": 64287,
+    "removed_alternate": 210316,
+    "skill_line_ability": 20969,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45771,
+    "name": "Glyph of Feral Spirit",
+    "spell": 64288,
+    "removed_alternate": 210317,
+    "skill_line_ability": 20954,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45772,
+    "name": "Glyph of Riptide",
+    "spell": 64289,
+    "removed_alternate": 210318,
+    "skill_line_ability": 20966,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45775,
+    "name": "Glyph of Earth Shield",
+    "spell": 64261,
+    "removed_alternate": 210319,
+    "skill_line_ability": 20936,
+    "skill": 250,
+    "old_skill": 250,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45776,
+    "name": "Glyph of Totem of Wrath",
+    "spell": 64262,
+    "removed_alternate": 210320,
+    "skill_line_ability": 20940,
+    "skill": 255,
+    "old_skill": 255,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45777,
+    "name": "Glyph of Hex",
+    "spell": 64316,
+    "removed_alternate": 210321,
+    "skill_line_ability": 20985,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45778,
+    "name": "Glyph of Stoneclaw Totem",
+    "spell": 64247,
+    "removed_alternate": 210322,
+    "skill_line_ability": 20926,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45779,
+    "name": "Glyph of Haunt",
+    "spell": 64291,
+    "removed_alternate": 210323,
+    "skill_line_ability": 20957,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45780,
+    "name": "Glyph of Metamorphosis",
+    "spell": 64318,
+    "removed_alternate": 210324,
+    "skill_line_ability": 20964,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45781,
+    "name": "Glyph of Chaos Bolt",
+    "spell": 64294,
+    "removed_alternate": 210325,
+    "skill_line_ability": 20947,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45782,
+    "name": "Glyph of Demonic Circle",
+    "spell": 64317,
+    "removed_alternate": 210326,
+    "skill_line_ability": 20983,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45783,
+    "name": "Glyph of Shadowflame",
+    "spell": 64311,
+    "removed_alternate": 210327,
+    "skill_line_ability": 20980,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45785,
+    "name": "Glyph of Life Tap",
+    "spell": 64248,
+    "removed_alternate": 210328,
+    "skill_line_ability": 20924,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45789,
+    "name": "Glyph of Soul Link",
+    "spell": 64250,
+    "removed_alternate": 210329,
+    "skill_line_ability": 20928,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45790,
+    "name": "Glyph of Bladestorm",
+    "spell": 64295,
+    "removed_alternate": 210330,
+    "skill_line_ability": 20946,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45792,
+    "name": "Glyph of Shockwave",
+    "spell": 64296,
+    "removed_alternate": 210331,
+    "skill_line_ability": 20968,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45793,
+    "name": "Glyph of Vigilance",
+    "spell": 64255,
+    "removed_alternate": 210332,
+    "skill_line_ability": 20933,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45794,
+    "name": "Glyph of Enraged Regeneration",
+    "spell": 64312,
+    "removed_alternate": 210333,
+    "skill_line_ability": 20977,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45795,
+    "name": "Glyph of Spell Reflection",
+    "spell": 64302,
+    "removed_alternate": 210334,
+    "skill_line_ability": 20973,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45797,
+    "name": "Glyph of Shield Wall",
+    "spell": 64252,
+    "removed_alternate": 210335,
+    "skill_line_ability": 20930,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45799,
+    "name": "Glyph of Dancing Rune Weapon",
+    "spell": 64297,
+    "removed_alternate": 210336,
+    "skill_line_ability": 20949,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45800,
+    "name": "Glyph of Hungering Cold",
+    "spell": 64298,
+    "removed_alternate": 210337,
+    "skill_line_ability": 20960,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45803,
+    "name": "Glyph of Unholy Blight",
+    "spell": 64299,
+    "removed_alternate": 210338,
+    "skill_line_ability": 20970,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45804,
+    "name": "Glyph of Dark Death",
+    "spell": 64266,
+    "removed_alternate": 210339,
+    "skill_line_ability": 20941,
+    "skill": 275,
+    "old_skill": 275,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45805,
+    "name": "Glyph of Disease",
+    "spell": 64267,
+    "removed_alternate": 210340,
+    "skill_line_ability": 20942,
+    "skill": 280,
+    "old_skill": 280,
+    "mode": "preserved",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45806,
+    "name": "Glyph of Howling Blast",
+    "spell": 64300,
+    "removed_alternate": 210341,
+    "skill_line_ability": 20958,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 45908,
+    "name": "Glyph of Envenom",
+    "spell": 64301,
+    "removed_alternate": 210342,
+    "skill_line_ability": 34342,
+    "skill": 300,
+    "old_skill": 300,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": true,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 46372,
+    "name": "Glyph of Survival Instincts",
+    "spell": 65245,
+    "removed_alternate": 210343,
+    "skill_line_ability": 21043,
+    "skill": 300,
+    "old_skill": 425,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        43123,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 48720,
+    "name": "Glyph of Claw",
+    "spell": 67600,
+    "removed_alternate": 210344,
+    "skill_line_ability": 21246,
+    "skill": 100,
+    "old_skill": 100,
+    "mode": "preserved",
+    "reagents": [
+      [
+        39774,
+        1
+      ],
+      [
+        39354,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 49084,
+    "name": "Glyph of Command",
+    "spell": 68166,
+    "removed_alternate": 210345,
+    "skill_line_ability": 21255,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": true,
+    "was_discovery_only": true,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 50045,
+    "name": "Glyph of Eternal Water",
+    "spell": 71101,
+    "removed_alternate": 210346,
+    "skill_line_ability": 21377,
+    "skill": 250,
+    "old_skill": 250,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": true
+  },
+  {
+    "item": 50077,
+    "name": "Glyph of Quick Decay",
+    "spell": 71102,
+    "removed_alternate": 210347,
+    "skill_line_ability": 21378,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 50125,
+    "name": "Glyph of Rapid Rejuvenation",
+    "spell": 71015,
+    "removed_alternate": 210348,
+    "skill_line_ability": 21379,
+    "skill": 270,
+    "old_skill": 375,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  },
+  {
+    "item": 343100,
+    "name": "Glyph of Arcane Resonance",
+    "spell": 601655,
+    "removed_alternate": 210349,
+    "skill_line_ability": 33098,
+    "skill": 255,
+    "old_skill": 350,
+    "mode": "converted",
+    "reagents": [
+      [
+        43122,
+        1
+      ],
+      [
+        39501,
+        1
+      ]
+    ],
+    "discovery_available": false,
+    "was_discovery_only": false,
+    "expansion_material_at_300": false,
+    "expansion_material_below_300": false
+  }
+]

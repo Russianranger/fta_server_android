@@ -1,0 +1,2 @@
+# Hall of Thanes: return to the safe landing inside the dungeon on release.
+EasyRespawn.OverrideRespawnLocation.903 = 903,-100,0,11.045,0

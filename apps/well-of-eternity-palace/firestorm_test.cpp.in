@@ -1,0 +1,135 @@
+// Compile the production warning/resolution methods with the native EventMap.
+#include <algorithm>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+#include "@FIRESTORM_HEADER@"
+using namespace FTAWell;
+using uint8 = uint8_t;
+using uint16 = uint16_t;
+using uint32 = uint32_t;
+using int32 = int32_t;
+using Seconds = std::chrono::seconds;
+using Milliseconds = std::chrono::milliseconds;
+using TimePoint = std::chrono::steady_clock::time_point;
+using namespace std::chrono_literals;
+Milliseconds randtime(Milliseconds min, Milliseconds) { return min; }
+@EVENT_MAP@
+@ENUMS@
+constexpr uint32 SPELL_MANNOROTH_FIRESTORM = 939150, SPELL_MANNOROTH_PORTAL_FIRESTORM = 939151;
+constexpr float ArenaRange = 125.0f;
+float direction = 0;
+float frand(float, float) { return direction; }
+struct Position
+{
+    float m_positionX = 0, m_positionY = 0, m_positionZ = 0;
+    float GetPositionX() const { return m_positionX; }
+    float GetPositionY() const { return m_positionY; }
+    float GetPositionZ() const { return m_positionZ; }
+};
+struct ObjectGuid
+{
+    unsigned id = 0;
+    bool IsEmpty() const { return id == 0; }
+};
+struct Cast { Position point; uint32 spell; };
+struct Creature
+{
+    Position origin{3300, -5700, 16};
+    std::vector<Cast> casts;
+    Position GetPosition() const { return origin; }
+    void UpdateAllowedPositionZ(float x, float, float& z) { z += (x - 3300) / 100; }
+    void CastSpell(float x, float y, float z, uint32 spell, bool trigger)
+    { assert(trigger); casts.push_back({{x, y, z}, spell}); }
+};
+bool hasRaid = true;
+std::vector<int> GetRaidTargets(Creature*, float range)
+{ assert(range == ArenaRange); return hasRaid ? std::vector<int>{1,2} : std::vector<int>{}; }
+namespace EncounterTelegraph
+{
+    enum class Geometry { Circle };
+    enum class Purpose { Danger };
+    enum class Theme { Fel };
+    std::vector<unsigned> removed;
+    bool DespawnTelegraph(Creature&, ObjectGuid guid) { removed.push_back(guid.id); return true; }
+    struct Mark { Position point; uint32 lifetime; };
+    struct Collection
+    {
+        std::vector<Mark> marks;
+        ObjectGuid Spawn(Creature&, Position point, Geometry, Purpose, Theme, float radius, uint32 life)
+        { assert(radius == 5.0f); marks.push_back({point,life}); return {unsigned(marks.size())}; }
+    };
+}
+using namespace EncounterTelegraph;
+struct Boss
+{
+    Creature unit;
+    Creature* me = &unit;
+    EventMap events;
+    Phase _phase = PHASE_CAPTAIN;
+    Collection _warnings;
+    @MEMBERS@
+    @METHODS@
+    void Advance(uint32 ms)
+    {
+        events.Update(ms);
+        while (auto id = events.ExecuteEvent())
+        { assert(id == EVENT_RESOLVE_FIRESTORM); ResolveFirestorm(); }
+    }
+};
+int main()
+{
+    unsigned checks = 0;
+    for (float angle : {0.0f, 0.75f, 2.0f, 5.0f})
+        for (auto phase : {PHASE_CAPTAIN, PHASE_PORTAL})
+        {
+            direction = angle;
+            Boss boss;
+            boss._phase = phase;
+            auto origin = boss.unit.origin;
+            boss.WarnFirestorm();
+            assert(boss._firestorm.size() == 40 && boss._warnings.marks.size() == 40); ++checks;
+            for (unsigned step = 0; step < 10; ++step)
+                for (unsigned arm = 0; arm < 4; ++arm)
+                {
+                    auto const& mark = boss._warnings.marks[step*4 + arm];
+                    assert(std::abs(std::hypot(mark.point.m_positionX-origin.m_positionX,
+                        mark.point.m_positionY-origin.m_positionY) - (10 + 8*step)) < 0.001);
+                    assert(mark.lifetime == 4000 + 1000*step); ++checks;
+                }
+            boss.unit.origin.m_positionX += 50; // Boss movement cannot move the announced impacts.
+            boss._phase = phase == PHASE_PORTAL ? PHASE_EXPOSED : PHASE_PORTAL;
+            boss.Advance(2999); assert(boss.unit.casts.empty()); ++checks;
+            for (unsigned step = 0; step < 10; ++step)
+            {
+                boss.Advance(1);
+                assert(boss.unit.casts.size() == (step+1)*4); ++checks;
+                for (unsigned arm = 0; arm < 4; ++arm)
+                {
+                    unsigned index = step*4 + arm;
+                    auto const& cast = boss.unit.casts[index];
+                    auto const& mark = boss._warnings.marks[index];
+                    assert(cast.point.m_positionX == mark.point.m_positionX &&
+                        cast.point.m_positionY == mark.point.m_positionY &&
+                        cast.point.m_positionZ == mark.point.m_positionZ);
+                    assert(cast.spell == (phase == PHASE_PORTAL ? 939151 : 939150)); ++checks;
+                }
+                boss.Advance(999);
+                assert(boss.unit.casts.size() == (step+1)*4); ++checks;
+            }
+            assert(boss._firestorm.empty());
+            boss.Advance(10000); assert(boss.unit.casts.size() == 40); ++checks;
+        }
+    Boss replaced;
+    replaced.WarnFirestorm(); replaced.Advance(1500); replaced.WarnFirestorm();
+    replaced.Advance(1500); assert(replaced.unit.casts.empty()); ++checks;
+    replaced._firestorm[0].Warning = {}; // A failed cosmetic spawn must not cause an unmarked hit.
+    replaced.Advance(1500); assert(replaced.unit.casts.size() == 3); ++checks;
+    Boss absent;
+    hasRaid = false; absent.WarnFirestorm(); absent.Advance(10000);
+    assert(absent._warnings.marks.empty() && absent.unit.casts.empty()); ++checks;
+    std::cout << checks << " production spiral geometry, timing, snapshot and targeting checks passed\n";
+}

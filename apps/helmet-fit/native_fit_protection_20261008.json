@@ -1,0 +1,195 @@
+{
+  "models": [
+    {
+      "id": "helm_wxl_f23_fel_plate_raidwarrior_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_fel_plate_raidwarrior_r_01_WoM.m2",
+      "sha256": "2354030c9478b0e6394070eef5d3e6091927fd69d45beb2ab87f79e128002930"
+    },
+    {
+      "id": "helm_wxl_f23_fel_plate_raidwarrior_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_fel_plate_raidwarrior_r_01_WoF.m2",
+      "sha256": "fe8a34eddf674e3faa6a61b614b34e771a0bff3e102d9d60d881d657c6336084"
+    },
+    {
+      "id": "helm_wxl_f23_fel_plate_raidwarrior_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_fel_plate_raidwarrior_r_01_TaM.m2",
+      "sha256": "3a219214956bd3ce188b7c5410ff94d214d9456573ff81564ef16dc4c32c7884"
+    },
+    {
+      "id": "helm_wxl_f23_fel_plate_raidwarrior_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_fel_plate_raidwarrior_r_01_TaF.m2",
+      "sha256": "1c5eb3c47fb387c7a2338aa77999a0026f7fd26095569cc3e36626f285c00704"
+    },
+    {
+      "id": "helm_plate_raidwarrior_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarrior_r_01_WoM.m2",
+      "sha256": "55d1ce3400d0a8797750e60fee6a4364f4171a2e8dd9281b2d42e4c0bdcca8a6"
+    },
+    {
+      "id": "helm_plate_raidwarrior_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarrior_r_01_WoF.m2",
+      "sha256": "1cf1031807208db7a69c37246deb84a54523eca9d5795fb7923e78b9098fe24c"
+    },
+    {
+      "id": "helm_plate_raidwarrior_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarrior_r_01_TaM.m2",
+      "sha256": "0c97d410d7dda219585f7990df68a50f678ba2160d0cb0662d458e71588a2968"
+    },
+    {
+      "id": "helm_plate_raidwarrior_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarrior_r_01_TaF.m2",
+      "sha256": "0caaea3185b04b7c9738e4945164e03cf6e8c371a39ec1c6b69fee0ddb742155"
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarriormythic_r_01_WoM.m2",
+      "sha256": "69d519bcdd941c78139d85c938c2c7fb2cbb75d0b940adbcedee57ecd3ef4a8d"
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarriormythic_r_01_WoF.m2",
+      "sha256": "5fb804f4984c1b2246601928db96970415711a4e6f8742762193abd07d7109b9"
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarriormythic_r_01_TaM.m2",
+      "sha256": "5b71140f85b82e07018e73f29fc1d66f71b83ccc276f9430dfccff9121343c7b"
+    },
+    {
+      "id": "helm_plate_raidwarriormythic_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_plate_raidwarriormythic_r_01_TaF.m2",
+      "sha256": "f773d3dc2dae9c92d11dae3f28439879d91e63bf52548a0195b258012de8a6db"
+    },
+    {
+      "id": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01_WoM.m2",
+      "sha256": "e8ffd0bde05cc1d6fcec1f2752af377916fc22e659f93a096e0f9ec7d5839ebc"
+    },
+    {
+      "id": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01_WoF.m2",
+      "sha256": "20174171eaecd4c5d9a7e1ac0085214a8381fb09c76a949a2aeedf0b8b75205e"
+    },
+    {
+      "id": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01_TaM.m2",
+      "sha256": "3989647c3b220246f8a05ec1b6859ff3cec5d72c999c1d0dd5a477480dafc8fc"
+    },
+    {
+      "id": "helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_f23_mythmolten_plate_raidwarriormythic_r_01_TaF.m2",
+      "sha256": "bdd24b80c4fb894f179c4f418e1379df115c4f0b2b99b394720071c4b140223b"
+    },
+    {
+      "id": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_blood_plate_raidwarriormythic_r_01_WoM.m2",
+      "sha256": "db5446cb021c6235bc865064a3df92967280b12b556941d07402f8353cca087d"
+    },
+    {
+      "id": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_blood_plate_raidwarriormythic_r_01_WoF.m2",
+      "sha256": "64778a42ac7b746eb5189b88c8b4234b51556d2ca5621101f8bdd5a5c7d6d310"
+    },
+    {
+      "id": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_blood_plate_raidwarriormythic_r_01_TaM.m2",
+      "sha256": "9b3b4563f19cb6e92ed4ca2f88dfc6f7c7dcdcbebfeaba4f1e9b44c608c73034"
+    },
+    {
+      "id": "helm_wxl_mr_blood_plate_raidwarriormythic_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_blood_plate_raidwarriormythic_r_01_TaF.m2",
+      "sha256": "6bb193d3e781f29f7953e48172ca4c048cda2b9d6b5d51ad517f172d7b6f7da7"
+    },
+    {
+      "id": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_dk_plate_raidwarriormythic_r_01_WoM.m2",
+      "sha256": "4bf9f9af467b0110b8f1a3dbe47dff81a7ad7f7db81ae20a768ccdbb40283785"
+    },
+    {
+      "id": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_dk_plate_raidwarriormythic_r_01_WoF.m2",
+      "sha256": "256fafd2c34c6eb88afbccf9000998678c7accd7fec02a7d00d41fd5de40cc9a"
+    },
+    {
+      "id": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_dk_plate_raidwarriormythic_r_01_TaM.m2",
+      "sha256": "f3f71aa20e96a211b0edeb1668cf0c649d82409ba3d5a53cf83ab0456a6abfa5"
+    },
+    {
+      "id": "helm_wxl_mr_dk_plate_raidwarriormythic_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_dk_plate_raidwarriormythic_r_01_TaF.m2",
+      "sha256": "1df4bfb2a97e78dbf63e7445262a09c74135ae3e18d016f47cce871319abfb8c"
+    },
+    {
+      "id": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_storm_plate_raidwarriormythic_r_01_WoM.m2",
+      "sha256": "64c096e21e4bba0f34a8f3df3567c5d758a170855a8369845e9b466a291373b8"
+    },
+    {
+      "id": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_storm_plate_raidwarriormythic_r_01_WoF.m2",
+      "sha256": "16452a97a93913540062bcac6d57f78be5c83727eb56e7385cb3fc137a1a9bf2"
+    },
+    {
+      "id": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_storm_plate_raidwarriormythic_r_01_TaM.m2",
+      "sha256": "2f737f8ab3862a8633cc7920cb53dd28d9f269978005cea2ba95f61a629714a5"
+    },
+    {
+      "id": "helm_wxl_mr_storm_plate_raidwarriormythic_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_storm_plate_raidwarriormythic_r_01_TaF.m2",
+      "sha256": "7d41e74a84deb097efba154b6d52e981484658130505d04f9e6d70c742ad15a5"
+    },
+    {
+      "id": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_undead_plate_raidwarriormythic_r_01_WoM.m2",
+      "sha256": "d1553b8b8ee2c874d84dcea11b96c594c6be78ee2ff2a2b2f0a7089b0e161659"
+    },
+    {
+      "id": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_undead_plate_raidwarriormythic_r_01_WoF.m2",
+      "sha256": "6cd6acdb4df7ed56dacc9c5ad50dea41a4c8bf02137451621fa35b1460653cd9"
+    },
+    {
+      "id": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_undead_plate_raidwarriormythic_r_01_TaM.m2",
+      "sha256": "46a1d4198b7a9671d6bb2c2e31c3dae98b04830c0b49c84f18062965670d9959"
+    },
+    {
+      "id": "helm_wxl_mr_undead_plate_raidwarriormythic_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_undead_plate_raidwarriormythic_r_01_TaF.m2",
+      "sha256": "79880776aab9bc54a1ac0cdbc80be8bd5badbbc9760499726e5c0ce2e834bc84"
+    },
+    {
+      "id": "helm_wxl_mr_void_plate_raidwarriormythic_r_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_void_plate_raidwarriormythic_r_01_WoM.m2",
+      "sha256": "a108f1596172ee7448335a7cf5c1b27c00f9af98559bfa488d9b6850641cd44c"
+    },
+    {
+      "id": "helm_wxl_mr_void_plate_raidwarriormythic_r_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_void_plate_raidwarriormythic_r_01_WoF.m2",
+      "sha256": "c961e92eba6befcf96cecd0a91e13b7e32b6f9e2dc4007415e5b89fadf2e91c2"
+    },
+    {
+      "id": "helm_wxl_mr_void_plate_raidwarriormythic_r_01|6|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_void_plate_raidwarriormythic_r_01_TaM.m2",
+      "sha256": "5673f729af98111d07985ade2ac84d7384a5b22dd23b313de53a7f7806a2aed1"
+    },
+    {
+      "id": "helm_wxl_mr_void_plate_raidwarriormythic_r_01|6|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_wxl_mr_void_plate_raidwarriormythic_r_01_TaF.m2",
+      "sha256": "e61b1bdea23cc49d2f04d8856f04ed9ed05c3ca8b71980e3b4a99b82aafade72"
+    },
+    {
+      "id": "helm_armor_worgen_d_01|22|0",
+      "member": "Item\\ObjectComponents\\Head\\helm_armor_worgen_d_01_WoM.m2",
+      "sha256": "203c39696f32c5819f437190ade07259f0733634da20f18e1bb5ff23e1911ff2"
+    },
+    {
+      "id": "helm_armor_worgen_d_01|22|1",
+      "member": "Item\\ObjectComponents\\Head\\helm_armor_worgen_d_01_WoF.m2",
+      "sha256": "00118d8ee04dec34cbb0cd3f4f83418e9afac1ba92e6e70ab6d72195d6a39c11"
+    }
+  ],
+  "policy": "Preserve 38 native fits without generic offsets; retain Black Temple exactly."
+}

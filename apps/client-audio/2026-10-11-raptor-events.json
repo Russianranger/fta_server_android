@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "member": "Creature/RidingRaptor2/RidingRaptor2.m2",
+      "before_sha256": "a90640aae829c80e9d8e99b27eaf5aa250ae8c2107c07623210e46bcb1e16a55",
+      "after_sha256": "df221eaabeebdcf590ad364a4bde2ea22386e62d4750ef7be67257b0c07fc8cf",
+      "call_count_offsets": [281008, 281024]
+    },
+    {
+      "member": "Creature/RidingRaptor2/PvPRidingRaptor2.m2",
+      "before_sha256": "ea00d146bddecce24a9f24132991a0d91c0bc823d01c5f0a0a374bcbd7e0029e",
+      "after_sha256": "e0cfaa2f3eb529e101d7cf40bade0d29a2846f466518c5bdc20ff59059ab0af7",
+      "call_count_offsets": [361120, 361136]
+    }
+  ]
+}

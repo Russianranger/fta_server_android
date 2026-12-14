@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegraph circles — animated after</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #121725; color: #eee7d6; font: 15px/1.5 system-ui, sans-serif; }
+  #render { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  header { max-width: 1280px; margin: auto; padding: 32px 24px 22px; }
+  h1 { margin: 0 0 8px; font-size: 28px; font-weight: 650; }
+  p { color: #b8c3d8; margin: 5px 0 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+  button, select { color: #f1e9d8; background: #263044; border: 1px solid #4a5670; padding: 8px 12px;
+    border-radius: 7px; font: inherit; cursor: pointer; }
+  #cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+    max-width: 1280px; margin: 0 auto; padding: 0 24px 30px; }
+  article { border: 1px solid #384159; border-radius: 12px; overflow: hidden; background: #1b2130; }
+  h2 { margin: 0; font-size: 17px; padding: 11px 16px 0; }
+  .badge { font-size: 12px; color: #ddbbaa; margin-left: 10px; font-weight: 400; }
+  .good .badge { color: #e6d17d; }
+  .view { aspect-ratio: 1.5; position: relative; }
+  .note { min-height: 35px; font-size: 13px; color: #b1bdd3; padding: 0 16px 10px; }
+  footer { max-width: 1280px; margin: 0 auto 35px; padding: 0 24px; color: #a2b0c8; font-size: 13px; }
+  @media(max-width: 620px) { #cards { grid-template-columns: 1fr; } h1 { font-size: 23px; } }
+</style>
+<canvas id="render"></canvas>
+<header>
+  <h1>All 14 circles · animated after</h1>
+  <p>Every layer is projected, including the moving perimeter. Buff rings keep their clear centers.</p>
+  <div class="controls">
+    <button id="pause">Pause</button>
+    <select id="layers" aria-label="Visible layers">
+      <option value="all">All layers</option><option value="ground">Ground artwork only</option>
+      <option value="rim">Projected perimeter only</option>
+    </select>
+    <select id="angle" aria-label="View angle">
+      <option value="angled">Angled view</option><option value="top">Top view</option>
+      <option value="low">Low side view</option>
+    </select>
+    <select id="terrain" aria-label="Preview terrain">
+      <option value="flat">Flat surface</option><option value="uneven">Uneven surface illustration</option>
+    </select>
+    <select id="speed" aria-label="Animation speed">
+      <option value="1">Normal speed</option><option value="0.5">Half speed</option>
+      <option value="2">Double speed</option>
+    </select>
+    <span id="time">0.0 s</span>
+  </div>
+</header>
+<main id="cards"></main>
+<footer>
+  These are decoded final M2/SKIN meshes, BLP alpha, colors, and native animation tracks. The ground
+  projection uses the posed affine UV basis. Uneven terrain is a mathematical illustration, not a WoW
+  recording; the actual instance floor, client projection depth, and final rendering still need an in-game check.
+  Buff/soak rings retain their original markings and have no added danger swirl. Radius remains five yards.
+</footer>
+<script>
+const data = /*__NATIVE_DATA__*/;
+const canvas = document.getElementById('render');
+const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+if (!gl) throw new Error('This preview needs WebGL.');
+const vertex = `
+attribute vec3 position; attribute vec2 texcoord;
+uniform mat3 rotation; uniform float projected; uniform float terrain; uniform float elevation;
+varying vec2 uv;
+void main() {
+  vec3 p = rotation * position;
+  if (projected > 0.5) {
+    p = position;
+    p.z = 0.02 + terrain * (0.12*sin(p.x*1.3) + 0.12*cos(p.y*1.5));
+    mat3 inv = mat3(rotation[0][0],rotation[1][0],rotation[2][0],
+                    rotation[0][1],rotation[1][1],rotation[2][1],
+                    rotation[0][2],rotation[1][2],rotation[2][2]);
+    uv = (inv * vec3(p.xy, 0.0)).xy / ${2 * data.extent} + 0.5;
+  } else { uv = texcoord; }
+  gl_Position = vec4(p.x/8.4, (p.y*sin(elevation)+p.z*cos(elevation))/5.6, 0.0, 1.0);
+}`;
+const fragment = `
+precision mediump float;
+uniform sampler2D image; uniform vec3 tint; uniform float opacity;
+varying vec2 uv;
+void main() {
+  if (uv.x<0.0 || uv.y<0.0 || uv.x>1.0 || uv.y>1.0) discard;
+  vec4 t = texture2D(image, uv); gl_FragColor = vec4(t.rgb*tint, t.a*opacity);
+}
+`;
+function shader(type, source) {
+  const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const program = gl.createProgram();
+gl.attachShader(program, shader(gl.VERTEX_SHADER, vertex));
+gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragment));
+gl.linkProgram(program);
+if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+const locations = {};
+for (const k of ['rotation','projected','terrain','elevation','image','tint','opacity']) {
+  locations[k] = gl.getUniformLocation(program, k);
+}
+const pos = gl.getAttribLocation(program, 'position'), uv = gl.getAttribLocation(program, 'texcoord');
+gl.enableVertexAttribArray(pos); gl.enableVertexAttribArray(uv);
+gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+gl.uniform1i(locations.image, 0);
+function buffer(vertices, triangles) {
+  const v = gl.createBuffer(), i = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, v); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices.flat()), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(triangles.flat()), gl.STATIC_DRAW);
+  return {v, i, count: triangles.length*3};
+}
+const gridV = [], gridT = [], steps = 36;
+for(let y=0;y<=steps;y++) for(let x=0;x<=steps;x++) {
+  gridV.push([(2*x/steps-1)*data.extent,(2*y/steps-1)*data.extent,0,x/steps,y/steps]);
+}
+for(let y=0;y<steps;y++) for(let x=0;x<steps;x++) {
+  const i=y*(steps+1)+x; gridT.push([i,i+1,i+steps+1],[i+1,i+steps+2,i+steps+1]);
+}
+const grid = buffer(gridV,gridT);
+const textureHandles = {};
+const ready = Promise.all(Object.entries(data.textures).map(([key, url]) => new Promise((resolve, reject) => {
+  const img = new Image(); img.onload = () => {
+    const texture = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
+    textureHandles[key] = texture; resolve();
+  }; img.onerror = reject; img.src = url;
+})));
+const cards = document.getElementById('cards');
+for (const model of data.models) {
+  const article = document.createElement('article'); article.className = model.kind === 'Soak' ? 'good' : 'danger';
+  const badge = model.kind === 'Soak' ? 'BUFF / SOAK' : 'DANGER';
+  article.innerHTML = `<h2>${model.theme}<span class="badge">${badge}</span></h2>
+    <div class="view"></div><div class="note">${model.kind === 'Soak' ? 'Original buff markings · no added swirl' :
+    'Rotating projected swirl and perimeter'}</div>`;
+  cards.appendChild(article); model.view = article.querySelector('.view');
+  for (const layer of model.layers) layer.buffer = layer.projected ? grid : buffer(layer.vertices, layer.triangles);
+}
+function sample(track, time) {
+  if (track.period) time %= track.period;
+  let i=0; while(i+1<track.times.length && track.times[i+1]<=time) i++;
+  let value=track.values[i];
+  if(track.interpolation && i+1<track.times.length) {
+    const r=Math.max(0,Math.min(1,(time-track.times[i])/(track.times[i+1]-track.times[i])));
+    value=Array.isArray(value) ? value.map((v,k)=>v+(track.values[i+1][k]-v)*r) : value+(track.values[i+1]-value)*r;
+  }
+  if(track.quaternion) {
+    value=value.map(v=>v*2/65535-1); const length=Math.hypot(...value); value=value.map(v=>v/length);
+  }
+  return value;
+}
+function matrix(track, time) {
+  let q=sample(track,time);
+  if(!track.quaternion) q=[0,0,0,1];
+  const [x,y,z,w]=q;
+  return new Float32Array([1-2*(y*y+z*z),2*(x*y+z*w),2*(x*z-y*w),
+    2*(x*y-z*w),1-2*(x*x+z*z),2*(y*z+x*w),2*(x*z+y*w),2*(y*z-x*w),1-2*(x*x+y*y)]);
+}
+let paused=false, elapsed=0, last=performance.now();
+document.getElementById('pause').onclick = e => { paused=!paused; e.target.textContent=paused?'Play':'Pause'; };
+function render(now) {
+  if(!paused) elapsed += Math.min(now-last, 150)*Number(document.getElementById('speed').value); last=now;
+  const ratio=Math.min(devicePixelRatio,1.5), width=innerWidth, height=innerHeight;
+  if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)) {
+    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+    canvas.style.width=width+'px';canvas.style.height=height+'px';
+  }
+  gl.disable(gl.SCISSOR_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.SCISSOR_TEST);
+  const mode=document.getElementById('layers').value;
+  const angle=document.getElementById('angle').value;
+  gl.uniform1f(locations.elevation,angle==='top'?Math.PI/2:angle==='low'?.28:.87);
+  gl.uniform1f(locations.terrain,document.getElementById('terrain').value==='uneven'?1:0);
+  for(const model of data.models) {
+    const r=model.view.getBoundingClientRect(); if(r.bottom<0||r.top>height) continue;
+    const x=Math.round(r.left*ratio), y=Math.round((height-r.bottom)*ratio);
+    gl.viewport(x,y,Math.round(r.width*ratio),Math.round(r.height*ratio));
+    gl.scissor(x,Math.max(0,y),Math.round(r.width*ratio),Math.round(r.height*ratio)+Math.min(0,y));
+    gl.clearColor(.106,.129,.188,1);gl.clear(gl.COLOR_BUFFER_BIT);
+    for(const layer of model.layers) {
+      if(mode!=='all'&&mode!==layer.role) continue;
+      const b=layer.buffer;
+      gl.bindBuffer(gl.ARRAY_BUFFER,b.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i);
+      gl.vertexAttribPointer(pos,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,20,12);
+      gl.bindTexture(gl.TEXTURE_2D,textureHandles[layer.texture]);
+      gl.uniformMatrix3fv(locations.rotation,false,matrix(layer.rotation,elapsed));
+      gl.uniform1f(locations.projected,layer.projected?1:0);gl.uniform3fv(locations.tint,sample(layer.color,elapsed));
+      gl.uniform1f(locations.opacity,sample(layer.alpha,elapsed)*sample(layer.color_alpha,elapsed));
+      gl.drawElements(gl.TRIANGLES,b.count,gl.UNSIGNED_SHORT,0);
+    }
+  }
+  document.getElementById('time').textContent=(elapsed/1000).toFixed(1)+' s'; requestAnimationFrame(render);
+}
+ready.then(()=>requestAnimationFrame(render)).catch(e=>{document.getElementById('time').textContent=String(e);});
+</script>
+</html>

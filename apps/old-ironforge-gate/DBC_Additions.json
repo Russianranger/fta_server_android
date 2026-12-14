@@ -1,0 +1,51 @@
+{
+  "Item": [
+    {
+      "ID": 900950,
+      "ClassID": 13,
+      "SubclassID": 0,
+      "Sound_Override_Subclassid": -1,
+      "Material": 4,
+      "DisplayInfoID": 13885,
+      "InventoryType": 0,
+      "SheatheType": 0
+    }
+  ],
+  "Lock": [
+    {
+      "ID": 1863,
+      "Type[0]": 1,
+      "Type[1]": 0,
+      "Type[2]": 0,
+      "Type[3]": 0,
+      "Type[4]": 0,
+      "Type[5]": 0,
+      "Type[6]": 0,
+      "Type[7]": 0,
+      "Index[0]": 900950,
+      "Index[1]": 0,
+      "Index[2]": 0,
+      "Index[3]": 0,
+      "Index[4]": 0,
+      "Index[5]": 0,
+      "Index[6]": 0,
+      "Index[7]": 0,
+      "Skill[0]": 0,
+      "Skill[1]": 0,
+      "Skill[2]": 0,
+      "Skill[3]": 0,
+      "Skill[4]": 0,
+      "Skill[5]": 0,
+      "Skill[6]": 0,
+      "Skill[7]": 0,
+      "Action[0]": 1,
+      "Action[1]": 0,
+      "Action[2]": 0,
+      "Action[3]": 0,
+      "Action[4]": 0,
+      "Action[5]": 0,
+      "Action[6]": 0,
+      "Action[7]": 0
+    }
+  ]
+}

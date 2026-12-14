@@ -1,0 +1,304 @@
+// Compile the production roster, soak, aura and outro methods against a small native world fixture.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <list>
+#include <map>
+#include <unordered_set>
+#include <vector>
+using uint8 = uint8_t;
+using uint16 = uint16_t;
+using uint32 = uint32_t;
+using int32 = int32_t;
+using Seconds = std::chrono::seconds;
+using Milliseconds = std::chrono::milliseconds;
+using TimePoint = std::chrono::steady_clock::time_point;
+using namespace std::chrono_literals;
+Milliseconds randtime(Milliseconds min, Milliseconds) { return min; }
+@EVENT_MAP@
+@ENUMS@
+constexpr uint32 NPC_MANNOROTH = 939003, NPC_ILLIDAN_FINALE = 939006, NPC_TYRANDE = 939007;
+constexpr uint32 NPC_MALFURION = 939008, NPC_NOZDORMU = 939010, NPC_CHROMIE = 939011;
+constexpr uint32 DATA_FINALE_ACTIVE = 102, MAP_ID = 939;
+constexpr uint32 SPELL_MANNOROTH_FIRE_NOVA = 939148, SPELL_MANNOROTH_FIRE_NOVA_VISUAL = 977016;
+constexpr uint32 EMOTE_STATE_USE_STANDING = 69, EMOTE_STATE_NONE = 0, FORCED_MOVEMENT_WALK = 1;
+#define LOG_WARN(...) do { ++loggedWarnings; } while (0)
+unsigned loggedWarnings = 0;
+struct ObjectGuid
+{
+    uint32 value = 0;
+    bool IsEmpty() const { return !value; }
+    void Clear() { value = 0; }
+    bool operator==(ObjectGuid const&) const = default;
+};
+namespace std { template<> struct hash<ObjectGuid> { size_t operator()(ObjectGuid g) const { return g.value; } }; }
+struct Position
+{
+    float x = 0, y = 0, z = 0, o = 0;
+    float GetPositionX() const { return x; }
+    float GetPositionY() const { return y; }
+    float GetPositionZ() const { return z; }
+    float GetOrientation() const { return o; }
+};
+using WorldLocation = Position;
+@CONSTANTS@
+@SCENE@
+struct WorldObject
+{
+    virtual ~WorldObject() = default;
+    Position position;
+    float GetExactDist2d(Position const& p) const { return std::hypot(position.x - p.x, position.y - p.y); }
+    float GetExactDist(Position const* p) const { return std::hypot(GetExactDist2d(*p), position.z - p->z); }
+    float GetPositionZ() const { return position.z; }
+};
+struct Creature;
+struct Player;
+struct Map;
+struct Unit : WorldObject
+{
+    bool alive = true, inWorld = true;
+    unsigned phase = 1;
+    ObjectGuid guid;
+    Map* map = nullptr;
+    bool IsAlive() const { return alive; }
+    bool IsInWorld() const { return inWorld; }
+    Map* GetMap() const { return map; }
+    Map* FindMap() const { return map; }
+    ObjectGuid GetGUID() const { return guid; }
+    virtual bool IsPlayer() const { return false; }
+    virtual Player* ToPlayer() { return nullptr; }
+    virtual Creature* ToCreature() { return nullptr; }
+};
+struct Bots
+{
+    std::map<unsigned, Creature*> bots;
+    auto* GetBotMap() { return &bots; }
+};
+struct Player : Unit
+{
+    Bots bots;
+    bool gm = false, teleporting = false;
+    bool IsPlayer() const override { return true; }
+    Player* ToPlayer() override { return this; }
+    bool IsBeingTeleported() const { return teleporting; }
+    bool IsGameMaster() const { return gm; }
+    bool HaveBot() const { return !bots.bots.empty(); }
+    Bots* GetBotMgr() { return &bots; }
+};
+struct Reference { Player* player; Player* GetSource() const { return player; } };
+struct Map
+{
+    unsigned id = MAP_ID;
+    std::vector<Reference> players;
+    auto const& GetPlayers() const { return players; }
+};
+struct Motion
+{
+    unsigned walks = 0, clears = 0;
+    Position destination;
+    void Clear() { ++clears; }
+    void MovePoint(uint32 id, Position const& p, uint32 mode)
+    { assert(id == POINT_OUTRO_WELL && mode == FORCED_MOVEMENT_WALK); destination = p; ++walks; }
+};
+struct FakeAI
+{
+    bool active = true;
+    uint32 GetData(uint32 id) const { assert(id == DATA_FINALE_ACTIVE); return active; }
+};
+struct Cast { uint32 spell; Position destination; };
+struct Creature : Unit
+{
+    bool IsAIEnabled = true;
+    uint32 entry = NPC_MANNOROTH, emote = EMOTE_STATE_NONE;
+    FakeAI ai;
+    Motion motion;
+    std::vector<Cast> casts;
+    uint32 GetEntry() const { return entry; }
+    uint32 GetMapId() const { return map->id; }
+    bool InSamePhase(Unit const* who) const { return phase == who->phase; }
+    bool IsWithinDistInMap(Unit const* who, float range) const
+    { return map == who->map && GetExactDist(&who->position) <= range; }
+    Creature* ToCreature() override { return this; }
+    FakeAI* AI() { return &ai; }
+    void CastSpell(float x, float y, float z, uint32 spell, bool triggered)
+    { assert(triggered); casts.push_back({spell, {x,y,z,0}}); }
+    Motion* GetMotionMaster() { return &motion; }
+    void SetEmoteState(uint32 state) { emote = state; }
+    void SetFacingTo(float angle) { position.o = angle; }
+};
+@ROSTER@
+namespace EncounterTelegraph
+{
+    enum class Geometry { Circle };
+    enum class Purpose { Soak };
+    enum class Theme { Nature };
+    void DespawnTelegraph(Creature&, ObjectGuid) { }
+    struct Collection
+    {
+        bool fail = false;
+        unsigned spawned = 0;
+        ObjectGuid Spawn(Creature&, Position const& p, Geometry, Purpose, Theme, float radius, uint32 duration)
+        {
+            assert(p.x == FelNovaPosition.x && radius == 10.0f && duration == 6000);
+            return fail ? ObjectGuid{} : ObjectGuid{++spawned};
+        }
+    };
+}
+using namespace EncounterTelegraph;
+struct Boss
+{
+    Creature* me;
+    ObjectGuid _soakWarning;
+    Collection _warnings;
+    EventMap events;
+    @SOAK@
+    void Tick(uint32 diff)
+    {
+        events.Update(diff);
+        while (uint32 event = events.ExecuteEvent())
+        {
+            @SOAK_CASES@
+        }
+    }
+};
+struct Pulse
+{
+    Unit* caster;
+    uint32 m_scriptSpellId = SPELL_MANNOROTH_FIRE_NOVA;
+    WorldLocation origin = FelNovaPosition;
+    Unit* GetCaster() { return caster; }
+    WorldLocation const* GetExplTargetDest() const { return &origin; }
+    @FILTER@
+};
+struct AuraEffect { };
+struct Burn
+{
+    Unit* caster;
+    Unit* target;
+    bool removed = false, prevented = false;
+    Unit* GetCaster() { return caster; }
+    Unit* GetTarget() { return target; }
+    void Remove() { removed = true; }
+    void PreventDefaultAction() { prevented = true; }
+    @BURN@
+};
+struct Story
+{
+    Creature* illidan;
+    bool _outroVialWalking = false;
+    uint32 _outroStep = STEP_OUTRO_FILL_VIAL;
+    unsigned spoken = 0;
+    EventMap _events;
+    Creature* Actor(uint32 id) { assert(id == NPC_ILLIDAN_FINALE); return illidan; }
+    void Say(uint32, uint8) { ++spoken; }
+    @STORY@
+    void Tick(uint32 diff)
+    {
+        _events.Update(diff);
+        while (uint32 event = _events.ExecuteEvent())
+        {
+            @STORY_CASES@
+        }
+    }
+};
+
+int main()
+{
+    Map map, otherMap;
+    Creature mannoroth, bot, ally;
+    Player player;
+    mannoroth.map = bot.map = ally.map = player.map = &map;
+    mannoroth.guid = {1}; bot.guid = {2}; ally.guid = {3}; player.guid = {4};
+    mannoroth.position = bot.position = ally.position = player.position = FelNovaPosition;
+    map.players.push_back({&player});
+    player.bots.bots[2] = &bot;
+    unsigned scenarios = 0;
+    auto resolve = [&](bool shouldExplode)
+    {
+        mannoroth.casts.clear();
+        Boss boss{&mannoroth};
+        boss.BeginFelNovaSoak();
+        boss.Tick(5999);
+        assert(mannoroth.casts.empty() && !boss._soakWarning.IsEmpty());
+        boss.Tick(1);
+        assert(boss._soakWarning.IsEmpty());
+        assert(mannoroth.casts.size() == (shouldExplode ? 2 : 0));
+        if (shouldExplode)
+        {
+            assert(mannoroth.casts[0].spell == 977016 && mannoroth.casts[1].spell == 939148);
+            for (auto const& cast : mannoroth.casts)
+                assert(cast.destination.x == FelNovaPosition.x && cast.destination.y == FelNovaPosition.y
+                    && cast.destination.z == FelNovaPosition.z);
+        }
+        boss.ResolveFelNovaSoak();
+        assert(mannoroth.casts.size() == (shouldExplode ? 2 : 0));
+        ++scenarios;
+    };
+    resolve(false); // One player is sufficient even with a bot sharing the circle.
+    player.position.x += 10.01f; resolve(true); // The bot cannot soak for its owner.
+    player.position = FelNovaPosition; player.position.x += 9.99f; resolve(false);
+    player.position = FelNovaPosition; player.position.z += 4.01f; resolve(true);
+    player.position = FelNovaPosition; player.alive = false; resolve(true); player.alive = true;
+    player.gm = true; resolve(true); player.gm = false;
+    player.teleporting = true; resolve(true); player.teleporting = false;
+    player.phase = 2; resolve(true); player.phase = 1;
+    player.map = &otherMap; resolve(true); player.map = &map;
+    player.inWorld = false; resolve(true); player.inWorld = true;
+    Boss deadline{&mannoroth};
+    mannoroth.casts.clear(); deadline.BeginFelNovaSoak(); deadline.Tick(5999);
+    player.position.x += 15; deadline.Tick(1); assert(mannoroth.casts.size() == 2); ++scenarios;
+    mannoroth.casts.clear(); deadline.BeginFelNovaSoak(); deadline.Tick(5999);
+    player.position = FelNovaPosition; deadline.Tick(1); assert(mannoroth.casts.empty()); ++scenarios;
+    deadline._warnings.fail = true; deadline.BeginFelNovaSoak(); deadline.Tick(6000);
+    assert(mannoroth.casts.empty()); ++scenarios;
+    deadline._warnings.fail = false; deadline.BeginFelNovaSoak();
+    deadline.events.Reset(); deadline._soakWarning.Clear(); player.position.x += 20;
+    deadline.Tick(10000); assert(mannoroth.casts.empty()); ++scenarios;
+    Pulse pulse{&mannoroth};
+    for (unsigned effect = 0; effect < 2; ++effect)
+    {
+        std::list<WorldObject*> targets{&mannoroth, &player, &bot, &ally};
+        pulse.FilterTargets(targets);
+        assert(targets.size() == 2 && targets.front() == &player && targets.back() == &bot); ++scenarios;
+    }
+    // Native candidates already passed the circle's 100-yard area check. Kiting the boss must not cull them.
+    mannoroth.position.x += 70;
+    player.position.x = FelNovaPosition.x - 80;
+    std::list<WorldObject*> distant{&player}; pulse.FilterTargets(distant); assert(distant.size() == 1); ++scenarios;
+    pulse.m_scriptSpellId = 939147;
+    distant = {&player}; pulse.FilterTargets(distant); assert(distant.empty()); ++scenarios;
+    mannoroth.position = player.position = FelNovaPosition;
+    pulse.m_scriptSpellId = SPELL_MANNOROTH_FIRE_NOVA;
+    mannoroth.ai.active = false;
+    std::list<WorldObject*> stale{&player, &bot}; pulse.FilterTargets(stale); assert(stale.empty());
+    Burn burn{&mannoroth, &bot}; burn.CheckEncounter(nullptr); assert(burn.removed && burn.prevented); ++scenarios;
+    mannoroth.ai.active = true;
+    burn = {&mannoroth, &bot}; burn.CheckEncounter(nullptr); assert(!burn.removed && !burn.prevented); ++scenarios;
+    mannoroth.alive = false; burn.CheckEncounter(nullptr); assert(burn.removed && burn.prevented); ++scenarios;
+    mannoroth.alive = true; bot.phase = 2;
+    burn = {&mannoroth, &bot}; burn.CheckEncounter(nullptr); assert(burn.removed && burn.prevented); ++scenarios;
+    bot.phase = 1; bot.map = &otherMap;
+    burn = {&mannoroth, &bot}; burn.CheckEncounter(nullptr); assert(burn.removed && burn.prevented); ++scenarios;
+    burn = {nullptr, &bot}; burn.CheckEncounter(nullptr); assert(burn.removed && burn.prevented); ++scenarios;
+
+    Creature illidan;
+    Story story{&illidan}; story.BeginOutroWalk();
+    assert(illidan.motion.walks == 1 && illidan.emote == EMOTE_STATE_NONE && story.spoken == 0);
+    story.Tick(500); assert(story._outroVialWalking && story.spoken == 0);
+    illidan.position = OutroWellPosition; illidan.position.x += 1.9f;
+    story.Tick(500);
+    assert(!story._outroVialWalking && story.spoken == 1 && story._outroStep == STEP_OUTRO_FINISH_VIAL);
+    assert(illidan.emote == EMOTE_STATE_USE_STANDING && illidan.position.o == OutroWellPosition.o);
+    story.CheckOutroWalk(); story.FinishOutroWalk(true); assert(story.spoken == 1); ++scenarios;
+    illidan.position = {}; illidan.emote = EMOTE_STATE_NONE;
+    Story blocked{&illidan}; blocked.BeginOutroWalk(); blocked.Tick(90000);
+    assert(!blocked._outroVialWalking && blocked.spoken == 1 && illidan.emote == EMOTE_STATE_NONE); ++scenarios;
+    Story missing{nullptr}; missing.BeginOutroWalk();
+    assert(!missing._outroVialWalking && missing.spoken == 1); ++scenarios;
+    assert(loggedWarnings == 2);
+    std::cout << scenarios << " production-method soak, roster, burn and walking-outro scenarios passed\n";
+}

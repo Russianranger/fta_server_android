@@ -1,0 +1,20 @@
+Built-in imagegen edit mode, 2026-10-12.
+
+Edit the supplied 512x512 native texture atlas into a more carefully hand-painted
+1024x1024 atlas. This is a working UV map, not a concept picture. Preserve every
+UV island outline, proportional coordinates, sizes, rotations, mirroring and
+spacing. Keep the chunky World of Warcraft painted style, broad readable brush
+shading, broad beveled gold edges, muted dark green-gray metal, white/gray horse
+hair and torn cloth, and dark chainmail. Improve clarity inside existing shapes:
+confident broad highlights, restrained material shading, readable chainmail and
+coarse fur clumps. Preserve identity, proportions, palette and decorative patterns.
+Do not add pores, realistic scratches, noise, tiny engraving, photorealism, new
+ornaments, extra outlines, bloom or white glow. Keep the far-right orange/yellow
+strip and bottom-right orange disc at their original normalized UV positions;
+these are effect masks. No 3D render, labels, checkerboard or frames.
+
+Warhorse: retain the simpler green-and-gold armor without added jewels or banners.
+Charger: retain the current red gems and white-and-gold hanging insignia in place.
+
+Packing uses the generated RGB only. Original native BC3 alpha blocks and effect
+mask color blocks are retained, ensuring exact original alpha and glow at 2x.

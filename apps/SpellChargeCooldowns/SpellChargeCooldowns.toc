@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: |cff33ccff[Required]|r Spell Charge Cooldowns |cffff0000DO NOT DISABLE|r
+## Notes: Server-synchronized spell charges for stock action bars and ElvUI.
+## Author: Dinklepack
+## Version: 2.1.1
+## X-WarcraftXL-Required: 1
+## OptionalDeps: ElvUI, Bartender4
+SpellChargeCooldowns.lua

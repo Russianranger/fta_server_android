@@ -1,0 +1,1909 @@
+{
+  "items": [
+    901100,
+    901148
+  ],
+  "asset_count": 350,
+  "artifact_workspace": "G:\\Codex_Workspace\\DeploymentArtifacts\\Dark_Portal_Raid_Rework_20261008",
+  "assets": [
+    {
+      "member": "Interface\\Icons\\INV_DP_Siege_901116.blp",
+      "sha256": "f3a050c40cb4bb698c2688cfe747f5d4745d4513a473a38b2c6963b03671afca"
+    },
+    {
+      "member": "Interface\\Icons\\INV_DP_Siege_901117.blp",
+      "sha256": "3dd8d913471994947431baeefc69119b12f571c55b4b99d6cf4271e2d0827368"
+    },
+    {
+      "member": "Interface\\Icons\\INV_DP_Siege_901118.blp",
+      "sha256": "53e4adfd1a27deaa8377d4c103b32b93fa2df478f7a08d7b3793acaeebc93bdc"
+    },
+    {
+      "member": "Interface\\Icons\\INV_DP_Siege_901119.blp",
+      "sha256": "ef19444b9040208ad9016e390e1c47f9db2d32bb7d74aeb7a2cbc9c785b1eb88"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\DP_Siege_901120.blp",
+      "sha256": "0cadd9703b0a855918109f3d44ed6e8cdd3e121fa169a2f5e83e532e5214e89c"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_bef.m2",
+      "sha256": "16024551c596997b442064f342308d041d55eb601552bc95d596ae3c1f2b224e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_bef00.skin",
+      "sha256": "443c25993b93856a5971df26dec76009007bd70777df0775a3b90ef1cbea792f"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_bem.m2",
+      "sha256": "7581e2d50f833af1a3bc7477514f37395cf3f91f2106c212f736ed7cadb044ee"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_bem00.skin",
+      "sha256": "22c709781f94f308cf2e5e572c1b02c3f3030936a71a185327165e2eb483ea37"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_drf.m2",
+      "sha256": "f098c194089f76f8da93ecd0a62e600e9c810d676b0ff386a8e09d7f0ea0b6b1"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_drf00.skin",
+      "sha256": "e19cbf822772d47d8e061309019a1b2d987cc246a200d9b517582c78f09e0eac"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_drm.m2",
+      "sha256": "25e4adac2bd7df7f9f6e2e75065289fadfc7f6d0d1e4b8e9ba24a7a878f32c5f"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_drm00.skin",
+      "sha256": "736c09b7c909fffbf1f98dc1e6b9e45f3302e9db3dd0bd5a4eb6c4759043f222"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_dwf.m2",
+      "sha256": "5706646e48b3102e2f1fa62f82b6183df8ed35b9b63b65a6c39bb8b98fe28053"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_dwf00.skin",
+      "sha256": "a47712dd09b317316cbf37646d211637b2f1fe09afcb0febafe50ab20d5a92e5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_dwm.m2",
+      "sha256": "ed64b4cfc3050153ce9071cb9c2fb20bae32d5e489ed9830c8900c10f9c7644b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_dwm00.skin",
+      "sha256": "74d5d98a4b605f278ac4dfd4db842ca7cac7ee5bdac79a526974bccb6f1743c3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_gnf.m2",
+      "sha256": "51963fb44cf47bc120600624534fd269f627a61e3b9608384d457c7d6057921a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_gnf00.skin",
+      "sha256": "1b97a4d687ea0eeb6d07fb14bfbf706da789708f65345c076f6739c6b92394b3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_gnm.m2",
+      "sha256": "a710cececa01153d364b523425976e0c771ee6c5d9d8edbd7970da9e22844ae1"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_gnm00.skin",
+      "sha256": "5231718785579f29324c44969b9df033b4632c6fecca3b32c3ecc6597ec371f9"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_gof.m2",
+      "sha256": "63785d4479fd1236a5acf5ab85eaaa7aa1a2f33fb4b0256953a572c98b5005b9"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_gof00.skin",
+      "sha256": "5ff4a66117285a3080963cbac15e4c29122f7a9981c41191459873d17b99e1ac"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_gom.m2",
+      "sha256": "d23163923b0d455baf4d2054f4190aea8779e418f9e3d3d2adb2ba54d2c079dd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_gom00.skin",
+      "sha256": "164f9b402ddaa9e06489301321437be5a5a6a9f8b5887aeba4f5b26616a1826c"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_huf.m2",
+      "sha256": "e6fc9522276e4a1fbd300fa9d0002aed6ea3289a7a730f375afc8a787d04f6ad"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_huf00.skin",
+      "sha256": "4b5509fc5a623bf3ac59cb1d56b2ccea5d9fdc927fbb3e3a29c9e9ad5c4d6638"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_hum.m2",
+      "sha256": "0cbce3e776743acfb57e2e295d8eebe7a3728715741a4f76d11e070c57caf0d3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_hum00.skin",
+      "sha256": "9b7289b08146426ec3e544d7c1b01d7072ec05636c3a40d8669c19c8ff7d1daa"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_ktf.m2",
+      "sha256": "93fb27705495c8655067d3d4141f244ebc1d37c9dca93feecd4237b6930e94f0"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_ktf00.skin",
+      "sha256": "6befd0c37869b7687b0287742c11eae65dddb752387803a547751e3172341afb"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_ktm.m2",
+      "sha256": "7a61e5429e832e9a738c0bb72c3d4825f048ed211b4034faa0d8163348a054b5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_ktm00.skin",
+      "sha256": "0e48a42ded76db232bf18bff54db932a02ec1f020600f18404aa9fda85230b5a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_nif.m2",
+      "sha256": "0f92716257246835116c6a837da312dec36ef5ecb0fe26ea60b57f0fe1403b66"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_nif00.skin",
+      "sha256": "2bc834e39ced91de314cdf7a7fbcabeedf06060678fa4d35148b320a027ee739"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_nim.m2",
+      "sha256": "d0e4b4a8394d3bec1f0447c408e911e276caf46882d6d2fcd17440afad523ccd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_nim00.skin",
+      "sha256": "c1f09d916e28ff620c477f891094e742b5069ccfcd241b7972d200c01d284eda"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_orf.m2",
+      "sha256": "fc7f40faf50097d51788a320620da2f4457fcfcd7be0575d20405c605a3b0176"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_orf00.skin",
+      "sha256": "03ba02bb473e2177e5e7fd33b483d459e80db69979f2eddbe69b2f644edb26cc"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_orm.m2",
+      "sha256": "0ce026914c7524cd8ada5391f1cdcafc57dec3797da3ac380ca62978ceb74578"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_orm00.skin",
+      "sha256": "8f452f7f3de6c9d621b837140757f65d25bba870bdc4dc3cfd00b410edbc5497"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_paf.m2",
+      "sha256": "7e14031d53e4c9ae7ae6bbd5167f309142f64ce21d6421d52b18fda78439d3c6"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_paf00.skin",
+      "sha256": "d8c58ad1637ef813df24169e7b7c7271029bbc8646d0c40ac23cdc2936fc580e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_pam.m2",
+      "sha256": "1bc9f3198155e998fc9525a3210861aac90f6ec9b661cfe81b40687adf003e3a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_pam00.skin",
+      "sha256": "dfcabf3323507de186616c5477f790e075203da5181d3e841358c991be6e649a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_scf.m2",
+      "sha256": "3535906076f58c11311ab97d2e09b5f867a29896edf7198f58d2dbb0b9c30527"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_scf00.skin",
+      "sha256": "0088dcdd58cb5d8a02ab639a7c7720d56d9843b7c3d4c89b4039a85b23777ef2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_scm.m2",
+      "sha256": "9b3a5c8eb7f497588a378aa6833dbf5857630eb55fea1c0220411343b81806c5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_scm00.skin",
+      "sha256": "992ee905ae792c33e85c8ecbe6331881d377ec650ffc91affbf1ea64e4207927"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_taf.m2",
+      "sha256": "fca62d5f3d140228817e60a47299eecd54753a891bc41b3d4e80adc02812282b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_taf00.skin",
+      "sha256": "32228cea1c1a7c7a8c10a96f413bdabb49505c471f3e670c6efc2cf5719ccc1a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_tam.m2",
+      "sha256": "b401c857dc2bac760999fb74373406676fd3ee1638794dca1e9b2bcfc7465a78"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_tam00.skin",
+      "sha256": "66d1d1e54dc2ce9f716731c29c55ced33eda268e8034dcf26e36d425b9214450"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_trf.m2",
+      "sha256": "30d23b2d4711991176307b07769ceaa7f9c6b4ddf38ba69b7550f0b92a939c05"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_trf00.skin",
+      "sha256": "afe8c4dd91df29af82887d8110a3f620ef9eddd4c36c3ea33c67a91a1ec86007"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_trm.m2",
+      "sha256": "902db8336ed19a93de482565f3ac206bb73a3f9b29087a4f43a40726051288a4"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_trm00.skin",
+      "sha256": "3e4e9a6a5e06112a7befbea16740c54a8f4bdc1e3459570c9bac2301104ba092"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_vuf.m2",
+      "sha256": "4acb053ada672b5dce459107de0ae6ed87cb0ce43c42b32160bc4e9b840887fe"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_vuf00.skin",
+      "sha256": "850404e738e8894c9047424fb730d708b8c6975063b93bab40a8fd40ba7bcc28"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_vum.m2",
+      "sha256": "a2c44af736ab4f3ac417063b7f8170ef32f4984e78724482ca8a05e7f4d2ffd0"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_vum00.skin",
+      "sha256": "850404e738e8894c9047424fb730d708b8c6975063b93bab40a8fd40ba7bcc28"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_wof.m2",
+      "sha256": "740907d5a3979a838d100a7181bd511b34a2fb643200786dd6f4cc1eb80d6a56",
+      "previous_sha256": "414a937f45608fd1fdbdcbb7a94ac2c966f420ab1a6f75de87e980073be09b1c",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Helmet_Fit_User_Corrections_20261008\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901120_WoF.m2",
+      "fit_revision": "User_Fit_Corrections_20261008"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_wof00.skin",
+      "sha256": "e0240656053fb934e5d139dc732565c46394bb62ae50dd03a3c622e12b0cdaad"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_wom.m2",
+      "sha256": "97ef7ab1f286c1c47aab09a81064a2f590ce8991daf2cbcd0a33a4e74d8c77d9"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_wom00.skin",
+      "sha256": "28ce7ddaa1583febada47c889d1c55a89b6930ba8039ecbc1783d9dfecce96fd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_zam.m2",
+      "sha256": "cd63d7f5b5501dd72a5e25bef5a7339e3144c8d46bb66ee33971d65d5843894a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901120_zam00.skin",
+      "sha256": "2b0b57573bfc121955ab9024930632d4b6c6245dd2d6477cb4cc35283c5e83be"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\DP_Siege_901127.blp",
+      "sha256": "9cca9dd756f4b65dc6b42d3bd367901d71e66ff58ea267d3330f072297734789"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_bef.m2",
+      "sha256": "b012c105568b46742730b57998b8a5b08978d759cf5a51b8b5380afa32203ddc",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_bef.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_bef00.skin",
+      "sha256": "6560a51cf8e5ec3722f307f774298fc619b67639b302a2d3e2aba6a0847102fb"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_bem.m2",
+      "sha256": "d2029d5d117873185c01d4ed0d3c76ba3d29578dfa8a17c63ea924f3103ec55d",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_bem.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_bem00.skin",
+      "sha256": "65b03478ffd6bc4d53239c69fe37cf0f78ed0fb1a31d64b86c6cbe053953310e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_drf.m2",
+      "sha256": "b0e5e4fc7f0f1ef3f24be02e9f9e0d46029b9de79a43c428194fedf8e96b1238",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_drf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_drf00.skin",
+      "sha256": "4ea6d3503917bd359a8c72b157d7698b30fde49fa434b95922f3f6d7bf3f2a77"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_drm.m2",
+      "sha256": "53ffbe004f90a49047afb1999b859729374b70eff7c17b8de55e2f279ec4cc70",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_drm.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_drm00.skin",
+      "sha256": "42da9b2e63ff129c89c04c37058bcd6eaf619ce640e1896ed6cd9a1059436b7c"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_dwf.m2",
+      "sha256": "827be8dbd659ea5dab402bc1ae2216cddcbd12560d0084ea499c85cf4d0aa85a",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_dwf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_dwf00.skin",
+      "sha256": "42526ede88621399923bd0c01cc6d2bf0afc6d2471296863104cc26b36ca5f0e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_dwm.m2",
+      "sha256": "1a451c177cd6467f9e03a6976bf90ad53a19adf93a8bf2a338c3971550b9e55a",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_dwm.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_dwm00.skin",
+      "sha256": "9c5dd9d93a6647d05f9a4698e03e0b94e23ee7abe8190acc44cc12bc3ddcb5bd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_gnf.m2",
+      "sha256": "97c2b2c7171ab3c0d44dc429352135b730d053ce176591590afe8768483ecbd9",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_gnf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_gnf00.skin",
+      "sha256": "887393f1287e5d387f62fe1829f7680e5bb777a92f6c072fcf03f0814f178bd6"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_gnm.m2",
+      "sha256": "3f0b7105b0b2aa4365de8ef82910ab2a1059998a20d568517f177b3db30f5171",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_gnm.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_gnm00.skin",
+      "sha256": "24e151d4aeda27b1ae7be3e8d0be5fb8526d5041aed00df40580f6e787eaf5c2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_gof.m2",
+      "sha256": "edde3ac3068fefef59763818288922fff2cb1264238139859868490fc4b3c0f1",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_gof.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_gof00.skin",
+      "sha256": "d43b96343c65c362425ad7f5e8fdbedf15ed0da6742bae2b1a52be181e584359"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_gom.m2",
+      "sha256": "15be3b54af540fde64879fd77fca4b1c07171066c9b8c0c301abd45a63349525",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_gom.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_gom00.skin",
+      "sha256": "ef863354526d2faff5dd5ec75bd4dc23a7d079363549bc0be984d9f952949090"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_huf.m2",
+      "sha256": "e184443d6aba69fcc5600319c4de4038a0c4499b78bcbfcea94b69ec8cd9c055",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_huf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_huf00.skin",
+      "sha256": "8b9252e9e4b272a7b20f6678666ca4062f899666dffa4ccb1914191fe378ef12"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_hum.m2",
+      "sha256": "acef24d2e5f96c0d8711ea12f3458108f5f6df01e3384c2607dd91eb8507ab80",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_hum.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_hum00.skin",
+      "sha256": "c7585db9cb66804a933ad86b29ba5d6d55da1ea97624f4cdaa4d8c59fd2f7619"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_ktf.m2",
+      "sha256": "55180a239840f7d41e82d997395a3a5d7474eb71866c9e9e4511fb218c09d4e8",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_ktf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_ktf00.skin",
+      "sha256": "45784a817dd91cc62c12bf23189becefb27d794d8672647a3aafbaa56fcbd284"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_ktm.m2",
+      "sha256": "c2c38a8cdb80940a85eab19ca3c9d321476806a30eb36ca588f16816d342797b",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_ktm.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_ktm00.skin",
+      "sha256": "ed147bc67b48c3b07ba94aab8256d6b74768fa0b9fa89be31469a0a91190c721"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_nif.m2",
+      "sha256": "754b47ee42542328455890ee02bc8abc2f816beed62da0d22d62b108fd0701d8",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_nif.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_nif00.skin",
+      "sha256": "eb23fff98430f5be8429abf84035e58c54413cdafbcf65a41ea9f0890118e7bd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_nim.m2",
+      "sha256": "c91987921bce3b1efb9084771af833acd2a16d0053d9ae2d84d62eea81947c4b",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_nim.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_nim00.skin",
+      "sha256": "cb4daf81da2c39af4caea1a569521cc840ade2b785b0db77d577e4946f573361"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_orf.m2",
+      "sha256": "47aca8bc0daccfe1c778edb086285aa40b9660042bcacf1976295386805c5de4",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_orf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_orf00.skin",
+      "sha256": "1fb29856aa5d9fe5cf2d18c3281d960232de09664f2a1de11de15b2ad2ec1db5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_orm.m2",
+      "sha256": "c94295cbf6c437568ac476282b624ca59a7a8f34489d556f63b65b7b258e4d87",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_orm.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_orm00.skin",
+      "sha256": "4756642c68931b9a4beae418a3e1acba8a1b219b41cdcd78e97fab1b5607a6b4"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_paf.m2",
+      "sha256": "7167157ff9bdc6cc398a6b0d02b6b2d32ba6355b883f1f26945ebabeba036f9f",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_paf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_paf00.skin",
+      "sha256": "e3eec2f39185e1a152bb5876ad17acf2a1d4486cd388f434c3ecfef8a0732deb"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_pam.m2",
+      "sha256": "0b18fe1d647d40885afeaf5782e29cd38c0699f99a15becdbc773f7940b27477",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_pam.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_pam00.skin",
+      "sha256": "434c20929ab67b24e69257e29b90d68dfffe60daa65f34fa7c8f7492638f6982"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_scf.m2",
+      "sha256": "75700ecce31fd2822e4d392d13b3168297dbc76750db313772e7dda6dbf8d67e",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_scf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_scf00.skin",
+      "sha256": "227170735688b962bb0dbe0df06bba5b95a49e03bb25bbaa15429aabd1d6ca88"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_scm.m2",
+      "sha256": "6a6d58061d6fe00648c80cfbf246d6afbd13bee8febd9dbbcbd4918e47c6c285",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_scm.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_scm00.skin",
+      "sha256": "f56ccdf6c1e171dfeccb455564d300004413acbdc258f70c45cebcd755ecad65"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_taf.m2",
+      "sha256": "78172c478d20c84ad5accdc97cc991249581a2a875931d55a5c7aaec79698b1a",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_taf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_taf00.skin",
+      "sha256": "84008827fad6360b37ca9e991e4e7ffa357997dbe35ae918081204737c4ddec0"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_tam.m2",
+      "sha256": "6d152d125b7046e21feb062592b9a811113c7a4140eec7da13c284341b6131a4",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_tam.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_tam00.skin",
+      "sha256": "93811f8bf77e32bde6fb085c7b001c58f21e9459679e5d19b8326f062526d209"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_trf.m2",
+      "sha256": "9757189124502469a330a01df22688b5aeb0a937d03c970e79767e75d7c7f137",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_trf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_trf00.skin",
+      "sha256": "a6a657e74738acaa98f38e4a7286625c8ad0aedd35782d6ccf49b7630240c68e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_trm.m2",
+      "sha256": "63f489181e2e8fef12097b5f2452d3e0d688dbdaa328cbd210a3572deee9148d",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_trm.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_trm00.skin",
+      "sha256": "cf3ca1284b1767e10330c1e9bacaba7703c23c065d032c82b25b06f7934af867"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_vuf.m2",
+      "sha256": "ed956e0b743ef6262325d05ec7fd39ac894fb7ba344a564b94a088ee6f2ae092",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_vuf.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_vuf00.skin",
+      "sha256": "ace6da21b8dd059635f56d6f1a87584b7a38f3b1fb8a698c4515c9003efdbdd9"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_vum.m2",
+      "sha256": "5fb505fa472cc55b9cdecf8f11f59f923789594f68eb4fa407dbe5e21b2b907e",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_vum.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_vum00.skin",
+      "sha256": "c9818a7cabf2702c116a9fd210cdace6451197109242a9c137c3e19f9a34b972"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_wof.m2",
+      "sha256": "e4e7d9788394fcafdb5c801668d7f1ab1e4dfddf50db5fa6a5bbebf2f80ff216",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_wof.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_wof00.skin",
+      "sha256": "96e79a007217ecf86d5c0f724923a11d2e8527f7772c2af074fe0347ae5bf37f"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_wom.m2",
+      "sha256": "876b174377d61675298eb0a9be1093fffb763452f2a7890c7ee376f447767631",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_wom.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_wom00.skin",
+      "sha256": "5e8b8ef9277425b464d52d083a33d5960fbdd27c9362065eb2a3a7b006d9d5f2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_zam.m2",
+      "sha256": "b5bdf302c5e4e9b2e102e80f7c49b28f630c5d191d0a0c424c245b5aa6c4d089",
+      "current_source": "G:\\WoW Stuff\\Tools-master\\Felstalker_Warhood_20261016\\Current\\Item\\ObjectComponents\\Head\\dp_siege_901127_zam.m2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901127_zam00.skin",
+      "sha256": "886826cc5caa783b66834fc2a2224bbfe1f43c34d989294e16b68af7cc1de02f"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\DP_Siege_901134.blp",
+      "sha256": "4b50a68174080993c45b3936985dcc2ab7b9321d8bf9255a202a52e79bfb0abc"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_bef.m2",
+      "sha256": "c9ae6ba824da93263ce34bf2ff516fe1718a1d629b8fe8a4d6a70f2573a83d16"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_bef00.skin",
+      "sha256": "e298b0da3f24e49429bbffa29201c0550adb4f107d69970d17150a3c60673c92"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_bem.m2",
+      "sha256": "1315e0cfc3f3fee173ceeea80ce92d83a4311ce4ea231063de4e132494f79182"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_bem00.skin",
+      "sha256": "39924d43c57c221d78d9361ece32810ad7667e22544afeb09dc76ea5ecd05053"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_drf.m2",
+      "sha256": "f437f2fbab500f05a931fa9eaad7db38757f7f0a3078a31559c18c9607a689e7"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_drf00.skin",
+      "sha256": "c9b0ff74409c1f6068c34801b6aff73c3017ad95f0345fc59bfd7a83551dd5d3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_drm.m2",
+      "sha256": "4d4288d330aeaf4e72bc9fb40be4152db9aa45017f5b0793d1bfcb68c67f3f3f"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_drm00.skin",
+      "sha256": "2e42ff6f106365fae6f607952d72deee40821f448aae12686c88c0edf9b16217"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_dwf.m2",
+      "sha256": "01c2dcd23c0ac7a36f594556c160f7706da526ea9d7d32ded11efe3c440cc179"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_dwf00.skin",
+      "sha256": "0f5e0de75d5fd20f9b675844c51e6636df27317e68bf6fc41b782f2b24c3910a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_dwm.m2",
+      "sha256": "079defb7976ce4bf7ca367dee88474819ddd19301baf13817860d18446a974fa"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_dwm00.skin",
+      "sha256": "7b3afc22e4ee622a9e8b7ce697a41bf0b1e7ed47c6b7b6bb5422f15f25c5fe55"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_gnf.m2",
+      "sha256": "184bd7600a44a5638489db998813fcc7408f6ed7af39a3b80c34604fae69f662"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_gnf00.skin",
+      "sha256": "8281dede9cb1858e57c68a26d021f4c9604d93b8ad60bf041b2d5522eddccdea"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_gnm.m2",
+      "sha256": "8f768d69c44fb04982b2e21c3ded8f4d90a85f58383fc6526b25cbc9c81f098d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_gnm00.skin",
+      "sha256": "dc904c40c06809bb070bf734fc8436528b2ac2c5d163e77c4c6fb0af77552015"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_gof.m2",
+      "sha256": "e9aa979503e3a84914e36d7b991ad6b3dbf22602cb31f019d470467c6a851441"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_gof00.skin",
+      "sha256": "156dbac170ea2bcd2d806f517a2266e224b9793f469547d117488f9bb7529363"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_gom.m2",
+      "sha256": "a034e546ef6438c568e61e87bd22ef59d8196adc3ca5129d971edb98038779e1"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_gom00.skin",
+      "sha256": "3f953871c9e5a8b0b8e89aad848a5b588c1b90e78db0692c0f8a70d89605c0f5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_huf.m2",
+      "sha256": "2ffd6d0394636b41c3a014b0321b7a30bfc039c4744e43612ef7ac743252b430"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_huf00.skin",
+      "sha256": "596f42939451345406e19156f9005c4795484a5ba1d1853d9dc9e4483bfb18f2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_hum.m2",
+      "sha256": "2a06f40187f65eda9a89a1ad5885a04f7853d4e17976b4f6a4583e00c3064cd1"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_hum00.skin",
+      "sha256": "ec3b11cc25fc64a3f3a0bf7d2d9de28501bd16745f3918b64c0077a99e736675"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_ktf.m2",
+      "sha256": "f81f3877f89af845722c1d86ec4e4f4b3a430af64fef8966c9cbd18d1d80769f"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_ktf00.skin",
+      "sha256": "a72e31b72b01332e4f710cb857b33756c0f4489d959c641b1f20bd2ecf5fb720"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_ktm.m2",
+      "sha256": "f3fc68cab60a2decfcdaf3e66fe4351d077ede17d89d714875ab641752077ef5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_ktm00.skin",
+      "sha256": "e96ee8bee05ff4ab34e57da6cb9de1b6307b0503193f13382c4b20d7367afbc0"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_nif.m2",
+      "sha256": "df16f6727d91fedf90c329d0a28a03cc85b4164e18c35fbc8607e1fdba0359e3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_nif00.skin",
+      "sha256": "2457da5104b346aaf24267bb308fa416a858fdddb4d238f1b9190ff49eaedb56"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_nim.m2",
+      "sha256": "dd955dd98583ec72a8ca357c39fe7aa267ae96d262abef1c8bf4a4957f5a3aee"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_nim00.skin",
+      "sha256": "af153a9260533dc012d2faceb40980af98bbbb11d72c3aa8d26c8883e6883176"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_orf.m2",
+      "sha256": "78a174745baf272e7eb639abb0139bdd0f7b9e64478c4fb65540e844d31bdbcc"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_orf00.skin",
+      "sha256": "e1cf4740c824c0c3ad3fa8f98df9bfc0116e9cac0d39ddd8c9d34b54f1c7d785"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_orm.m2",
+      "sha256": "76a2a723ea7c3d94b89d017ef6a807a11a4f3f81aa2092d2af85b4b28007c421"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_orm00.skin",
+      "sha256": "dab52f66de25f0958e458784edba1878b8a87029a04d63fb54f0e0b09d293fdd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_paf.m2",
+      "sha256": "a05f603d40528a1c8a1c14b3292144e2e2041c32cb27b47f8e746bb3ca060a0b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_paf00.skin",
+      "sha256": "c53b5155b9ad029bfa4fe8136584402d7a16dfddd2cfa97a70923f6009a8df70"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_pam.m2",
+      "sha256": "ffc8cfeaace01313392e88bf5cfbc6b8a68c9bafca228de43c89d9949db28ae4"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_pam00.skin",
+      "sha256": "9fdde582a63ad87f4405f33fa954ce3cf7d640d3e015f6f18172a332479a904a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_scf.m2",
+      "sha256": "3f9d5eb58893b23423f39f3c361fcbfd1d476df03f5c2260c86958291c86472d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_scf00.skin",
+      "sha256": "e268431e823c96256e6b75b5ffae39278fa28ae4a28eb8a4b134c07a68eaf4c1"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_scm.m2",
+      "sha256": "9df09e806740797b1c09279445fef2293e17503d864c122bec00f183d7c58be3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_scm00.skin",
+      "sha256": "66df6e8cc87a125601929cd5a6ed08db3f40be14d658b8b15cf9a26909c71d01"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_taf.m2",
+      "sha256": "45433bdf75825c832f3221a4b8a80f9cda4360dab00a39fb06b9bc9c04502db7"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_taf00.skin",
+      "sha256": "ea197c6a1865cc3983ab651e36a2368b46f207da02bf0c2fde22b11e3c55701c"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_tam.m2",
+      "sha256": "ec6286663a7288c1fe8ca25d4215f5925fd3800151110bdb5c5048d06b2753dd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_tam00.skin",
+      "sha256": "97ce3e2cfc13da0ce6afe2bfaa036d5021a9f674fa9fd3ef585981f9ae367d7b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_trf.m2",
+      "sha256": "42a8c500f87af646e3c70363ec9e8be691e0a11890c986de9cc1bbc754dd20fb"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_trf00.skin",
+      "sha256": "5480af70afe0db1aa34bb62912ae92483ab0bc5953735f568eaa1bacd1d35e4c"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_trm.m2",
+      "sha256": "cc97d98d357d8bd80d3e15fa1008cc6d62facc2d9dbfda415306a5466a5e2b2d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_trm00.skin",
+      "sha256": "0227110ab47374decf2ba518eccd9ad0d2d924249ea8236fba368cdf2c59d0ff"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_vuf.m2",
+      "sha256": "ff8fdea65af61f3e2bccfe12f390b21c52f6ddd8bcf0496c2c7db6a3feceb412"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_vuf00.skin",
+      "sha256": "debc2f697ce5a8f73af562ef1d5000e3b3895cc8dd460f55aede355c3c58f237"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_vum.m2",
+      "sha256": "4d4751dca76d78e53b370b513b61ffdab261520ce9e23ba988574def8c503695"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_vum00.skin",
+      "sha256": "f967930f47c06484301950120a13ff05a26bb8211c8f508ca8a17333b1f19872"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_wof.m2",
+      "sha256": "3b78576971f68bb83faf27de6b3002da2b6707667dfbd6d782c1e78b779ca20a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_wof00.skin",
+      "sha256": "6854f02488723ede18d9ff9393bfa62229016b117e030ebc134cb6f885bd46a2"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_wom.m2",
+      "sha256": "4e77b71f0a8fc9743369446338d319805bad762c6c7f9d00b4ffcc4e4e0618fd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_wom00.skin",
+      "sha256": "49fa0670ac10c18c29d6d4983775ddf2b99cdd547c3461fb51aad7bab418f86a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_zam.m2",
+      "sha256": "65e731da759a6afb1092cd77a8be01ba332fd4b8d3aadbae3766128fbbc48e6c"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901134_zam00.skin",
+      "sha256": "80780d4aa87479c5ca307006641c664cc74f3afb6a1044fd4fe76438d8b6027b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\DP_Siege_901141.blp",
+      "sha256": "7c93b0462e15cf4f5d620c958c390499384de8be291f920c60c506d24741df6a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_bef.m2",
+      "sha256": "a9a950b895fcc840d3230dc5b0b2704bc59009f42d64b15a46bfb62425e13889"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_bef00.skin",
+      "sha256": "7ef1d6578acb405f55f50dae63eda100ee33699815c4a99c16f6fd5f7f066a49"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_bem.m2",
+      "sha256": "68f6ca4efde0149639d8be75ea90eb983087c2991b8fa2787a960abd07962aff"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_bem00.skin",
+      "sha256": "74ece567d53f4ced8c9eb9f64eb270ab426017695838b4135ffe1a726204059e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_drf.m2",
+      "sha256": "ebade9227faa83dec87fc7c59f799e963f43c0cedbc0c741ce2686863546b93e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_drf00.skin",
+      "sha256": "17ae37c59e5c068585931ebd96b5bee1456535d2912b13311df269cd13603aad"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_drm.m2",
+      "sha256": "41123436aee8c8b9fb87bfdfb7ad6fdbc88e43753fe2b5ce7e955532f6b0ac8a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_drm00.skin",
+      "sha256": "f4f3c886d9431f9dfe5a188d87247794d17068990efba7c001b507a73d4634bc"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_dwf.m2",
+      "sha256": "57c04a34dd43fdce944429db9d59f822ed701bb8311825d7f4b87411d33f85d4"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_dwf00.skin",
+      "sha256": "4880cbe3c0be03166165061fba93f0ee65ab0eefd96b65bd531552dca095bb6e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_dwm.m2",
+      "sha256": "83f8a10d328070bb45782092509e07ff2dadf8861cac675e8a830b8f4808b6fb"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_dwm00.skin",
+      "sha256": "4036ec6c5c0d327ace5eb8c4b203640591b4b0aef5ec2a533a33064bf773650b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_gnf.m2",
+      "sha256": "3bb284ab234c0e7110bf5343e9c03eb8b067048f9175c55c79119b754008c9ef"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_gnf00.skin",
+      "sha256": "273c8ede8a46b5e98bdbe9c0350bc088ff8f1fbddb2f6d5b3e09a2637ce0c7fb"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_gnm.m2",
+      "sha256": "1f4c0c1f8b35022beca5e59636e8acd96a62eeeca717e52908df55c7ab5e7143"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_gnm00.skin",
+      "sha256": "159ca49ea619b1e315e4d3d1f4711af499623527f9d0ede3aaa6f7c8a6e13303"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_gof.m2",
+      "sha256": "4936eef00d84e5bcbcd135362d1696041b1d64511bd1bf79f0bd5898f462b75f"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_gof00.skin",
+      "sha256": "9aad4724df905e0deeee0f604f9f1bb5962850258821c64c8fc243bc35fd7c33"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_gom.m2",
+      "sha256": "1bbb6fc59c43b47da967e06ed8ce4669c134ed4186b78e155e4d2968c3c35911"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_gom00.skin",
+      "sha256": "f68752f41f1220a630665e73f01d71a763882ff9e1c635628cfd7cdceed32f49"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_huf.m2",
+      "sha256": "9e41e91e2cc0797f2756948a64a9c30e0f63b54831fdac5bd995176d25a294ce"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_huf00.skin",
+      "sha256": "5a81f0fa5ea7c5fec31da5f069b9f24a26eb159054ce24b96da13a1626ba9881"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_hum.m2",
+      "sha256": "bf90111c10a36e0e580aedbbc99f5cea2883d48dd6d44a9567dc701810599d9e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_hum00.skin",
+      "sha256": "54f6c5fb86c6a606aa25da151342b5e75aee313e6becf820cd990742a2de7cbd"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_ktf.m2",
+      "sha256": "6724143c0080d3e0eea8559ccf8a43570a3efb890dbec1cf669415f24e45eeb5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_ktf00.skin",
+      "sha256": "f5332b1f3ab845ecb66c28fdb7a655575944f44f86a4ddef7c5631e6f43577ce"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_ktm.m2",
+      "sha256": "fab16482b88d075a9e2913b5956a385bd30286ab9280a4aae1f8767b5dbffe39"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_ktm00.skin",
+      "sha256": "a78d3d80f2df4cf6eaf43ea497642a15b9e3302d9cda3a7d4f8bca10570610de"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_nif.m2",
+      "sha256": "2b8704561d6dc42a279c796995bbae1ad8850db7d98f86a950ffdea2fe120a1d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_nif00.skin",
+      "sha256": "676e45d81296e213d62e34f162ef298bec3db0304007ebb693e02615f5583fd4"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_nim.m2",
+      "sha256": "fd8673e51b81eec7ff9b18fe815945413a836f820acc7dde297fd558ebd7600d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_nim00.skin",
+      "sha256": "7822142a2dea5e2707f1d90d1a5d6088cdacd31311e5f00f2fde49e3f01c4146"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_orf.m2",
+      "sha256": "efc2ea8d3ef18a3f8cb2b99b5ce7c5a010b8a8bac5b84f05fd5cf6b08d780d0b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_orf00.skin",
+      "sha256": "3f2780ef56d8e734810fad75da217ac0a4ead6670f76816821b039692f2b8d54"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_orm.m2",
+      "sha256": "515742277611c80a3c7b32e6a7c5bce9e98ecbab7ff9488ce1f208faddde889c"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_orm00.skin",
+      "sha256": "a7e372d5772cb0d95662cca96e7cba0ff42b84811fa1b2bcbe1446931a53e2d1"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_paf.m2",
+      "sha256": "d42285a68ab8c308ddb642600b2007194e1cda508f0090a05f47cbbe7067c37d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_paf00.skin",
+      "sha256": "392d6e26ec2496240cd10bea17cf5ad7f0f5f16782aa8be7cc79e08f03a7311d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_pam.m2",
+      "sha256": "085a196c30d025326cf8fa85524cc04eb39a25d5c779d655d0b1da7b6aef702b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_pam00.skin",
+      "sha256": "e4f8e3244d2ede799eeb73311dce6164d84225f2a8e41199a3ab9cc5cc257f0c"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_scf.m2",
+      "sha256": "e9fff2c0b634764a66ad6313506238566637f8c17b668af719fe7144d9c971d1"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_scf00.skin",
+      "sha256": "a0d0b0bb81cfacd25216682f6077eaad3890b371b7299acf1468eee8564aa9de"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_scm.m2",
+      "sha256": "7115c3b0d759bccee0576cdeb35a736d47e0d38e4f2c5763d2f9ad3f1d53b678"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_scm00.skin",
+      "sha256": "d79c6e89303d08e85b2e97222a8e54804aec0a9cbb9a8fa7911daf21995af9d0"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_taf.m2",
+      "sha256": "b9741c46ee6e6a0236116f320972f37298b892404065331438c3bbb03495d454"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_taf00.skin",
+      "sha256": "c731c4791bae5399b7410108ba5533e2005d8c12c4bb99a7d5fa3c05d7e82847"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_tam.m2",
+      "sha256": "e5c983dfff858e8a8a3c36dfe3ba8f27b082d00d3d8ac8285190038efdfa1d83"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_tam00.skin",
+      "sha256": "580ac2734de165dab7bfe3d360a17ea074bf400d654a64313fe79cc07e063721"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_trf.m2",
+      "sha256": "47eda81c49a0a6d46350db42d62b3a7315f61df761d8afb15fdd22dec0e9202b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_trf00.skin",
+      "sha256": "9d9ca95d3f45a9037cb241656b9dd025582b10bb62f161368e84306c9524952d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_trm.m2",
+      "sha256": "7bccf505915775ad7a6efc480fc44a23be2ca917d5f7deeee9c8adc7c8570e7e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_trm00.skin",
+      "sha256": "871309cf067088e17ee7df1f694691099175f53e432681437493901067aa56d7"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_vuf.m2",
+      "sha256": "c799fa8fa05ae3b7e037b707c848a029ecc994fc51db3dd987eaa9b4a4f4f95d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_vuf00.skin",
+      "sha256": "479d10d5112928d533fa7cd1f24cacc00a72645a892ac9ff30f2de3e77bb2dde"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_vum.m2",
+      "sha256": "6568531c3529fccaa2137ba8d686989101195aa97bed3a4b08acc20dc8dfad4b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_vum00.skin",
+      "sha256": "068bfcd492d3919b75d6b8bd69dff2e0de551844fef2174ed6877dfaa7fb11c6"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_wof.m2",
+      "sha256": "6c9343640f490814b4ac08db3840078cbabc6d9de8599637fdc6f0680a8a41d5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_wof00.skin",
+      "sha256": "62392b914861831ca5ea983c95982254114a278d41a40b2a9fcea17af33b3ba3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_wom.m2",
+      "sha256": "559ae90f879c527b33ddcda48252b4df179b72822ad0dcee5291e2907332b676"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_wom00.skin",
+      "sha256": "f966ba43384351ac543cebf4ff3465a76d9adf5773c57ba40a6625d7891aae7d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_zam.m2",
+      "sha256": "09c2ded1f2c8b7414075735a0870166081235441bda6145aa72030a037202798"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Head\\dp_siege_901141_zam00.skin",
+      "sha256": "f73d87abcc31ca8c01a5836b0f84b3032c9f3701022474216ad5f471774f9548"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shield\\DP_Siege_901114.blp",
+      "sha256": "c750587627a181892af344b289dafc07c46977524d8917427f55288173ec22cc"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shield\\DP_Siege_901148.blp",
+      "sha256": "9d3c06f21a1701b6c7542eb140ac5647e249f685e19cc28f8e916268c351cd70"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shield\\dp_siege_901148.m2",
+      "sha256": "388f80b90554bf2efc1cbe3e028812b820f8c8258b3b2e982446c94053fb724e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shield\\dp_siege_90114800.skin",
+      "sha256": "fdf9a54d52d356141a9ff986779890fa1e71bb389db89489f7f0a056d8638e4d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\DP_Siege_901102.blp",
+      "sha256": "b06690460859493c91b2d76a8ed552546ef9156c836c1e7f87014d8832105583"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\DP_Siege_901103.blp",
+      "sha256": "dd712762e35700cba67f0e197e35d882e3829379846eca2f3c62e3d445ee5c90"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\dp_siege_901103_0.m2",
+      "sha256": "1dd8421615742cf0379e316a28cfe7f00ac1ebe56607042e3516a1faf02f077a"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\dp_siege_901103_000.skin",
+      "sha256": "2f1e80aaf09d2ba0a835f711a2fd28207de4226cbcd7b0edc2b06bb4d7f47eb3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\dp_siege_901103_1.m2",
+      "sha256": "db10021fdd3abb7ad6c34b3783098b5fbaba72065bc5f1fea664b759ddbc0a07"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\dp_siege_901103_100.skin",
+      "sha256": "3713ac56b0bbefd73eecff7d02b836c9b301c59cf302033fadb62b5134b71713"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\DP_Siege_901104.blp",
+      "sha256": "7ab3f9aff485919a5af1080e84f643a7067810d0f420b303b8ab1a5b5d629528"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\dp_siege_901104_l.m2",
+      "sha256": "851f8985281a7278e141a3bd8381ce7b5ba8a71dde2be43e2ef0031f679658de"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\dp_siege_901104_l00.skin",
+      "sha256": "cb7ed67890690ff57ab1952b6093f1f5fa4c5bc80b65eef778b097ae8bf0cf26"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Shoulder\\DP_Siege_901105.blp",
+      "sha256": "fb06996867c25cf1cc58357eeb0117f6966584d9bcc66417be17e29aa6c9f780"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\DP_Siege_901124.blp",
+      "sha256": "6335a79570a8984cdc069180d1d51b7d42ab369b266ae9322461d0ca988fa7ca"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\dp_siege_901124.m2",
+      "sha256": "ff381a2d3058d47801a00f3f3b06483326a68be0ddeaf7656bb1fe9b2171e204"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\dp_siege_90112400.skin",
+      "sha256": "5f5091855854733e51a3183156c86991cf42d5e1caa12a4b648bc7cad48d54a5"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\DP_Siege_901131.blp",
+      "sha256": "d5248518b442dc2b77ed6d71a3cc3f6d4f5246c8985c42d7c3bdb7727112672b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\dp_siege_901131.m2",
+      "sha256": "9b1e504d0fdfa59a75489236503344cc164bb7ff55c0a1961d8864710dfb2296"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\dp_siege_90113100.skin",
+      "sha256": "1101a0bc31d2edd01322d58a475c37edc650fb9743572f9434f1504f45fbeb7e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\DP_Siege_901138.blp",
+      "sha256": "c5bf185cc0b83716004e33b4f356c3a3c8ef949d1a2d9af01bacc867e34dd6a7"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\dp_siege_901138.m2",
+      "sha256": "8a7437c6917aabfcc93a492c3bbfb6b9e9a9bd31f636c1863fd6fdd00509e588"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\dp_siege_90113800.skin",
+      "sha256": "2f46af0b6f7d9f87d329e49378a45f80bd154fce3a307a67595df056d81dd1c9"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\DP_Siege_901145.blp",
+      "sha256": "bd66ea27d53ae2aba037867624b93636c97e09dec9d9521ac0d4be844748c8c3"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\dp_siege_901145.m2",
+      "sha256": "ada0dc467134e7ab2d139b441035a613729549f12cb56e676cdbd075e1e620f6"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Waist\\dp_siege_90114500.skin",
+      "sha256": "1a3f810a46ff132b7230c1fed325a5c4523b33671e4fdbb06c538822659301fe"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\DP_Siege_901100.blp",
+      "sha256": "c86615b5c08d7f59674279236fdd25c8c1b0d162fc4ab3e2e04140135dd46c5b"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\DP_Siege_901101.blp",
+      "sha256": "1fa5fa78450e5e87cd2784e14610cc5aa6aaf345182f5af4ac84ef2b70fc5cdc"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\DP_Siege_901106.blp",
+      "sha256": "e810dda06872e108902327e27fa5b3b22e2561c91279cc1cc22c303612b42d75"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\DP_Siege_901107.blp",
+      "sha256": "1904379988871e00497c5963fd8df85761f84347b522cb4f209899d70a99aa8e"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\dp_siege_901107.m2",
+      "sha256": "58ed2c425e9188754fa7fccb67465b04f96337f039e3a3cbae87b99508f88ada"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\dp_siege_90110700.skin",
+      "sha256": "02102c7471349c6907c1c2176a6606412ad9565d02651050c47c134c90c71f41"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\DP_Siege_901108.blp",
+      "sha256": "20ce808ea6c485239af89465fa0afc01141bb9ce495e48aef14a0b46ed2e0499"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\DP_Siege_901112.blp",
+      "sha256": "c9b2d426a36adb3ad8d743bb4877ed2ac3d782f254f25e2eef53fd488262947d"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\dp_siege_901112.m2",
+      "sha256": "ca6d4bc1897e77a6b83d8dd1ef519cbe904bbb771b20dcc9ebd11dc65a6be751"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\dp_siege_90111200.skin",
+      "sha256": "e679a066df248c15d8504edf0484223e15d03efd07d010ff0e335aadd46e05d8"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\DP_Siege_901113.blp",
+      "sha256": "097617d382b7cb3b29741acf32e31936da2317bc8784e0a10fcad56543787c5f"
+    },
+    {
+      "member": "Item\\ObjectComponents\\Weapon\\DP_Siege_901115.blp",
+      "sha256": "0e40ae220b661d5920921648496abc87dbb72887b936b5d0f5aa1ed14246c1d6"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S0_01_u.blp",
+      "sha256": "4a6be4b7af4cfbfb86a8b28b9448203704e161f5bc1c0ebc368631a2b8849fcd"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S0_06_u.blp",
+      "sha256": "a1f2071d317ec13822aae9b2eb9fe4faf05af853e8194de39a84d7a02dbac335"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S1_01_u.blp",
+      "sha256": "713241ffb194458c1c2bd190363e47266e23285e3c152dea6f069f240510bcf3"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S1_04_u.blp",
+      "sha256": "ccb2d62135b1c968227c8b2dac17a952a624a6a4adf2044f0ba29119f2286a50"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S1_05_u.blp",
+      "sha256": "37ec4dfddfa386fca7df7f5c1f8822445de4f8439b0fa7c2a1b20558ed9e44da"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S2_01_u.blp",
+      "sha256": "0eb7c123947ed46e572c6ba9a236ad3d16836e87c7f65a7424be3e63ca81e42e"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S2_04_u.blp",
+      "sha256": "b8d1af46f18f7d3c1351080796186164241d86fb8d0644f4d64fd197b40ce2af"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S2_05_u.blp",
+      "sha256": "fa7acd266b664c8093c9901020b6bf885d6cb5bb38bcf22a7fc703e39c31bdb8"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S3_01_u.blp",
+      "sha256": "5222d6d3f7e9442fbc9a6a7a01452ad9ef1a8cfa016030a06ae64406ec07f408"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S3_04_u.blp",
+      "sha256": "e5e935312de5eedea8d8ad338c78f52da5ba850845b37baae7001a8d94c98b47"
+    },
+    {
+      "member": "Item\\texturecomponents\\ArmLowerTexture\\DP_Siege_S3_05_u.blp",
+      "sha256": "afeb3e33554ac7240252ebc4320541de110ee0b1273f324315ce9a2e10d31063"
+    },
+    {
+      "member": "Item\\texturecomponents\\armuppertexture\\DP_Siege_S0_00_u.blp",
+      "sha256": "02cfe99166cc226a3c8a58473f29fcce9f502a28f866e96d9b4f9fda610e45d4"
+    },
+    {
+      "member": "Item\\texturecomponents\\armuppertexture\\DP_Siege_S1_00_u.blp",
+      "sha256": "00121409ec8cfd3e3b5c66cbaf40f1602881721bdb3e377199115b3fc9aa31c2"
+    },
+    {
+      "member": "Item\\texturecomponents\\armuppertexture\\DP_Siege_S2_00_u.blp",
+      "sha256": "051c571dfdf35268e0519800bc4a738771d76539ed35d0f2d13210b5284fa0ab"
+    },
+    {
+      "member": "Item\\texturecomponents\\armuppertexture\\DP_Siege_S3_00_u.blp",
+      "sha256": "d7bf464c2bd6246eb97af55cbb5507eee4c1aab883f5920308245026586578d2"
+    },
+    {
+      "member": "Item\\texturecomponents\\foottexture\\DP_Siege_S0_12_u.blp",
+      "sha256": "8081215bf52da98689324baf8c8c31ad071db7ad2e9a1ccfd17867d8580fb0bb"
+    },
+    {
+      "member": "Item\\texturecomponents\\foottexture\\DP_Siege_S1_11_u.blp",
+      "sha256": "592b169315c566918865cff8eb3218ef8b9bd24044d9b271d83f37d3289d6765"
+    },
+    {
+      "member": "Item\\texturecomponents\\foottexture\\DP_Siege_S2_11_u.blp",
+      "sha256": "5d9c2112eba14f59efe5fb10a151c7fff62e7e597fce980534336b58ff3db2e7"
+    },
+    {
+      "member": "Item\\texturecomponents\\foottexture\\DP_Siege_S3_12_u.blp",
+      "sha256": "bdd04a4c34114e55d757ea15c465d80cb31dbb3bc3ee016d8e78f0d8b3290fdb"
+    },
+    {
+      "member": "Item\\texturecomponents\\handtexture\\DP_Siege_S0_07_u.blp",
+      "sha256": "2a85d21cde31d58ff6cc801d71bb13bb4a243268d866327f5a99d83bb432a64c"
+    },
+    {
+      "member": "Item\\texturecomponents\\handtexture\\DP_Siege_S1_06_u.blp",
+      "sha256": "757dbe0f0de7c9cd3f4d579e326d98bd37d00d60973a989bc5fb72cc1d17df55"
+    },
+    {
+      "member": "Item\\texturecomponents\\handtexture\\DP_Siege_S2_06_u.blp",
+      "sha256": "20a871d4a97b5e3c3b4242df22bcef8bb6546a65c5ec737184924dfeba067733"
+    },
+    {
+      "member": "Item\\texturecomponents\\handtexture\\DP_Siege_S3_06_u.blp",
+      "sha256": "f4bbe8f32fd3fde3afdad1f7161ef5f05c247aac672c3592d5898d8133ed66b8"
+    },
+    {
+      "member": "Item\\texturecomponents\\leglowertexture\\DP_Siege_S0_05_u.blp",
+      "sha256": "b3016ca136afcea07c327e7856996bd89c612ab570d8a5638fb8420337a05285"
+    },
+    {
+      "member": "Item\\texturecomponents\\leglowertexture\\DP_Siege_S0_11_u.blp",
+      "sha256": "821d3c7c852112eedec8d84877c5dda0d4d380ba04dd188ca59d3fbdd9943c4b"
+    },
+    {
+      "member": "Item\\texturecomponents\\leglowertexture\\DP_Siege_S1_09_u.blp",
+      "sha256": "fee1301bd2962493057f54af74992e1df212cd68c3e058117506614a948b2ed6"
+    },
+    {
+      "member": "Item\\texturecomponents\\leglowertexture\\DP_Siege_S1_10_u.blp",
+      "sha256": "41f57a999e9f62595c63fb614282074137d14a90b0a1e6db8e360d87632b74e5"
+    },
+    {
+      "member": "Item\\texturecomponents\\leglowertexture\\DP_Siege_S2_09_u.blp",
+      "sha256": "df4ef6ec223b17dec6c1e205a3d21d918f45f6ede508565822ce88ce50d40c13"
+    },
+    {
+      "member": "Item\\texturecomponents\\leglowertexture\\DP_Siege_S2_10_u.blp",
+      "sha256": "abbcbaded391b4a910a739058b280651e6997be9cadfa2b93e8c974dc75b4453"
+    },
+    {
+      "member": "Item\\texturecomponents\\leglowertexture\\DP_Siege_S3_10_u.blp",
+      "sha256": "fca5813f3277f89cc33d38eff14e245ee6f6bd5204debab59ad21c3850f14233"
+    },
+    {
+      "member": "Item\\texturecomponents\\leglowertexture\\DP_Siege_S3_11_u.blp",
+      "sha256": "80d4c61f6f9ccac99ed63a70b4fbddb57bc726c721b4b7ef34c194954e91f88c"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S0_04_u.blp",
+      "sha256": "18be2d8412051ed6c09f05947b5c553fe2c23c697a38d4dc789f06499d128574"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S0_09_u.blp",
+      "sha256": "cadd0115227785151e0f61bde875db2d89ea9ed3f64d4e4b80e9f9d1131fca6f"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S0_10_u.blp",
+      "sha256": "0a2f45f564d44e99033b8d71efea3c4a1a2885f62c5292cd0ec29ef3fbc5f636"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S1_07_u.blp",
+      "sha256": "3d1d82892419de4c8cd90f591960a9914d945962ad0c86f52f8241e4fe719934"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S1_08_u.blp",
+      "sha256": "a46ce9a278b846faea2fa405377f413b926263b75c06fae9e33b2f32ef8bde55"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S2_07_u.blp",
+      "sha256": "4b5a124b57bbf511a947eb9384fd2b5913d34bcc1fb5000aab044d884b4c8f94"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S2_08_u.blp",
+      "sha256": "d558e14751d10da5669a8280cfdd94a763737c58e9a22ef83c11bce03cec3577"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S3_08_u.blp",
+      "sha256": "f7c0da18cdde8923af7950fd65460a0ae7a8231dae6a16c78397e104afd0f31b"
+    },
+    {
+      "member": "Item\\texturecomponents\\leguppertexture\\DP_Siege_S3_09_u.blp",
+      "sha256": "4a17700bbc34aa8ce5ba449a4bb5b69560f3573a72447b6514542acebc7d6535"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsolowertexture\\DP_Siege_S0_03_u.blp",
+      "sha256": "010db6d0b1bf788c45b40ab9c9ec520d19f3d2d6043c4e83f78d6b71a0e1f26b"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsolowertexture\\DP_Siege_S0_08_u.blp",
+      "sha256": "45ca62b66cea27a82cf42d83f6d16d1782751f80fae687a4edd2bf36f4800303"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsolowertexture\\DP_Siege_S1_03_f.blp",
+      "sha256": "7fd9be3abfb168dbddcb53e96830efef66dde27341b2f32f22a4da584f83135e"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsolowertexture\\DP_Siege_S1_03_m.blp",
+      "sha256": "7f38ee028f54669b82b1e42f71e624c33379fafd553b1af5ae24b77c5f59506c"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsolowertexture\\DP_Siege_S2_03_u.blp",
+      "sha256": "f22918947dc02a4c9041bccc3288a9c09fcfd568277bb77e1ce9259f774d36e8"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsolowertexture\\DP_Siege_S3_03_f.blp",
+      "sha256": "223f01f3da4ec6c2df92c03c87c9b96b2e94b600c049b1f4963bdc4b75e6caf6"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsolowertexture\\DP_Siege_S3_03_m.blp",
+      "sha256": "bb3b1c9d65114f04ea35167bc90f19520973b6ab9f7ae65a25ebe412541200f5"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsolowertexture\\DP_Siege_S3_07_u.blp",
+      "sha256": "6605cb625e0c001bdaf172d47c1c1db232363c48ce95bd2a298305aeffff1f8b"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsouppertexture\\DP_Siege_S0_02_f.blp",
+      "sha256": "bfe82d431dc9685f596712b554241cca28dd50901ef27f605a2df4ed926b3a51"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsouppertexture\\DP_Siege_S0_02_m.blp",
+      "sha256": "9aabae3a5e4657e3a208681cdb265b4bece56faceea486df343ea545e414e07c"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsouppertexture\\DP_Siege_S1_02_f.blp",
+      "sha256": "66f1dbdbdcaea04f3fdff5da1689a727a02de9df554f1f3a393f0cc73c1f8831"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsouppertexture\\DP_Siege_S1_02_m.blp",
+      "sha256": "e0cc804dfcc04a85c9e4a7d006600ea0bf9f086d65494f2a9c818dd97a1510c0"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsouppertexture\\DP_Siege_S2_02_f.blp",
+      "sha256": "47eb08e73b41edf7c974c4cb617f7d545f342d432e9008e1a4b6c27caa53dd72"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsouppertexture\\DP_Siege_S2_02_m.blp",
+      "sha256": "ce94f4f44bed3ac96cdb21374a1238fdfa18ef524bfb7812dbc8b982069ae1c6"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsouppertexture\\DP_Siege_S3_02_f.blp",
+      "sha256": "4a8b95cb533f697d91d75e66e88c23d29491e6236969354d93d4b2e369ec68aa"
+    },
+    {
+      "member": "Item\\texturecomponents\\torsouppertexture\\DP_Siege_S3_02_m.blp",
+      "sha256": "0448d65a5c08134e489ae8e4ffc7cf95f5e32be7f71f1dd5dee1f3d508db2d41"
+    }
+  ],
+  "display_overrides": {
+    "901102": {},
+    "901120": {
+      "ModelName[0]": "dp_siege_901120.mdx",
+      "ModelTexture[0]": "DP_Siege_901120"
+    },
+    "901121": {
+      "Texture[0]": "DP_Siege_S0_00",
+      "Texture[1]": "DP_Siege_S0_01",
+      "Texture[3]": "DP_Siege_S0_02",
+      "Texture[4]": "DP_Siege_S0_03",
+      "Texture[5]": "DP_Siege_S0_04",
+      "Texture[6]": "DP_Siege_S0_05"
+    },
+    "901122": {
+      "Texture[1]": "DP_Siege_S0_06"
+    },
+    "901123": {
+      "Texture[2]": "DP_Siege_S0_07"
+    },
+    "901124": {
+      "Texture[4]": "DP_Siege_S0_08",
+      "Texture[5]": "DP_Siege_S0_09",
+      "ModelName[0]": "dp_siege_901124.mdx",
+      "ModelTexture[0]": "DP_Siege_901124"
+    },
+    "901125": {
+      "Texture[5]": "DP_Siege_S0_10",
+      "Texture[6]": "DP_Siege_S0_11"
+    },
+    "901126": {
+      "Texture[7]": "DP_Siege_S0_12"
+    },
+    "901103": {
+      "ModelName[0]": "dp_siege_901103_0.mdx",
+      "ModelName[1]": "dp_siege_901103_1.mdx"
+    },
+    "901127": {
+      "ModelName[0]": "dp_siege_901127.mdx",
+      "ModelTexture[0]": "DP_Siege_901127"
+    },
+    "901128": {
+      "Texture[0]": "DP_Siege_S1_00",
+      "Texture[1]": "DP_Siege_S1_01",
+      "Texture[3]": "DP_Siege_S1_02",
+      "Texture[4]": "DP_Siege_S1_03"
+    },
+    "901129": {
+      "Texture[1]": "DP_Siege_S1_04"
+    },
+    "901130": {
+      "Texture[1]": "DP_Siege_S1_05",
+      "Texture[2]": "DP_Siege_S1_06"
+    },
+    "901131": {
+      "Texture[5]": "DP_Siege_S1_07",
+      "ModelName[0]": "dp_siege_901131.mdx",
+      "ModelTexture[0]": "DP_Siege_901131"
+    },
+    "901132": {
+      "Texture[5]": "DP_Siege_S1_08",
+      "Texture[6]": "DP_Siege_S1_09"
+    },
+    "901133": {
+      "Texture[6]": "DP_Siege_S1_10",
+      "Texture[7]": "DP_Siege_S1_11"
+    },
+    "901104": {},
+    "901134": {
+      "ModelName[0]": "dp_siege_901134.mdx",
+      "ModelTexture[0]": "DP_Siege_901134"
+    },
+    "901135": {
+      "Texture[0]": "DP_Siege_S2_00",
+      "Texture[1]": "DP_Siege_S2_01",
+      "Texture[3]": "DP_Siege_S2_02",
+      "Texture[4]": "DP_Siege_S2_03"
+    },
+    "901136": {
+      "Texture[1]": "DP_Siege_S2_04"
+    },
+    "901137": {
+      "Texture[1]": "DP_Siege_S2_05",
+      "Texture[2]": "DP_Siege_S2_06"
+    },
+    "901138": {
+      "Texture[5]": "DP_Siege_S2_07",
+      "ModelName[0]": "dp_siege_901138.mdx",
+      "ModelTexture[0]": "DP_Siege_901138"
+    },
+    "901139": {
+      "Texture[5]": "DP_Siege_S2_08",
+      "Texture[6]": "DP_Siege_S2_09"
+    },
+    "901140": {
+      "Texture[6]": "DP_Siege_S2_10",
+      "Texture[7]": "DP_Siege_S2_11"
+    },
+    "901105": {},
+    "901141": {
+      "ModelName[0]": "dp_siege_901141.mdx",
+      "ModelTexture[0]": "DP_Siege_901141"
+    },
+    "901142": {
+      "Texture[0]": "DP_Siege_S3_00",
+      "Texture[1]": "DP_Siege_S3_01",
+      "Texture[3]": "DP_Siege_S3_02",
+      "Texture[4]": "DP_Siege_S3_03"
+    },
+    "901143": {
+      "Texture[1]": "DP_Siege_S3_04"
+    },
+    "901144": {
+      "Texture[1]": "DP_Siege_S3_05",
+      "Texture[2]": "DP_Siege_S3_06"
+    },
+    "901145": {
+      "Texture[4]": "DP_Siege_S3_07",
+      "Texture[5]": "DP_Siege_S3_08",
+      "ModelName[0]": "dp_siege_901145.mdx",
+      "ModelTexture[0]": "DP_Siege_901145"
+    },
+    "901146": {
+      "Texture[5]": "DP_Siege_S3_09",
+      "Texture[6]": "DP_Siege_S3_10"
+    },
+    "901147": {
+      "Texture[6]": "DP_Siege_S3_11",
+      "Texture[7]": "DP_Siege_S3_12"
+    },
+    "901107": {
+      "ModelName[0]": "dp_siege_901107.mdx"
+    },
+    "901112": {
+      "ModelName[0]": "dp_siege_901112.mdx"
+    },
+    "901148": {
+      "ModelName[0]": "dp_siege_901148.mdx"
+    }
+  },
+  "hilt_removals": [
+    {
+      "item": 901107,
+      "chunks": [
+        [
+          "MD21",
+          86416
+        ],
+        [
+          "SFID",
+          4
+        ],
+        [
+          "PFID",
+          4
+        ]
+      ],
+      "removed_bones": [
+        2,
+        3
+      ],
+      "removed_vertices": 154,
+      "sections": [
+        {
+          "before_triangles": 100,
+          "after_triangles": 100
+        },
+        {
+          "before_triangles": 1530,
+          "after_triangles": 1322
+        }
+      ],
+      "model_and_uv_bytes_unchanged": true,
+      "head_particles_preserved": [
+        {
+          "bone": 9,
+          "texture": 2,
+          "position": [
+            0.43769514560699463,
+            8.351974429388065e-06,
+            -1.5669347703806125e-05
+          ]
+        },
+        {
+          "bone": 10,
+          "texture": 2,
+          "position": [
+            -0.43605396151542664,
+            8.351974429388065e-06,
+            -1.5669347703806125e-05
+          ]
+        },
+        {
+          "bone": 11,
+          "texture": 3,
+          "position": [
+            0.5633720755577087,
+            0.0,
+            8.449344750260934e-05
+          ]
+        },
+        {
+          "bone": 14,
+          "texture": 5284,
+          "position": [
+            0.45069918036460876,
+            -0.0003577338356990367,
+            -0.0010119543876498938
+          ]
+        }
+      ],
+      "skin_sha256": "02102c7471349c6907c1c2176a6606412ad9565d02651050c47c134c90c71f41"
+    },
+    {
+      "item": 901112,
+      "chunks": [
+        [
+          "MD21",
+          65312
+        ],
+        [
+          "SFID",
+          4
+        ],
+        [
+          "PFID",
+          4
+        ]
+      ],
+      "removed_bones": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "removed_vertices": 360,
+      "sections": [
+        {
+          "before_triangles": 94,
+          "after_triangles": 38
+        },
+        {
+          "before_triangles": 882,
+          "after_triangles": 690
+        },
+        {
+          "before_triangles": 140,
+          "after_triangles": 108
+        }
+      ],
+      "model_and_uv_bytes_unchanged": true,
+      "head_particles_preserved": [
+        {
+          "bone": 11,
+          "texture": 3170,
+          "position": [
+            0.8096411824226379,
+            -0.005144435912370682,
+            -0.011916742660105228
+          ]
+        }
+      ],
+      "skin_sha256": "e679a066df248c15d8504edf0484223e15d03efd07d010ff0e335aadd46e05d8"
+    }
+  ],
+  "body_format": "PalA8",
+  "object_format": "DXT5; native PalA8 for the four waist buckles",
+  "native_vertex_uvs_preserved": true,
+  "runtime_gameplay_verified": false,
+  "native_alpha": {
+    "all_original_mip_values_preserved": true,
+    "textures": 78,
+    "proof_sha256": "8644474e775cfcbe4273763f09d2ef3a61840bf1ddfc419355f1029332191857"
+  },
+  "seam_repair": {
+    "set": "Broken Command",
+    "components": [
+      "item\\texturecomponents\\torsouppertexture\\cloth_raidwarlockmythic_p_01_mythic_chest_tu_f.blp",
+      "item\\texturecomponents\\torsouppertexture\\cloth_raidwarlockmythic_p_01_mythic_chest_tu_m.blp",
+      "item\\texturecomponents\\torsolowertexture\\cloth_raidwarlockmythic_p_01_mythic_chest_tl_u.blp",
+      "item\\texturecomponents\\leguppertexture\\cloth_raidwarlockmythic_p_01_mythic_robe_lu_u.blp",
+      "item\\texturecomponents\\leglowertexture\\cloth_raidwarlockmythic_p_01_mythic_robe_ll_u.blp"
+    ],
+    "contiguous_torso_and_robe": true
+  },
+  "caster_shield": {
+    "member": "Item\\ObjectComponents\\Shield\\DP_Siege_901148.blp",
+    "sha256": "9d3c06f21a1701b6c7542eb140ac5647e249f685e19cc28f8e916268c351cd70",
+    "native_alpha_exact": true,
+    "models": [
+      {
+        "model": "Item\\ObjectComponents\\Shield\\dp_siege_901148.m2",
+        "native_vertex_uvs_preserved": true,
+        "native_skin_preserved": true,
+        "particles": 4,
+        "ribbons": 0,
+        "particle_colors": [
+          {
+            "before": [
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ]
+            ],
+            "after": [
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                45.0,
+                115.00000762939453,
+                220.00001525878906
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ]
+            ],
+            "after": [
+              [
+                62.117652893066406,
+                220.00001525878906,
+                10.352941513061523
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                45.0,
+                115.00000762939453,
+                220.00001525878906
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ]
+            ],
+            "after": [
+              [
+                62.117652893066406,
+                220.00001525878906,
+                10.352941513061523
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ]
+            ]
+          },
+          {
+            "before": [
+              [
+                45.0,
+                115.00000762939453,
+                220.00001525878906
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ]
+            ],
+            "after": [
+              [
+                62.117652893066406,
+                220.00001525878906,
+                10.352941513061523
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ],
+              [
+                255.0,
+                255.0,
+                255.0
+              ]
+            ]
+          }
+        ],
+        "only_particle_rgb_keys_changed": true,
+        "opacity_emission_timing_preserved": true
+      }
+    ],
+    "all_mip_alpha_exact": true
+  },
+  "latest_fit_receipt": {
+    "path": "G:\\WoW Stuff\\Tools-master\\Helmet_Fit_User_Corrections_20261008\\Evidence\\archive-receipt.json",
+    "sha256": "942e7d3b195c3c346b11cc21403b2820a5bf48914e9d787a608ed6b31280dbd2"
+  },
+  "warhood_front_fx_revision": {
+    "source_package": "F:\\Desktop\\Dinklepack\\Source\\WarcraftXL\\scripts\\felstalker-warhood-front-fx",
+    "native_models": 31,
+    "front_emitters": 62,
+    "factors": {
+      "speed": 0.7,
+      "lifespan": 0.7,
+      "rate": 0.6,
+      "size": 0.65,
+      "alpha": 0.7
+    },
+    "gameplay_verified": false
+  }
+}

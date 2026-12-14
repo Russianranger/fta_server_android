@@ -1,0 +1,137 @@
+{
+  "legion_build": "7.3.5.26972",
+  "spell": 883257,
+  "visual": 983257,
+  "assets": [
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\shaman_earthquake_v3.m2",
+      "source_file_data_id": 1100130,
+      "size": 16812,
+      "sha256": "dd614803ebd95e92a3010636b04b3367d7134097fef1219d582b11cf474494b6"
+    },
+    {
+      "member": "Sound\\Spells\\FTA_Earthquake_Legion\\spell_sh_earthquake_loop_persistant_01.ogg",
+      "source_file_data_id": 569602,
+      "size": 41353,
+      "sha256": "b09a945f3f34afa60a13fb4a4f72aff20ebd288d58192946e0e597048773849e"
+    },
+    {
+      "member": "Sound\\Spells\\FTA_Earthquake_Legion\\spell_sh_earthquake_loop_persistant_02.ogg",
+      "source_file_data_id": 569330,
+      "size": 37236,
+      "sha256": "cf389dbe14386c649e320b6a143a9c86d6922be1326bf60d6156c23102709085"
+    },
+    {
+      "member": "Sound\\Spells\\FTA_Earthquake_Legion\\spell_sh_earthquake_loop_persistant_03.ogg",
+      "source_file_data_id": 568794,
+      "size": 39974,
+      "sha256": "7419cd0a4272ab6fc0930ace7e6f8f260a4b17787666de7adae5eacd341e1911"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\shaman_earthquake_v300.skin",
+      "source_file_data_id": 1100149,
+      "size": 312,
+      "sha256": "668ab4e2af896f76d251294d28fbafcdf31ef0eb6aba804a7e921e25a3c80623"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\cracks_regular_2.blp",
+      "source_file_data_id": 1100142,
+      "size": 1399300,
+      "sha256": "5c259858e4db5b01fd71cb5c6873a17a379eb98a756e19d9cee12d84d36a5d53"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\flarefiftypercentalpha.blp",
+      "source_file_data_id": 1100143,
+      "size": 350724,
+      "sha256": "2e463fa9426f56e8b1ba272607e22da3430b7308192aeb409d6a19c4860d558e"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\lava.blp",
+      "source_file_data_id": 942240,
+      "size": 44876,
+      "sha256": "7979ec819d1f5ecc2a6094a503c9166615e455ec43d28e8b76ab551778768cfa"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\flarefiftypercentalphaoutline.blp",
+      "source_file_data_id": 1100144,
+      "size": 350724,
+      "sha256": "92d0b1dc60e2855b96ecc03b408d48bbe1fcfd34a6502d7373acdb756aad0cb3"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\cracks_regular_2_glow.blp",
+      "source_file_data_id": 1100145,
+      "size": 1399300,
+      "sha256": "5f6686aab5aad85ce1925ea38ffaf357e4512564f0536fc2f81cb09d92a998f4"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\sandmoving_wisps.blp",
+      "source_file_data_id": 1100146,
+      "size": 350724,
+      "sha256": "75e7e940a8b9afccb58b94937b3c78846915b05578aea4691082edd16a8e5378"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\cloud_puffysofter_gorgrond.blp",
+      "source_file_data_id": 984054,
+      "size": 88580,
+      "sha256": "1f6046c18216808ce3164577dfa9ca08879a5fd921db13a0fd71bee7b94897f5"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\cloud_wispysoft_mod4x.blp",
+      "source_file_data_id": 942426,
+      "size": 350724,
+      "sha256": "db265babb553f6b811ee16da374e19cb19d67c93b36980b246d25ece9bb6bc44"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\rocks_2x2_grey.blp",
+      "source_file_data_id": 1100147,
+      "size": 23044,
+      "sha256": "b33c5ff3d8e5d289cb7106ed785c000b963011126cc2964db82d6482283253c6"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\ember_anim_2.blp",
+      "source_file_data_id": 1100148,
+      "size": 88580,
+      "sha256": "d5da8a65119d6770a8bf7436bd93f26186e0187e0ee3e8fc67237cec5cf9c0ae"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\white8x8.blp",
+      "source_file_data_id": 982938,
+      "size": 1228,
+      "sha256": "67e2ae55d5c797768776b097c986f4122c177db6cb44571fe6c9f1c4dcf44199"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\spark_movement_anim.blp",
+      "source_file_data_id": 1085628,
+      "size": 88580,
+      "sha256": "f5dff0b61b7488c854a1cbc953c84f1ab940cd793ba61940066c35bbb7b36f85"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\smoke_puffy_mask_blendadd22.blp",
+      "source_file_data_id": 968479,
+      "size": 88580,
+      "sha256": "47e3126d6c05ebaecf9468b2bf7a1ea088544e23bd0eb0219828bd8438c99f20"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\fta_eq_mask_soft.blp",
+      "source_file_data_id": null,
+      "size": 350724,
+      "sha256": "46407eb4b47c56866dc6352b26d7480d92623df189eafce6f878afc16a077332",
+      "derived_from": "Spells\\FTA_Earthquake_Legion\\flarefiftypercentalpha.blp"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\fta_eq_mask_outline.blp",
+      "source_file_data_id": null,
+      "size": 350724,
+      "sha256": "46407eb4b47c56866dc6352b26d7480d92623df189eafce6f878afc16a077332",
+      "derived_from": "Spells\\FTA_Earthquake_Legion\\flarefiftypercentalphaoutline.blp"
+    },
+    {
+      "member": "Spells\\FTA_Earthquake_Legion\\fta_eq_mask_cracks.blp",
+      "source_file_data_id": null,
+      "derived_from": "Spells\\FTA_Earthquake_Legion\\cracks_regular_2_glow.blp",
+      "sha256": "7ecf3a88e099735b1cee0c470753f9a8e0bf726dd6e79573d79549f212589967",
+      "size": 1399300
+    }
+  ],
+  "visual_compatibility_revision": "native-fissures-mask-20261007"
+}

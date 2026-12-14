@@ -1,0 +1,113 @@
+#include <array>
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include "LightforgedWarframeScaling.h"
+using uint32 = uint32_t;
+using uint64 = uint64_t;
+using namespace std::chrono_literals;
+constexpr uint32 DATA_PIT_COMMANDER = 2, DATA_WRATH_LORD = 0, EncounterCount = 3, NoStage = 3, DONE = 3;
+constexpr uint32 SupplyCharges = 4, MedicalSupplyUses = 3, LOOT_MODE_HARD_MODE_1 = 2;
+constexpr uint32 EVENT_SUPPLY_READY = 1, EVENT_RESTORE_GARRISON = 2;
+struct ObjectGuid
+{
+    uint64 value = 0;
+    ObjectGuid() = default;
+    explicit ObjectGuid(uint64 v) : value(v) { }
+    uint64 GetRawValue() const { return value; }
+};
+struct Creature
+{
+    bool alive = true;
+    uint32 loot = 3;
+    bool IsAlive() const { return alive; }
+    uint32 GetHealth() const { return 500; }
+    void RemoveLootMode(uint32 mode) { loot &= ~mode; }
+};
+struct Map
+{
+    Creature boss;
+    Creature* GetCreature(uint32 guid) { return guid ? &boss : nullptr; }
+};
+struct Raid
+{
+    Map storage;
+    Map* instance = &storage;
+    uint32 _boss = 1, stage = 0;
+    std::array<uint32, 3> states = {};
+    std::array<uint32, 6> _defenders = {}, _defenderHealth = {};
+    uint32 _championsUsedMask = 0, _defenderDeadMask = 0, _bossLootMask = 0, _supplyCharges = SupplyCharges;
+    uint32 _medicalSupplyUses = MedicalSupplyUses;
+    uint64 _garrisonDeadMask = 0, _medicalSupplyReadyAt = 0;
+    bool _assistanceUsed = false, _warframeUsed = false, _defenderLost = false, _restartAvailable = false;
+    bool _medicalSuppliesIssued = false, _supplyCoolingDown = false;
+    ObjectGuid _medicalSupplyOwner;
+    uint32 writes = 0, messages = 0, updates = 0;
+    struct Events { template<class T> void RescheduleEvent(uint32, T) { } } _events;
+    uint32 CurrentStage() const { return stage; }
+    uint32 GetBossState(uint32 i) const { return states[i]; }
+    uint64 GarrisonMask() const { return 15; }
+    uint32 StairMask() const { return 63; }
+    uint32 LivingDefenders() const { return 4; }
+    void SaveToDB() { ++writes; }
+    void Announce(char const*) { ++messages; }
+    void UpdateWorldStates() { ++updates; }
+    @METHODS@
+};
+int main()
+{
+    using LightforgedWarframe::ScaleForLevel;
+    for (auto anchors : { std::array<double, 2>{1250, 1800}, {325, 700}, {1400, 2300}, {14000, 24500} })
+    {
+        assert(ScaleForLevel(anchors[0], anchors[1], 60) == anchors[0]);
+        assert(ScaleForLevel(anchors[0], anchors[1], 70) == anchors[1]);
+        uint32 previous = 0;
+        for (uint32 level = 1; level <= 80; ++level)
+        {
+            uint32 value = ScaleForLevel(anchors[0], anchors[1], level);
+            assert(value >= 1 && value >= previous);
+            previous = value;
+        }
+        assert(ScaleForLevel(anchors[0], anchors[1], 0) == ScaleForLevel(anchors[0], anchors[1], 1));
+        assert(ScaleForLevel(anchors[0], anchors[1], 81) == ScaleForLevel(anchors[0], anchors[1], 80));
+    }
+    Raid raid;
+    assert(raid.IsHardModeEligible());
+    raid.RecordWarframeUse();
+    assert(!raid.IsHardModeEligible() && raid._warframeUsed);
+    assert(raid.storage.boss.loot == 1 && raid.writes == 1 && raid.messages == 1 && raid.updates == 1);
+    raid.RecordWarframeUse();
+    assert(raid.writes == 1);
+    // This also covers disqualification before Vorath spawns, via the same shared eligibility predicate.
+    raid._medicalSupplyOwner = ObjectGuid(123456789);
+    raid._medicalSupplyReadyAt = 333;
+    raid._defenderLost = true;
+    std::ostringstream saved;
+    raid.WriteSaveDataMore(saved);
+    assert(saved.str().find(" V8 ") == 0);
+    Raid restored;
+    std::istringstream input(saved.str());
+    restored.ReadSaveDataMore(input);
+    assert(restored._warframeUsed && !restored.IsHardModeEligible() && restored._defenderLost);
+    assert(restored._medicalSupplyOwner.GetRawValue() == 123456789 && restored._medicalSupplyReadyAt == 333);
+    // Existing V7 saves retain their known champion/casualty state; no historical use is invented.
+    std::string legacy = saved.str();
+    legacy.replace(1, 2, "V7");
+    legacy.erase(legacy.rfind(' '));
+    Raid older;
+    std::istringstream oldInput(legacy);
+    older.ReadSaveDataMore(oldInput);
+    assert(!older._warframeUsed && older.IsHardModeEligible() && older._defenderLost);
+    Raid champion;
+    champion._assistanceUsed = true;
+    assert(!champion.IsHardModeEligible());
+    Raid completed;
+    completed.states[DATA_PIT_COMMANDER] = DONE;
+    completed.RecordWarframeUse();
+    assert(!completed._warframeUsed && completed.writes == 0);
+    std::cout << "PASS level 1-80 curves, exact anchors, clamps, sticky use, active loot removal, V8 roundtrip, "
+        "V7 compatibility, champion aid and completed-raid guard\n";
+}

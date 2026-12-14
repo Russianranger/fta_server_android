@@ -1,0 +1,774 @@
+// Execute the production encounter methods against a bounded deterministic world.
+#define _USE_MATH_DEFINES
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <iostream>
+#include <list>
+#include <map>
+#include <memory>
+#include <random>
+#include <set>
+#include <string>
+#include <string_view>
+#include <unordered_set>
+#include <vector>
+#include "AzsharaRayGeometry.h"
+using namespace FTAWell;
+using namespace std::chrono_literals;
+using uint8 = unsigned char;
+using uint32 = unsigned;
+using Milliseconds = std::chrono::milliseconds;
+namespace EncounterTelegraph
+{
+constexpr uint32 HELPER_ENTRY = 972800;
+}
+constexpr int TEMPSUMMON_MANUAL_DESPAWN = 0, TEMPSUMMON_TIMED_DESPAWN = 1;
+constexpr int TEMPSUMMON_CORPSE_TIMED_DESPAWN = 2, SPELL_CAST_OK = 0, EVADE_REASON_OTHER = 0;
+constexpr int UNIT_FIELD_COMBATREACH = 1, EMOTE_STATE_NONE = 0;
+constexpr int EMOTE_STATE_SPELL_PRECAST = 193, EMOTE_STATE_SPELL_CHANNEL_OMNI = 468;
+constexpr int SPELL_AZSHARA_GLACIAL_RAY = 920089, SPELL_AZSHARA_GLACIAL_RAY_MARK = 939126;
+constexpr int SPELL_MAGUS_ARCANE_BOMB_SLOW = 939124;
+constexpr int SPELL_MANNOROTH_FIRE_NOVA = 939148, SPELL_MANNOROTH_FIRE_NOVA_VISUAL = 977016;
+constexpr int SPELL_WELL_WATER_CHANNEL = 939155, SAY_SPLIT = 9, SAY_MAGUS_DEATH = 2;
+constexpr int CHAT_MSG_RAID_BOSS_EMOTE = 0x29, LANG_UNIVERSAL = 0;
+constexpr int ACTION_MAGUS_ENRAGE = 102;
+constexpr float ArenaRange = 125.0f;
+@ENUMS@
+struct ObjectGuid
+{
+    unsigned value = 0;
+    explicit operator bool() const
+    {
+        return value != 0;
+    }
+    bool IsEmpty() const
+    {
+        return !value;
+    }
+    bool operator==(ObjectGuid const&) const = default;
+    void Clear()
+    {
+        value = 0;
+    }
+    static ObjectGuid Empty;
+};
+ObjectGuid ObjectGuid::Empty;
+namespace std
+{
+template <> struct hash<ObjectGuid>
+{
+    size_t operator()(ObjectGuid g) const
+    {
+        return g.value;
+    }
+};
+} // namespace std
+struct Position
+{
+    float m_positionX = 0, m_positionY = 0, m_positionZ = 230, orientation = 0;
+    Position() = default;
+    Position(float x, float y, float z, float o = 0) : m_positionX(x), m_positionY(y), m_positionZ(z), orientation(o)
+    {
+    }
+    float GetPositionX() const
+    {
+        return m_positionX;
+    }
+    float GetPositionY() const
+    {
+        return m_positionY;
+    }
+    float GetPositionZ() const
+    {
+        return m_positionZ;
+    }
+    float GetOrientation() const
+    {
+        return orientation;
+    }
+    void SetOrientation(float value)
+    {
+        orientation = value;
+    }
+    float GetExactDist2d(Position const& p) const
+    {
+        return std::hypot(m_positionX - p.m_positionX, m_positionY - p.m_positionY);
+    }
+    float GetAbsoluteAngle(Position const* p) const
+    {
+        return NormalizeOrientation(std::atan2(p->m_positionY - m_positionY, p->m_positionX - m_positionX));
+    }
+    static float NormalizeOrientation(float o)
+    {
+        o = std::fmod(o, 2.f * float(M_PI));
+        return o < 0 ? o + 2.f * float(M_PI) : o;
+    }
+};
+@CONSTANTS@
+std::mt19937 randomGenerator(410);
+float frand(float low, float high)
+{
+    return std::uniform_real_distribution<float>(low, high)(randomGenerator);
+}
+bool roll_chance_i(int)
+{
+    return false;
+}
+uint32 urand(uint32 low, uint32)
+{
+    return low;
+}
+struct WorldObject : Position
+{
+    using Position::Position;
+    virtual ~WorldObject() = default;
+};
+struct Unit : WorldObject
+{
+    using WorldObject::WorldObject;
+    ObjectGuid guid;
+    bool human = true, alive = true, teleporting = false;
+    ObjectGuid GetGUID() const
+    {
+        return guid;
+    }
+    uint32 GetEntry() const
+    {
+        return 0;
+    }
+    bool IsPlayer() const
+    {
+        return human;
+    }
+    Unit* ToPlayer()
+    {
+        return this;
+    }
+    bool IsBeingTeleported() const
+    {
+        return teleporting;
+    }
+};
+struct Map;
+struct Motion
+{
+    void Clear()
+    {
+    }
+};
+struct FakeAI
+{
+    void Talk(unsigned)
+    {
+    }
+    void DoAction(unsigned)
+    {
+    }
+};
+enum class VisibilityDistanceType
+{
+    Normal,
+    Gigantic
+};
+struct Creature : Unit
+{
+    Map* map = nullptr;
+    unsigned entry = 939002, display = 939001, level = 73, faction = 14, emote = 0;
+    unsigned beamCalls = 0, warningCalls = 0;
+    int failBeam = -1, failCast = -1, failWarning = -1;
+    bool failImage = false, engaged = true, removed = false, stopped = true, blocked = false;
+    bool visible = true, fly = false, gravityDisabled = false, falling = false, pathGenerated = true;
+    float groundDelta = 0, scale = 1, reach = 1;
+    uint32 lifetime = 0;
+    Position fallDestination;
+    VisibilityDistanceType visibility = VisibilityDistanceType::Normal;
+    std::vector<std::unique_ptr<Creature>> children;
+    std::vector<std::pair<uint32, Position>> casts;
+    std::vector<std::string> warnings;
+    std::vector<float> warningRanges;
+    std::set<unsigned> warningGuids;
+    FakeAI ai;
+    Motion motion;
+    Creature()
+    {
+        human = false;
+    }
+    Creature* SummonCreature(uint32 id, Position const& p, int, uint32 life = 0);
+    Map* GetMap() const
+    {
+        return map;
+    }
+    Map* FindMap() const
+    {
+        return map;
+    }
+    bool IsInWorld() const
+    {
+        return !removed;
+    }
+    bool IsEngaged() const
+    {
+        return engaged;
+    }
+    Position const& GetPosition() const
+    {
+        return *this;
+    }
+    Position GetHomePosition() const
+    {
+        return PalaceCenter;
+    }
+    FakeAI* AI()
+    {
+        return &ai;
+    }
+    uint32 GetEntry() const
+    {
+        return entry;
+    }
+    void StopMoving()
+    {
+        stopped = true;
+    }
+    Motion* GetMotionMaster()
+    {
+        return &motion;
+    }
+    void NearTeleportTo(float x, float y, float z, float o)
+    {
+        m_positionX = x;
+        m_positionY = y;
+        m_positionZ = z;
+        orientation = o;
+    }
+    int CastSpell(Unit* target, uint32 spell, bool)
+    {
+        casts.emplace_back(spell, *target);
+        return spell == SPELL_AZSHARA_GLACIAL_RAY && failCast == 1 ? -1 : SPELL_CAST_OK;
+    }
+    int CastSpell(float x, float y, float z, uint32 spell, bool)
+    {
+        casts.emplace_back(spell, Position{x, y, z});
+        return 0;
+    }
+    void SetFacingTo(float value)
+    {
+        orientation = value;
+    }
+    void SetEmoteState(unsigned value)
+    {
+        emote = value;
+    }
+    void SetDisplayId(uint32 id, float)
+    {
+        display = id;
+    }
+    void SetObjectScale(float value)
+    {
+        scale = value;
+    }
+    float GetObjectScale() const
+    {
+        return scale;
+    }
+    float GetNativeObjectScale() const
+    {
+        return 1;
+    }
+    uint32 GetDisplayId() const
+    {
+        return display;
+    }
+    uint32 GetFaction() const
+    {
+        return faction;
+    }
+    uint8 GetLevel() const
+    {
+        return level;
+    }
+    void SetFaction(uint32 value)
+    {
+        faction = value;
+    }
+    void SetLevel(uint8 value)
+    {
+        level = value;
+    }
+    void SetImmuneToAll(bool, bool)
+    {
+    }
+    void SetFloatValue(uint32, float value)
+    {
+        reach = value;
+    }
+    void Talk(std::string_view text, int type, int language, float range, Unit*)
+    {
+        assert(type == CHAT_MSG_RAID_BOSS_EMOTE && language == LANG_UNIVERSAL);
+        warnings.push_back(std::string(text));
+        warningRanges.push_back(range);
+    }
+    void TextEmote(char const* text, Unit*, bool raid)
+    {
+        assert(raid);
+        warnings.push_back(text);
+    }
+    void InterruptNonMeleeSpells(bool)
+    {
+    }
+    void RemoveAurasDueToSpell(uint32 spell)
+    {
+        assert(spell == SPELL_WELL_WATER_CHANNEL);
+    }
+    void DespawnOrUnsummon()
+    {
+        removed = true;
+    }
+    Position GetFirstCollisionPosition(float distance, float angle)
+    {
+        if (blocked)
+            return *this;
+        return {m_positionX + distance * std::cos(angle + orientation),
+                m_positionY + distance * std::sin(angle + orientation), m_positionZ + groundDelta};
+    }
+    void SetCanFly(bool value)
+    {
+        fly = value;
+    }
+    void SetDisableGravity(bool value)
+    {
+        gravityDisabled = value;
+    }
+    void SetVisible(bool value)
+    {
+        visible = value;
+    }
+    void SetVisibilityDistanceOverride(VisibilityDistanceType value)
+    {
+        visibility = value;
+    }
+};
+using TempSummon = Creature;
+struct Map
+{
+    unsigned nextGuid = 10;
+    std::map<unsigned, Creature*> actors;
+    Creature* GetCreature(ObjectGuid id)
+    {
+        auto i = actors.find(id.value);
+        return i == actors.end() || i->second->removed ? nullptr : i->second;
+    }
+};
+Creature* Creature::SummonCreature(uint32 id, Position const& p, int, uint32 life)
+{
+    int index = -1;
+    if (id == EncounterTelegraph::HELPER_ENTRY)
+        index = beamCalls++;
+    if (index == failBeam && index >= 0 || id == NPC_AZSHARA_IMAGE && failImage)
+        return nullptr;
+    auto child = std::make_unique<Creature>();
+    static_cast<Position&>(*child) = p;
+    child->entry = id;
+    child->map = map;
+    child->lifetime = life;
+    child->guid = {map->nextGuid++};
+    child->failCast = index == failCast ? 1 : -1;
+    Creature* result = child.get();
+    map->actors[child->guid.value] = result;
+    children.push_back(std::move(child));
+    return result;
+}
+std::vector<Unit*> participants;
+std::vector<Unit*> PalaceTargets(Creature const& source, float radius, bool humans, float height)
+{
+    std::vector<Unit*> found;
+    for (Unit* unit : participants)
+        if (unit->alive && (!humans || unit->human) && unit->GetExactDist2d(source) <= radius &&
+            std::abs(unit->GetPositionZ() - source.GetPositionZ()) <= height)
+            found.push_back(unit);
+    return found;
+}
+Unit* RandomPalaceTarget(Creature const& source, float radius, bool humans)
+{
+    auto found = PalaceTargets(source, radius, humans, 5);
+    return found.empty() ? nullptr : found.front();
+}
+std::vector<Unit*> GetRaidTargets(Creature*, float)
+{
+    return participants;
+}
+void RemoveLocalAura(Creature&, ObjectGuid, uint32, ObjectGuid)
+{
+}
+namespace EncounterTelegraph
+{
+void DespawnTelegraph(Creature& owner, ObjectGuid guid)
+{
+    if (auto* child = owner.GetMap()->GetCreature(guid))
+        child->removed = true;
+    owner.warningGuids.erase(guid.value);
+}
+struct Collection
+{
+    ObjectGuid Spawn(Creature& owner, Position const&, Geometry, Purpose, Theme, float, uint32)
+    {
+        unsigned index = owner.warningCalls++;
+        if (int(index) == owner.failWarning)
+            return {};
+        ObjectGuid guid{owner.map->nextGuid++};
+        owner.warningGuids.insert(guid.value);
+        return guid;
+    }
+    void Clear(Creature& owner)
+    {
+        owner.warningGuids.clear();
+    }
+};
+} // namespace EncounterTelegraph
+using EncounterTelegraph::Geometry;
+using EncounterTelegraph::Purpose;
+using EncounterTelegraph::Theme;
+namespace PowerUps
+{
+enum class Type
+{
+    LifeOrb
+};
+void DespawnPowerUp(Creature&, ObjectGuid)
+{
+}
+} // namespace PowerUps
+ObjectGuid SpawnRaidPowerUp(Creature&, PowerUps::Type, Position const&)
+{
+    return {};
+}
+struct Scheduler
+{
+    void CancelAll()
+    {
+    }
+};
+struct MockEvents
+{
+    std::map<uint32, uint32> pending;
+    void CancelEvent(uint32 id)
+    {
+        pending.erase(id);
+    }
+    template <class D> void ScheduleEvent(uint32 id, D duration)
+    {
+        pending[id] = std::chrono::duration_cast<Milliseconds>(duration).count();
+    }
+    template <class D> void RescheduleEvent(uint32 id, D duration)
+    {
+        ScheduleEvent(id, duration);
+    }
+};
+struct Summons
+{
+    void DespawnEntry(uint32)
+    {
+    }
+};
+struct SpellInfo
+{
+    int GetDuration() const
+    {
+        return 6000;
+    }
+};
+struct SpellMgr
+{
+    SpellInfo info;
+    SpellInfo const* GetSpellInfo(uint32 id)
+    {
+        assert(id == 920089);
+        return &info;
+    }
+};
+SpellMgr spellMgr;
+SpellMgr* sSpellMgr = &spellMgr;
+bool IsMagus(uint32 id)
+{
+    return id == NPC_MAGUS_FIRE || id == NPC_MAGUS_FROST || id == NPC_MAGUS_ARCANE;
+}
+struct Boss
+{
+    Map world;
+    Creature queen;
+    Creature* me = &queen;
+    EncounterTelegraph::Collection _warnings;
+    MockEvents events;
+    Scheduler scheduler;
+    Summons summons;
+    std::vector<ObjectGuid> _magi, _powerUps, _rayWarnings, _rayBeams;
+    std::unordered_set<ObjectGuid> _slowed;
+    std::vector<Position> _rayOrigins;
+    ObjectGuid _rayTarget, _mirrorImage;
+    uint32 _rayDurationMs = 0;
+    uint8 _wave = 0, _councilDeaths = 0;
+    bool _ray = false, _rayCasting = false, _finished = false, _enraged = false, _split = false, evaded = false;
+    std::vector<unsigned> talks;
+    Boss()
+    {
+        queen.map = &world;
+        queen.guid = {1};
+        queen.scale = 3;
+        static_cast<Position&>(queen) = PalaceCenter;
+        world.actors[1] = &queen;
+    }
+    void Talk(unsigned id)
+    {
+        talks.push_back(id);
+    }
+    void EnterEvadeMode(int)
+    {
+        evaded = true;
+        Cleanup();
+        _magi.clear();
+    }
+    void CompleteEncounter()
+    {
+        _finished = true;
+        Cleanup();
+    }
+    @AZSHARA_METHODS@
+};
+struct SoakBoss
+{
+    Map world;
+    Creature demon;
+    Creature* me = &demon;
+    EncounterTelegraph::Collection _warnings;
+    MockEvents events;
+    ObjectGuid _soakWarning;
+    Position _soakPosition;
+    bool _hasSoakPosition = false;
+    SoakBoss()
+    {
+        demon.map = &world;
+        static_cast<Position&>(demon) = {3340, -5725, 15.4f};
+    }
+    @SOAK_METHODS@
+};
+namespace Movement
+{
+struct MoveSplineInit
+{
+    Creature* soul;
+    explicit MoveSplineInit(Creature* c) : soul(c)
+    {
+    }
+    void MoveTo(float x, float y, float z, bool generatePath)
+    {
+        soul->fallDestination = {x, y, z};
+        soul->pathGenerated = generatePath;
+    }
+    void SetFall()
+    {
+        soul->falling = true;
+    }
+    void Launch()
+    {
+        assert(soul->falling && !soul->pathGenerated);
+    }
+};
+} // namespace Movement
+struct Scene
+{
+    Creature soul, illidan;
+    Creature* Actor(unsigned id)
+    {
+        return id == NPC_DRAGON_SOUL ? &soul : id == NPC_ILLIDAN_FINALE ? &illidan : nullptr;
+    }
+    @SCENE_METHODS@
+};
+unsigned checks = 0;
+void CheckRayCoverage(Boss& boss)
+{
+    std::vector<Unit> units;
+    for (float x = 3380; x <= 3520; x += 4)
+        for (float y = -5320; y <= -5210; y += 4)
+            units.emplace_back(x, y, 230);
+    for (auto const& origin : boss._rayOrigins)
+        for (float side : {-2.51f, -2.49f, 2.49f, 2.51f})
+            units.emplace_back(origin.GetPositionX() + 60 * std::cos(origin.GetOrientation()) -
+                                   side * std::sin(origin.GetOrientation()),
+                               origin.GetPositionY() + 60 * std::sin(origin.GetOrientation()) +
+                                   side * std::cos(origin.GetOrientation()),
+                               230);
+    units.emplace_back(3450, -5260, 240);
+    participants.clear();
+    for (auto& unit : units)
+        participants.push_back(&unit);
+    for (unsigned effect = 0; effect < 3; ++effect)
+    {
+        std::vector<unsigned> hits(units.size());
+        for (unsigned lane = 0; lane < boss._rayOrigins.size(); ++lane)
+        {
+            std::list<WorldObject*> targets;
+            auto const& origin = boss._rayOrigins[lane];
+            for (auto& unit : units)
+                if (AzsharaRay::Contains(unit.GetPositionX() - origin.GetPositionX(),
+                                         unit.GetPositionY() - origin.GetPositionY(),
+                                         unit.GetPositionZ() - origin.GetPositionZ(), origin.GetOrientation()))
+                    targets.push_back(&unit);
+            boss.FilterRayTargets(boss._rayBeams[lane], targets);
+            for (unsigned i = 0; i < units.size(); ++i)
+                if (std::find(targets.begin(), targets.end(), &units[i]) != targets.end())
+                    ++hits[i];
+        }
+        for (unsigned i = 0; i < units.size(); ++i)
+        {
+            bool inside = false;
+            for (auto const& origin : boss._rayOrigins)
+                inside |= AzsharaRay::Contains(
+                    units[i].GetPositionX() - origin.GetPositionX(), units[i].GetPositionY() - origin.GetPositionY(),
+                    units[i].GetPositionZ() - origin.GetPositionZ(), origin.GetOrientation());
+            assert(hits[i] == unsigned(inside));
+            ++checks;
+        }
+    }
+}
+int main()
+{
+    Unit player(PalaceCenter.GetPositionX(), PalaceCenter.GetPositionY() - 15, 230);
+    player.guid = {2};
+    for (bool split : {false, true})
+    {
+        Boss boss;
+        participants = {&player};
+        if (split)
+            boss.BeginSplit();
+        boss.BeginRay();
+        assert(boss.queen.warningRanges.back() >= 2 * PalaceRadius);
+        assert(boss._rayOrigins.size() == (split ? 10 : 5));
+        assert(boss.queen.warningGuids.size() == (split ? 40 : 20));
+        assert(boss.events.pending[EVENT_FIRE_GLACIAL_RAY] == 3000);
+        boss.FireRay();
+        assert(boss._rayCasting && boss.events.pending[EVENT_END_GLACIAL_RAY] == 6500);
+        unsigned channels = 0;
+        for (auto& child : boss.queen.children)
+            if (child->entry == EncounterTelegraph::HELPER_ENTRY)
+            {
+                assert(child->lifetime == 7000 && child->reach == 2.5f);
+                ++channels;
+            }
+        assert(channels == (split ? 10 : 5));
+        CheckRayCoverage(boss);
+        boss.EndRay();
+        assert(!boss._ray && !boss._rayCasting && boss.queen.warningGuids.empty());
+        for (auto& child : boss.queen.children)
+            if (child->entry == EncounterTelegraph::HELPER_ENTRY)
+                assert(child->removed);
+        if (split)
+            assert(boss.world.GetCreature(boss._mirrorImage));
+        boss.Cleanup();
+        assert(!boss._split && !boss._mirrorImage);
+        for (auto& child : boss.queen.children)
+            assert(child->removed);
+    }
+    Boss council;
+    participants = {&player};
+    for (unsigned wave = 0; wave < 3; ++wave)
+    {
+        council.SummonCouncil();
+        assert(council._magi.size() == 2 && council._split == (wave == 2));
+        assert(std::count(council.talks.begin(), council.talks.end(), SAY_SPLIT) == (wave == 2 ? 1 : 0));
+        auto magi = council._magi;
+        for (auto guid : magi)
+            council.SummonedCreatureDies(council.world.GetCreature(guid), nullptr);
+    }
+    assert(council._finished && !council._split && !council._mirrorImage);
+    for (int failure = 0; failure < 10; ++failure)
+    {
+        for (bool cast : {false, true})
+        {
+            Boss boss;
+            participants = {&player};
+            boss.BeginSplit();
+            boss.BeginRay();
+            if (cast)
+                boss.queen.failCast = failure;
+            else
+                boss.queen.failBeam = failure;
+            boss.FireRay();
+            assert(!boss._ray && !boss._rayCasting);
+            for (auto& child : boss.queen.children)
+                if (child->entry == EncounterTelegraph::HELPER_ENTRY)
+                    assert(child->removed);
+        }
+    }
+    for (int failure = 0; failure < 40; ++failure)
+    {
+        Boss boss;
+        participants = {&player};
+        boss.BeginSplit();
+        boss.queen.failWarning = failure;
+        boss.BeginRay();
+        assert(!boss._ray && boss.queen.warningGuids.empty());
+    }
+    Boss vanished;
+    participants = {&player};
+    vanished.BeginSplit();
+    vanished.world.GetCreature(vanished._mirrorImage)->removed = true;
+    vanished.BeginRay();
+    assert(vanished.evaded && !vanished._ray);
+    Boss failedImage;
+    failedImage.queen.failImage = true;
+    failedImage.BeginSplit();
+    assert(failedImage.evaded && !failedImage._split);
+    SoakBoss soak;
+    participants = {};
+    std::set<unsigned> sectors;
+    for (unsigned i = 0; i < 160; ++i)
+    {
+        Position previous = soak._soakPosition;
+        soak.BeginFelNovaSoak();
+        assert(soak._soakWarning);
+        assert(soak.events.pending[EVENT_RESOLVE_FEL_NOVA_SOAK] == 6000);
+        assert(soak.demon.warnings.back().find("six seconds") != std::string::npos);
+        assert(soak.demon.warningRanges.back() >= ArenaRange);
+        float distance = soak.demon.GetExactDist2d(soak._soakPosition);
+        assert(distance >= 20 && distance <= 40.1f);
+        if (i)
+            assert(previous.GetExactDist2d(soak._soakPosition) >= 18);
+        float angle = soak.demon.GetAbsoluteAngle(&soak._soakPosition);
+        sectors.insert(unsigned(angle / (2.f * float(M_PI)) * 8));
+        Unit occupant;
+        static_cast<Position&>(occupant) = soak._soakPosition;
+        occupant.human = i % 2 == 0;
+        participants = {&occupant};
+        soak.demon.casts.clear();
+        soak.ResolveFelNovaSoak();
+        assert(soak.demon.casts.size() == (occupant.human ? 0 : 2));
+        ++checks;
+        for (auto const& cast : soak.demon.casts)
+            assert(cast.second.GetExactDist2d(soak._soakPosition) < 0.01f);
+    }
+    assert(sectors.size() == 8);
+    soak.demon.blocked = true;
+    soak.BeginFelNovaSoak();
+    assert(!soak._soakWarning);
+    soak.demon.blocked = false;
+    soak.demon.groundDelta = 6;
+    soak.BeginFelNovaSoak();
+    assert(!soak._soakWarning);
+    Scene scene;
+    scene.StartWellInteraction();
+    assert(scene.illidan.casts.size() == 1);
+    assert(scene.illidan.casts.front().first == 939155);
+    scene.ClearWellInteraction();
+    scene.DropDragonSoul();
+    assert(std::abs(scene.soul.GetPositionX() - 3421.29f) < 0.01f &&
+           std::abs(scene.soul.GetPositionY() + 5467.88f) < 0.01f);
+    assert(std::abs(scene.soul.GetPositionZ() - 64.59f) < 0.01f && scene.soul.fallDestination.GetPositionZ() == -267);
+    assert(scene.soul.falling && !scene.soul.pathGenerated &&
+           scene.soul.visibility == VisibilityDistanceType::Gigantic);
+    std::cout << "PASS " << checks
+              << " geometry/effect/soak cases; 5/10 channels, final-pair transition, warning/failure cleanup, alchemy "
+                 "and falling spline\n";
+}

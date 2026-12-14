@@ -1,0 +1,139 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ cmake_minimum_required(VERSION 3.20)
+ 
+-project(DinklepackLauncher VERSION 1.8.30 LANGUAGES CXX)
++project(DinklepackLauncher VERSION 1.8.31 LANGUAGES CXX)
+ 
+ option(DINKLE_CLIENT_ONLY "Build the standalone Windows client launcher" OFF)
+ 
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -1119,7 +1119,7 @@
+     return true;
+ }
+ 
+-bool ApplyRequiredSpecularLighting()
++bool ApplyRequiredClientEffects()
+ {
+     if (g_clientRoot.empty())
+         return false;
+@@ -1135,13 +1135,14 @@
+     std::string contents;
+     if (!ReadTextFile(WowConfigPath(), contents, true))
+     {
+-        SetMessage(L"Could not read WTF\\Config.wtf to disable required specular lighting.");
++        SetMessage(L"Could not read WTF\\Config.wtf to apply required visual settings.");
+         return false;
+     }
+     UpsertWowConfigSetting(contents, "specular", "0");
++    UpsertWowConfigSetting(contents, "projectedTextures", "1");
+     if (!WriteTextFileAtomic(WowConfigPath(), contents))
+     {
+-        SetMessage(L"Could not disable specular lighting in WTF\\Config.wtf. Client launch was cancelled.");
++        SetMessage(L"Could not apply required visual settings in WTF\\Config.wtf. Client launch was cancelled.");
+         return false;
+     }
+     return true;
+@@ -3044,7 +3045,7 @@
+         return;
+     if (!ApplyClientVsyncMode(false))
+         return;
+-    if (!ApplyRequiredSpecularLighting())
++    if (!ApplyRequiredClientEffects())
+         return;
+     bool const useDxvk = AutomaticBackendUsesDxvk();
+     if (g_clientRenderBackend == ClientRenderBackend::Dxvk)
+@@ -3530,10 +3531,10 @@
+     RefreshRefreshRateControl();
+     AddControl(L"STATIC", L"Next launch; refresh rate applies in fullscreen", SS_LEFT, 44, 764, 592, 23);
+ 
+-    g_requiredSpecularCheckbox = AddControl(L"STATIC", L"Specular lighting: off (required)",
++    g_requiredSpecularCheckbox = AddControl(L"STATIC", L"Specular: off; projected textures: on (required)",
+         SS_LEFT | SS_NOTIFY, 44, 794, 592, 28, ID_REQUIRED_SPECULAR_OFF);
+     AddTooltip(g_requiredSpecularCheckbox,
+-        L"WoW specular lighting is kept off for this client. The launcher enforces this before launch.");
++        L"Specular lighting stays off and projected textures stay on so ground warnings follow the terrain. Enforced before launch.");
+ 
+     HWND modernAssetsHelp = AddControl(L"STATIC",
+         L"Modern Assets is always enabled for patch-ZB.mpq and patch-ZA.mpq.\r\n"
+@@ -4056,7 +4057,7 @@
+ 
+     CreateInterface();
+     if (!ClientExecutable().empty() && !IsSelectedClientRunning())
+-        ApplyRequiredSpecularLighting();
++        ApplyRequiredClientEffects();
+     if (!clientSettingsLoaded)
+         SetMessage(L"The selected client's WarcraftXL.cfg could not be read or migrated.");
+     UpdateLauncherScrollRange(g_window);
+--- a/src/main_linux.cpp
++++ b/src/main_linux.cpp
+@@ -880,7 +880,7 @@
+     return true;
+ }
+ 
+-bool ApplyRequiredSpecularLighting(Launcher& launcher)
++bool ApplyRequiredClientEffects(Launcher& launcher)
+ {
+     if (launcher.clientRoot.empty() || !EnsureWowConfigRoot(launcher))
+         return false;
+@@ -888,13 +888,14 @@
+     std::string contents;
+     if (!ReadTextFile(WowConfigPath(launcher), contents, true))
+     {
+-        SetMessage(launcher, "Could not read WTF/Config.wtf to disable required specular lighting.");
++        SetMessage(launcher, "Could not read WTF/Config.wtf to apply required visual settings.");
+         return false;
+     }
+     UpsertWowConfigSetting(contents, "specular", "0");
++    UpsertWowConfigSetting(contents, "projectedTextures", "1");
+     if (!WriteTextFileAtomic(WowConfigPath(launcher), contents))
+     {
+-        SetMessage(launcher, "Could not disable specular lighting in WTF/Config.wtf. Client launch was cancelled.");
++        SetMessage(launcher, "Could not apply required visual settings in WTF/Config.wtf. Client launch was cancelled.");
+         return false;
+     }
+     return true;
+@@ -1177,7 +1178,7 @@
+     }
+ 
+     if (!ApplyClientDisplayMode(launcher, false) || !ApplyClientMsaaMode(launcher, false) ||
+-        !ApplyClientVsyncMode(launcher, false) || !ApplyRequiredSpecularLighting(launcher) ||
++        !ApplyClientVsyncMode(launcher, false) || !ApplyRequiredClientEffects(launcher) ||
+         !ApplyClientRenderBackend(launcher, false))
+     {
+         return false;
+@@ -2239,7 +2240,7 @@
+     gtk_grid_attach(GTK_GRID(graphics), launcher.msaa4xRadio, 3, 2, 1, 1);
+     gtk_grid_attach(GTK_GRID(graphics), launcher.msaa8xRadio, 4, 2, 1, 1);
+ 
+-    GtkWidget* requiredSpecular = gtk_check_button_new_with_label("Disable specular lighting (required)");
++    GtkWidget* requiredSpecular = gtk_check_button_new_with_label("Specular off; projected textures on (required)");
+     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(requiredSpecular), TRUE);
+     gtk_widget_set_sensitive(requiredSpecular, FALSE);
+     gtk_grid_attach(GTK_GRID(graphics), requiredSpecular, 0, 3, 6, 1);
+--- a/src/DinklepackLauncher.rc
++++ b/src/DinklepackLauncher.rc
+@@ -5,8 +5,8 @@
+ 1 RT_MANIFEST "DinklepackLauncher.manifest"
+ 
+ 1 VERSIONINFO
+- FILEVERSION 1,8,30,0
+- PRODUCTVERSION 1,8,30,0
++ FILEVERSION 1,8,31,0
++ PRODUCTVERSION 1,8,31,0
+  FILEFLAGSMASK 0x3fL
+ #ifdef _DEBUG
+  FILEFLAGS VS_FF_DEBUG
+@@ -33,8 +33,8 @@
+             VALUE "OriginalFilename", "DinklepackLauncher.exe\0"
+             VALUE "ProductName", "From the Ashes - Dinklepack Server Launcher\0"
+ #endif
+-            VALUE "FileVersion", "1.8.30\0"
+-            VALUE "ProductVersion", "1.8.30\0"
++            VALUE "FileVersion", "1.8.31\0"
++            VALUE "ProductVersion", "1.8.31\0"
+         END
+     END
+     BLOCK "VarFileInfo"
